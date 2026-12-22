@@ -15,7 +15,7 @@
       --line: #f0e4da;
       --line-strong: #e4d5c9;
       --text: #3d3535;
-      --muted: #9a8a85;
+      --muted: #786762;
       --accent: #d4849a;
       --accent-light: #fef5f7;
       --accent-hover: #c47089;
@@ -165,7 +165,7 @@
     .source-section {
       border: 1px solid var(--line); border-radius: var(--radius-lg);
       background: var(--panel); box-shadow: var(--shadow-sm);
-      padding: 24px; margin-bottom: 20px;
+      padding: 24px; margin-bottom: 20px; word-break: keep-all;
       transition: border-color var(--transition-normal);
     }
     .source-section:focus-within {
@@ -174,26 +174,19 @@
     }
     .source-section[hidden] { display: none; }
     .source-section h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
-    .source-section .panel-copy {
-      margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.6;
-    }
+    .source-section textarea { word-break: normal; }
     .topic-manager {
-      margin-bottom: 16px;
+      margin: 12px 0 16px;
       padding: 14px;
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       background: var(--soft);
       display: grid;
-      gap: 10px;
-    }
-    .topic-manager-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: flex-end;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto;
+      gap: 8px 14px;
+      align-items: end;
     }
     .topic-field {
-      flex: 1 1 220px;
       min-width: 0;
     }
     .topic-field label {
@@ -204,8 +197,8 @@
     .topic-input,
     .topic-select {
       width: 100%;
-      min-height: 40px;
-      padding: 10px 12px;
+      height: 44px;
+      padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       background: #fff;
@@ -226,16 +219,52 @@
       flex-shrink: 0;
     }
     .topic-actions button {
-      min-height: 40px;
+      min-height: 44px;
       padding: 0 14px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .topic-manager-note {
+      grid-column: 1 / -1;
       margin: 0;
       color: var(--muted);
       font-size: 0.8rem;
       line-height: 1.55;
+    }
+    .source-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 4px 12px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .source-toolbar label { margin: 0; }
+    .meta-list {
+      display: flex; flex-wrap: wrap; gap: 4px 12px;
+      color: var(--muted); font-size: 0.82rem;
+    }
+    .meta-list strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .source-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .source-actions button { min-height: 44px; }
+    .source-actions .button-primary { min-width: 150px; background: #b94d72; }
+    .source-actions .button-primary:hover:not(:disabled) { background: #a53f62; }
+    .source-tools {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px;
+      padding-top: 14px; margin-top: 18px; border-top: 1px solid var(--line);
+    }
+    .source-tools fieldset {
+      min-width: 0; border: 0; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .source-tools legend { margin-bottom: 6px; font-size: 0.82rem; font-weight: 600; }
+    .source-tools button { padding: 8px 4px; font-size: 0.83rem; min-height: 40px; }
+    .source-feedback, .storage-warning {
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      background: var(--soft); font-size: 0.88rem; overflow-wrap: anywhere;
+    }
+    .source-feedback { margin-top: 12px; }
+    .source-feedback.good { background: var(--good-light); color: #066348; }
+    .storage-warning, .source-feedback.bad { color: #a92323; background: var(--bad-light); }
+    .storage-warning {
+      position: sticky; top: 8px; z-index: 10; margin-bottom: 12px;
+      border: 1px solid var(--bad-border);
     }
 
     /* Source modal overlay */
@@ -472,15 +501,6 @@
     }
     .button-retry { background: #fff; border-color: var(--muted); color: var(--muted); }
     .button-retry:hover:not(:disabled) { background: var(--soft); color: var(--text); }
-
-    .meta-list { display: grid; gap: 0; margin-top: 16px; }
-    .meta-item {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 10px; padding: 10px 0; border-top: 1px solid var(--line);
-    }
-    .meta-item:first-child { border-top-color: var(--line-strong); }
-    .meta-item span { color: var(--muted); font-size: 0.9rem; }
-    .meta-item strong { font-size: 1rem; font-weight: 700; }
 
     .practice-strip,
     .sentence-card,.input-card,.feedback-card,.compare-card,.hint-card {
@@ -1344,7 +1364,7 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .celebration-content > p { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
-    .celebration-stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 28px; }
+    .celebration-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; margin-bottom: 28px; }
     .celebration-stat { text-align: center; }
     .celebration-stat-value { display: block; font-size: 1.5rem; font-weight: 800; color: var(--accent); }
     .celebration-stat-label { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
@@ -1423,9 +1443,27 @@
         max-height: 320px;
       }
     }
+    @media (max-width: 740px) {
+      .topic-manager { grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 12px; }
+      .topic-field:nth-child(2) { grid-column: 1 / -1; }
+      .topic-actions { grid-area: 1 / 2; gap: 5px; }
+      .topic-actions button { padding: 0 10px; }
+      .source-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .source-actions button { padding: 8px 4px; }
+      .source-actions .button-primary { min-width: 0; }
+      .source-tools { grid-template-columns: 1fr; gap: 8px; }
+      .source-tools fieldset { grid-template-columns: 5.5rem 1fr 1fr; align-items: center; }
+      .source-tools legend { float: left; margin: 0; }
+      .source-tools button { min-height: 44px; }
+    }
     @media (max-width: 600px) {
       .page { width: calc(100% - 24px); margin: 20px auto 24px; }
+      .page-header { padding-bottom: 12px; }
+      .title-row { gap: 4px; margin-bottom: 4px; }
+      .title-row h1, .title-emblem { font-size: clamp(1rem,5.9vw,1.6rem); }
       .source-section,.practice-section { padding: 18px; }
+      #sourceText { min-height: 144px; }
+      .meta-list { font-size: 0.78rem; gap: 4px 8px; }
       .recording-export-form input { width: 100%; }
       .target-sentence { font-size: 1.15rem; }
       .button-row { flex-direction: column; }
@@ -1522,58 +1560,60 @@
       <p class="daily-quote" id="dailyQuote">&nbsp;</p>
     </header>
 
+    <p id="storageWarning" class="storage-warning" role="alert" hidden></p>
+
     <!-- 연습 전: 모범답안 입력 영역 -->
     <section class="source-section" id="sourceSection">
-      <h2>모범 답안</h2>
-      <p class="panel-copy">답안을 그대로 붙여넣고 시작하세요. 마침표, 물음표, 느낌표, 줄바꿈을 기준으로 문장을 나눕니다.</p>
+      <h2>주제 관리</h2>
       <div class="topic-manager">
-        <div class="topic-manager-row">
-          <div class="topic-field">
-            <label for="topicSelect">저장된 주제</label>
-            <select id="topicSelect" class="topic-select" aria-label="저장된 주제 선택"></select>
-          </div>
-          <div class="topic-actions">
-            <button id="topicNewButton" class="button-secondary" type="button">새 주제</button>
-            <button id="topicDeleteButton" class="button-secondary" type="button">삭제</button>
-          </div>
+        <div class="topic-field">
+          <label for="topicSelect">저장된 주제</label>
+          <select id="topicSelect" class="topic-select" aria-label="저장된 주제 선택"></select>
         </div>
-        <div class="topic-manager-row">
-          <div class="topic-field">
-            <label for="topicTitleInput">주제명</label>
-            <input id="topicTitleInput" class="topic-input" type="text" maxlength="80" placeholder="예: 교육격차 / AI 윤리 / 사회복지">
-          </div>
+        <div class="topic-field">
+          <label for="topicTitleInput">주제명</label>
+          <input id="topicTitleInput" class="topic-input" type="text" maxlength="80" placeholder="예: 교육격차 / AI 윤리 / 사회복지">
         </div>
-        <p class="topic-manager-note">선택한 주제의 모범 답안과 문장 편집 내용은 이 브라우저에 자동 저장됩니다.</p>
+        <div class="topic-actions">
+          <button id="topicNewButton" class="button-secondary" type="button">새 주제</button>
+          <button id="topicDeleteButton" class="button-secondary" type="button">삭제</button>
+        </div>
+        <p class="topic-manager-note">주제별 답안과 연습 진행 상황은 이 브라우저에 자동 저장됩니다.</p>
       </div>
-      <label for="sourceText">모범 답안</label>
+      <div class="source-toolbar">
+        <label for="sourceText">모범 답안</label>
+        <div class="meta-list">
+          <strong id="sentenceCount">0문장</strong>
+          <span>공백 포함 <strong id="charCountWithSpaces">0자</strong></span>
+          <span>공백 제외 <strong id="charCountWithoutSpaces">0자</strong></span>
+        </div>
+      </div>
       <textarea id="sourceText" placeholder="여기에 모범 답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
-      <p class="inline-note">구두점(마침표, 쉼표 등)은 채점에서 제외되며, 입력한 모범 답안은 이 브라우저에 자동 저장됩니다.</p>
-      <div class="button-row">
+      <p class="inline-note">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
+      <div class="source-actions">
         <button id="startButton" class="button-primary">연습 시작</button>
         <button id="saveTopicButton" class="button-secondary" type="button">저장하기</button>
         <button id="playTopicRecordingsButton" class="button-secondary" type="button">주제 녹음 이어듣기</button>
-        <button id="exportTopicRecordingsButton" class="button-secondary" type="button">주제 녹음 WAV 내보내기</button>
-        <button id="exportAllTopicRecordingsButton" class="button-secondary" type="button">전체 주제 녹음 WAV 내보내기</button>
-        <button id="exportTopicPdfButton" class="button-secondary" type="button">형광펜 PDF 내보내기</button>
-        <button id="exportTopicWordButton" class="button-secondary" type="button">형광펜 Word 내보내기</button>
-        <button id="exportBackupButton" class="button-secondary" type="button">백업 내보내기</button>
-        <button id="importBackupButton" class="button-secondary" type="button">백업 불러오기</button>
         <button id="shareToPhoneButton" class="button-secondary" type="button">휴대폰으로 보내기</button>
       </div>
-      <input id="backupFileInput" type="file" accept="application/json,.json" hidden>
-      <div class="meta-list">
-        <div class="meta-item">
-          <span>자동 분리 문장 수</span>
-          <strong id="sentenceCount">0문장</strong>
-        </div>
-        <div class="meta-item">
-          <span>문자 수 (공백 포함)</span>
-          <strong id="charCountWithSpaces">0자</strong>
-        </div>
-        <div class="meta-item">
-          <span>문자 수 (공백 제외)</span>
-          <strong id="charCountWithoutSpaces">0자</strong>
-        </div>
+      <div id="sourceFeedback" class="source-feedback" role="status" aria-atomic="true" hidden></div>
+      <div class="source-tools">
+        <fieldset>
+          <legend>녹음 저장</legend>
+          <button id="exportTopicRecordingsButton" class="button-secondary" type="button">현재 주제 WAV</button>
+          <button id="exportAllTopicRecordingsButton" class="button-secondary" type="button">전체 주제 WAV</button>
+        </fieldset>
+        <fieldset>
+          <legend>형광펜 문서</legend>
+          <button id="exportTopicPdfButton" class="button-secondary" type="button">PDF 인쇄</button>
+          <button id="exportTopicWordButton" class="button-secondary" type="button">Word 저장</button>
+        </fieldset>
+        <fieldset>
+          <legend>전체 백업</legend>
+          <button id="exportBackupButton" class="button-secondary" type="button" aria-label="백업 내보내기">내보내기</button>
+          <button id="importBackupButton" class="button-secondary" type="button" aria-label="백업 불러오기">불러오기</button>
+          <input id="backupFileInput" type="file" accept="application/json,.json" hidden>
+        </fieldset>
       </div>
     </section>
 
@@ -1599,7 +1639,7 @@
         <div class="practice-strip-top">
           <div class="practice-strip-stats">
             <span class="practice-stat">문장 <strong id="progressPosition">0 / 0</strong></span>
-            <span class="practice-stat">완료 <strong id="progressDone">0 / 0</strong></span>
+            <span class="practice-stat">통과 <strong id="progressDone">0 / 0</strong></span>
           </div>
           <div class="practice-strip-actions">
             <div id="practiceTopicSwitcher" class="practice-topic-switcher" hidden>
@@ -1700,7 +1740,7 @@
             </div>
           </div>
 
-          <div id="feedbackCard" class="feedback-card">
+          <div id="feedbackCard" class="feedback-card" role="status" aria-atomic="true">
             <div class="feedback-icon" id="feedbackIcon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h8"></path><path d="M8 10h8"></path><path d="M8 14.5h5"></path><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14l-3-2.5-3 2.5-3-2.5-3 2.5V5a1.5 1.5 0 0 1 1.5-1.5Z"></path></svg>
             </div>
@@ -1788,8 +1828,8 @@
     <div class="celebration-content">
       <button id="celebrationDismiss" class="celebration-dismiss" type="button" aria-label="완료 모달 닫기" title="닫기">&times;</button>
       <div class="celebration-icon">&#127881;</div>
-      <h2>축하합니다!</h2>
-      <p>모든 문장을 완벽하게 따라 썼습니다.</p>
+      <h2>연습을 마쳤습니다!</h2>
+      <p id="celebrationSummary"></p>
       <div id="celebrationStats" class="celebration-stats"></div>
       <div class="celebration-buttons">
         <button id="celebrationRestart" class="button-primary" type="button">다시 연습하기</button>
@@ -2038,6 +2078,7 @@
     var $ = function(id) { return document.getElementById(id); };
     var elements = {
       sourceText: $("sourceText"), sourceSection: $("sourceSection"),
+      sourceFeedback: $("sourceFeedback"), storageWarning: $("storageWarning"),
       topicSelect: $("topicSelect"), topicTitleInput: $("topicTitleInput"),
       topicNewButton: $("topicNewButton"), topicDeleteButton: $("topicDeleteButton"),
       saveTopicButton: $("saveTopicButton"),
@@ -2093,7 +2134,7 @@
       feedbackTitle: $("feedbackTitle"), feedbackText: $("feedbackText"),
       difficultyRow: $("difficultyRow"), difficultyToggleButton: $("difficultyToggleButton"),
       compareCard: $("compareCard"), expectedDiff: $("expectedDiff"), actualDiff: $("actualDiff"),
-      celebrationOverlay: $("celebrationOverlay"), celebrationStats: $("celebrationStats"),
+      celebrationOverlay: $("celebrationOverlay"), celebrationStats: $("celebrationStats"), celebrationSummary: $("celebrationSummary"),
       celebrationDismiss: $("celebrationDismiss"),
       celebrationRestart: $("celebrationRestart"), celebrationClose: $("celebrationClose")
     };
@@ -2102,6 +2143,7 @@
       sourceSentences: [], currentQueue: [], retryQueue: [],
       currentIndex: 0, round: 1,
       totalAttempts: 0, correctAttempts: 0, wrongAttempts: 0,
+      clozeCorrect: 0, clozeTotal: 0,
       solvedIds: new Set(), startedAt: null, timerId: null,
       committedHistory: [], historyAcceptedCounter: 0,
       topics: [], selectedTopicId: "",
@@ -2242,6 +2284,7 @@
     ];
     var sourceModalCopyResetId = null;
     var sourceModalHideTimerId = null;
+    var celebrationHideTimerId = null;
     var historyPanelMeasureId = null;
     var historyPanelResizeObserver = null;
     var topicSessionSaveFrameId = null;
@@ -2291,9 +2334,7 @@
         if (!isQuota) return;
         try {
           localStorage.setItem(HEATMAP_KEY, JSON.stringify(compactHeatmap(data)));
-        } catch (e2) {
-          try { localStorage.removeItem(HEATMAP_KEY); } catch (e3) {}
-        }
+        } catch (e2) {} // 기존 기록은 새 기록을 저장할 수 있을 때만 교체한다.
       }
     }
     function getSentenceKey(text) {
@@ -2524,12 +2565,14 @@
         version: 1,
         sourceSignature: typeof session.sourceSignature === "string" ? session.sourceSignature : "",
         currentQueueIds: normalizeIdList(session.currentQueueIds),
-        retryQueueIds: normalizeIdList(session.retryQueueIds),
+        retryQueueIds: Array.from(new Set(normalizeIdList(session.retryQueueIds))),
         currentIndex: Number.isFinite(session.currentIndex) ? Math.max(0, Math.floor(session.currentIndex)) : 0,
         round: Number.isFinite(session.round) ? Math.max(1, Math.floor(session.round)) : 1,
         totalAttempts: Number.isFinite(session.totalAttempts) ? Math.max(0, Math.floor(session.totalAttempts)) : 0,
         correctAttempts: Number.isFinite(session.correctAttempts) ? Math.max(0, Math.floor(session.correctAttempts)) : 0,
         wrongAttempts: Number.isFinite(session.wrongAttempts) ? Math.max(0, Math.floor(session.wrongAttempts)) : 0,
+        clozeCorrect: Number.isFinite(session.clozeCorrect) ? Math.max(0, Math.floor(session.clozeCorrect)) : 0,
+        clozeTotal: Number.isFinite(session.clozeTotal) ? Math.max(0, Math.floor(session.clozeTotal)) : 0,
         solvedIds: normalizeIdList(session.solvedIds),
         startedAt: Number.isFinite(session.startedAt) ? session.startedAt : Date.now(),
         committedHistory: normalizeCommittedHistory(session.committedHistory),
@@ -2557,6 +2600,7 @@
         compareState: normalizeStoredCompareState(session.compareState || session.compare)
       };
       if (!normalized.sourceSignature || !normalized.currentQueueIds.length) return null;
+      normalized.clozeCorrect = Math.min(normalized.clozeCorrect, normalized.clozeTotal);
       return normalized;
     }
     function getSourceSentenceSignature(sentences) {
@@ -2682,6 +2726,8 @@
         totalAttempts: state.totalAttempts,
         correctAttempts: state.correctAttempts,
         wrongAttempts: state.wrongAttempts,
+        clozeCorrect: state.clozeCorrect,
+        clozeTotal: state.clozeTotal,
         solvedIds: Array.from(state.solvedIds),
         startedAt: state.startedAt || Date.now(),
         committedHistory: normalizeCommittedHistory(state.committedHistory),
@@ -2725,11 +2771,11 @@
       };
     }
     function normalizeStoredTopic(topic, index, topicsContext) {
-      if (!topic || typeof topic !== "object") return null;
+      if (!topic || typeof topic.sourceText !== "string") throw new Error("invalid-topic");
       var normalized = createTopicRecord({
         id: typeof topic.id === "string" && topic.id ? topic.id : "",
         title: topic.title,
-        sourceText: typeof topic.sourceText === "string" ? topic.sourceText : "",
+        sourceText: topic.sourceText,
         manualSourceSentences: topic.manualSourceSentences || topic.manualSentences,
         sentenceHighlights: topic.sentenceHighlights,
         practiceSession: topic.practiceSession || topic.session,
@@ -2743,6 +2789,17 @@
       }
       return normalized;
     }
+    function normalizeTopicList(source) {
+      if (!Array.isArray(source) || !source.length) throw new Error("empty-library");
+      var topics = [], ids = new Set();
+      source.forEach(function(item, index) {
+        var topic = normalizeStoredTopic(item, index, topics);
+        if (ids.has(topic.id)) throw new Error("duplicate-topic");
+        ids.add(topic.id);
+        topics.push(topic);
+      });
+      return topics;
+    }
     function getSelectedTopicIndex() {
       for (var i = 0; i < state.topics.length; i++) {
         if (state.topics[i].id === state.selectedTopicId) return i;
@@ -2753,13 +2810,24 @@
       var index = getSelectedTopicIndex();
       return index >= 0 ? state.topics[index] : null;
     }
+    var topicLibraryUnreadable = false;
+    function showStorageWarning(message) {
+      if (elements.storageWarning.textContent !== message) elements.storageWarning.textContent = message;
+      elements.storageWarning.hidden = !message;
+    }
+    function serializeTopicLibrary(library) {
+      return JSON.stringify({ topics: library.topics, selectedTopicId: library.selectedTopicId });
+    }
     function persistTopicLibrary() {
+      if (topicLibraryUnreadable) return false;
       try {
-        localStorage.setItem(TOPIC_LIBRARY_KEY, JSON.stringify({
-          topics: state.topics,
-          selectedTopicId: state.selectedTopicId
-        }));
-      } catch (e) {}
+        localStorage.setItem(TOPIC_LIBRARY_KEY, serializeTopicLibrary(state));
+        showStorageWarning("");
+        return true;
+      } catch (e) {
+        showStorageWarning("자동 저장에 실패했습니다. 저장 공간과 브라우저 설정을 확인하세요. 창을 닫기 전에 주제 관리에서 전체 백업을 내보내세요.");
+        return false;
+      }
     }
     function ensureSelectedTopic() {
       if (!state.topics.length) {
@@ -2816,10 +2884,6 @@
       } catch (e2) {}
       if (!sourceText && manualSourceSentences) sourceText = getManualSourceText(manualSourceSentences);
       if (!sourceText && !manualSourceSentences) return [];
-      try {
-        localStorage.removeItem(SOURCE_DRAFT_KEY);
-        localStorage.removeItem(SOURCE_SENTENCE_LIST_KEY);
-      } catch (e3) {}
       return [createTopicRecord({
         title: "주제 1",
         sourceText: sourceText,
@@ -2833,27 +2897,33 @@
       var selectedTopicId = "";
       try {
         var raw = localStorage.getItem(TOPIC_LIBRARY_KEY);
-        if (raw) {
+        if (raw !== null) {
           var parsed = JSON.parse(raw);
-          var source = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.topics) ? parsed.topics : [];
-          for (var i = 0; i < source.length; i++) {
-            var normalized = normalizeStoredTopic(source[i], i, restoredTopics);
-            if (normalized) restoredTopics.push(normalized);
-          }
+          restoredTopics = normalizeTopicList(Array.isArray(parsed) ? parsed : parsed && parsed.topics);
           if (parsed && !Array.isArray(parsed) && typeof parsed.selectedTopicId === "string") selectedTopicId = parsed.selectedTopicId;
         }
-      } catch (e) {}
-      if (!restoredTopics.length) restoredTopics = migrateLegacyTopics();
+      } catch (e) {
+        topicLibraryUnreadable = true;
+        showStorageWarning("저장된 주제를 읽지 못해 자동 저장을 중지했습니다. 백업을 불러오거나 ‘저장하기’로 현재 주제 목록을 저장할 수 있습니다.");
+      }
+      var newLibrary = !topicLibraryUnreadable && !restoredTopics.length;
+      if (newLibrary) restoredTopics = migrateLegacyTopics();
+      var migrated = newLibrary && restoredTopics.length > 0;
       if (!restoredTopics.length) restoredTopics = [createTopicRecord({ title: "주제 1", topicsContext: [] })];
       state.topics = restoredTopics;
       state.selectedTopicId = restoredTopics.some(function(topic) { return topic.id === selectedTopicId; })
         ? selectedTopicId
         : restoredTopics[0].id;
-      persistTopicLibrary();
+      if (newLibrary && persistTopicLibrary() && migrated) {
+        try {
+          localStorage.removeItem(SOURCE_DRAFT_KEY);
+          localStorage.removeItem(SOURCE_SENTENCE_LIST_KEY);
+        } catch (e) {}
+      }
     }
     function saveManualSourceSentences(sentences) {
       state.manualSourceSentences = sanitizeManualSourceSentences(sentences);
-      saveSourceDraft();
+      return saveSourceDraft();
     }
     function clearManualSourceSentences() {
       state.manualSourceSentences = null;
@@ -3186,7 +3256,7 @@
       if (!passed) {
         entry.fails = (entry.fails || 0) + 1;
         var wrong = getTokenDiff(expectedText, actualText);
-        entry.tokenErrors = entry.tokenErrors || {};
+        entry.tokenErrors = Object.assign(Object.create(null), entry.tokenErrors);
         for (var i = 0; i < wrong.length; i++) {
           entry.tokenErrors[wrong[i]] = (entry.tokenErrors[wrong[i]] || 0) + 1;
         }
@@ -3196,10 +3266,11 @@
       return entry;
     }
     function aggregateTopTokens(map, limit) {
-      var counts = {}, sources = {};
+      var counts = Object.create(null), sources = Object.create(null);
       for (var key in map) {
         var e = map[key]; if (!e || !e.tokenErrors) continue;
         for (var tok in e.tokenErrors) {
+          if (!Number.isSafeInteger(e.tokenErrors[tok]) || e.tokenErrors[tok] <= 0) continue;
           counts[tok] = (counts[tok] || 0) + e.tokenErrors[tok];
           (sources[tok] = sources[tok] || []).push(e.text);
         }
@@ -3242,7 +3313,8 @@
       var texts = [];
       for (var key in map) {
         var e = map[key]; if (!e || !e.tokenErrors) continue;
-        if (e.tokenErrors[token]) texts.push({ text: e.text, count: e.tokenErrors[token] });
+        var count = e.tokenErrors[token];
+        if (Number.isSafeInteger(count) && count > 0) texts.push({ text: e.text, count: count });
       }
       texts.sort(function (a, b) { return b.count - a.count; });
       if (!texts.length) { elements.heatmapPreview.hidden = true; return; }
@@ -3563,6 +3635,23 @@
       }
       return { passed: correct === total, correct: correct, total: total, details: details };
     }
+    function renderClozeReview(cur, result) {
+      result.details.forEach(function(detail) {
+        detail.input.classList.add(detail.ok ? "correct" : "wrong");
+        detail.input.disabled = true;
+        if (!detail.ok) showClozeReviewAnswer(detail.input);
+      });
+      state.clozePassedForCurrent = result.passed;
+      state.waitingForNext = true;
+      elements.sentenceCard.classList.add("cloze-locked");
+      elements.checkButton.disabled = true;
+      elements.nextButton.disabled = false;
+      elements.retryButton.disabled = false;
+      elements.memorizeMsg.textContent = result.passed
+        ? "정답입니다. '다시'로 빈칸을 한 번 더 풀거나, '전체로'를 눌러 전체 받아쓰기로 바꿀 수 있습니다."
+        : "결과를 확인하세요. 다시 풀거나 다음 문장으로 이동할 수 있습니다.";
+      showDifficultyRow(cur.id);
+    }
 
     function updateStageBadge() {
       var badge = elements.stageBadge;
@@ -3812,18 +3901,15 @@
       if (state.selectedTopicId) elements.practiceTopicSelect.value = state.selectedTopicId;
     }
     function saveCurrentTopicManually() {
-      var hasSource = !!splitIntoSentences(elements.sourceText.value).length;
-      saveSourceDraft();
-      if (state.active) saveSelectedTopicPracticeSession(false);
-      updateStartButtonCopy();
-      setFeedback(
-        "저장했습니다.",
-        state.active
-          ? (hasSource ? "현재 주제와 연습 진행 상황을 저장했습니다." : "현재 주제의 설정과 진행 상황을 저장했습니다.")
-          : "현재 주제의 모범 답안을 저장했습니다.",
-        "",
-        "success"
-      );
+      if (topicLibraryUnreadable) {
+        if (!confirm("읽을 수 없는 기존 주제 목록을 현재 화면의 주제 목록으로 덮어쓸까요?")) return;
+        topicLibraryUnreadable = false;
+      }
+      if (!saveSourceDraft()) {
+        setFeedback("저장하지 못했습니다.", "창을 닫기 전에 전체 백업을 내보내세요.", "bad", "warning");
+        return;
+      }
+      setFeedback("저장 완료", "현재 주제와 모범 답안을 이 브라우저에 저장했습니다.", "", "success");
     }
     function openTopicManager() {
       if (state.active) {
@@ -3842,13 +3928,23 @@
       setFeedback("주제 관리로 이동했습니다.", "원하는 주제를 고르거나 모범 답안을 수정한 뒤 저장하거나 이어하기를 누르세요.", "", "note");
     }
     function normalizeImportedHeatmap(data) {
-      if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+      if (data === undefined) return null;
+      if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("backup-format");
+      Object.values(data).forEach(function(entry) {
+        if (!entry || typeof entry.text !== "string" || !entry.tokenErrors ||
+            typeof entry.tokenErrors !== "object" || Array.isArray(entry.tokenErrors) ||
+            !Object.values(entry.tokenErrors).every(function(n) { return Number.isSafeInteger(n) && n > 0; })) {
+          throw new Error("backup-format");
+        }
+      });
       return data;
     }
     function normalizeImportedRecordingEntry(entry) {
-      if (!entry || typeof entry !== "object") return null;
-      if (typeof entry.storageKey !== "string" || !entry.storageKey) return null;
-      if (typeof entry.dataUrl !== "string" || !/^data:/i.test(entry.dataUrl)) return null;
+      if (!entry || typeof entry.storageKey !== "string" || !entry.storageKey.trim() ||
+          typeof entry.dataUrl !== "string" || !/^data:audio\/[^,]+;base64,[a-z0-9+/]+={0,2}$/i.test(entry.dataUrl) ||
+          (entry.dataUrl.length - entry.dataUrl.indexOf(",") - 1) % 4 !== 0) {
+        throw new Error("backup-format");
+      }
       return {
         storageKey: entry.storageKey,
         sentenceId: Number.isFinite(entry.sentenceId) ? entry.sentenceId : parseInt(entry.sentenceId, 10) || 0,
@@ -3860,33 +3956,33 @@
       };
     }
     function normalizeImportedBackup(payload) {
-      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      if (!payload || typeof payload !== "object" || Array.isArray(payload) ||
+          (payload.app !== undefined && payload.app !== "nonsul-practice") ||
+          (payload.version !== undefined && payload.version !== BACKUP_FILE_VERSION)) {
         throw new Error("backup-format");
       }
-      var topicSource = Array.isArray(payload.topics)
-        ? payload.topics
-        : payload.topicLibrary && Array.isArray(payload.topicLibrary.topics)
-          ? payload.topicLibrary.topics
-          : [];
-      var topics = [];
-      for (var i = 0; i < topicSource.length; i++) {
-        var normalizedTopic = normalizeStoredTopic(topicSource[i], i, topics);
-        if (normalizedTopic) topics.push(normalizedTopic);
-      }
-      if (!topics.length) topics = [createTopicRecord({ title: "주제 1", topicsContext: [] })];
+      var topics = normalizeTopicList(payload.topics || (payload.topicLibrary && payload.topicLibrary.topics));
       var selectedTopicId = typeof payload.selectedTopicId === "string"
         ? payload.selectedTopicId
         : payload.topicLibrary && typeof payload.topicLibrary.selectedTopicId === "string"
           ? payload.topicLibrary.selectedTopicId
           : topics[0].id;
       if (!topics.some(function(topic) { return topic.id === selectedTopicId; })) selectedTopicId = topics[0].id;
-      var recordingsSource = Array.isArray(payload.recordings) ? payload.recordings : [];
-      var recordings = recordingsSource.map(normalizeImportedRecordingEntry).filter(Boolean);
+      // 구버전의 주제 전용 백업에는 녹음 목록이 없다. 명시적인 빈 목록과 구분한다.
+      var recordings = null;
+      if (payload.recordings !== undefined) {
+        if (!Array.isArray(payload.recordings)) throw new Error("backup-format");
+        recordings = payload.recordings.map(normalizeImportedRecordingEntry);
+        var keys = new Set(recordings.map(function(entry) { return entry.storageKey; }));
+        if (keys.size !== recordings.length) throw new Error("backup-format");
+      }
+      var speed = Number(payload.readSpeed);
+      var hasSpeed = Array.from(elements.readSpeedSelect.options).some(function(option) { return Number(option.value) === speed; });
       return {
         topics: topics,
         selectedTopicId: selectedTopicId,
         heatmap: normalizeImportedHeatmap(payload.heatmap),
-        readSpeed: Number.isFinite(payload.readSpeed) ? payload.readSpeed : parseFloat(payload.readSpeed) || DEFAULT_SPEECH_RATE,
+        readSpeed: hasSpeed ? speed : null,
         recordings: recordings
       };
     }
@@ -3911,10 +4007,11 @@
         reader.readAsText(file);
       });
     }
-    function dataUrlToBlob(dataUrl) {
-      return fetch(dataUrl).then(function(response) {
-        return response.blob();
-      });
+    function hydrateRecordingBlob(record) {
+      if (record && record.blob instanceof ArrayBuffer) {
+        record.blob = new Blob([record.blob], { type: record.mimeType });
+      }
+      return record;
     }
     function listAllSentenceRecordings() {
       if (!recordingState.storageSupported) return Promise.resolve([]);
@@ -3941,25 +4038,13 @@
           };
           cursorRequest.onerror = function() { reject(cursorRequest.error || new Error("recording-list-failed")); };
         });
-      });
-    }
-    function clearAllSentenceRecordings() {
-      if (!recordingState.storageSupported) return Promise.resolve();
-      return openSentenceRecordingDb().then(function(db) {
-        return new Promise(function(resolve, reject) {
-          var tx = db.transaction(SENTENCE_RECORDING_STORE, "readwrite");
-          var store = tx.objectStore(SENTENCE_RECORDING_STORE);
-          var request = store.clear();
-          request.onsuccess = function() { resolve(); };
-          request.onerror = function() { reject(request.error || new Error("recording-clear-failed")); };
-        });
-      });
+      }).then(function(records) { return records.map(hydrateRecordingBlob); });
     }
     function exportSentenceRecordingsForBackup() {
-      if (!recordingState.storageSupported) return Promise.resolve([]);
+      if (!recordingState.storageSupported) return Promise.resolve(null);
       return listAllSentenceRecordings().then(function(records) {
         var tasks = records.map(function(record) {
-          if (!record || !record.storageKey || !record.blob) return Promise.resolve(null);
+          if (!record || !record.storageKey || !record.blob || !record.blob.size) throw new Error("invalid-recording");
           return blobToDataUrl(record.blob).then(function(dataUrl) {
             return {
               storageKey: record.storageKey,
@@ -3972,38 +4057,49 @@
             };
           });
         });
-        return Promise.all(tasks).then(function(results) {
-          return results.filter(Boolean);
-        });
+        return Promise.all(tasks);
       });
     }
-    function importSentenceRecordingsFromBackup(recordings) {
-      if (!recordingState.storageSupported) return Promise.resolve(0);
-      var list = Array.isArray(recordings) ? recordings : [];
-      return clearAllSentenceRecordings().then(function() {
-        var chain = Promise.resolve();
-        var importedCount = 0;
-        for (var i = 0; i < list.length; i++) {
-          (function(entry) {
-            chain = chain.then(function() {
-              return dataUrlToBlob(entry.dataUrl).then(function(blob) {
-                return writeSentenceRecording({
-                  storageKey: entry.storageKey,
-                  sentenceId: entry.sentenceId || 0,
-                  sentenceText: entry.sentenceText || "",
-                  mimeType: entry.mimeType || blob.type || "",
-                  durationMs: entry.durationMs || 0,
-                  updatedAt: entry.updatedAt || Date.now(),
-                  blob: blob
-                });
-              }).then(function() {
-                importedCount += 1;
-              });
-            });
-          })(list[i]);
+    async function prepareImportedBackup(file) {
+      var imported = normalizeImportedBackup(JSON.parse(await readTextFile(file)));
+      // 녹음을 모두 읽을 수 있는지 먼저 확인한다. 이 단계에서는 저장소를 변경하지 않는다.
+      for (var entry of imported.recordings || []) {
+        var response = await fetch(entry.dataUrl);
+        entry.blob = await response.blob();
+        if (!response.ok || !entry.blob.size) throw new Error("backup-format");
+        entry.mimeType = entry.blob.type;
+        delete entry.dataUrl;
+      }
+      return imported;
+    }
+    async function storeImportedBackup(imported) {
+      var changes = [[TOPIC_LIBRARY_KEY, serializeTopicLibrary(imported)]];
+      if (imported.heatmap !== null) changes.push([HEATMAP_KEY, JSON.stringify(imported.heatmap)]);
+      if (imported.readSpeed !== null) changes.push([READ_SPEED_KEY, String(imported.readSpeed)]);
+      var previous = [];
+      function writeSettings() {
+        changes.forEach(function(change) {
+          var key = change[0], value = change[1];
+          var oldValue = localStorage.getItem(key);
+          if (oldValue === value) return;
+          localStorage.setItem(key, value);
+          previous.push([key, oldValue]);
+        });
+      }
+      try {
+        if (!imported.recordings || (!recordingState.storageSupported && !imported.recordings.length)) {
+          writeSettings();
+          return;
         }
-        return chain.then(function() { return importedCount; });
-      });
+        await writeRecordingBatch(imported.recordings, { replaceAll: true, beforeCommit: writeSettings });
+      } catch (error) {
+        // IndexedDB 커밋이나 설정 저장이 실패하면 앞서 변경한 키만 역순으로 복구한다.
+        for (var pair of previous.reverse()) {
+          if (pair[1] === null) localStorage.removeItem(pair[0]);
+          else localStorage.setItem(pair[0], pair[1]);
+        }
+        throw error;
+      }
     }
     function resetRecordingCaches() {
       recordingState.lookupToken += 1;
@@ -4196,7 +4292,9 @@
       if (state.active) saveSelectedTopicPracticeSession(false);
       setBackupButtonsBusy(true);
       setFeedback("백업 파일을 준비하는 중입니다.", "주제와 진행 상황, 가능하면 녹음까지 함께 내보냅니다.", "", "note");
-      exportSentenceRecordingsForBackup().then(function(recordings) {
+      exportSentenceRecordingsForBackup().catch(function() {
+        return null;
+      }).then(function(recordings) {
         var payload = {
           app: "nonsul-practice",
           version: BACKUP_FILE_VERSION,
@@ -4205,84 +4303,78 @@
           selectedTopicId: state.selectedTopicId,
           heatmap: loadHeatmap(),
           readSpeed: speechState.rate,
-          recordings: recordings
+          recordings: recordings || undefined
         };
-        downloadBackupJson(createBackupFileName(), JSON.stringify(payload, null, 2));
-        setFeedback(
-          "백업 파일을 저장했습니다.",
-          recordings.length
-            ? "이 JSON 파일 하나로 주제, 진행 상황, 녹음까지 다른 컴퓨터에서 불러올 수 있습니다."
-            : "이 JSON 파일로 주제와 진행 상황을 다른 컴퓨터에서 불러올 수 있습니다.",
-          "",
-          "success"
-        );
+        var filename = createBackupFileName();
+        if (!recordings) filename = filename.replace(".json", "-without-audio.json");
+        downloadBackupJson(filename, JSON.stringify(payload, null, 2));
+        if (!recordings) {
+          setFeedback("녹음이 빠진 백업입니다.", "녹음 저장소를 읽을 수 없어 주제와 연습 기록만 내보냈습니다.", "bad", "warning");
+          return;
+        }
+        setFeedback("백업을 내보냈습니다.", "주제 " + payload.topics.length + "개와 녹음 " + recordings.length + "개가 포함되어 있습니다.", "", "success");
       }).catch(function() {
         setFeedback("백업 파일을 만들지 못했습니다.", "브라우저가 로컬 데이터를 읽지 못했습니다. 다시 시도해 주세요.", "bad", "warning");
       }).finally(function() {
         setBackupButtonsBusy(false);
       });
     }
-    function applyImportedBackup(data) {
-      var imported = normalizeImportedBackup(data);
-      finishSentenceRecording("auto");
-      stopSentencePlayback();
-      stopSpeaking();
-      hideSourceModal(true, true);
-      hideCelebration();
+    async function applyImportedBackup(imported) {
+      stopTopicRecordingPlayback();
       cancelScheduledTopicSessionSave();
-      setBackupButtonsBusy(true);
-      return importSentenceRecordingsFromBackup(imported.recordings).catch(function() {
-        return -1;
-      }).then(function(importedRecordingCount) {
-        state.topics = imported.topics;
-        state.selectedTopicId = imported.selectedTopicId;
-        persistTopicLibrary();
-        saveHeatmap(imported.heatmap);
-        setSpeechRate(imported.readSpeed);
-        saveSpeechRate();
-        applySelectedTopicToSource();
-        resetRecordingCaches();
-        resetPracticeStateToIdle();
-        rebuildKeywordStats();
-        renderHeatmapPanel();
-        refreshSourceMeta();
-        refreshSentenceActionButtons();
-        updateSentenceRecordingButtons();
-        var message = "주제와 진행 상황을 불러왔습니다.";
-        if (importedRecordingCount > 0) message += " 녹음 " + importedRecordingCount + "개도 함께 복원했습니다.";
-        else if (imported.recordings.length && !recordingState.storageSupported) message += " 다만 이 브라우저에서는 녹음 복원을 지원하지 않습니다.";
-        else if (imported.recordings.length && importedRecordingCount < 0) message += " 다만 이 브라우저에서는 녹음을 복원하지 못했습니다.";
-        setFeedback("백업을 불러왔습니다.", message, "", "success");
-      }).finally(function() {
-        setBackupButtonsBusy(false);
-      });
+      await storeImportedBackup(imported);
+      state.topics = imported.topics;
+      state.selectedTopicId = imported.selectedTopicId;
+      topicLibraryUnreadable = false;
+      showStorageWarning("");
+      if (imported.readSpeed !== null) setSpeechRate(imported.readSpeed);
+      applySelectedTopicToSource();
+      resetRecordingCaches();
+      resetPracticeStateToIdle();
+      rebuildKeywordStats();
+      renderHeatmapPanel();
+      refreshSourceMeta();
+      refreshSentenceActionButtons();
+      updateSentenceRecordingButtons();
     }
     function promptBackupImport() {
-      if (!elements.backupFileInput) return;
       elements.backupFileInput.value = "";
       elements.backupFileInput.click();
     }
-    function handleBackupFileSelection(event) {
+    async function handleBackupFileSelection(event) {
       var input = event.target;
-      var file = input && input.files && input.files[0];
+      var file = input.files[0];
       if (!file) return;
-      if (!confirm("현재 브라우저에 저장된 주제, 진행 상황, 녹음을 이 백업 파일로 바꿀까요?")) {
-        input.value = "";
-        return;
-      }
+      var imported;
       setBackupButtonsBusy(true);
-      readTextFile(file).then(function(text) {
-        var parsed = JSON.parse(text);
-        return applyImportedBackup(parsed);
-      }).catch(function(error) {
-        var message = (error && error.message === "backup-format")
-          ? "지원하지 않는 백업 파일 형식입니다."
-          : "백업 파일을 읽지 못했습니다. JSON 파일인지 확인해 주세요.";
+      elements.sourceSection.inert = true;
+      elements.heatmapPanel.inert = true;
+      try {
+        setFeedback("백업 확인 중", "주제와 녹음 파일을 확인하고 있습니다.", "", "note");
+        imported = await prepareImportedBackup(file);
+        var summary = "주제 " + imported.topics.length + "개";
+        if (imported.recordings) summary += ", 녹음 " + imported.recordings.length + "개";
+        var warning = imported.recordings
+          ? "기존 녹음은 모두 교체됩니다."
+          : "녹음 목록이 없어 기존 녹음은 유지됩니다.";
+        if (!confirm(summary + "를 불러와 기존 주제와 진행 상황을 바꿀까요?\n" + warning)) {
+          setFeedback("불러오기를 취소했습니다.", "기존 자료를 유지합니다.", "", "note");
+          return;
+        }
+        setFeedback("복원 중", "백업 내용을 저장하고 있습니다.", "", "note");
+        await applyImportedBackup(imported);
+        setFeedback("백업을 불러왔습니다.", summary + "를 복원했습니다.", "", "success");
+      } catch (error) {
+        var message = imported
+          ? "브라우저의 저장 공간과 저장 권한을 확인해 주세요."
+          : "이 연습장에서 내보낸 올바른 JSON 백업 파일인지 확인해 주세요.";
         setFeedback("백업을 불러오지 못했습니다.", message, "bad", "warning");
-      }).finally(function() {
+      } finally {
         input.value = "";
+        elements.sourceSection.inert = false;
+        elements.heatmapPanel.inert = false;
         setBackupButtonsBusy(false);
-      });
+      }
     }
     function cancelScheduledTopicSessionSave() {
       if (!topicSessionSaveFrameId) return;
@@ -4297,6 +4389,7 @@
     }
     function saveSelectedTopicPracticeSession(clearIfInactive) {
       cancelScheduledTopicSessionSave();
+      if (!state.active && !clearIfInactive) return;
       var topic = getSelectedTopic();
       if (!topic) return;
       var highlightsChanged = syncTopicSentenceHighlights(topic);
@@ -4340,8 +4433,9 @@
       topic.manualSourceSentences = nextManualSourceSentences;
       if (sourceChanged) clearTopicPracticeSession(topic);
       topic.updatedAt = Date.now();
-      persistTopicLibrary();
+      var saved = persistTopicLibrary();
       updateStartButtonCopy();
+      return saved;
     }
     function restoreSourceDraft() {
       loadTopicLibrary();
@@ -4393,7 +4487,7 @@
       applySelectedTopicToSource();
       elements.topicTitleInput.focus();
       elements.topicTitleInput.select();
-      setFeedback("새 주제를 만들었습니다.", "주제명과 모범 답안을 입력하면 이 브라우저에 바로 저장됩니다.", "", "note");
+      setFeedback("새 주제를 만들었습니다.", "주제명과 모범 답안을 입력해 주세요.", "", "note");
     }
     function deleteSelectedTopic() {
       var topic = ensureSelectedTopic();
@@ -4432,6 +4526,8 @@
       state.totalAttempts = 0;
       state.correctAttempts = 0;
       state.wrongAttempts = 0;
+      state.clozeCorrect = 0;
+      state.clozeTotal = 0;
       state.solvedIds = new Set();
       state.startedAt = null;
       state.committedHistory = [];
@@ -4512,77 +4608,22 @@
         document.body.classList.remove("cloze-mode");
         elements.sentenceCard.classList.add("memorize");
         elements.sentenceCard.classList.remove("cloze-active", "cloze-locked");
-        elements.sentenceActionRow.hidden = true;
         elements.memorizeMsg.textContent = "문장이 가려졌습니다. 기억해서 써보세요!";
         elements.userInput.disabled = false;
         elements.checkButton.disabled = false;
         elements.hintButton.disabled = false;
         restoreHintToLevel(cur.text, session.hintLevel);
-      } else if (viewMode === "cloze-entry") {
+      } else if (viewMode === "cloze-entry" || viewMode === "cloze-reviewed" || viewMode === "cloze-passed") {
         renderClozeDisplay(state.clozeData);
         applyRestoredClozeInputValues(session.clozeInputs);
         elements.sentenceCard.classList.remove("memorize", "cloze-locked");
         elements.sentenceCard.classList.add("cloze-active");
         document.body.classList.add("cloze-mode");
-        elements.sentenceActionRow.hidden = true;
         elements.memorizeMsg.textContent = "빈칸에 직접 입력한 뒤 채점하세요. (" + state.clozeData.blanks.length + "개)";
         elements.userInput.disabled = true;
         elements.checkButton.disabled = false;
         elements.hintButton.disabled = true;
-      } else if (viewMode === "cloze-reviewed") {
-        renderClozeDisplay(state.clozeData);
-        applyRestoredClozeInputValues(session.clozeInputs);
-        clearClozeMarks();
-        var result = gradeClozeInline();
-        for (var i = 0; i < result.details.length; i++) {
-          var detail = result.details[i];
-          if (detail.ok) {
-            detail.input.classList.add("correct");
-            detail.input.disabled = true;
-          } else {
-            detail.input.classList.add("wrong");
-            showClozeReviewAnswer(detail.input);
-          }
-        }
-        elements.sentenceCard.classList.remove("memorize");
-        elements.sentenceCard.classList.add("cloze-active", "cloze-locked");
-        document.body.classList.add("cloze-mode");
-        elements.sentenceActionRow.hidden = false;
-        elements.memorizeMsg.textContent = "결과를 확인하세요. 다시 도전하려면 '다시 도전' 버튼을 누르세요.";
-        elements.userInput.disabled = true;
-        elements.checkButton.disabled = true;
-        elements.hintButton.disabled = true;
-        state.waitingForNext = true;
-        elements.nextButton.disabled = true;
-        elements.retryButton.disabled = false;
-        showDifficultyRow(cur.id);
-      } else if (viewMode === "cloze-passed") {
-        renderClozeDisplay(state.clozeData);
-        applyRestoredClozeInputValues(session.clozeInputs);
-        clearClozeMarks();
-        var passedResult = gradeClozeInline();
-        for (var j = 0; j < passedResult.details.length; j++) {
-          var passedDetail = passedResult.details[j];
-          if (passedDetail.ok) {
-            passedDetail.input.classList.add("correct");
-            passedDetail.input.disabled = true;
-          } else {
-            passedDetail.input.classList.add("wrong");
-            showClozeReviewAnswer(passedDetail.input);
-          }
-        }
-        elements.sentenceCard.classList.remove("memorize");
-        elements.sentenceCard.classList.add("cloze-active", "cloze-locked");
-        document.body.classList.add("cloze-mode");
-        elements.sentenceActionRow.hidden = false;
-        elements.memorizeMsg.textContent = "정답입니다. '다시'로 빈칸을 한 번 더 풀거나, '전체로'를 눌러 전체 받아쓰기로 바꿀 수 있습니다.";
-        elements.userInput.disabled = true;
-        elements.checkButton.disabled = true;
-        elements.hintButton.disabled = true;
-        state.waitingForNext = true;
-        elements.nextButton.disabled = false;
-        elements.retryButton.disabled = false;
-        showDifficultyRow(cur.id);
+        if (viewMode !== "cloze-entry") renderClozeReview(cur, gradeClozeInline());
       } else if (viewMode === "reviewed") {
         revealSentence();
         elements.userInput.value = session.userInputValue || "";
@@ -4600,12 +4641,12 @@
       } else {
         document.body.classList.remove("cloze-mode");
         elements.sentenceCard.classList.remove("memorize", "cloze-active", "cloze-locked");
-        elements.sentenceActionRow.hidden = false;
         elements.userInput.disabled = true;
         elements.checkButton.disabled = true;
         elements.hintButton.disabled = true;
       }
 
+      elements.sentenceActionRow.hidden = false;
       if (session.feedback) setFeedback(session.feedback.title, session.feedback.text, session.feedback.tone, session.feedback.icon);
       else setFeedback("저장된 지점으로 돌아왔습니다.", "이전 주제의 진행 상황을 이어서 연습할 수 있습니다.", "", "note");
       updateStageBadge();
@@ -4641,13 +4682,15 @@
       state.sourceSentences = sourceSentences;
       rebuildKeywordStats();
       state.currentQueue = currentQueue;
-      state.retryQueue = retryQueue;
       state.currentIndex = session.currentIndex;
       state.round = session.round;
       state.totalAttempts = session.totalAttempts;
       state.correctAttempts = session.correctAttempts;
       state.wrongAttempts = session.wrongAttempts;
+      state.clozeCorrect = session.clozeCorrect;
+      state.clozeTotal = session.clozeTotal;
       state.solvedIds = new Set(session.solvedIds.filter(function(id) { return !!lookup[id]; }));
+      state.retryQueue = retryQueue.filter(function(sentence) { return !state.solvedIds.has(sentence.id); });
       state.startedAt = session.startedAt || Date.now();
       state.committedHistory = session.committedHistory.filter(function(entry) { return !!lookup[entry.sentenceId]; });
       state.historyAcceptedCounter = Math.max(session.historyAcceptedCounter, state.committedHistory.reduce(function(maxValue, entry) {
@@ -4734,7 +4777,7 @@
     function getSessionSummary() {
       var easy=0,normal=0,hard=0;
       for(var k in state.difficultyMap){var v=state.difficultyMap[k];if(v==="easy")easy++;else if(v==="normal")normal++;else if(v==="hard")hard++;}
-      var avg = state.similarityLog.length>0 ? Math.round(state.similarityLog.reduce(function(a,b){return a+b},0)/state.similarityLog.length) : 0;
+      var avg = state.similarityLog.length>0 ? Math.round(state.similarityLog.reduce(function(a,b){return a+b},0)/state.similarityLog.length) : null;
       return {
         total: state.sourceSentences.length,
         correct: state.correctAttempts,
@@ -4743,7 +4786,8 @@
         easy: easy,
         normal: normal,
         hard: hard,
-        avgPercent: avg
+        avgPercent: avg,
+        clozePercent: state.clozeTotal ? Math.round(100 * state.clozeCorrect / state.clozeTotal) : null
       };
     }
     function refreshStats() {
@@ -4940,18 +4984,51 @@
           }
           readNextKey(0);
         });
-      });
+      }).then(hydrateRecordingBlob);
     }
-    function writeSentenceRecording(record) {
-      return openSentenceRecordingDb().then(function(db) {
+    async function writeRecordingBatch(records, options) {
+      var db = await openSentenceRecordingDb();
+      var committing = false;
+      function write(batch) {
         return new Promise(function(resolve, reject) {
           var tx = db.transaction(SENTENCE_RECORDING_STORE, "readwrite");
           var store = tx.objectStore(SENTENCE_RECORDING_STORE);
-          var request = store.put(record);
-          request.onsuccess = function() { resolve(record); };
-          request.onerror = function() { reject(request.error || new Error("recording write failed")); };
+          var failure;
+          tx.oncomplete = function() { resolve(); };
+          tx.onerror = function(event) { failure = event.target.error; };
+          tx.onabort = function() { reject(failure || tx.error || new Error("recording-write-failed")); };
+          var index = 0;
+          function writeNext() {
+            try {
+              if (index < batch.length) {
+                store.put(batch[index++]).onsuccess = writeNext;
+              } else if (options.beforeCommit) {
+                // 마지막 쓰기 후에도 설정을 저장할 수 없으면 전체 트랜잭션을 중단한다.
+                committing = true;
+                options.beforeCommit();
+              }
+            } catch (error) {
+              failure = error;
+              tx.abort();
+            }
+          }
+          if (options.replaceAll) store.clear().onsuccess = writeNext;
+          else writeNext();
         });
-      });
+      }
+      try {
+        await write(records);
+      } catch (error) {
+        // 일부 WebKit 환경에서는 IndexedDB에 Blob을 직접 저장할 수 없다.
+        if (committing || !records.length || !["UnknownError", "DataCloneError"].includes(error.name)) throw error;
+        var buffers = await Promise.all(records.map(async function(record) {
+          return Object.assign({}, record, { mimeType: record.blob.type || record.mimeType, blob: await record.blob.arrayBuffer() });
+        }));
+        await write(buffers);
+      }
+    }
+    function writeSentenceRecording(record) {
+      return writeRecordingBatch([record], {});
     }
     function removeSentenceRecording(storageKey) {
       if (!storageKey) return Promise.resolve();
@@ -5197,13 +5274,13 @@
       playButton.setAttribute("aria-label", playButton.title);
       playButton.setAttribute("aria-pressed", isPlaying ? "true" : "false");
 
-      exportButton.textContent = isExportingTopic ? "WAV 준비 중..." : "주제 녹음 WAV 내보내기";
+      exportButton.textContent = isExportingTopic ? "준비 중…" : "현재 주제 WAV";
       exportButton.disabled = !!exportDisabledReason || topicAudioState.exportLoading;
       exportButton.title = getTopicRecordingExportButtonTitle(topic, exportDisabledReason);
       exportButton.setAttribute("aria-label", exportButton.title);
 
       if (exportAllButton) {
-        exportAllButton.textContent = isExportingAll ? "전체 WAV 준비 중..." : "전체 주제 녹음 WAV 내보내기";
+        exportAllButton.textContent = isExportingAll ? "준비 중…" : "전체 주제 WAV";
         exportAllButton.disabled = !!exportAllDisabledReason || topicAudioState.exportLoading;
         exportAllButton.title = getAllTopicRecordingExportButtonTitle(exportAllDisabledReason);
         exportAllButton.setAttribute("aria-label", exportAllButton.title);
@@ -6418,6 +6495,14 @@
       return icons[name] || icons.note;
     }
     function setFeedback(title,text,tone,icon) {
+      if (!state.active) {
+        var heading = document.createElement("strong");
+        heading.textContent = title;
+        elements.sourceFeedback.className = "source-feedback " + (tone || (icon === "success" ? "good" : ""));
+        elements.sourceFeedback.replaceChildren(heading, " " + text);
+        elements.sourceFeedback.hidden = false;
+        return;
+      }
       elements.feedbackCard.className="feedback-card animate-feedback"+(tone?" "+tone:"");
       elements.feedbackTitle.textContent=title;elements.feedbackText.textContent=text;
       elements.feedbackIcon.innerHTML=getFeedbackIcon(icon || (tone==="good"?"success":tone==="bad"?"warning":tone==="retry"?"retry":"note"));
@@ -6431,6 +6516,7 @@
     function stopTimer(){if(state.timerId){clearInterval(state.timerId);state.timerId=null;}}
     function startTimer(){stopTimer();}
     function setPracticeAuxVisibility(isPracticeActive){
+      if (isPracticeActive) elements.sourceFeedback.hidden = true;
       if (elements.practiceSection) elements.practiceSection.hidden = !isPracticeActive;
       elements.heatmapPanel.hidden = !!isPracticeActive;
       elements.footerNote.hidden = !!isPracticeActive;
@@ -6558,7 +6644,7 @@
       return ok;
     }
     function getSourceModalSentencesText() {
-      return getManualSourceText(state.sourceModalSentences && state.sourceModalSentences.length ? state.sourceModalSentences : splitIntoSentences(elements.sourceText.value));
+      return getManualSourceText(state.sourceModalSentences.map(function(row) { return row.text; }));
     }
     function copySourceModalText() {
       var text = getSourceModalSentencesText();
@@ -6598,7 +6684,7 @@
       if (topic && topic.title) lines.push("주제: " + topic.title);
       if (state.active && state.sourceSentences.length) {
         lines.push("진행 위치: " + elements.progressPosition.textContent);
-        lines.push("완료: " + elements.progressDone.textContent);
+        lines.push("통과: " + elements.progressDone.textContent);
         var cur = state.currentQueue[state.currentIndex];
         if (cur && cur.text) {
           lines.push("");
@@ -6715,7 +6801,7 @@
         var input = document.createElement("textarea");
         input.className = "source-modal-item-input";
         input.setAttribute("data-sentence-input", String(i));
-        input.value = state.sourceModalSentences[i];
+        input.value = state.sourceModalSentences[i].text;
 
         head.appendChild(number);
         head.appendChild(input);
@@ -6758,16 +6844,17 @@
     }
     function updateSourceModalSentence(index, value) {
       if (index < 0 || index >= state.sourceModalSentences.length) return;
-      state.sourceModalSentences[index] = value;
+      state.sourceModalSentences[index].text = value;
       state.sourceModalDirty = true;
     }
     function splitSourceModalSentence(index, textarea) {
-      var current = state.sourceModalSentences[index] || "";
+      var current = state.sourceModalSentences[index].text;
       var splitAt = findSentenceSplitPoint(current, textarea ? textarea.selectionStart : null);
       var left = normalizeSourceSentenceValue(current.slice(0, splitAt));
       var right = normalizeSourceSentenceValue(current.slice(splitAt));
       if (!left || !right) return;
-      state.sourceModalSentences.splice(index, 1, left, right);
+      state.sourceModalSentences[index].text = left;
+      state.sourceModalSentences.splice(index + 1, 0, { id: 0, text: right });
       state.sourceModalDirty = true;
       renderSourceModalEditor();
       focusSourceModalSentence(index + 1, 0);
@@ -6777,8 +6864,9 @@
       if (target < 0 || target >= state.sourceModalSentences.length) return;
       var first = direction === -1 ? target : index;
       var second = direction === -1 ? index : target;
-      var merged = normalizeSourceSentenceValue((state.sourceModalSentences[first] || "") + " " + (state.sourceModalSentences[second] || ""));
-      state.sourceModalSentences.splice(first, 2, merged);
+      var rows = state.sourceModalSentences;
+      var merged = normalizeSourceSentenceValue(rows[first].text + " " + rows[second].text);
+      rows.splice(first, 2, { id: rows[second].id || rows[first].id, text: merged });
       state.sourceModalDirty = true;
       renderSourceModalEditor();
       focusSourceModalSentence(first, merged.length);
@@ -6790,55 +6878,85 @@
       renderSourceModalEditor();
       focusSourceModalSentence(Math.max(0, index - 1));
     }
+    function remapEditedPractice(rows, sentences) {
+      // 같은 문장이 여러 번 나와도 원래 행과 내용이 모두 일치할 때만 기록을 옮긴다.
+      var unchanged = {}, solved = new Set(), difficulty = {};
+      rows.forEach(function(row, index) {
+        var original = state.sourceSentences[row.id - 1];
+        if (!original || original.text !== row.text) return;
+        var sentence = sentences[index];
+        unchanged[row.id] = sentence;
+        if (state.solvedIds.has(row.id)) solved.add(sentence.id);
+        if (isSentenceMarkedHard(row.id)) difficulty[sentence.id] = "hard";
+      });
+      function remapQueue(queue) {
+        return queue.map(function(sentence) { return unchanged[sentence.id]; }).filter(Boolean);
+      }
+      var current = getCurrentSentence();
+      var view = unchanged[current.id] ? serializeCurrentPracticeSession() : null;
+      var queue = state.round > 1 ? remapQueue(state.currentQueue) : [];
+      if (queue.length) {
+        var priorCount = remapQueue(state.currentQueue.slice(0, state.currentIndex)).length;
+        state.currentIndex = Math.min(priorCount, queue.length - 1);
+      } else {
+        state.round = 1;
+        queue = sentences.slice();
+        var index = rows.findIndex(function(row) { return row.id >= current.id; });
+        state.currentIndex = index < 0 ? queue.length - 1 : index;
+      }
+      state.currentQueue = queue;
+      state.retryQueue = remapQueue(state.retryQueue);
+      state.solvedIds = solved;
+      state.difficultyMap = difficulty;
+      state.committedHistory = state.committedHistory.filter(function(entry) {
+        return !!unchanged[entry.sentenceId];
+      }).map(function(entry) {
+        return Object.assign({}, entry, { sentenceId: unchanged[entry.sentenceId].id });
+      });
+      return view;
+    }
     function applySourceModalSentences() {
-      var cleaned = state.sourceModalSentences.map(normalizeSourceSentenceValue).filter(Boolean);
-      if (!cleaned.length) {
+      var rows = [];
+      state.sourceModalSentences.forEach(function(row) {
+        var text = normalizeSourceSentenceValue(row.text);
+        if (!text) return;
+        var last = rows[rows.length - 1];
+        if (last && shouldMergeDecimalSplitSourceSentences(last.text, text)) {
+          last.text += text;
+          last.id = row.id || last.id;
+        } else rows.push({ id: row.id, text: text });
+      });
+      if (!rows.length) {
         alert("최소 한 문장은 남겨 주세요.");
         return null;
       }
-      state.sourceModalSentences = cleaned;
-      state.sourceModalDirty = false;
+      if (state.active && rows.length === state.sourceSentences.length && rows.every(function(row, i) {
+        return row.text === state.sourceSentences[i].text;
+      })) return false;
+
+      var cleaned = rows.map(function(row) { return row.text; });
       elements.sourceText.value = getManualSourceText(cleaned);
-      saveSourceDraft();
       saveManualSourceSentences(cleaned);
       refreshSourceMeta();
-      var previousCurrentText = (state.active && state.currentQueue[state.currentIndex])
-        ? normalizeSourceSentenceValue(state.currentQueue[state.currentIndex].text)
-        : "";
-      var previousIndex = state.currentIndex;
-      state.sourceSentences = cleaned.map(function(t, i) { return createSentenceRecord(t, i); });
+      var sentences = cleaned.map(function(text, i) { return createSentenceRecord(text, i); });
+      var view = state.active ? remapEditedPractice(rows, sentences) : null;
+      state.sourceSentences = sentences;
       rebuildKeywordStats();
       if (state.active) {
-        state.currentQueue = state.sourceSentences.slice();
-        state.retryQueue = [];
-        var matchedIndex = -1;
-        if (previousCurrentText) {
-          for (var i = 0; i < state.currentQueue.length; i++) {
-            if (normalizeSourceSentenceValue(state.currentQueue[i].text) === previousCurrentText) {
-              matchedIndex = i;
-              break;
-            }
-          }
-        }
-        state.currentIndex = matchedIndex >= 0
-          ? matchedIndex
-          : Math.min(previousIndex, Math.max(0, state.currentQueue.length - 1));
-        renderCurrentSentence();
+        if (!view) hideComparison();
+        renderCurrentSentence(view);
       }
-      refreshProgress();
-      renderSourceModalEditor();
-      return cleaned;
+      return true;
     }
     function handleSourceModalSave(shouldRestart) {
       var saved = applySourceModalSentences();
-      if (!saved) return;
+      if (saved === null) return;
       hideSourceModal(true, true);
       if (shouldRestart) {
         startPractice();
         return;
       }
-      if (state.active) setFeedback("모범 답안을 저장했습니다.","변경 내용이 현재 문장에 바로 반영되었습니다.","good","note");
-      else setFeedback("모범 답안을 저장했습니다.","문장 구성이 업데이트되었습니다.","","note");
+      if (saved) setFeedback("모범 답안을 수정했습니다.","수정하지 않은 문장의 진행 상황은 유지됩니다.","good","note");
     }
     function showSourceModal(options) {
       resetSourceModalCopyState();
@@ -6849,7 +6967,7 @@
       var focusIndex = options && Number.isFinite(options.focusIndex)
         ? Math.max(0, Math.floor(options.focusIndex))
         : -1;
-      state.sourceModalSentences = splitIntoSentences(elements.sourceText.value);
+      state.sourceModalSentences = createSentenceRecordsFromText(elements.sourceText.value);
       state.sourceModalDirty = false;
       renderSourceModalEditor();
       elements.sourceModal.hidden = false;
@@ -7140,19 +7258,7 @@
       var cur=state.currentQueue[state.currentIndex];
       if(!cur)return;
       if(shouldBlockEmptyLastSentenceAdvance())return;
-      if(isCurrentSentenceAnswering()||hasCurrentAnswerDraft()){
-        setFeedback("다음 문장으로 이동합니다.","채점하지 않고 다음 문장으로 넘어갑니다.","","next");
-        scheduleSelectedTopicPracticeSessionSave();
-        moveToNextSentence();
-        return;
-      }
-      state.solvedIds.add(cur.id);
-      setFeedback("다음 문장으로 넘어갑니다.","연습이 필요 없는 문장은 바로 건너뛸 수 있습니다.","","next");
-      scheduleSelectedTopicPracticeSessionSave();
-      if(state.currentQueue.length && state.currentIndex>=state.currentQueue.length-1 && state.retryQueue.length===0){
-        finishPractice(false);
-        return;
-      }
+      setFeedback("다음 문장으로 이동합니다.","채점하지 않고 다음 문장으로 넘어갑니다.","","next");
       moveToNextSentence();
     }
     function moveToNextSentence(){
@@ -7247,6 +7353,13 @@
       refreshProgress();refreshStats();
       scheduleSelectedTopicPracticeSessionSave();
     }
+    function getPracticeResultText(){
+      var total = state.sourceSentences.length;
+      var passed = Math.min(total, state.solvedIds.size);
+      return passed === total
+        ? total + "문장을 모두 통과했습니다."
+        : "총 " + total + "문장 중 " + passed + "문장을 통과했습니다.";
+    }
     function completePracticeFromCurrentSentence(){
       var cur=state.currentQueue[state.currentIndex];
       finishSentenceRecording("auto");
@@ -7259,7 +7372,7 @@
       elements.nextButton.disabled=true;elements.retryButton.disabled=false;elements.hintButton.disabled=true;
       elements.sentenceActionRow.hidden=false;
       if(cur)showDifficultyRow(cur.id);
-      setFeedback("완료했습니다.","틀린 문장까지 모두 통과했습니다.","good","success");
+      setFeedback("연습을 마쳤습니다.",getPracticeResultText(),"good","success");
       hideHint();refreshStats();refreshProgress();
       updateStageBadge();updateStageToggleButton();refreshSentenceActionButtons();
       updatePhoneShareButtons();
@@ -7283,7 +7396,7 @@
       hideClozeRevealAnswers(false);
       elements.sentenceCard.classList.remove("memorize", "cloze-active", "cloze-locked");
       document.body.classList.remove("cloze-mode");
-      setFeedback("완료했습니다.","틀린 문장까지 모두 통과했습니다.","good","success");
+      setFeedback("연습을 마쳤습니다.",getPracticeResultText(),"good","success");
       hideComparison();hideHint();refreshStats();refreshProgress();
       elements.stageBadge.hidden=true;
       updateClozeAnswerToggleButton();
@@ -7310,6 +7423,7 @@
       rebuildKeywordStats();
       state.currentQueue=state.sourceSentences.slice();state.retryQueue=[];
       state.currentIndex=0;state.round=1;state.totalAttempts=0;state.correctAttempts=0;state.wrongAttempts=0;
+      state.clozeCorrect=0;state.clozeTotal=0;
       state.committedHistory=[];state.historyAcceptedCounter=0;
       state.sentenceHighlights=hydrateSentenceHighlightsFromSession(getStoredTopicSentenceHighlights(topic));
       state.preferredStageMode="auto";
@@ -7325,43 +7439,59 @@
       renderCurrentSentence();
       scheduleSelectedTopicPracticeSessionSave();
     }
+    function recordPracticeResult(sentence, passed, clozeResult) {
+      state.totalAttempts++;
+      if (clozeResult) {
+        state.clozeCorrect += clozeResult.correct;
+        state.clozeTotal += clozeResult.total;
+      }
+      if (passed) {
+        state.correctAttempts++;
+        state.solvedIds.add(sentence.id);
+        state.retryQueue = state.retryQueue.filter(function(item) { return item.id !== sentence.id; });
+      } else {
+        state.wrongAttempts++;
+        state.solvedIds.delete(sentence.id);
+        // 빈칸은 필요할 때 직접 다시 풀고, 전체 받아쓰기 오답만 다음 라운드에 넣습니다.
+        if (!clozeResult && !state.retryQueue.some(function(item) { return item.id === sentence.id; })) {
+          state.retryQueue.push(sentence);
+        }
+      }
+      refreshProgress();
+    }
     function submitAnswer(){
       if(!state.active||state.waitingForNext)return;
       var cur=state.currentQueue[state.currentIndex];
       var raw=elements.userInput.value;
       if (state.currentStage === "cloze") {
-        submitClozeAnswer(cur, raw);
+        submitClozeAnswer(cur);
         return;
       }
       var ne=normalizeForCompare(cur.text),na=normalizeForCompare(raw);
       if(!na.trim()){setFeedback("입력이 비어 있습니다.","현재 문장을 먼저 입력한 뒤 채점하세요.","bad","warning");hideComparison();return;}
-      state.totalAttempts+=1;elements.userInput.disabled=true;elements.checkButton.disabled=true;elements.hintButton.disabled=true;
+      elements.userInput.disabled=true;elements.checkButton.disabled=true;elements.hintButton.disabled=true;
       revealSentence();
       var ge=normalizeForGrading(cur.text),ga=normalizeForGrading(raw);
       var sim=calculateSimilarity(ge,ga);state.similarityLog.push(sim);
       var exact=(ga===ge),close=(sim>=PASS_THRESHOLD);
       var passed = exact || close;
+      recordPracticeResult(cur, passed);
       recordAttempt(cur.text, raw, passed);
       renderHeatmapPanel();
+      if (passed) commitHistorySentence(cur.id, raw);
       if(exact){
-        state.correctAttempts+=1;state.solvedIds.add(cur.id);
-        commitHistorySentence(cur.id, raw);
         setFeedback("완벽한 정답입니다!","100% 일치합니다.","good","success");
         hideComparison();hideHint();
       }else if(close){
-        state.correctAttempts+=1;state.solvedIds.add(cur.id);
-        commitHistorySentence(cur.id, raw);
         setFeedback("정답으로 인정합니다! ("+sim+"% 일치)","정답 기준은 "+PASS_THRESHOLD+"% 이상이며 현재 답안은 통과입니다.","good","success");
         showComparison(ne,na);highlightSentenceDiff(cur.text,raw);hideHint();
       }else{
-        state.wrongAttempts+=1;state.retryQueue.push(cur);
         var mi=getFirstMismatch(ne,na);
         var msg=sim+"% 일치. "+(mi>=0?"첫 불일치는 "+(mi+1)+"번째 글자 근처입니다.":"문장을 다시 확인해 보세요.");
         setFeedback("오답입니다. ("+sim+"% 일치)",msg,"bad","close");
         showComparison(ne,na);highlightSentenceDiff(cur.text,raw);
       }
       if (passed) renderHistoryPanel();
-      refreshStats();refreshProgress();
       state.gradedAt=Date.now();
       state.waitingForNext=true;elements.nextButton.disabled=false;elements.retryButton.disabled=false;
       elements.sentenceActionRow.hidden=false;
@@ -7371,7 +7501,7 @@
       setTimeout(function(){ if(state.waitingForNext) elements.nextButton.focus(); },260);
     }
 
-    function submitClozeAnswer(cur, raw){
+    function submitClozeAnswer(cur){
       state.clozePassedForCurrent = false;
       clearClozeMarks();
       var result = gradeClozeInline();
@@ -7385,38 +7515,16 @@
         setFeedback("빈칸을 채워 주세요.", "위 빈칸에 직접 입력한 뒤 채점하세요.", "bad", "warning");
         return;
       }
-      for (var k = 0; k < result.details.length; k++) {
-        var d = result.details[k];
-        if (d.ok) {
-          d.input.classList.add("correct");
-          d.input.disabled = true;
-        } else {
-          d.input.classList.add("wrong");
-          showClozeReviewAnswer(d.input);
-        }
-      }
-      updateClozeAnswerToggleButton();
-      elements.sentenceCard.classList.add("cloze-locked");
-      elements.checkButton.disabled = true;
+      recordPracticeResult(cur, result.passed, result);
+      state.gradedAt = Date.now();
+      renderClozeReview(cur, result);
+      refreshSentenceActionButtons();
       if (result.passed) {
-        state.clozePassedForCurrent = true;
         setFeedback(
           "빈칸 모두 정답! (" + result.correct + "/" + result.total + ")",
-          "자동으로 전체 받아쓰기로 바꾸지 않았습니다. '다시'로 빈칸을 더 연습하거나, '전체로'를 눌러 직접 전환할 수 있습니다.",
+          "'다음'으로 넘어가거나 '다시'로 빈칸을 더 연습해 보세요.",
           "good", "success"
         );
-        elements.sentenceActionRow.hidden = false;
-        elements.memorizeMsg.textContent = "정답입니다. '다시'로 빈칸을 한 번 더 풀거나, '전체로'를 눌러 전체 받아쓰기로 바꿀 수 있습니다.";
-        elements.hintButton.disabled = true;
-        state.gradedAt = Date.now();
-        state.waitingForNext = true;
-        elements.nextButton.disabled = false;
-        elements.retryButton.disabled = false;
-        showDifficultyRow(cur.id);
-        updateStageBadge();
-        updateStageToggleButton();
-        refreshSentenceActionButtons();
-        scheduleSelectedTopicPracticeSessionSave();
         elements.retryButton.focus();
       } else {
         setFeedback(
@@ -7424,18 +7532,9 @@
           "빨간 빈칸 안에 모범 답안이 희미하게 표시됩니다. 다시 도전하거나 다음/이전 문장으로 이동할 수 있습니다.",
           "bad", "close"
         );
-        elements.sentenceActionRow.hidden = false;
-        elements.memorizeMsg.textContent = "결과를 확인하세요. 다시 풀어도 되고, 다음/이전 문장으로 이동해도 됩니다.";
-        state.gradedAt = Date.now();
-        state.waitingForNext = true;
-        elements.retryButton.disabled = false;
-        elements.nextButton.disabled = false;
-        showDifficultyRow(cur.id);
-        updateStageToggleButton();
-        refreshSentenceActionButtons();
-        scheduleSelectedTopicPracticeSessionSave();
         setTimeout(function(){ if(state.waitingForNext && !elements.nextButton.disabled) elements.nextButton.focus(); },260);
       }
+      scheduleSelectedTopicPracticeSessionSave();
     }
 
     function isTypingTarget(target){
@@ -7558,22 +7657,29 @@
     }
 
     function showCelebration(){
+      clearTimeout(celebrationHideTimerId);
       var summary = getSessionSummary();
       var el=state.startedAt?formatElapsed(Date.now()-state.startedAt):"00:00";
+      elements.celebrationSummary.textContent = getPracticeResultText();
       elements.celebrationStats.innerHTML=
-        '<div class="celebration-stat"><span class="celebration-stat-value">'+summary.total+'</span><span class="celebration-stat-label">총 문장</span></div>'+
-        '<div class="celebration-stat"><span class="celebration-stat-value">'+summary.avgPercent+'%</span><span class="celebration-stat-label">평균 유사도</span></div>'+
+        (summary.avgPercent!==null?'<div class="celebration-stat"><span class="celebration-stat-value">'+summary.avgPercent+'%</span><span class="celebration-stat-label">받아쓰기 평균 유사도</span></div>':'')+
+        (summary.clozePercent!==null?'<div class="celebration-stat"><span class="celebration-stat-value">'+summary.clozePercent+'%</span><span class="celebration-stat-label">빈칸 정답률</span></div>':'')+
         '<div class="celebration-stat"><span class="celebration-stat-value">'+el+'</span><span class="celebration-stat-label">소요 시간</span></div>'+
         (summary.hard>0?'<div class="celebration-stat"><span class="celebration-stat-value">'+summary.hard+'</span><span class="celebration-stat-label">중요 표시 문장</span></div>':'');
       elements.celebrationOverlay.hidden=false;
       requestAnimationFrame(function(){elements.celebrationOverlay.classList.add("visible");});
     }
-    function hideCelebration(){elements.celebrationOverlay.classList.remove("visible");setTimeout(function(){elements.celebrationOverlay.hidden=true;},300);}
+    function hideCelebration(){
+      if (elements.celebrationOverlay.hidden) return;
+      elements.celebrationOverlay.classList.remove("visible");
+      clearTimeout(celebrationHideTimerId);
+      celebrationHideTimerId = setTimeout(function(){elements.celebrationOverlay.hidden=true;},300);
+    }
 
     // Events
     elements.topicSelect.addEventListener("change",function(){selectTopic(elements.topicSelect.value, true);});
     elements.practiceTopicSelect.addEventListener("change",function(){switchPracticeTopic(elements.practiceTopicSelect.value);});
-    elements.topicTitleInput.addEventListener("input",function(){updateTopicTitle(false);});
+    elements.topicTitleInput.addEventListener("input",function(){elements.sourceFeedback.hidden=true;updateTopicTitle(false);});
     elements.topicTitleInput.addEventListener("blur",function(){updateTopicTitle(true);});
     elements.topicNewButton.addEventListener("click",createNewTopic);
     elements.topicDeleteButton.addEventListener("click",deleteSelectedTopic);
@@ -7597,7 +7703,7 @@
     elements.importBackupButton.addEventListener("click",promptBackupImport);
     elements.backupFileInput.addEventListener("change",handleBackupFileSelection);
     elements.topicManageButton.addEventListener("click",openTopicManager);
-    elements.sourceText.addEventListener("input",function(){state.manualSourceSentences=null;saveSourceDraft();refreshSourceMeta();});
+    elements.sourceText.addEventListener("input",function(){elements.sourceFeedback.hidden=true;state.manualSourceSentences=null;saveSourceDraft();refreshSourceMeta();});
     elements.startButton.addEventListener("click",startSelectedTopicPractice);
     elements.restartButton.addEventListener("click",startPractice);
     elements.prevSentenceButton.addEventListener("click",moveToPreviousSentence);

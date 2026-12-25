@@ -22,8 +22,48 @@ class StudyTests(BrowserCase):
         page.reload()
         expect(page.locator("#studyPanel")).to_be_visible()
         page.click("#personalMode")
+        expect(page.locator("#studyRail")).to_be_hidden()
+        expect(page.locator("#courseToday")).to_be_hidden()
         expect(page.locator("#topicSelect")).to_have_value("blank")
         expect(page.locator("#sourceText")).to_have_value("")
+
+    def test_topic_buttons_keep_policy_and_answer_type(self):
+        page = self.page
+        page.select_option("#studyPolicy", "1")
+        page.click('[data-format="essay"]')
+        topics = page.locator("#studyTopic").evaluate("s => Array.from(s.options, o => o.value)")
+        expect(page.locator("#topicPrev")).to_be_disabled()
+        page.click("#topicNext")
+        expect(page.locator("#studyTopic")).to_have_value(topics[1])
+        expect(page.locator("#studyPolicy")).to_have_value("1")
+        expect(page.locator('[data-format="essay"]')).to_have_attribute("aria-pressed", "true")
+        page.click("#topicPrev")
+        expect(page.locator("#studyTopic")).to_have_value(topics[0])
+        page.select_option("#studyTopic", topics[-1])
+        expect(page.locator("#topicNext")).to_be_disabled()
+
+    def test_study_header_and_controls_fit_long_topics(self):
+        page = self.page
+        logo = page.get_by_alt_text("모두가 빛나는 강원교육")
+        self.assertTrue(logo.evaluate("img => img.complete && img.naturalWidth > 0"))
+        expect(page.locator(".book-link")).to_have_attribute("href", "study-2027.pdf")
+        page.evaluate("""() => {
+            const longest = lessons.reduce((a,b) => a.title.length > b.title.length ? a : b);
+            const start = new Date(Date.parse(localStudyDate()) - lessons.indexOf(longest) * dayMillis);
+            saveStudySchedule({start: start.toISOString().slice(0,10), completed: []});
+        }""")
+        page.click("#courseToday")
+        for width in (320, 390, 768, 851, 1024, 1400):
+            with self.subTest(width=width):
+                page.set_viewport_size({"width": width, "height": 840})
+                self.assertEqual(page.evaluate("""() => {
+                    const controls = document.querySelectorAll('.brand img, .book-link, #studyModes button, ' +
+                        '#courseToday, #courseTopic, #openSchedule, #studyTopic, #studyFormats button, #startButton');
+                    return [...controls].filter(el => {
+                        const r = el.getBoundingClientRect();
+                        return !r.width || r.left < 0 || r.right > innerWidth + 1;
+                    }).map(el => el.id || el.tagName);
+                }"""), [])
 
     def test_lesson_catalogue_matches_plan_and_is_loaded_on_demand(self):
         page = self.page

@@ -3,24 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>생각이 피어나는 연습장</title>
+  <title>교육전문직 연습장 | 2027 강원교육</title>
+  <meta name="theme-color" content="#00517e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fdf8f4;
+      --bg: #f4f7fb;
       --panel: #ffffff;
-      --surface2: #faf5f0;
-      --line: #f0e4da;
-      --line-strong: #e4d5c9;
-      --text: #3d3535;
-      --muted: #786762;
-      --accent: #d4849a;
-      --accent-light: #fef5f7;
-      --accent-hover: #c47089;
-      --accent-glow: rgba(212,132,154,0.12);
-      --purple: #b07aaf;
+      --surface2: #f4f7fb;
+      --line: #dfe6ee;
+      --line-strong: #cad6e4;
+      --text: #182d43;
+      --muted: #5c6d81;
+      --accent: #066ab8;
+      --accent-light: #eaf5ff;
+      --accent-hover: #00517e;
+      --accent-glow: rgba(0,105,176,0.12);
+      --purple: #5e6db3;
       --good: #059669;
       --good-light: #ecfdf5;
       --good-border: #a7f3d0;
@@ -29,9 +30,9 @@
       --bad-border: #fecaca;
       --retry-light: #fdf2f8;
       --retry-border: #f5d0e0;
-      --soft: #faf5f0;
+      --soft: #f4f7fb;
       --shadow-sm: 0 2px 12px rgba(0,0,0,0.04);
-      --shadow-md: 0 4px 20px rgba(212,132,154,0.1);
+      --shadow-md: 0 4px 20px rgba(0,105,176,0.1);
       --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -43,7 +44,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #fdf8f4 0%, #fef0f0 40%, #fdf5f0 100%);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
       line-height: 1.6;
@@ -51,104 +52,6 @@
       position: relative;
     }
 
-    /* Cherry Blossom Canvas */
-    #sakura-canvas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
-      width: min(900px, calc(100% - 40px));
-      margin: 40px auto 60px;
-    }
-    .page-header {
-      text-align: center;
-      padding: 4px 0 32px;
-      margin-bottom: 8px;
-    }
-    .title-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4em;
-      margin: 0 0 10px;
-      flex-wrap: wrap;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #f2a0b7, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .title-emblem {
-      width: 1.35em;
-      height: 1.35em;
-      flex-shrink: 0;
-      display: inline-flex;
-      line-height: 0;
-      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-      filter: drop-shadow(0 2px 6px rgba(242, 160, 183, 0.35));
-    }
-    .title-emblem svg { width: 100%; height: 100%; overflow: visible; display: block; }
-    .emblem-blossom,
-    .emblem-float {
-      transform-box: fill-box;
-      transform-origin: center;
-      will-change: transform, opacity;
-    }
-    .petal {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      will-change: transform;
-    }
-    .emblem-blossom { animation: emblem-breathe 7.2s ease-in-out infinite; }
-    .petal-1 { animation: petal-sway-a 4.3s ease-in-out infinite; }
-    .petal-2 { animation: petal-sway-b 5.1s ease-in-out -0.7s infinite; }
-    .petal-3 { animation: petal-sway-a 4.9s ease-in-out -1.8s infinite; }
-    .petal-4 { animation: petal-sway-b 5.6s ease-in-out -2.6s infinite; }
-    .petal-5 { animation: petal-sway-a 4.5s ease-in-out -3.3s infinite; }
-    .emblem-float-1 { animation: emblem-drift-1 7.4s ease-in-out infinite; }
-    .emblem-float-2 { animation: emblem-drift-2 8.9s ease-in-out -2.1s infinite; }
-    @keyframes emblem-breathe {
-      0%, 100% { transform: scale(1) rotate(-1deg); }
-      50%      { transform: scale(1.035) rotate(1deg); }
-    }
-    @keyframes petal-sway-a {
-      0%, 100% { transform: rotate(-4deg) scale(1); }
-      50%      { transform: rotate(5deg) scale(1.04); }
-    }
-    @keyframes petal-sway-b {
-      0%, 100% { transform: rotate(4deg) scale(1.02); }
-      50%      { transform: rotate(-5deg) scale(0.97); }
-    }
-    @keyframes emblem-drift-1 {
-      0%   { transform: translate(0, 0) rotate(-12deg); opacity: 0.7; }
-      30%  { transform: translate(2px, -2px) rotate(10deg); opacity: 1; }
-      60%  { transform: translate(4px, 1px) rotate(26deg); opacity: 0.95; }
-      100% { transform: translate(0, 0) rotate(-12deg); opacity: 0.7; }
-    }
-    @keyframes emblem-drift-2 {
-      0%   { transform: translate(0, 0) rotate(6deg); opacity: 0.5; }
-      25%  { transform: translate(-2px, 2px) rotate(-16deg); opacity: 0.85; }
-      55%  { transform: translate(-4px, 5px) rotate(-34deg); opacity: 0.95; }
-      80%  { transform: translate(-1px, 3px) rotate(-8deg); opacity: 0.7; }
-      100% { transform: translate(0, 0) rotate(6deg); opacity: 0.5; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .emblem-blossom, .petal, .emblem-float-1, .emblem-float-2 { animation: none; }
-    }
-    .page-header p {
-      margin: 0; color: var(--muted); font-size: 0.92rem; font-weight: 300;
-    }
     .daily-quote {
       min-height: 1.4em;
       letter-spacing: 0.01em;
@@ -162,97 +65,55 @@
     }
 
     /* Source section */
-    .source-section {
-      border: 1px solid var(--line); border-radius: var(--radius-lg);
-      background: var(--panel); box-shadow: var(--shadow-sm);
-      padding: 24px; margin-bottom: 20px; word-break: keep-all;
-      transition: border-color var(--transition-normal);
-    }
-    .source-section:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 4px 20px var(--accent-glow);
-    }
     .source-section[hidden] { display: none; }
     .source-section h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
     .source-section textarea { word-break: normal; }
     .source-section [hidden] { display: none; }
-    .study-header, .study-modes, .study-meta {
-      display: flex; align-items: center; gap: 8px;
+    .study-meta, .study-format-row, .interview-clock {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
     }
-    .study-header, .study-meta { flex-wrap: wrap; justify-content: space-between; }
-    .study-header h2 { margin: 0; }
-    .study-modes { border-radius: 12px; padding: 4px; gap: 2px; background: var(--soft); }
-    .study-modes button { padding: 8px 16px; border-color: transparent; background: none; color: var(--muted); }
-    .study-modes button[aria-pressed="true"] { background: white; box-shadow: var(--shadow-sm); color: #a53f62; border-color: var(--line); }
-    .study-fields { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 10px 14px; margin: 16px 0; }
-    .study-format-row, .interview-clock {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 14px;
-    }
-    .study-format-row .study-modes button { min-width: 76px; }
+    .study-meta { justify-content: space-between; }
     #studyGoal, #interviewStatus, #interviewGuide { color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
     #interviewGuide { flex-basis: 100%; }
-    #interviewStatus { color: #96395a; }
+    #interviewStatus { color: #075f9e; }
     #interviewStatus:empty { display: none; }
     #individualPrompt { padding: 12px 14px; border-radius: 10px; background: var(--soft); margin: 8px 0; }
-    #individualPrompt strong { display: block; color: #96395a; font-size: 0.86rem; margin-bottom: 4px; }
+    #individualPrompt strong { display: block; color: #075f9e; font-size: 0.86rem; margin-bottom: 4px; }
     .interview-clock { margin: 12px 0; gap: 8px; }
     .interview-clock select { width: auto; height: 40px; font-size: 0.88rem; }
     .interview-clock button { font-size: 0.86rem; min-height: 40px; padding: 6px 12px; }
-    #interviewTime { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #96395a; margin-right: 4px; }
-    #interviewToggle { background: #b94d72; }
+    #interviewTime { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #075f9e; margin-right: 4px; }
+    #interviewToggle { background: #076abc; }
     :is(.answer-covered, .writing-plan) :is(.case-review, .study-focus, .study-meta, .study-outline, .source-toolbar,
       #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
     .study-question { font-size: 1.04rem; line-height: 1.6; font-weight: 700; }
     .case-review { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px;
       background: var(--soft); font-size: 0.91rem; line-height: 1.65; }
-    .case-review summary { color: #96395a; font-weight: 700; cursor: pointer; }
+    .case-review summary { color: #075f9e; font-weight: 700; cursor: pointer; }
     .case-review > summary { padding: 10px 14px; }
     .case-review > p { padding: 0 14px 8px; color: var(--muted); font-size: 0.85rem; }
     .case-review li { padding: 12px 14px; border-top: 1px solid var(--line); list-style: none; }
-    .case-review strong { margin-right: 8px; color: #96395a; }
+    .case-review strong { margin-right: 8px; color: #075f9e; }
     .case-review li summary { padding: 7px 0 3px; font-size: 0.86rem; }
     .case-review li details p { margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: white; }
-    .study-focus { color: #674e53; line-height: 1.65; margin: 6px 0; font-size: 0.91rem; }
-    .study-focus strong { color: #a53f62; margin-right: 6px; }
+    .study-focus { color: #39556c; line-height: 1.65; margin: 6px 0; font-size: 0.91rem; }
+    .study-focus strong { color: #075f9e; margin-right: 6px; }
     .study-meta { color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
     .study-meta button { font-size: 0.8rem; padding: 5px 10px; }
     .study-outline { padding: 10px 12px 10px 36px; margin-top: 8px; border-left: 3px solid var(--accent);
       background: var(--soft); font-size: 0.9rem; line-height: 1.65; }
     .study-outline li { padding-left: 4px; }
     .study-outline li + li { margin-top: 4px; }
-    .study-outline li::marker { color: #a53f62; font-weight: 700; }
+    .study-outline li::marker { color: #075f9e; font-weight: 700; }
     /* Daily study and the 35-day checklist */
-    .course {
-      margin-top: 14px; padding: 12px 16px 8px; border-radius: var(--radius-md);
-      border: 1px solid #f1dce1; background: linear-gradient(110deg, #fff6f7, #fcf8f5);
-    }
-    .course-head, .course-head h3, .course-progress, .course-dates, .course-nav, .course-mark {
+    .course-head, .course-dates, .course-nav, .course-mark {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .course-head { justify-content: space-between; gap: 8px 18px; }
-    .course-head h3 { font-size: .98rem; gap: 8px; }
-    .course-head svg { width: 20px; height: 20px; color: #a53f62; }
-    .course-progress { flex: 1; color: #80505e; font-size: .82rem; font-variant-numeric: tabular-nums; }
-    #courseMeter {
-      flex: 1; width: 100%; min-width: 44px; height: 7px; border: 0; border-radius: 9px;
-      background: #f2e2e3; overflow: hidden; appearance: none;
-    }
-    #courseMeter::-webkit-progress-bar { background: #f2e2e3; }
-    #courseMeter::-webkit-progress-value { background: #bc5577; border-radius: 9px; }
-    #courseMeter::-moz-progress-bar { background: #bc5577; border-radius: 9px; }
-    .course-head button, .course-nav button, .course-nav select, #scheduleStart {
+    .course-nav button, .course-nav select, #scheduleStart {
       font: inherit; font-size: .84rem; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line);
       border-radius: 8px; background: #fff; color: var(--text); cursor: pointer;
     }
-    .course-head button, .course-nav button { font-weight: 600; }
-    #openSchedule { color: #983e5c; border-color: #eccfd8; }
-    .course-next {
-      margin-top: 7px; width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto;
-      gap: 5px 12px; align-items: center; text-align: left; font-size: .92rem;
-      border: none; border-top: 1px solid #f1e1e2; border-radius: 0; padding: 10px 0 3px; background: none;
-    }
-    #courseWhen, #courseAction { font-size: .82rem; font-weight: 600; color: #96395a; }
-    #courseAction::after { content: "  →"; }
+    .course-nav button { font-weight: 600; }
     .course-mark {
       cursor: pointer; font-size: .83rem; gap: 7px; padding: 7px 11px; border: 1px solid var(--line);
       border-radius: 10px; margin: 0; min-height: 38px; background: #fff; white-space: nowrap;
@@ -267,20 +128,21 @@
     #scheduleDialog {
       width: min(780px, 96vw); height: min(860px, 92dvh); max-width: 98vw; max-height: 96dvh;
       color: var(--text); background: white; margin: auto; padding: 0;
-      border: none; border-radius: 18px; box-shadow: 0 18px 80px #32172738; word-break: keep-all;
+      border: none; border-radius: 18px; box-shadow: 0 18px 80px #14294138; word-break: keep-all;
     }
     #scheduleDialog[open] { display: flex; flex-direction: column; }
-    #scheduleDialog::backdrop { background: rgb(50 35 40 / .48); }
+    #scheduleDialog::backdrop { background: rgb(21 45 69 / .42); }
     .course-header { padding: 20px 24px 12px; }
+    #closeSchedule { padding: 6px 14px; min-height: 36px; }
     #scheduleTitle { font-size: 1.18rem; }
-    #scheduleDays { margin-right: auto; color: #973c5b; font-size: .88rem; font-weight: 600; }
+    #scheduleDays { margin-right: auto; color: #064f86; font-size: .88rem; font-weight: 600; }
     .course-dates { margin: 12px 0; font-size: .86rem; color: var(--muted); }
     .course-dates label { margin: 0; }
     #scheduleStart { min-width: 0; }
     .course-counts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
     .course-counts div {
       display: flex; gap: 4px; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      font-size: .88rem; padding: 9px 14px; border-radius: 9px; background: var(--accent-light); color: #913957;
+      font-size: .88rem; padding: 9px 14px; border-radius: 9px; background: var(--accent-light); color: #0a5c95;
     }
     .course-counts strong { font-variant-numeric: tabular-nums; }
     .course-nav { margin: 12px 0 8px; }
@@ -293,46 +155,40 @@
     .course-check-col { width: 74px; }
     #scheduleList th, #scheduleList td { text-align: center; border-bottom: 1px solid var(--line); }
     #scheduleList thead th {
-      position: sticky; top: 0; z-index: 1; font-size: .82rem; background: #faf5f0; color: #705a5e; padding: 8px 0;
+      position: sticky; top: 0; z-index: 1; font-size: .82rem; background: #f4f7fb; color: #3b566e; padding: 8px 0;
     }
     #scheduleList thead th:nth-child(2) { text-align: left; }
     #scheduleRows th { font-size: .85rem; }
-    #scheduleRows th small, #scheduleRows button small { display: block; font-weight: 400; color: #79696c; font-size: .76rem; }
-    #scheduleRows tr[aria-current="date"] { background: #fff4f6; }
-    #scheduleRows tr[aria-current="date"] th { box-shadow: inset 4px 0 #c85b80; color: #9d3658; }
+    #scheduleRows th small, #scheduleRows button small { display: block; font-weight: 400; color: #586c81; font-size: .76rem; }
+    #scheduleRows tr[aria-current="date"] { background: #ecf7ff; }
+    #scheduleRows tr[aria-current="date"] th { box-shadow: inset 4px 0 #1b97da; color: #005888; }
     .course-material {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-right: 10px;
     }
     .course-pdf {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-width: 126px; min-height: 36px; padding: 4px 8px; border: 1px solid #eccfd8; border-radius: 8px;
-      color: #96395a; background: white; font-size: .8rem; font-weight: 600; text-decoration: none;
+      min-width: 126px; min-height: 36px; padding: 4px 8px; border: 1px solid #c2ddf0; border-radius: 8px;
+      color: #075f9e; background: white; font-size: .8rem; font-weight: 600; text-decoration: none;
       font-variant-numeric: tabular-nums;
     }
     .course-pdf::after { content: "↗"; }
     .plan-download::after { content: "↓"; }
     .course-pdf:hover { background: var(--accent-light); border-color: var(--accent); }
-    .course-pdf:focus-visible { outline: 2px solid #b64c71; outline-offset: 1px; }
+    .course-pdf:focus-visible { outline: 2px solid #0963a8; outline-offset: 1px; }
     #scheduleRows button {
       width: 100%; background: none; border: 0; text-align: left; padding: 10px 4px 10px 0; overflow-wrap: anywhere;
     }
-    #scheduleRows button:hover, .course-next:hover { color: #933254; transform: none; box-shadow: none; }
-    #scheduleRows button:focus { outline: 2px solid #b64c71; outline-offset: -2px; }
+    #scheduleRows button:hover { color: #00517e; transform: none; box-shadow: none; }
+    #scheduleRows button:focus { outline: 2px solid #0963a8; outline-offset: -2px; }
     #scheduleRows .is-done button small { color: #116949; }
     #scheduleRows label { display: grid; place-items: center; margin: 0; min-height: 46px; cursor: pointer; }
     #scheduleRows input { height: 21px; width: 21px; }
     @media (max-width: 740px) {
-      .course { padding: 10px; }
-      .course-head { gap: 7px; }
-      .course-progress { order: 1; flex-basis: 100%; font-size: .77rem; }
-      .course-head h3 { font-size: .92rem; gap: 4px; }
-      .course-head button { padding-inline: 8px; }
-      .course-next { grid-template-columns: 1fr auto; padding: 7px 0 0; gap: 2px; }
-      #courseTopic { grid-column: 1 / -1; grid-row: 2; font-size: .9rem; }
-      #courseAction { grid-row: 1; grid-column: 2; }
       #lessonMark { margin-left: 0; }
       #scheduleDialog { height: 96dvh; border-radius: 12px; }
       #scheduleTitle { font-size: 1.02rem; }
+      .course-head { gap: 6px; }
+      #closeSchedule { padding: 5px 8px; font-size: .79rem; }
       #scheduleDays { font-size: .78rem; }
       .course-header { padding: 10px 12px 8px; }
       .course-dates, .course-nav { gap: 4px 7px; margin: 7px 0; }
@@ -361,11 +217,11 @@
       background: var(--soft); font-size: 0.91rem; line-height: 1.65;
     }
     .plan-materials p + p { margin-top: 6px; }
-    .plan-materials strong { color: #96395a; margin-right: 8px; }
+    .plan-materials strong { color: #075f9e; margin-right: 8px; }
     .plan-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
     .plan-controls button { padding: 8px 12px; font-size: 0.86rem; min-height: 40px; }
-    #planWrite { background: #b94d72; }
-    #planTime { color: #96395a; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    #planWrite { background: #076abc; }
+    #planTime { color: #075f9e; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
     .plan-controls span { font-size: 0.82rem; color: var(--muted); }
     .plan-columns { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
     .plan-columns.comparing { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -374,22 +230,22 @@
       line-height: 1.75; border-radius: var(--radius-md); tab-size: 2;
     }
     #planDraft { background: white; }
-    #planPageCount { color: #89334e; font-weight: 600; }
+    #planPageCount { color: #145b90; font-weight: 600; }
     #planPageCount.over-limit { color: var(--bad); }
     .plan-format-hint { font-size: .82rem; line-height: 1.6; color: var(--muted); margin: 6px 0 12px; }
     .plan-controls #planPageCount { margin-left: auto; }
     #planViewer {
       margin: auto; width: min(940px, 96vw); height: 94dvh; max-height: 96dvh; max-width: 98vw;
-      color: var(--text); border: 0; border-radius: var(--radius-md); background: #f1ece9;
+      color: var(--text); border: 0; border-radius: var(--radius-md); background: #e7eff8;
     }
     #planViewer[open] { display: flex; flex-direction: column; }
     #planViewer::backdrop { background: rgb(43 34 34 / .52); }
     body:has(#planViewer[open]) { overflow: hidden; }
     #planViewer .plan-controls { margin: 0; padding: 10px 16px; background: white; }
     #planViewerTitle { font-size: 1rem; margin-right: auto; }
-    #planPageIndex { color: #87364e; font-variant-numeric: tabular-nums; }
+    #planPageIndex { color: #105c94; font-variant-numeric: tabular-nums; }
     #planViewport { overflow: auto; padding: 14px; flex: 1; min-height: 0; }
-    #planStage { margin: auto; overflow: hidden; background: white; box-shadow: 0 2px 12px #44343220; transition-property: none; }
+    #planStage { margin: auto; overflow: hidden; background: white; box-shadow: 0 2px 12px #17355520; transition-property: none; }
     .plan-sheet {
       width: 210mm; height: 297mm; padding: 21mm 10mm 17mm; position: relative;
       color: #111; background: white; transform-origin: top left; transition-property: none;
@@ -508,8 +364,6 @@
     .meta-list strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .source-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .source-actions button { min-height: 44px; }
-    .source-actions .button-primary { min-width: 150px; background: #b94d72; }
-    .source-actions .button-primary:hover:not(:disabled) { background: #a53f62; }
     .source-tools {
       display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px;
       padding-top: 14px; margin-top: 18px; border-top: 1px solid var(--line);
@@ -536,7 +390,7 @@
     .source-modal {
       position: fixed; inset: 0; z-index: 900;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(61,53,53,0.3); backdrop-filter: blur(6px);
+      background: rgba(20,44,79,0.3); backdrop-filter: blur(6px);
       opacity: 0; pointer-events: none;
       transition: opacity var(--transition-normal);
     }
@@ -709,7 +563,6 @@
     }
     .source-trigger:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); transform: none; }
     .source-trigger[hidden] { display: none; }
-    .source-trigger-icon { font-size: 1rem; }
 
     /* Practice section */
     .practice-section {
@@ -745,24 +598,24 @@
     button:active:not(:disabled) { transform: translateY(0); }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
     .button-primary {
-      background: linear-gradient(135deg, #f2a0b7, #d4849a);
+      background: linear-gradient(135deg, #148ace, #066ab8);
       border-color: transparent; color: #fff;
       box-shadow: 0 4px 12px var(--accent-glow);
     }
     .button-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #e890a8, #c47089);
+      background: linear-gradient(135deg, #0966ad, #00517e);
       box-shadow: 0 6px 20px var(--accent-glow);
     }
     .button-secondary { background: var(--soft); border-color: var(--line); color: var(--muted); }
     .button-secondary:hover:not(:disabled) { background: var(--line); color: var(--text); }
     .button-secondary.is-active { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
     .button-next {
-      background: linear-gradient(135deg, #f8dde4, #f0d4ef);
+      background: linear-gradient(135deg, #ebf7ff, #e5f2ff);
       border-color: var(--accent); color: var(--accent); font-weight: 700;
       box-shadow: 0 4px 12px var(--accent-glow);
     }
     .button-next:hover:not(:disabled) {
-      background: linear-gradient(135deg, #f2a0b7, #c084fc);
+      background: linear-gradient(135deg, #148ace, #3968b3);
       color: #fff; border-color: transparent;
     }
     .button-retry { background: #fff; border-color: var(--muted); color: var(--muted); }
@@ -788,10 +641,10 @@
       width: 100%;
       margin: 0 0 10px;
       padding: 8px 12px;
-      border: 1px solid rgba(212,132,154,0.16);
-      border-left: 3px solid rgba(212,132,154,0.45);
+      border: 1px solid rgba(0,105,176,0.16);
+      border-left: 3px solid rgba(0,105,176,0.45);
       border-radius: var(--radius-sm);
-      background: rgba(247,243,239,0.7);
+      background: rgba(243,248,252,0.7);
       color: var(--muted);
       font-family: 'Noto Serif KR', "AppleMyungjo","Nanum Myeongjo",serif;
       text-align: left;
@@ -801,8 +654,8 @@
     .previous-sentence-preview[hidden] { display: none; }
     .previous-sentence-preview:hover,
     .previous-sentence-preview:focus-visible {
-      background: rgba(247,243,239,0.95);
-      border-color: rgba(212,132,154,0.32);
+      background: rgba(243,248,252,0.95);
+      border-color: rgba(0,105,176,0.32);
       outline: none;
     }
     .previous-sentence-label {
@@ -813,7 +666,7 @@
       text-transform: none;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(212,132,154,0.12);
+      background: rgba(0,105,176,0.12);
       font-family: var(--font-sans, system-ui, sans-serif);
     }
     .previous-sentence-text {
@@ -869,9 +722,9 @@
     .history-entry {
       margin: 0;
       padding: 11px 12px;
-      border: 1px solid rgba(212,132,154,0.12);
+      border: 1px solid rgba(0,105,176,0.12);
       border-radius: var(--radius-sm);
-      background: rgba(247,243,239,0.78);
+      background: rgba(243,248,252,0.78);
       color: var(--muted);
       display: flex;
       align-items: flex-start;
@@ -888,7 +741,7 @@
       transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
     }
     .history-entry[data-history-sentence]:hover {
-      border-color: rgba(212,132,154,0.32);
+      border-color: rgba(0,105,176,0.32);
       background: rgba(255,241,245,0.9);
       color: var(--text);
     }
@@ -941,7 +794,7 @@
       min-width: 28px;
       height: 28px;
       padding: 0;
-      border: 1px solid rgba(212,132,154,0.16);
+      border: 1px solid rgba(0,105,176,0.16);
       border-radius: 999px;
       background: rgba(255,255,255,0.9);
       color: var(--muted);
@@ -951,7 +804,7 @@
     }
     .history-entry-hard-button:hover:not(:disabled) {
       background: rgba(255,241,245,0.95);
-      border-color: rgba(212,132,154,0.32);
+      border-color: rgba(0,105,176,0.32);
       color: var(--accent);
     }
     .history-entry-hard-button.is-active {
@@ -986,13 +839,13 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.01em;
-      border: 1px solid rgba(154,138,133,0.18);
+      border: 1px solid rgba(110,132,154,0.18);
       background: rgba(255,255,255,0.72);
       color: var(--muted);
       white-space: nowrap;
     }
     .history-entry-audio-status.is-recorded {
-      border-color: rgba(212,132,154,0.28);
+      border-color: rgba(0,105,176,0.28);
       background: rgba(255,241,245,0.95);
       color: var(--accent);
     }
@@ -1005,7 +858,7 @@
       min-width: 30px;
       height: 30px;
       padding: 0;
-      border: 1px solid rgba(212,132,154,0.16);
+      border: 1px solid rgba(0,105,176,0.16);
       border-radius: 999px;
       background: rgba(255,255,255,0.9);
       color: var(--muted);
@@ -1015,12 +868,12 @@
     }
     .history-entry-audio-button:hover:not(:disabled) {
       background: var(--accent-light);
-      border-color: rgba(212,132,154,0.32);
+      border-color: rgba(0,105,176,0.32);
       color: var(--accent);
     }
     .history-entry-audio-button.is-active {
       background: var(--accent-light);
-      border-color: rgba(212,132,154,0.34);
+      border-color: rgba(0,105,176,0.34);
       color: var(--accent);
     }
     .history-entry-audio-button .button-icon {
@@ -1034,7 +887,7 @@
       stroke-linejoin: round;
     }
     .history-entry.is-latest {
-      border-color: rgba(212,132,154,0.32);
+      border-color: rgba(0,105,176,0.32);
       background: rgba(255,241,245,0.92);
       color: var(--text);
     }
@@ -1135,7 +988,7 @@
     .progress-track { height: 6px; margin-top: 0; background: var(--soft); border-radius: 100px; overflow: hidden; }
     .progress-fill {
       width: 0; height: 100%;
-      background: linear-gradient(90deg, #f2a0b7, #c084fc);
+      background: linear-gradient(90deg, #148ace, #3968b3);
       border-radius: 100px;
       transition: width var(--transition-slow);
     }
@@ -1294,7 +1147,7 @@
       flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(250,245,240,0.95));
-      color: var(--muted); border: 1px solid rgba(212,132,154,0.12);
+      color: var(--muted); border: 1px solid rgba(0,105,176,0.12);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
     }
     .feedback-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
@@ -1315,7 +1168,7 @@
     .diff-line { min-height: 52px; line-height: 1.65; word-break: break-word; font-size: 0.9rem; }
     .diff-char { display: inline-block; min-width: 0.7ch; padding: 0 1px; border-radius: 3px; }
     .diff-char.wrong { background: var(--bad-border); color: var(--bad); font-weight: 700; }
-    .diff-char.gap { background: rgba(212,132,154,0.08); color: var(--muted); font-weight: 600; }
+    .diff-char.gap { background: rgba(0,105,176,0.08); color: var(--muted); font-weight: 600; }
     .compare-note { margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
     .footer-note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
     .footer-note[hidden] { display: none; }
@@ -1334,7 +1187,7 @@
       min-width: 28px;
       height: 28px;
       padding: 0;
-      border: 1px solid rgba(212,132,154,0.16);
+      border: 1px solid rgba(0,105,176,0.16);
       border-radius: 999px;
       background: rgba(255,255,255,0.92);
       color: var(--muted);
@@ -1345,7 +1198,7 @@
     }
     .difficulty-toggle-button:hover:not(:disabled) {
       background: rgba(255,241,245,0.95);
-      border-color: rgba(212,132,154,0.32);
+      border-color: rgba(0,105,176,0.32);
       color: var(--accent);
       transform: none;
       box-shadow: none;
@@ -1438,7 +1291,7 @@
       min-width: 28px;
       height: 28px;
       padding: 0;
-      border: 1px solid rgba(212,132,154,0.14);
+      border: 1px solid rgba(0,105,176,0.14);
       border-radius: 999px;
       background: rgba(255,255,255,0.72);
       color: var(--muted);
@@ -1449,7 +1302,7 @@
     }
     .sentence-edit-button:hover:not(:disabled) {
       background: rgba(255,241,245,0.94);
-      border-color: rgba(212,132,154,0.3);
+      border-color: rgba(0,105,176,0.3);
       color: var(--accent);
       transform: none;
     }
@@ -1604,7 +1457,7 @@
     .celebration-overlay {
       position: fixed; inset: 0; z-index: 1000;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(61,53,53,0.3); backdrop-filter: blur(6px);
+      background: rgba(20,44,79,0.3); backdrop-filter: blur(6px);
       opacity: 0; pointer-events: none; transition: opacity var(--transition-normal);
     }
     .celebration-overlay[hidden] { display: none; }
@@ -1628,7 +1481,7 @@
     .celebration-icon { font-size: 4rem; margin-bottom: 12px; line-height: 1; }
     .celebration-content h2 {
       margin: 0 0 8px; font-size: 1.5rem; font-weight: 800;
-      background: linear-gradient(135deg, #f2a0b7, #c084fc);
+      background: linear-gradient(135deg, #148ace, #3968b3);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .celebration-content > p { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
@@ -1640,9 +1493,6 @@
 
     /* Responsive */
     @media (min-width: 981px) {
-      .page {
-        width: min(1280px, calc(100% - 56px));
-      }
       .practice-layout.has-history-panel {
         grid-template-columns: minmax(280px,380px) minmax(0,1fr);
       }
@@ -1651,8 +1501,7 @@
       .practice-layout { grid-template-columns: minmax(0,1fr); }
     }
     @media (min-width: 601px) and (max-width: 980px) {
-      .page { width: min(760px, calc(100% - 40px)); margin: 28px auto 40px; }
-      .source-section,.practice-section { padding: 22px; }
+      .practice-section { padding: 22px; }
       .practice-strip,
       .sentence-card,.input-card,.feedback-card,.compare-card,.hint-card { padding: 18px; }
       .target-sentence,
@@ -1712,13 +1561,6 @@
       }
     }
     @media (max-width: 740px) {
-      .study-fields { grid-template-columns: minmax(0,1fr); }
-      .study-header { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
-      .study-modes button { flex: 1; min-height: 40px; padding: 6px; }
-      .study-format-row .study-modes { width: 100%; }
-      .study-format-row .study-modes button { min-width: 0; }
-      #studyFormats button { padding: 6px 2px; font-size: 0.85rem; }
-      #studyFormats button:first-child { flex: 1.45; }
       .plan-columns.comparing { grid-template-columns: minmax(0,1fr); }
       #planPageCount { flex-basis: 100%; }
       #planViewport { padding: 6px; }
@@ -1735,20 +1577,15 @@
       .topic-field:nth-child(2) { grid-column: 1 / -1; }
       .topic-actions { grid-area: 1 / 2; gap: 5px; }
       .topic-actions button { padding: 0 10px; }
-      .source-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .source-actions { display: grid; grid-template-columns: auto 1fr 1fr; }
       .source-actions button { padding: 8px 4px; }
-      .source-actions .button-primary { min-width: 0; }
       .source-tools { grid-template-columns: 1fr; gap: 8px; }
       .source-tools fieldset { grid-template-columns: 5.5rem 1fr 1fr; align-items: center; }
       .source-tools legend { float: left; margin: 0; }
       .source-tools button { min-height: 44px; }
     }
     @media (max-width: 600px) {
-      .page { width: calc(100% - 24px); margin: 20px auto 24px; }
-      .page-header { padding-bottom: 12px; }
-      .title-row { gap: 4px; margin-bottom: 4px; }
-      .title-row h1, .title-emblem { font-size: clamp(1rem,5.9vw,1.6rem); }
-      .source-section,.practice-section { padding: 18px; }
+      .practice-section { padding: 18px; }
       #sourceText { min-height: 144px; }
       .meta-list { font-size: 0.78rem; gap: 4px 8px; }
       .recording-export-form input { width: 100%; }
@@ -1790,96 +1627,57 @@
       .source-modal-body { padding: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      #sakura-canvas { display: none; }
+      *,*::before,*::after { animation-duration: 0.01ms !important; transition: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/study.css">
 </head>
 <body>
-  <!-- Cherry Blossom SVG Canvas -->
-  <svg id="sakura-canvas" xmlns="http://www.w3.org/2000/svg"></svg>
-
-  <div class="page">
-    <header class="page-header">
-      <div class="title-row">
-        <span class="title-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="emblemPetal" x1="50%" y1="100%" x2="50%" y2="0%">
-                <stop offset="0%" stop-color="#efa5bf"/>
-                <stop offset="38%" stop-color="#fde5ed"/>
-                <stop offset="100%" stop-color="#ffffff"/>
-              </linearGradient>
-              <radialGradient id="emblemCore" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#fcd679"/>
-                <stop offset="55%" stop-color="#e88aa2"/>
-                <stop offset="100%" stop-color="#b9536f"/>
-              </radialGradient>
-              <path id="emblemPetalShape" d="M 0 0 C -5 -4, -7.5 -14, -2.5 -20 L 0 -16 L 2.5 -20 C 7.5 -14, 5 -4, 0 0 Z"/>
-              <g id="emblemStamenUnit">
-                <line x1="0" y1="-0.8" x2="0" y2="-4.6" stroke="#cd7a94" stroke-width="0.45" stroke-linecap="round"/>
-                <circle cx="0" cy="-4.9" r="0.7" fill="#e6a831"/>
-              </g>
-            </defs>
-            <g class="emblem-blossom">
-              <g transform="translate(32 33) scale(1 0.9)">
-                <g transform="rotate(-4) scale(0.74)"><g class="petal petal-1"><use href="#emblemPetalShape" fill="url(#emblemPetal)" opacity="0.7"/></g></g>
-                <g transform="rotate(-70) scale(0.88)"><g class="petal petal-5"><use href="#emblemPetalShape" fill="url(#emblemPetal)" opacity="0.86"/></g></g>
-                <g transform="rotate(72) scale(0.92)"><g class="petal petal-2"><use href="#emblemPetalShape" fill="url(#emblemPetal)" opacity="0.94"/></g></g>
-                <g transform="rotate(-148) scale(1.08)"><g class="petal petal-4"><use href="#emblemPetalShape" fill="url(#emblemPetal)"/></g></g>
-                <g transform="rotate(152) scale(1.12)"><g class="petal petal-3"><use href="#emblemPetalShape" fill="url(#emblemPetal)"/></g></g>
-              </g>
-            </g>
-            <g transform="translate(54 14)">
-              <g class="emblem-float emblem-float-1">
-                <use href="#emblemPetalShape" fill="url(#emblemPetal)" transform="rotate(35) scale(0.48)" opacity="0.85"/>
-              </g>
-            </g>
-            <g transform="translate(9 52)">
-              <g class="emblem-float emblem-float-2">
-                <use href="#emblemPetalShape" fill="url(#emblemPetal)" transform="rotate(-40) scale(0.4)" opacity="0.7"/>
-              </g>
-            </g>
-          </svg>
-        </span>
-        <h1>벚꽃처럼 생각이 피어나는 연습장</h1>
+  <header class="site-header">
+    <div class="site-bar">
+      <div class="brand">
+        <img src="assets/gangwon-education.png" alt="모두가 빛나는 강원교육" width="1500" height="400">
+        <h1>교육전문직 연습장</h1>
       </div>
-      <p class="daily-quote" id="dailyQuote">&nbsp;</p>
-    </header>
+      <div role="group" aria-label="공부 모드" id="studyModes" hidden>
+        <button type="button" id="studyMode" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>기본 공부</button>
+        <button type="button" id="personalMode" aria-pressed="true"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h1Zm0 3h18"/></svg>내 주제</button>
+      </div>
+      <a class="book-link" href="study-2027.pdf" target="_blank" rel="noopener" aria-label="35일 학습 계획표와 통합 PDF 열기 (새 탭)"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm-1 1v5h5m-7 3v7m-3-3 3 3 3-3"/></svg>통합 PDF</a>
+    </div>
+  </header>
 
+  <main class="page">
     <p id="storageWarning" class="storage-warning" role="alert" hidden></p>
 
     <!-- 연습 전: 모범답안 입력 영역 -->
     <section class="source-section" id="sourceSection">
-      <div class="study-header">
-        <h2 id="sourceHeading">주제 관리</h2>
-        <div class="study-modes" role="group" aria-label="공부 모드" id="studyModes" hidden>
-          <button type="button" id="studyMode" aria-pressed="false">기본 공부</button>
-          <button type="button" id="personalMode" aria-pressed="true">내 주제</button>
-        </div>
-      </div>
-      <div id="studyPanel" hidden>
-        <section class="course" aria-labelledby="courseTitle">
-          <div class="course-head">
-            <h3 id="courseTitle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8.5 15.5l2.5 2.3 4.7-5"/>
-              </svg>35일 학습 계획
-            </h3>
-            <div class="course-progress">
+      <button id="courseToday" type="button" hidden>
+        <span class="today-info"><span id="courseWhen"></span><span id="sourceHeading">2027 강원교육</span></span>
+        <strong id="courseTopic"></strong>
+        <span class="today-open"><span id="courseAction"></span><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </button>
+      <aside id="studyRail" hidden>
+        <section class="rail-card course" aria-labelledby="courseTitle">
+          <h2 id="courseTitle"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2-3v5m10-5v5M3 10h18M8.5 15.5l2.5 2.3 4.7-5"/></svg>35일 학습 계획</h2>
+          <div class="course-stats">
+            <div class="progress-ring" id="progressRing">
               <progress id="courseMeter" aria-label="전체 학습 완료율" value="0" max="105"></progress>
-              <span id="courseTotal" role="status"></span>
+              <strong id="coursePercent" aria-hidden="true">0%</strong>
             </div>
-            <button type="button" id="openSchedule" aria-haspopup="dialog" aria-controls="scheduleDialog">계획표 보기</button>
+            <dl id="courseBreakdown">
+              <div><dt>논술</dt><dd></dd></div>
+              <div><dt>기획</dt><dd></dd></div>
+              <div><dt>면접</dt><dd></dd></div>
+            </dl>
           </div>
-          <button id="courseToday" type="button" class="course-next">
-            <span id="courseWhen"></span>
-            <strong id="courseTopic"></strong>
-            <span id="courseAction"></span>
-          </button>
+          <span id="courseTotal" role="status"></span>
+          <button type="button" id="openSchedule" aria-haspopup="dialog" aria-controls="scheduleDialog">계획표 보기<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
           <p class="course-warning" id="courseWarning" role="alert" hidden></p>
         </section>
-        <div class="study-fields">
+
+        <section class="rail-card study-fields" aria-labelledby="fieldsTitle">
+          <h2 id="fieldsTitle"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>학습 주제</h2>
           <div class="topic-field">
             <label for="studyPolicy">정책 방향</label>
             <select class="topic-select" id="studyPolicy"></select>
@@ -1888,20 +1686,29 @@
             <label for="studyTopic">공부할 주제</label>
             <select class="topic-select" id="studyTopic"></select>
           </div>
+          <div class="topic-pager">
+            <button type="button" id="topicPrev"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>이전 주제</button>
+            <button type="button" id="topicNext">다음 주제<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </section>
+      </aside>
+
+      <div class="workbook">
+      <div id="studyPanel" hidden>
+        <div role="group" aria-label="답안 유형" id="studyFormats">
+          <button type="button" data-format="core" aria-pressed="true"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>핵심 정리</button>
+          <button type="button" data-format="essay" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 4 16l-1 5 5-1L21 7a2.8 2.8 0 0 0-4-4l-2 2 4 4M13 21h8"/></svg>논술</button>
+          <button type="button" data-format="plan" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 5h6"/></svg>기획</button>
+          <button type="button" data-format="interview" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 1 0 14 0v-1m-7 8v4m-4 0h8"/></svg>면접</button>
         </div>
         <div class="study-format-row">
-          <div class="study-modes" role="group" aria-label="답안 유형" id="studyFormats">
-            <button type="button" data-format="core" aria-pressed="true">핵심 정리</button>
-            <button type="button" data-format="essay" aria-pressed="false">논술</button>
-            <button type="button" data-format="plan" aria-pressed="false">기획</button>
-            <button type="button" data-format="interview" aria-pressed="false">면접</button>
-          </div>
           <span id="studyGoal"></span>
           <label class="course-mark" id="lessonMark" hidden>
             <input type="checkbox" id="lessonDone"><span></span>
           </label>
         </div>
-        <div aria-live="polite">
+        <div class="prompt" aria-live="polite">
+          <span aria-hidden="true">Q.</span>
           <h3 class="study-question" id="studyQuestion"></h3>
         </div>
         <details class="case-review" id="essayReview" hidden>
@@ -1975,9 +1782,9 @@
           <p>문제를 하나씩 읽고, 누구에게 먼저 무엇을 묻고 어떻게 도울지 소리 내어 답해 보세요. 그런 다음 극복 방안을 펼쳐 비교해 보세요.</p>
           <ol id="interviewCases"></ol>
         </details>
-        <p class="study-focus"><strong>2027 핵심</strong> <span id="studyFocus"></span></p>
+        <p class="study-focus"><strong><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm1 3h4m-3 2h2m-3-13 2 2 2-2m-2 2v5"/></svg>2027 핵심</strong> <span id="studyFocus"></span></p>
         <div class="study-meta">
-          <span id="studySource"></span>
+          <span class="source-credit"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg><span id="studySource"></span></span>
           <div>
             <button class="button-secondary" type="button" id="showOutline" aria-expanded="false" aria-controls="studyOutline">개요 보기</button>
             <button class="button-secondary" type="button" id="restoreStudyAnswer" hidden>기본 답안 복원</button>
@@ -1986,6 +1793,7 @@
         <ol class="study-outline" id="studyOutline" aria-label="기본 답안 개요" hidden></ol>
       </div>
       <div class="topic-manager" id="personalPanel">
+        <h2>내 주제 관리</h2>
         <div class="topic-field">
           <label for="topicSelect">저장된 주제</label>
           <select id="topicSelect" class="topic-select" aria-label="저장된 주제 선택"></select>
@@ -2001,18 +1809,18 @@
         <p class="topic-manager-note">주제별 답안과 연습 진행 상황은 이 브라우저에 자동 저장됩니다.</p>
       </div>
       <div class="source-toolbar">
-        <label for="sourceText" id="sourceLabel">모범 답안</label>
+        <label for="sourceText"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg><span id="sourceLabel">모범 답안</span></label>
         <div class="meta-list">
           <strong id="sentenceCount">0문장</strong>
           <span>공백 포함 <strong id="charCountWithSpaces">0자</strong></span>
           <span>공백 제외 <strong id="charCountWithoutSpaces">0자</strong></span>
         </div>
+        <button id="startButton" class="button-primary" type="button">연습 시작</button>
       </div>
       <textarea id="sourceText" placeholder="여기에 모범 답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
       <p class="inline-note" id="studyNote" hidden>2027 계획안을 바탕으로 만든 연습용 답안입니다. 분량과 시간은 강원 기출 복기와 응시 후기를 참고한 연습 기준입니다. 실제 시험은 해당 연도 공고와 수험생 안내를 따르세요. 수정 내용과 진도는 답안별로 이 브라우저에 저장됩니다.</p>
       <p class="inline-note" id="personalNote">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
       <div class="source-actions">
-        <button id="startButton" class="button-primary">연습 시작</button>
         <button id="saveTopicButton" class="button-secondary" type="button">저장하기</button>
         <button id="playTopicRecordingsButton" class="button-secondary" type="button">주제 녹음 이어듣기</button>
         <button id="shareToPhoneButton" class="button-secondary" type="button">휴대폰으로 보내기</button>
@@ -2036,12 +1844,13 @@
           <input id="backupFileInput" type="file" accept="application/json,.json" hidden>
         </fieldset>
       </div>
+      </div>
     </section>
 
     <!-- 오류 히트맵 패널 (영구 누적) -->
     <details id="heatmapPanel" class="heatmap-panel">
       <summary>
-        <span class="heatmap-summary-title">🔥 자주 틀리는 표현</span>
+        <span class="heatmap-summary-title"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.1M9 6h11M4 12h.1M9 12h11M4 18h.1M9 18h11"/></svg>자주 틀리는 표현</span>
         <span id="heatmapBadge" class="heatmap-badge">0</span>
       </summary>
       <div class="heatmap-body">
@@ -2072,7 +1881,7 @@
             </div>
             <button id="topicManageButton" class="button-secondary history-toggle-button" type="button" hidden>주제 관리</button>
             <button id="sourceTrigger" class="source-trigger" type="button" hidden aria-label="모범 답안 보기" title="모범 답안 보기">
-              <span class="source-trigger-icon">&#128196;</span>
+              <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg>
               <span class="sr-only">모범 답안 보기</span>
             </button>
             <button id="practiceShareButton" class="button-secondary strip-icon-button" type="button" hidden aria-label="현재 공부 내용을 휴대폰으로 보내기" title="휴대폰으로 보내기">
@@ -2195,7 +2004,8 @@
         </div>
       </div>
     </section>
-  </div>
+    <p class="daily-quote" id="dailyQuote">&nbsp;</p>
+  </main>
 
   <!-- 모범 답안 모달 -->
   <div id="sourceModal" class="source-modal" hidden>
@@ -2351,197 +2161,6 @@
       if (!el) return;
       el.textContent = quotes[Math.floor(Math.random() * quotes.length)];
       requestAnimationFrame(function() { el.classList.add('is-ready'); });
-    })();
-
-    // ═══════════════════════════════════════════════════════════
-    // Cherry Blossom Particle System (SVG + mouse wind)
-    // ═══════════════════════════════════════════════════════════
-    (function() {
-      var svg = document.getElementById('sakura-canvas');
-      if (!svg) return;
-      var NS = 'http://www.w3.org/2000/svg';
-      var W = window.innerWidth, H = window.innerHeight;
-      var mouseX = W / 2, mouseY = H / 2;
-      var mouseVX = 0, mouseVY = 0;
-      var prevMouseX = mouseX, prevMouseY = mouseY;
-
-      var ambientWindX = 0.4, ambientWindY = 0.1;
-      var gustX = 0, gustY = 0, gustTimer = 0, gustDuration = 0;
-      var mouseWindX = 0, mouseWindY = 0;
-
-      window.addEventListener('resize', function() { W = window.innerWidth; H = window.innerHeight; });
-      window.addEventListener('mousemove', function(e) {
-        prevMouseX = mouseX; prevMouseY = mouseY;
-        mouseX = e.clientX; mouseY = e.clientY;
-        mouseVX = mouseX - prevMouseX;
-        mouseVY = mouseY - prevMouseY;
-      });
-
-      var defs = document.createElementNS(NS, 'defs');
-      var filterNear = document.createElementNS(NS, 'filter');
-      filterNear.setAttribute('id', 'blur-near');
-      var feNear = document.createElementNS(NS, 'feGaussianBlur');
-      feNear.setAttribute('stdDeviation', '0.8');
-      filterNear.appendChild(feNear);
-      defs.appendChild(filterNear);
-      var filterFar = document.createElementNS(NS, 'filter');
-      filterFar.setAttribute('id', 'blur-far');
-      var feFar = document.createElementNS(NS, 'feGaussianBlur');
-      feFar.setAttribute('stdDeviation', '1.5');
-      filterFar.appendChild(feFar);
-      defs.appendChild(filterFar);
-      svg.appendChild(defs);
-
-      function createPetalShape(depth) {
-        var g = document.createElementNS(NS, 'g');
-        var petal = document.createElementNS(NS, 'path');
-        var baseSize = depth < 0.33 ? (3 + Math.random() * 3) :
-                       depth < 0.66 ? (5 + Math.random() * 5) :
-                                      (8 + Math.random() * 7);
-        var s = baseSize;
-        petal.setAttribute('d', 'M0,0 C' + (s*0.35) + ',' + (-s*0.55) + ' ' + (s*1.05) + ',' + (-s*0.25) + ' ' + (s*0.55) + ',' + (s*0.25) + ' C' + (s*0.25) + ',' + (s*0.55) + ' ' + (s*0.08) + ',' + (s*0.3) + ' 0,0 Z');
-        var hue = 335 + Math.random() * 18;
-        var sat = 50 + Math.random() * 35;
-        var light = 78 + Math.random() * 14;
-        var alpha = depth < 0.33 ? (0.15 + Math.random() * 0.15) :
-                    depth < 0.66 ? (0.25 + Math.random() * 0.2) :
-                                   (0.35 + Math.random() * 0.25);
-        petal.setAttribute('fill', 'hsla(' + hue + ', ' + sat + '%, ' + light + '%, ' + alpha + ')');
-        g.appendChild(petal);
-
-        var vein = document.createElementNS(NS, 'line');
-        vein.setAttribute('x1', '0'); vein.setAttribute('y1', '0');
-        vein.setAttribute('x2', String(s * 0.4)); vein.setAttribute('y2', String(s * 0.06));
-        vein.setAttribute('stroke', 'hsla(' + hue + ', 70%, 90%, ' + (alpha * 0.3) + ')');
-        vein.setAttribute('stroke-width', '0.3');
-        g.appendChild(vein);
-
-        if (depth < 0.33) g.setAttribute('filter', 'url(#blur-far)');
-        else if (depth > 0.8) g.setAttribute('filter', 'url(#blur-near)');
-
-        return g;
-      }
-
-      var PETAL_COUNT = 90;
-      var petals = [];
-
-      for (var i = 0; i < PETAL_COUNT; i++) {
-        var depth = Math.random();
-        var el = createPetalShape(depth);
-        svg.appendChild(el);
-        var speedMul = 0.3 + depth * 0.7;
-
-        petals.push({
-          el: el, depth: depth, speedMul: speedMul,
-          x: Math.random() * (W + 400) - 200,
-          y: Math.random() * (H + 200) - 200,
-          vx: 0, vy: 0,
-          rotZ: Math.random() * 360,
-          rotZSpeed: (Math.random() - 0.5) * 0.28,
-          flipPhase: Math.random() * Math.PI * 2,
-          flipSpeed: 0.18 + Math.random() * 0.35,
-          swirlPhase: Math.random() * Math.PI * 2,
-          swirlSpeed: 0.08 + Math.random() * 0.18,
-          swirlRadius: 4 + Math.random() * 10,
-          baseFallSpeed: (0.06 + Math.random() * 0.12) * speedMul,
-          baseDriftSpeed: (0.08 + Math.random() * 0.18) * speedMul,
-          scale: depth < 0.33 ? 0.4 + Math.random() * 0.3 :
-                 depth < 0.66 ? 0.6 + Math.random() * 0.4 :
-                                0.8 + Math.random() * 0.5
-        });
-      }
-
-      var time = 0;
-      var sakuraAnimationId = null;
-      function animate() {
-        sakuraAnimationId = null;
-        if (document.hidden) return;
-        time += 0.016;
-        mouseWindX += (mouseVX * 0.03 - mouseWindX) * 0.015;
-        mouseWindY += (mouseVY * 0.015 - mouseWindY) * 0.015;
-        mouseVX *= 0.92; mouseVY *= 0.92;
-
-        ambientWindX = 0.2 + Math.sin(time * 0.06) * 0.06;
-        ambientWindY = 0.02 + Math.sin(time * 0.05 + 1.5) * 0.02;
-
-        gustTimer -= 0.016;
-        if (gustTimer <= 0) {
-          gustDuration = 1.5 + Math.random() * 2.5;
-          gustTimer = gustDuration + 8 + Math.random() * 18;
-          var angle = Math.random() * Math.PI * 0.5 - Math.PI * 0.25;
-          var strength = 0.15 + Math.random() * 0.45;
-          gustX = Math.cos(angle) * strength;
-          gustY = Math.sin(angle) * strength * 0.2;
-        }
-
-        var inGust = gustTimer > 8;
-        var gustFade = 0;
-        if (inGust) {
-          var progress = 1 - (gustTimer - 8) / gustDuration;
-          gustFade = Math.sin(progress * Math.PI);
-        }
-
-        var totalWindX = ambientWindX + gustX * gustFade + mouseWindX;
-        var totalWindY = ambientWindY + gustY * gustFade + mouseWindY;
-
-        for (var i = 0; i < petals.length; i++) {
-          var p = petals[i];
-          var windInfluence = p.speedMul;
-
-          var swirlX = Math.sin(time * p.swirlSpeed + p.swirlPhase) * p.swirlRadius * 0.0035 * windInfluence;
-          var swirlY = Math.cos(time * p.swirlSpeed * 0.7 + p.swirlPhase) * p.swirlRadius * 0.0018 * windInfluence;
-
-          var distX = p.x - mouseX;
-          var distY = p.y - mouseY;
-          var dist = Math.sqrt(distX * distX + distY * distY);
-          var mouseInfluence = Math.max(0, 1 - dist / 160) * 0.008;
-          var pushX = distX * mouseInfluence;
-          var pushY = distY * mouseInfluence;
-
-          p.vx += (totalWindX * windInfluence * 0.01) + swirlX + pushX;
-          p.vy += (p.baseFallSpeed * 0.02) + (totalWindY * windInfluence * 0.006) + swirlY + pushY;
-
-          p.vx *= 0.94;
-          p.vy *= 0.965;
-
-          var maxSpeed = 0.9 * p.speedMul;
-          p.vx = Math.max(-maxSpeed, Math.min(maxSpeed, p.vx));
-          p.vy = Math.max(-0.25, Math.min(maxSpeed * 0.6, p.vy));
-
-          p.x += p.vx + p.baseDriftSpeed * totalWindX * 0.18;
-          p.y += p.vy + p.baseFallSpeed;
-
-          p.rotZ += p.rotZSpeed + totalWindX * windInfluence * 0.12;
-
-          var flip = Math.cos(time * p.flipSpeed + p.flipPhase);
-          var scaleX = p.scale * (0.65 + Math.abs(flip) * 0.35);
-          var scaleY = p.scale;
-
-          if (p.y > H + 60) { p.y = -60 - Math.random() * 100; p.x = Math.random() * (W + 400) - 200; }
-          if (p.x > W + 100) { p.x = -80; p.y = Math.random() * H * 0.5; }
-          if (p.x < -100) { p.x = W + 80; p.y = Math.random() * H * 0.5; }
-
-          p.el.setAttribute('transform',
-            'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ') rotate(' + p.rotZ.toFixed(1) + ') scale(' + scaleX.toFixed(2) + ',' + scaleY.toFixed(2) + ')'
-          );
-        }
-
-        sakuraAnimationId = requestAnimationFrame(animate);
-      }
-      function startSakuraAnimation() {
-        if (sakuraAnimationId !== null || document.hidden) return;
-        sakuraAnimationId = requestAnimationFrame(animate);
-      }
-      function stopSakuraAnimation() {
-        if (sakuraAnimationId === null) return;
-        cancelAnimationFrame(sakuraAnimationId);
-        sakuraAnimationId = null;
-      }
-      document.addEventListener('visibilitychange', function() {
-        if (document.hidden) stopSakuraAnimation();
-        else startSakuraAnimation();
-      });
-      startSakuraAnimation();
     })();
 
     // ═══════════════════════════════════════════════════════════
@@ -3626,14 +3245,13 @@
         return row;
       }));
     }
-    function renderScheduleTable(today, done, totalDays) {
+    function renderScheduleTable(today, done, totalDays, counts) {
       if (!$("scheduleRows").children.length) createScheduleRows();
       const end = courseDate(lessons.length - 1);
       $("scheduleStart").value = studySchedule.start;
       $("scheduleEnd").textContent = "종료 " + end.getUTCFullYear() + ". " + (end.getUTCMonth()+1) + ". " + end.getUTCDate() + ".";
       $("scheduleDays").textContent = totalDays + " / " + lessons.length + "일 완료";
-      courseFormats.forEach((format, j) => {
-        const count = courseIds.filter(ids => done.has(ids[j])).length;
+      counts.forEach((count, j) => {
         $("scheduleCounts").children[j].lastChild.textContent = count + " / " + lessons.length;
       });
       $("scheduleToday").disabled = today < 0 || today >= lessons.length;
@@ -3685,9 +3303,16 @@
       }
       const done = new Set(studySchedule.completed);
       const totalDays = courseIds.filter(ids => ids.every(id => done.has(id))).length;
-      const checks = courseIds.flat().filter(id => done.has(id)).length;
+      const counts = courseFormats.map((_, index) => courseIds.filter(ids => done.has(ids[index])).length);
+      const checks = counts.reduce((sum, count) => sum + count, 0);
       $("courseMeter").max = lessons.length * courseFormats.length;
       $("courseMeter").value = checks;
+      const ratio = checks / $("courseMeter").max;
+      $("progressRing").style.setProperty("--progress", (100 * ratio) + "%");
+      $("coursePercent").textContent = Math.round(100 * ratio) + "%";
+      counts.forEach((count, index) => {
+        $("courseBreakdown").children[index].lastElementChild.textContent = count + " / " + lessons.length;
+      });
       $("courseTotal").textContent = totalDays + " / " + lessons.length + "일 완료 · " + checks + " / " + $("courseMeter").max + "개";
       for (const tab of $("studyFormats").children) {
         tab.toggleAttribute("data-done", done.has(studyId(lesson.baseId, tab.dataset.format)));
@@ -3701,7 +3326,7 @@
       $("courseTopic").textContent = lessons[day].title;
       $("courseAction").textContent = next ? studyFormats[lessonById.get(next).format].name + " 열기" : "학습 완료 · 복습";
       $("courseToday").onclick = () => openCourseDay(day);
-      if ($("scheduleDialog").open) renderScheduleTable(today, done, totalDays);
+      if ($("scheduleDialog").open) renderScheduleTable(today, done, totalDays, counts);
     }
     function changeStudyMode(useLessons) {
       if (lessonById.has(state.selectedTopicId) === useLessons) return;
@@ -3772,7 +3397,8 @@
       renderCaseReview("interview", format === "interview" ? lesson.interviewCases : null);
       $("studyMode").setAttribute("aria-pressed", String(!!lesson));
       $("personalMode").setAttribute("aria-pressed", String(!lesson));
-      $("sourceHeading").textContent = lesson ? "2027 강원교육" : "주제 관리";
+      $("studyRail").hidden = !lesson;
+      if (!lesson) $("courseToday").hidden = true;
       $("studyPanel").hidden = $("studyNote").hidden = !lesson;
       $("personalPanel").hidden = $("personalNote").hidden = !!lesson;
       if (lesson && !studySchedule && !scheduleError) {
@@ -3786,6 +3412,8 @@
       select.replaceChildren();
       appendStudyOptions(select, policy.value);
       select.value = lesson.baseId;
+      $("topicPrev").disabled = select.selectedIndex <= 0;
+      $("topicNext").disabled = select.selectedIndex >= select.options.length - 1;
       for (const button of $("studyFormats").children) {
         button.setAttribute("aria-pressed", String(button.dataset.format === format));
       }
@@ -8040,7 +7668,7 @@
     function buildPhoneShareText() {
       var sentences = getShareableSentences();
       if (!sentences.length) return "";
-      var lines = ["[생각이 피어나는 연습장]"];
+      var lines = ["[강원교육 교육전문직 연습장]"];
       var topic = getSelectedTopic();
       if (topic && topic.title) lines.push("주제: " + topic.title);
       if (state.active && state.sourceSentences.length) {
@@ -8089,7 +7717,7 @@
       var fallbackMessage = "브라우저 공유가 어려워 현재 공부 내용을 클립보드에 복사했습니다. 휴대폰에서 붙여넣어 보낼 수 있습니다.";
       if (navigator.share) {
         navigator.share({
-          title: "생각이 피어나는 연습장",
+          title: "강원교육 교육전문직 연습장",
           text: text
         }).catch(function(error) {
           if (error && error.name === "AbortError") return;
@@ -9088,11 +8716,17 @@
         else selectTopic(studyId(lessons.find(entry => entry.task.startsWith(policy)).id, lesson.format), false);
       });
     } else {
-      $("sourceHeading").textContent = "주제 관리";
       setFeedback("기본 공부 자료를 불러오지 못했습니다.", "index.html과 study-2027.js를 같은 폴더에 두고 다시 여세요.", "bad");
     }
     $("studyMode").addEventListener("click", () => changeStudyMode(true));
     $("personalMode").addEventListener("click", () => changeStudyMode(false));
+    function stepStudyTopic(direction) {
+      const select = $("studyTopic");
+      const option = select.options[select.selectedIndex + direction];
+      if (option) selectTopic(studyId(option.value, lessonById.get(state.selectedTopicId).format), false);
+    }
+    $("topicPrev").addEventListener("click", () => stepStudyTopic(-1));
+    $("topicNext").addEventListener("click", () => stepStudyTopic(1));
     $("studyTopic").addEventListener("change", () => {
       selectTopic(studyId($("studyTopic").value, lessonById.get(state.selectedTopicId).format), false);
     });

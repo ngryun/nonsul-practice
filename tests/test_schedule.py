@@ -67,6 +67,8 @@ class ScheduleTests(BrowserCase):
         expect(p.locator('[data-format="essay"]')).to_have_attribute("aria-pressed", "true")
         expect(p.locator("#lessonDone")).not_to_be_checked()
         p.check("#lessonDone")
+        expect(p.locator("#coursePercent")).to_have_text("1%")
+        expect(p.locator("#courseBreakdown dd")).to_have_text(["1 / 35", "0 / 35", "0 / 35"])
         expect(p.locator("#courseAction")).to_have_text("기획 열기")
         p.click("#courseToday")
         expect(p.locator("#planPanel")).to_be_visible()
@@ -135,6 +137,8 @@ class ScheduleTests(BrowserCase):
         expect(p.locator("#scheduleCounts strong")).to_have_text(["35 / 35"] * 3)
         p.reload()
         expect(p.locator("#courseTotal")).to_have_text("35 / 35일 완료 · 105 / 105개")
+        expect(p.locator("#coursePercent")).to_have_text("100%")
+        expect(p.locator("#courseBreakdown dd")).to_have_text(["35 / 35"] * 3)
         p.click("#openSchedule")
         p.evaluate("""() => {
             const write = Storage.prototype.setItem;

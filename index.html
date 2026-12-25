@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>교육전문직 연습장 | 2027 강원교육</title>
+  <title>강원교육을 생각하다 | 2027 강원교육</title>
   <meta name="theme-color" content="#00517e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1637,7 +1637,7 @@
     <div class="site-bar">
       <div class="brand">
         <img src="assets/gangwon-education.png" alt="모두가 빛나는 강원교육" width="1500" height="400">
-        <h1>교육전문직 연습장</h1>
+        <h1>강원교육을 생각하다</h1>
       </div>
       <div role="group" aria-label="공부 모드" id="studyModes" hidden>
         <button type="button" id="studyMode" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>기본 공부</button>
@@ -7668,7 +7668,7 @@
     function buildPhoneShareText() {
       var sentences = getShareableSentences();
       if (!sentences.length) return "";
-      var lines = ["[강원교육 교육전문직 연습장]"];
+      var lines = ["[강원교육을 생각하다]"];
       var topic = getSelectedTopic();
       if (topic && topic.title) lines.push("주제: " + topic.title);
       if (state.active && state.sourceSentences.length) {
@@ -7717,7 +7717,7 @@
       var fallbackMessage = "브라우저 공유가 어려워 현재 공부 내용을 클립보드에 복사했습니다. 휴대폰에서 붙여넣어 보낼 수 있습니다.";
       if (navigator.share) {
         navigator.share({
-          title: "강원교육 교육전문직 연습장",
+          title: "강원교육을 생각하다",
           text: text
         }).catch(function(error) {
           if (error && error.name === "AbortError") return;

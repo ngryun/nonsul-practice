@@ -195,13 +195,14 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
 }
 #startButton::before { content: ""; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%); }
 #startButton:hover:not(:disabled) { background: var(--brand); }
-#sourceHighlightToggle {
+#sourceHighlightToggle, #planDocumentButton {
   display: inline-flex; align-items: center; gap: 5px; min-height: 31px;
   padding: 4px 9px; border: 1px solid var(--line); border-radius: 8px;
   background: white; color: #586b81; font-size: .8rem; font-weight: 600;
 }
-#sourceHighlightToggle[hidden] { display: none; }
-#sourceHighlightToggle .line-icon { width: 16px; height: 16px; color: inherit; }
+:is(#sourceHighlightToggle, #planDocumentButton)[hidden] { display: none; }
+:is(#sourceHighlightToggle, #planDocumentButton) .line-icon { width: 16px; height: 16px; color: inherit; }
+#planDocumentButton:hover { background: #eef7ff; color: #0a5f9f; }
 #sourceHighlightToggle[aria-pressed=true] { border-color: #f3da80; background: #fff8d8; color: #755509; }
 #sourceEditor { position: relative; background: #fbfcfe; border-radius: 10px; }
 /* Put the ink behind the editable text. Keep the two layers' line wrapping identical. */

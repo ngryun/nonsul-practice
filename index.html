@@ -268,6 +268,16 @@
     #planViewer .plan-controls { margin: 0; padding: 10px 16px; background: white; }
     #planViewerTitle { font-size: 1rem; margin-right: auto; }
     #planPageIndex { color: #105c94; font-variant-numeric: tabular-nums; }
+    .plan-view-switch { display: flex; gap: 3px; padding: 3px; border-radius: 9px; background: #e8eef4; }
+    .plan-view-switch[hidden] { display: none; }
+    #planViewer .plan-view-switch button {
+      min-height: 32px; padding: 4px 12px; border: 0; background: transparent; color: var(--muted);
+      font-size: .82rem; box-shadow: none; transform: none;
+    }
+    #planViewer .plan-view-switch button[aria-pressed=true] { background: white; color: #0069b6; box-shadow: 0 1px 4px #1c385420; }
+    #planViewerNote { margin: 0; padding: 7px 16px; background: #f3f7fb; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    #planViewerNote.warn { background: #fff5de; color: #7b4615; }
+    .plan-document-page { display: block; width: 210mm; height: 297mm; background: white; transform-origin: top left; }
     #planViewport { overflow: auto; padding: 14px; flex: 1; min-height: 0; }
     #planStage { margin: auto; overflow: hidden; background: white; box-shadow: 0 2px 12px #17355520; transition-property: none; }
     .plan-sheet {
@@ -327,8 +337,8 @@
       body:has(#planViewer[open]) { background: white; min-height: 0; overflow: visible; }
       body:has(#planViewer[open]) > :not(#planPrintSheets) { display: none !important; }
       body:has(#planViewer[open]) #planPrintSheets { display: block; }
-      #planPrintSheets .plan-sheet { height: 296.8mm; break-inside: avoid; }
-      #planPrintSheets .plan-sheet + .plan-sheet { break-before: page; }
+      #planPrintSheets > * { height: 296.8mm; break-inside: avoid; }
+      #planPrintSheets > * + * { break-before: page; }
     }
     .plan-sample-label { display: block; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; }
     #planSample { font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); }
@@ -1902,6 +1912,9 @@
         <button type="button" id="sourceHighlightToggle" aria-pressed="true" aria-controls="sourceHighlights" title="예시답안에서 형광펜 표시를 보거나 숨깁니다. 연습 중에는 어절을 눌러 표시를 바꿀 수 있습니다." hidden>
           <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 15-3-3L17 2l4 4-10 10-1-1ZM7 12l-4 5h6l2-2M3 21h18"/></svg>형광펜
         </button>
+        <button type="button" id="planDocumentButton" aria-haspopup="dialog" title="예시 기획안을 한글 서식에 옮겨 한글 문서 모양으로 봅니다." hidden>
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>한글 미리보기
+        </button>
         <div class="meta-list">
           <strong id="sentenceCount">0문장</strong>
           <span>공백 포함 <strong id="charCountWithSpaces">0자</strong></span>
@@ -2203,10 +2216,15 @@
   <dialog id="planViewer" aria-labelledby="planViewerTitle">
     <div class="plan-controls">
       <h2 id="planViewerTitle">A4 미리보기</h2>
+      <div class="plan-view-switch" id="planViewSwitch">
+        <button type="button" id="planViewSheet" aria-pressed="true">A4 보기</button>
+        <button type="button" id="planViewDocument" aria-pressed="false">한글 미리보기</button>
+      </div>
       <button type="button" class="button-secondary" id="planZoom">원본 크기</button>
       <button type="button" class="button-secondary" id="planPrint">인쇄 · PDF 저장</button>
       <button type="button" class="button-primary" id="planClose" autofocus>닫기</button>
     </div>
+    <p id="planViewerNote" role="status" hidden></p>
     <div id="planViewport" tabindex="0"><div id="planStage"></div></div>
     <div class="plan-controls" style="justify-content:center">
       <button type="button" class="button-secondary" id="planPrev">이전 쪽</button>
@@ -3791,6 +3809,7 @@
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
+      $("planDocumentButton").hidden = format !== "plan";
       $("caseSources").hidden = !lesson?.caseStudy;
       $("caseSources").replaceChildren();
       if (lesson?.caseStudy) {
@@ -3864,7 +3883,7 @@
     // Preserve the layout of tables in previously saved drafts.
     const planTableTitle = "추진 과제 | 주관 | 추진 시기";
     const planCheckTitle = "구분 | 점검 질문 | 확인 자료";
-    const planPaper = { pages: [], index: 0, zoom: false, pending: 0 };
+    const planPaper = { pages: [], pictures: [], index: 0, zoom: false, pending: 0, request: 0, text: "", name: "" };
     function planRows(text) {
       const rows = [];
       const lines = text.split(/\r?\n/);
@@ -4069,16 +4088,71 @@
       scalePlanSheet();
       $("planViewport").scrollTo(0, 0);
     }
-    function openPlanViewer() {
-      const pages = updatePlanSize();
-      if (!pages?.length) return;
-      planPaper.pages = pages.map((rows, i) => makePlanSheet(rows, i + 1));
-      planPaper.zoom = false;
-      $("planPrintSheets").replaceChildren(...planPaper.pages);
-      $("planViewerTitle").textContent = ($("planWorkspace").hidden ? "예시 기획안" : "내 기획안") + " · A4 " +
+    // The viewer holds sheets typeset by this page or, for the example, pictures of the
+    // Hangul document made from the same text. Changing the view keeps the page.
+    function setPlanPages(pages, pictures = []) {
+      for (const url of planPaper.pictures) URL.revokeObjectURL(url);
+      Object.assign(planPaper, { pages, pictures });
+      $("planViewSheet").setAttribute("aria-pressed", String(!pictures.length));
+      $("planViewDocument").setAttribute("aria-pressed", String(!!pictures.length));
+      $("planPrintSheets").replaceChildren(...pages);
+      $("planViewerTitle").textContent = planPaper.name + (pictures.length ? " · 한글 " : " · A4 ") +
         pages.length + "쪽" + (pages.length > 4 ? " (" + (pages.length - 4) + "쪽 초과)" : "");
+      showPlanSheet(Math.min(planPaper.index, pages.length - 1));
+    }
+    function planViewerNote(text = "", warn = false) {
+      $("planViewerNote").hidden = !text;
+      $("planViewerNote").textContent = text;
+      $("planViewerNote").classList.toggle("warn", warn);
+    }
+    function showPlanTypeset(sheets = paginatePlan(planPaper.text)) {
+      planPaper.request++;
+      planViewerNote();
+      setPlanPages(sheets.map((rows, i) => makePlanSheet(rows, i + 1)));
+    }
+    async function showPlanDocument() {
+      const request = ++planPaper.request;
+      // The form has no line for the checking questions of earlier editions.
+      const text = dropPlanChecks(planPaper.text);
+      planViewerNote("한글 문서를 준비하고 있습니다.");
+      let pictures;
+      try {
+        pictures = await planDocumentPages(text);
+      } catch (error) {
+        if (request !== planPaper.request) return;
+        if (!(error instanceof RangeError)) console.error("rhwp", error);
+        planViewerNote(error instanceof RangeError ? error.message : "한글 문서를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
+        return;
+      }
+      const pages = pictures.map((url, i) => {
+        const page = new Image();
+        page.className = "plan-document-page";
+        page.alt = "한글 문서 " + (i + 1) + "쪽";
+        page.src = url;
+        return page;
+      });
+      await Promise.all(pages.map(page => page.decode())).catch(() => {});
+      if (request !== planPaper.request) {
+        for (const url of pictures) URL.revokeObjectURL(url);
+        return;
+      }
+      setPlanPages(pages, pictures);
+      planViewerNote("한글 문서 기준 · 글꼴에 따라 줄바꿈이 달라질 수 있습니다." +
+        (text === planPaper.text ? "" : " 예전 판의 점검 질문은 지금 서식에 없어 빼고 옮겼습니다."));
+    }
+    function openPlanViewer(hangul = false) {
+      const sheets = updatePlanSize();
+      if (!sheets?.length) return;
+      const example = $("planWorkspace").hidden;
+      Object.assign(planPaper, {
+        text: example ? elements.sourceText.value : $("planDraft").value,
+        name: example ? "예시 기획안" : "내 기획안", index: 0, zoom: false
+      });
+      // Only the example is known to follow the form, so only it is offered as a Hangul document.
+      $("planViewSwitch").hidden = !example;
       $("planViewer").showModal();
-      showPlanSheet(0);
+      showPlanTypeset(sheets);
+      if (hangul) showPlanDocument();
     }
     // The writing exercise is separate from the editable model and its sentence practice.
     const planClock = { interval: null, deadline: 0, owner: null };
@@ -9325,13 +9399,17 @@
     $("extraInterview").addEventListener("click", () => selectTopic(extraInterviewId($("studyTopic").value), false));
     $("interviewDuration").addEventListener("change", () => resetInterviewClock());
     $("planWrite").addEventListener("click", () => setPlanWorkspace($("planWorkspace").hidden));
-    $("planPreviewButton").addEventListener("click", openPlanViewer);
+    $("planPreviewButton").addEventListener("click", () => openPlanViewer());
+    $("planDocumentButton").addEventListener("click", () => openPlanViewer(true));
+    $("planViewSheet").addEventListener("click", () => showPlanTypeset());
+    $("planViewDocument").addEventListener("click", showPlanDocument);
     $("planClose").addEventListener("click", () => $("planViewer").close());
     $("planPrint").addEventListener("click", () => window.print());
     $("planViewer").addEventListener("close", () => {
-      planPaper.pages = [];
+      planPaper.request++;
+      setPlanPages([]);
       $("planStage").replaceChildren();
-      $("planPrintSheets").replaceChildren();
+      planViewerNote();
     });
     $("planPrev").addEventListener("click", () => showPlanSheet(planPaper.index - 1));
     $("planNext").addEventListener("click", () => showPlanSheet(planPaper.index + 1));

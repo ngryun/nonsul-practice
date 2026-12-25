@@ -65,6 +65,18 @@
       URL.revokeObjectURL(url);
     }
   }
+  function core() {
+    if (!engine) engine = initCore().catch(error => { engine = null; throw error; });
+    return engine;
+  }
+  // A page as a picture. Hangul gives an opening quotation mark a full-width cell and draws it
+  // at the right; a font standing in for the form's draws it at the left, so it is moved across.
+  function picture(doc, page) {
+    const svg = doc.renderPageSvg(page).replace(
+      /<text x="([\d.]+)"([^>]* font-size="([\d.]+)"[^>]*>[‘“]<\/text>)/g,
+      (_, x, rest, size) => '<text text-anchor="end" x="' + (Number(x) + Number(size)) + '"' + rest);
+    return URL.createObjectURL(new Blob([svg], {type: "image/svg+xml"}));
+  }
 
   function notice(text = "") {
     $("wrNotice").hidden = !text;
@@ -380,6 +392,85 @@
       }
     });
   }
+  // An example answer follows the form line by line: one line for each paragraph and for
+  // each row of a table. A line the form has no place for stops the work.
+  const numbered = /^ *(?:\d+[.)]|[가-하][.)]|\(\d+\)|\([가-하]\)) /;
+  function fillExample(doc, text) {
+    const lines = text.trimEnd().split(/\r?\n/);
+    let n = 0, gap = false;
+    const next = (fits = () => true) => {
+      const line = lines[n++];
+      if (line === undefined || !fits(line)) {
+        throw new RangeError("예시답안의 " + n + "번째 줄이 한글 서식의 줄 구성과 다릅니다. 줄을 나누거나 합치지 않은 답안만 한글 문서로 옮길 수 있습니다.");
+      }
+      return line;
+    };
+    const cells = (count, first) => next(line => {
+      const values = line.trim().split(/ {2}|\t/);
+      return values.length === count && (!first || values[0] === first);
+    }).trim().split(/ {2}|\t/);
+    const put = (i, cell, p, value) => {
+      const length = doc.getCellParagraphLength(0, i, 0, cell, p);
+      if (length) doc.deleteTextInCell(0, i, 0, cell, p, 0, length);
+      if (value) doc.insertTextInCell(0, i, 0, cell, p, 0, value);
+    };
+    window.rhwpPlan.rows.forEach((row, i) => {
+      if (typeof row === "string") {
+        if (!i) return doc.replaceText(0, 0, 0, doc.getParagraphLength(0, 0), next(line => line.trim()).trim());
+        // The budget heading shares its paragraph with the caption of the table.
+        const caption = row.search(/\S {5,}\S/) + 1;
+        const name = caption ? row.slice(0, caption) : row;
+        const line = next(s => s.match(numbered)?.[0] === name.match(numbered)[0]);
+        if (!line.startsWith(name)) doc.replaceText(0, i, 0, name.length, line);
+        else if (line.length > name.length) doc.insertText(0, i, name.length, line.slice(name.length));
+        if (caption) next();
+        // Spaces set the depth of an item in the text; in the document its later lines hang under it.
+        const depth = name.search(/\S/);
+        const shape = gap ? {spacingBefore: 1200} : {};
+        if (depth) {
+          doc.deleteText(0, i, 0, depth);
+          Object.assign(shape, {marginLeft: depth * 1300, indent: -2600});
+        }
+        if (gap || depth) doc.applyParaFormat(0, i, JSON.stringify(shape));
+        gap = false;
+        return;
+      }
+      gap = i !== 16;
+      const banner = row.length === 1;
+      let cell = 0;
+      for (const tr of row) {
+        if (banner || i === 16) {
+          // A label and a title: a task above its projects, or a row of the outline,
+          // where the three projects of a task follow on lines of their own.
+          put(i, cell + (banner ? 2 : 1), 0, cells(2, tr[0][1][0])[1]);
+          if (!banner && tr.length === 3) {
+            tr[2][1].forEach((prefix, p) => put(i, cell + 2, p, next(s => s.trimStart().startsWith(marker(prefix))).trim()));
+          }
+          cell += tr.length;
+        } else {
+          // The total at the foot of the budget spans the first three columns.
+          const values = cells(tr[0][0] > 1 ? 2 : tr.length);
+          tr.forEach((_, k) => put(i, cell++, 0, values[k] || ""));
+        }
+      }
+    });
+    if (n < lines.length) next(() => false);
+  }
+  // The study page shows its example plan as this document, a picture for each page.
+  window.planDocumentPages = async text => {
+    await load("plan-form");
+    const HwpDocument = await core();
+    const doc = new HwpDocument(bytes(window.rhwpPlan.document));
+    try {
+      // Lay the pages out once, after every line is in place.
+      doc.beginBatch();
+      fillExample(doc, text);
+      doc.endBatch();
+      return Array.from({length: doc.pageCount()}, (_, i) => picture(doc, i));
+    } finally {
+      doc.free();
+    }
+  };
   function fillEssay(doc, text) {
     doc.createBlankDocument();
     doc.setPageDef(0, JSON.stringify({
@@ -402,8 +493,7 @@
     $("wrFresh").disabled = $("wrDownload").disabled = $("wrPreview").disabled = true;
     let doc;
     try {
-      if (!engine) engine = initCore().catch(error => { engine = null; throw error; });
-      const HwpDocument = await engine;
+      const HwpDocument = await core();
       if (token !== generation || !current) return;
       const {plan, draft, topic} = current;
       doc = plan ? new HwpDocument(bytes(window.rhwpPlan.document)) : HwpDocument.createEmpty();
@@ -419,8 +509,7 @@
       } else {
         clearPreview();
         for (let i = 0; i < pages; i++) {
-          const svg = doc.renderPageSvg(i);
-          const url = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml"}));
+          const url = picture(doc, i);
           images.push(url);
           const img = node("img");
           img.alt = (i+1) + "쪽 미리보기";

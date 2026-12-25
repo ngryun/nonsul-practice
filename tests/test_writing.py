@@ -188,3 +188,84 @@ class WritingTests(BrowserCase):
             "74": "평가", "79:8:0": "1,000", "86": "협조"
         })
         self.assertEqual(page.evaluate("normalizePaperDraft(getSelectedTopic().paperDraft)"), draft)
+
+    def test_every_example_plan_becomes_a_four_page_hangul_document_with_the_same_text(self):
+        page = self.page
+        result = page.evaluate("""async () => {
+            const flat = text => text.replace(/\\s/g, "");
+            const odd = [];
+            let quotes = 0;
+            for (const {id} of studyTopics) {
+                const answer = lessonById.get(id + ":plan").answer;
+                const pictures = await planDocumentPages(answer);
+                let shown = "";
+                for (const url of pictures) {
+                    const picture = new DOMParser().parseFromString(await (await fetch(url)).text(), "image/svg+xml");
+                    for (const node of picture.querySelectorAll("text")) {
+                        shown += node.textContent;
+                        // An opening quotation mark sits at the right of its cell, next to the word.
+                        if (node.textContent === "‘") node.getAttribute("text-anchor") === "end" ? quotes++ : odd.push([id, "‘"]);
+                    }
+                    URL.revokeObjectURL(url);
+                }
+                if (pictures.length !== 4 || flat(shown) !== flat(answer)) odd.push([id, pictures.length]);
+            }
+            return {topics: studyTopics.length, odd, quotes: quotes > 0};
+        }""")
+        self.assertEqual(result, {"topics": 37, "odd": [], "quotes": True})
+
+    def test_example_plan_previews_as_a_hangul_document_beside_the_typeset_sheets(self):
+        page = self.page
+        button = page.locator("#planDocumentButton")
+        page.click('[data-format="essay"]')
+        expect(button).to_be_hidden()
+        page.click('[data-format="plan"]')
+        button.click()
+        title = page.locator("#planViewerTitle")
+        expect(title).to_have_text("예시 기획안 · 한글 4쪽", timeout=15000)
+        expect(page.locator("#planViewDocument")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#planViewerNote")).to_contain_text("한글 문서 기준")
+        expect(page.locator("#planPrintSheets img")).to_have_count(4)
+        self.assertTrue(page.eval_on_selector("#planStage img", "el => el.naturalWidth > 0"))
+        self.assertTrue(page.evaluate('$("planViewport").scrollWidth <= $("planViewport").clientWidth + 1'))
+        page.click("#planNext")
+        page.click("#planViewSheet")
+        expect(title).to_have_text("예시 기획안 · A4 4쪽")
+        expect(page.locator("#planPageIndex")).to_have_text("2 / 4쪽")
+        expect(page.locator("#planStage .plan-sheet")).to_contain_text("세부 추진 계획")
+        expect(page.locator("#planViewerNote")).to_be_hidden()
+        page.click("#planViewDocument")
+        expect(title).to_have_text("예시 기획안 · 한글 4쪽")
+        expect(page.locator("#planPageIndex")).to_have_text("2 / 4쪽")
+        page.click("#planClose")
+        expect(page.locator("#planPrintSheets img")).to_have_count(0)
+        self.assertEqual(page.evaluate("planPaper.pictures.length"), 0)
+
+        # An example that no longer follows the form stays on the typeset sheets.
+        answer = page.input_value("#sourceText")
+        page.fill("#sourceText", answer.replace("\n2. 근거", "\n  다. 줄을 하나 더한 답안\n2. 근거"))
+        button.click()
+        expect(page.locator("#planViewerNote.warn")).to_contain_text("5번째 줄")
+        expect(title).to_have_text("예시 기획안 · A4 4쪽")
+        expect(page.locator("#planViewSheet")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#planStage .plan-sheet")).to_be_visible()
+        page.click("#planClose")
+
+        # A copy from the edition with checking questions is shown without them.
+        earlier = answer.replace("\n    4) (결과물) ", "\n    5) (점검 질문) 끝까지 참여했는가\n    4) (결과물) ")
+        self.assertEqual(len(earlier.split("\n")), 120)
+        page.fill("#sourceText", earlier)
+        button.click()
+        expect(title).to_have_text("예시 기획안 · 한글 4쪽")
+        expect(page.locator("#planViewerNote")).to_contain_text("점검 질문")
+        expect(page.locator("#planViewerNote")).not_to_have_class("warn")
+        page.click("#planClose")
+
+        # The user's own text has no form to follow.
+        page.click("#planWrite")
+        expect(button).to_be_hidden()
+        page.fill("#planDraft", "직접 쓴 짧은 기획안")
+        page.click("#planPreviewButton")
+        expect(title).to_have_text("내 기획안 · A4 1쪽")
+        expect(page.locator("#planViewSwitch")).to_be_hidden()
+

@@ -1,0 +1,505 @@
+import json
+
+from playwright.sync_api import expect
+
+from browser_case import BrowserCase
+
+
+class StudyTests(BrowserCase):
+    def test_empty_starter_opens_study_and_keeps_personal_topic(self):
+        page = self.page
+        data = {"topics": [{"id": "blank", "title": "주제 1", "sourceText": ""}], "selectedTopicId": "blank"}
+        page.evaluate("data => localStorage.setItem(TOPIC_LIBRARY_KEY, data)", json.dumps(data))
+        page.reload()
+        expect(page.locator("#studyPanel")).to_be_visible()
+        page.click("#personalMode")
+        expect(page.locator("#topicSelect")).to_have_value("blank")
+        expect(page.locator("#sourceText")).to_have_value("")
+
+    def test_lesson_catalogue_matches_plan_and_is_loaded_on_demand(self):
+        page = self.page
+        expect(page.locator("#studyMode")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#studyTopic option")).to_have_count(35)
+        expect(page.locator("#studySource")).to_contain_text("주요업무계획(안)")
+        expect(page.locator("#studyFocus")).to_contain_text("모두가 빛나는 강원교육")
+        self.assertEqual(page.evaluate("state.topics.length"), 1)
+        self.assertTrue(page.evaluate("""() => {
+            const tasks = new Set(lessons.map(l => l.task).filter(Boolean));
+            return tasks.size === 26 &&
+                [4, 6, 5, 4, 7].every((n, i) => Array.from({length: n}, (_, j) => (i + 1) + "-" + (j + 1)).every(t => tasks.has(t))) &&
+                lessonById.size === lessons.length * 4 &&
+                lessons.every(l => l.question && l.focus && l.pages && l.outline.length >= 3 &&
+                    l.interviewOutline.length === 3 && l.interviewOutline.every(point => point.trim()) &&
+                    splitSourceTextIntoSentences(l.answer).length >= 5 &&
+                    l.individualQuestion && l.individualQuestion !== l.interviewQuestion) &&
+                new Set(lessons.map(l => l.individualQuestion)).size === 35;
+        }"""))
+        for policy in range(1, 6):
+            page.select_option("#studyPolicy", str(policy))
+            self.assertTrue(page.evaluate("""policy => Array.from($("studyTopic").options)
+                .every(o => lessonById.get(o.value).task.startsWith(policy + "-"))""", str(policy)))
+        page.select_option("#studyPolicy", "")
+        page.select_option("#studyTopic", "gw27-ib")
+        expect(page.locator("#studyFocus")).to_contain_text("10교")
+        expect(page.locator("#studyFocus")).to_contain_text("5교")
+        expect(page.locator("#studySource")).to_contain_text("36~37, 112쪽")
+        page.click("#showOutline")
+        expect(page.locator("#studyOutline")).to_contain_text("관심학교·후보학교·인증학교")
+        page.select_option("#studyTopic", "gw27-teacher")
+        expect(page.locator("#studyOutline")).to_contain_text("학교민원대응지원팀")
+        expect(page.locator("#studyOutline")).not_to_contain_text("관심학교")
+
+    def test_every_topic_has_a_full_essay_and_a_spoken_answer(self):
+        page = self.page
+        entries = page.evaluate("""() => lessons.map(lesson => {
+            const essay = lessonById.get(lesson.id + ':essay');
+            const oral = lessonById.get(lesson.id + ':interview');
+            return [lesson.id, essay.question === lesson.question, oral.question,
+                    essay.answer, oral.answer];
+        })""")
+        self.assertEqual(len(entries), 35)
+        for column in (0, 2, 3, 4):
+            self.assertEqual(len({entry[column] for entry in entries}), 35)
+        for topic, same_question, question, essay, oral in entries:
+            with self.subTest(topic=topic):
+                self.assertTrue(same_question)
+                self.assertTrue(question.endswith("?"))
+                self.assertTrue(1650 <= len(essay) <= 1750)
+                self.assertTrue(550 <= len(oral) <= 650)
+                self.assertNotIn("@", essay + oral)
+        self.assertEqual(page.evaluate("state.topics.length"), 1)
+
+    def test_format_changes_preserve_edits_and_restore_only_one_answer(self):
+        page = self.page
+        source = page.locator("#sourceText")
+        page.select_option("#studyTopic", "gw27-basic")
+        prompt = page.locator("#studyQuestion").inner_text()
+        source.fill("따로 정리한 핵심입니다.")
+        page.click('[data-format="essay"]')
+        expect(page.locator("#studyQuestion")).to_have_text(prompt)
+        expect(page.locator("#studyGoal")).to_contain_text("1,700자")
+        essay = source.input_value()
+        expect(page.locator("#charCountWithSpaces")).to_have_text(str(len(essay)) + "자")
+        source.fill("제 논술 답안입니다.")
+        page.click('[data-format="interview"]')
+        expect(page.locator("#studyQuestion")).not_to_have_text(prompt)
+        page.click("#showOutline")
+        expect(page.locator("#studyOutline")).to_contain_text("낯선 글로 재확인")
+        expect(page.locator("#studyOutline li")).to_have_count(3)
+        expect(page.locator("#studyTopic")).to_have_value("gw27-basic")
+        interview = source.input_value()
+        source.fill("제 면접 답변입니다.")
+        page.select_option("#studyPolicy", "5")
+        page.select_option("#studyTopic", "gw27-evaluation")
+        expect(page.locator("#studyQuestion")).to_contain_text("학교평가")
+        page.select_option("#studyPolicy", "")
+        page.select_option("#studyTopic", "gw27-basic")
+        page.reload()
+        expect(page.locator('[data-format="interview"]')).to_have_attribute("aria-pressed", "true")
+        expect(source).to_have_value("제 면접 답변입니다.")
+        page.once("dialog", lambda d: d.accept())
+        page.click("#restoreStudyAnswer")
+        expect(source).to_have_value(interview)
+        page.click('[data-format="essay"]')
+        expect(source).to_have_value("제 논술 답안입니다.")
+        page.click('[data-format="core"]')
+        expect(source).to_have_value("따로 정리한 핵심입니다.")
+
+    def test_spoken_countdown_mask_pause_expiry_and_switch(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 780})
+        page.clock.install()
+        page.click('[data-format="interview"]')
+        timer = page.locator("#interviewTime")
+        source = page.locator("#sourceText")
+        answer = source.input_value()
+        expect(timer).to_have_text("05:00")
+        page.select_option("#interviewDuration", "150")
+        expect(timer).to_have_text("02:30")
+        page.click("#interviewToggle")
+        expect(source).to_be_hidden()
+        expect(page.locator("#studyFocus")).to_be_hidden()
+        expect(page.locator("#studyQuestion")).to_be_visible()
+        page.clock.fast_forward(5000)
+        page.click("#interviewToggle")
+        paused = timer.inner_text()
+        self.assertIn(paused, ("02:24", "02:25"))
+        page.clock.fast_forward(5000)
+        expect(timer).to_have_text(paused)
+        page.click("#interviewReveal")
+        expect(source).to_be_visible()
+        expect(source).to_have_value(answer)
+        page.click("#interviewToggle")
+        page.clock.fast_forward(150000)
+        expect(timer).to_have_text("00:00")
+        expect(page.locator("#interviewStatus")).to_contain_text("끝났습니다")
+        page.click("#interviewReset")
+        expect(timer).to_have_text("02:30")
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        page.click("#interviewToggle")
+        page.click('[data-format="essay"]')
+        expect(source).to_be_visible()
+        expect(timer).to_be_hidden()
+        page.click('[data-format="interview"]')
+        page.clock.fast_forward(3000)
+        expect(timer).to_have_text("02:30")
+        expect(source).to_have_value(answer)
+
+    def test_practice_resumes_separately_for_each_format(self):
+        page = self.page
+        page.select_option("#studyTopic", "gw27-basic")
+        page.click('[data-format="essay"]')
+        page.click("#startButton")
+        page.click("#memorizeBtn")
+        page.fill("#userInput", "논술 쓰는 중")
+        page.select_option("#practiceTopicSelect", "gw27-small:essay")
+        expect(page.locator("#targetSentence")).to_contain_text("작은학교")
+        page.select_option("#practiceTopicSelect", "gw27-basic:essay")
+        expect(page.locator("#userInput")).to_have_value("논술 쓰는 중")
+        page.click("#topicManageButton")
+        page.click('[data-format="interview"]')
+        expect(page.locator("#startButton")).to_have_text("연습 시작")
+        page.click("#startButton")
+        page.click("#memorizeBtn")
+        page.fill("#userInput", "면접 말하는 중")
+        page.click("#topicManageButton")
+        page.reload()
+        for fmt, text in (("essay", "논술 쓰는 중"), ("interview", "면접 말하는 중")):
+            page.click(f'[data-format="{fmt}"]')
+            expect(page.locator("#startButton")).to_have_text("이어하기")
+            page.click("#startButton")
+            expect(page.locator("#userInput")).to_have_value(text)
+            page.click("#topicManageButton")
+
+    def test_planning_prompt_and_example_for_every_topic(self):
+        page = self.page
+        entries = page.evaluate("""() => lessons.map(l => {
+            const entry = lessonById.get(l.id + ':plan');
+            return [l.id, entry.question, entry.answer, entry.plan];
+        })""")
+        self.assertEqual(len(entries), 35)
+        for column in (1, 2):
+            self.assertEqual(len({entry[column] for entry in entries}), 35)
+        for topic, question, answer, plan in entries:
+            with self.subTest(topic=topic):
+                self.assertIn(plan["title"], question)
+                self.assertEqual(len(set(plan["materials"])), 2)
+                self.assertTrue(plan["condition"])
+                self.assertNotIn("undefined", answer)
+                sections = ["추진 근거", "추진 배경", "추진 목적", "추진 방침", "추진 개요",
+                            "세부 추진 계획", "평가 및 환류 계획", "기대 효과", "행정 사항"]
+                self.assertEqual([line[3:] for line in answer.splitlines()
+                                  if line and line[0] in "ⅠⅡⅢⅣⅤⅥⅦⅧⅨ"], sections)
+                for key in ("implication", "indicator", "share", "metric", "adjust", "effect", "followUp"):
+                    self.assertIn(plan[key], answer)
+                self.assertEqual(len(plan["tasks"]), 3)
+                self.assertEqual(len(plan["admin"]), 2)
+                for instruction in plan["admin"]:
+                    self.assertTrue(instruction and instruction in answer)
+                for task in plan["tasks"]:
+                    self.assertEqual(len(task["actions"]), 3)
+                    for detail in (task["name"], task["audience"], task["lead"], task["period"], task["product"],
+                                   task["check"], *task["actions"]):
+                        self.assertTrue(detail and detail in answer)
+        self.assertEqual(page.evaluate("state.topics.length"), 1)
+        page.select_option("#studyTopic", "gw27-basic")
+        page.click('[data-format="plan"]')
+        expect(page.locator("#planCaseA")).to_contain_text("낱말")
+        expect(page.locator("#planCaseB")).to_contain_text("방학")
+        expect(page.locator("#planCondition")).to_contain_text("진급")
+        page.click("#showOutline")
+        expect(page.locator("#studyOutline")).to_contain_text("두드림학교")
+
+    def test_every_example_fits_four_a4_pages_with_intact_tables(self):
+        page = self.page
+        results = page.evaluate("""() => lessons.map(l => {
+            const answer = lessonById.get(l.id + ":plan").answer;
+            const sheets = paginatePlan(answer).map((rows, i) => makePlanSheet(rows, i+1));
+            const measurement = $("planMeasure");
+            const shape = sheets.map(sheet => {
+                const body = sheet.querySelector(".plan-typeset");
+                measurement.replaceChildren(...body.children);
+                const height = measurement.clientHeight;
+                const lines = Array.from(measurement.children, line => line.textContent);
+                const used = measurement.lastElementChild.getBoundingClientRect().bottom -
+                  measurement.getBoundingClientRect().top;
+                const result = [lines[0], used/height, measurement.scrollWidth - measurement.clientWidth,
+                                measurement.querySelectorAll(".sheet-table").length];
+                measurement.replaceChildren();
+                return result;
+            });
+            return [l.id, shape, splitSourceTextIntoSentences(answer).filter(s => s === "가." || s === "나.")];
+        })""")
+        self.assertEqual(len(results), 35)
+        for topic, layout, fragments in results:
+            with self.subTest(topic=topic):
+                self.assertEqual(fragments, [])
+                self.assertEqual(len(layout), 4)
+                self.assertEqual([s[3] for s in layout], [4, 0, 4, 0])
+                for (title, ratio, overflow, _), start in zip(layout, ("2027", "Ⅵ.", "3.", "Ⅶ.")):
+                    self.assertTrue(title.startswith(start), title)
+                    self.assertLessEqual(overflow, 1)
+                    self.assertTrue(.60 < ratio <= 1.001, ratio)
+
+    def test_mobile_plan_viewer_print_navigation_and_overflow(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 760})
+        page.select_option("#studyTopic", "gw27-basic")
+        page.click('[data-format="plan"]')
+        expect(page.locator("#planPageCount")).to_contain_text("4 / 4쪽")
+        page.click("#planPreviewButton")
+        expect(page.locator("#planViewer")).to_be_visible()
+        expect(page.locator("#planPrintSheets .plan-sheet")).to_have_count(4)
+        expect(page.locator("#planStage")).to_contain_text("기초학력 책임지도")
+        self.assertTrue(page.evaluate('$("planViewport").scrollWidth <= $("planViewport").clientWidth + 1'))
+        page.click("#planNext")
+        expect(page.locator("#planStage")).to_contain_text("두드림학교")
+        page.keyboard.press("ArrowRight")
+        expect(page.locator("#planStage")).to_contain_text("점검 질문")
+        page.click("#planNext")
+        expect(page.locator("#planStage")).to_contain_text("행정 사항")
+        expect(page.locator("#planNext")).to_be_disabled()
+        page.click("#planPrev")
+        expect(page.locator("#planPageIndex")).to_have_text("3 / 4쪽")
+        page.click("#planZoom")
+        self.assertTrue(page.evaluate('$("planViewport").scrollWidth > $("planViewport").clientWidth'))
+        page.keyboard.press("Escape")
+        page.click("#planWrite")
+        expect(page.locator("#planPreviewButton")).to_be_disabled()
+        draft = "내 답안\n" + "가나다라" * 1600 + "맨 끝"
+        page.fill("#planDraft", draft)
+        expect(page.locator("#planPageCount")).to_contain_text("초과")
+        page.click("#planPreviewButton")
+        expect(page.locator("#planViewerTitle")).to_contain_text("초과")
+        self.assertEqual(page.evaluate("""() => Array.from(document.querySelectorAll(
+            '#planPrintSheets .plan-typeset'), e => e.textContent).join('')"""), draft.replace("\n", ""))
+        page.click("#planClose")
+        expect(page.locator("#planDraft")).to_have_value(draft)
+        page.fill("#planDraft", "직접 쓴 짧은 기획안")
+        expect(page.locator("#planPageCount")).to_contain_text("1 / 4쪽")
+        page.click("#planPreviewButton")
+        expect(page.locator("#planStage")).to_contain_text("직접 쓴 짧은 기획안")
+        expect(page.locator("#planStage")).not_to_contain_text("두드림학교")
+
+    def test_short_plan_upgrade_keeps_custom_plans_and_written_drafts(self):
+        page = self.page
+        page.evaluate("""() => {
+            const id = "gw27-basic:plan";
+            const sourceText = "기존 간략 기획안";
+            lessonById.get(id).previous.plan = hashText(sourceText);
+            const planWriting = {draft: "예전부터 쓴 내 기획안", remaining: 90000};
+            localStorage.setItem(TOPIC_LIBRARY_KEY, JSON.stringify({selectedTopicId:id,topics:[
+                {id, sourceText, title:"기초학력", planWriting},
+                {id:"gw27-small:plan", title:"작은학교", sourceText:"수정한 예시 기획안"}
+            ]}));
+            restoreSourceDraft();
+        }""")
+        page.reload()
+        expect(page.locator("#planPageCount")).to_contain_text("4 / 4쪽")
+        page.click("#planWrite")
+        expect(page.locator("#planDraft")).to_have_value("예전부터 쓴 내 기획안")
+        expect(page.locator("#planTime")).to_have_text("01:30")
+        page.select_option("#studyTopic", "gw27-small")
+        expect(page.locator("#sourceText")).to_have_value("수정한 예시 기획안")
+
+    def test_plan_draft_clock_comparison_and_backup_by_topic(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 790})
+        page.clock.install()
+        page.select_option("#studyTopic", "gw27-basic")
+        page.click('[data-format="plan"]')
+        sample = page.input_value("#sourceText")
+        page.click("#planWrite")
+        expect(page.locator("#sourceText")).to_be_hidden()
+        expect(page.locator("#startButton")).to_be_hidden()
+        timer = page.locator("#planTime")
+        draft = page.locator("#planDraft")
+        expect(timer).to_have_text("80:00")
+        page.click("#planTemplate")
+        self.assertIn("세부 추진 계획", draft.input_value())
+        self.assertNotIn("두드림학교", draft.input_value())
+        text = "직접 쓴 기초학력 지원 계획\n가) 학습 진단"
+        draft.fill(text)
+        expect(page.locator("#planTemplate")).to_be_disabled()
+        page.click("#planCompare")
+        self.assertEqual(page.text_content("#planSample"), sample)
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        page.click("#planTimerToggle")
+        page.clock.fast_forward(5000)
+        page.click("#planTimerToggle")
+        paused = timer.inner_text()
+        self.assertIn(paused, ("79:54", "79:55"))
+        page.clock.fast_forward(2500)
+        expect(timer).to_have_text(paused)
+        page.click("#planTimerToggle")
+        page.clock.fast_forward(4000)
+        page.select_option("#studyTopic", "gw27-small")
+        expect(page.locator("#planWorkspace")).to_be_hidden()
+        page.click("#planWrite")
+        expect(draft).to_have_value("")
+        expect(timer).to_have_text("80:00")
+        draft.fill("작은학교 기획안")
+        page.select_option("#studyTopic", "gw27-basic")
+        page.reload()
+        expect(page.locator("#planWrite")).to_have_text("기획안 이어 쓰기")
+        page.click("#planWrite")
+        expect(draft).to_have_value(text)
+        expect(page.locator("#planComparison")).to_be_hidden()
+        self.assertIn(timer.inner_text(), ("79:49", "79:50", "79:51"))
+        saved = page.evaluate("""() => normalizeImportedBackup(JSON.parse(localStorage.getItem(TOPIC_LIBRARY_KEY)))
+            .topics.filter(t => t.planWriting).map(t => t.planWriting.draft)""")
+        self.assertCountEqual(saved, [text, "작은학교 기획안"])
+        page.click("#planTimerToggle")
+        page.clock.fast_forward(4801000)
+        expect(timer).to_have_text("00:00")
+        expect(page.locator("#planTimeStatus")).to_contain_text("시간 종료")
+        expect(page.locator("#planTimerToggle")).to_be_disabled()
+        page.click("#planTimerReset")
+        expect(timer).to_have_text("80:00")
+        expect(draft).to_have_value(text)
+        page.click("#planWrite")
+        expect(page.locator("#sourceText")).to_have_value(sample)
+
+    def test_plan_sentence_practice_keeps_draft_separate(self):
+        page = self.page
+        page.select_option("#studyTopic", "gw27-basic")
+        page.click('[data-format="plan"]')
+        page.click("#planWrite")
+        page.fill("#planDraft", "내가 작성한 기획안")
+        page.click("#planWrite")
+        page.click("#startButton")
+        page.click("#memorizeBtn")
+        page.fill("#userInput", "예시 기획안 연습")
+        page.select_option("#practiceTopicSelect", "gw27-small:plan")
+        expect(page.locator("#targetSentence")).to_contain_text("작은학교")
+        page.select_option("#practiceTopicSelect", "gw27-basic:plan")
+        expect(page.locator("#userInput")).to_have_value("예시 기획안 연습")
+        page.click("#topicManageButton")
+        page.click('[data-format="essay"]')
+        expect(page.locator("#planPanel")).to_be_hidden()
+        page.click('[data-format="plan"]')
+        page.click("#planWrite")
+        expect(page.locator("#planDraft")).to_have_value("내가 작성한 기획안")
+
+    def test_plan_has_no_financial_table_or_project_amounts(self):
+        page = self.page
+        expect(page.locator("#studyBudget, #budgetResults")).to_have_count(0)
+        self.assertTrue(page.evaluate("typeof STUDY_BUDGETS === 'undefined'"))
+        self.assertNotRegex(page.evaluate("JSON.stringify(lessons)"), r"예산|교당|사업비|\d[억만천] ?원|projects")
+
+    def test_previous_default_is_upgraded_while_custom_work_stays_intact(self):
+        page = self.page
+        page.evaluate("""() => {
+            const old = "이전 버전에서 제공한 예시입니다.";
+            const next = lessonById.get("gw27-evaluation:essay");
+            next.previous.essay = hashText(old);
+            const id = "gw27-budget:essay";
+            const library = {selectedTopicId: id, topics: [
+                {id, title:"이전 주제", sourceText:old},
+                {id:"gw27-basic:essay", title:"기초학력", sourceText:"내가 쓴 논술입니다."},
+                {id:"personal", title:"개인", sourceText:old}
+            ]};
+            localStorage.setItem(TOPIC_LIBRARY_KEY, JSON.stringify(library));
+            restoreSourceDraft();
+        }""")
+        expect(page.locator("#studyTopic")).to_have_value("gw27-evaluation")
+        self.assertGreater(len(page.input_value("#sourceText")), 1650)
+        page.reload()
+        expect(page.locator("#studyTopic")).to_have_value("gw27-evaluation")
+        page.select_option("#studyTopic", "gw27-basic")
+        expect(page.locator("#sourceText")).to_have_value("내가 쓴 논술입니다.")
+        page.click("#personalMode")
+        expect(page.locator("#sourceText")).to_have_value("이전 버전에서 제공한 예시입니다.")
+
+    def test_preparation_is_separate_and_two_answers_share_one_clock(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 790})
+        page.clock.install()
+        page.select_option("#studyTopic", "gw27-basic")
+        page.click('[data-format="interview"]')
+        timer = page.locator("#interviewTime")
+        expect(timer).to_have_text("05:00")
+        expect(page.locator("#individualPrompt")).to_be_hidden()
+        page.click("#interviewPlan")
+        expect(page.locator("#sourceText")).to_be_hidden()
+        expect(page.locator("#interviewNext")).to_be_hidden()
+        page.clock.fast_forward(301000)
+        expect(page.locator("#interviewStatus")).to_contain_text("구상 완료")
+        expect(timer).to_have_text("05:00")
+        expect(page.locator("#sourceText")).to_be_hidden()
+        page.click("#interviewToggle")
+        page.clock.fast_forward(150000)
+        page.click("#interviewNext")
+        expect(page.locator("#individualPrompt")).to_contain_text("보호자")
+        self.assertIn(timer.inner_text(), ("02:29", "02:30"))
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        page.clock.fast_forward(151000)
+        expect(timer).to_have_text("00:00")
+        expect(page.locator("#interviewStatus")).to_contain_text("끝났습니다")
+        page.click("#interviewReset")
+        expect(page.locator("#individualPrompt")).to_be_hidden()
+        expect(page.locator("#sourceText")).to_be_visible()
+        page.click("#interviewPlan")
+        page.click("#interviewPlan")
+        expect(page.locator("#interviewStatus")).to_contain_text("구상 완료")
+        page.click("#interviewToggle")
+        page.click("#interviewNext")
+        page.select_option("#studyTopic", "gw27-evaluation")
+        expect(page.locator("#individualPrompt")).to_be_hidden()
+        expect(page.locator("#interviewPlan")).to_be_visible()
+        expect(timer).to_have_text("05:00")
+
+    def test_personal_and_study_answers_remain_independent(self):
+        page = self.page
+        library = {"topics": [{"id": "personal", "title": "기초학력", "sourceText": "나의 기존 답안입니다."}],
+                   "selectedTopicId": "personal"}
+        page.evaluate("data => localStorage.setItem(TOPIC_LIBRARY_KEY, data)", json.dumps(library))
+        page.reload()
+        source = page.locator("#sourceText")
+        expect(source).to_have_value("나의 기존 답안입니다.")
+        page.click("#studyMode")
+        page.select_option("#studyTopic", "gw27-basic")
+        original = source.input_value()
+        self.assertIn("강원 채움 ON", original)
+        source.fill("수정한 기본 답안입니다.")
+        page.click("#personalMode")
+        expect(source).to_have_value("나의 기존 답안입니다.")
+        expect(page.locator("#topicSelect option")).to_have_count(1)
+        page.reload()
+        page.click("#studyMode")
+        expect(source).to_have_value("수정한 기본 답안입니다.")
+        page.once("dialog", lambda d: d.dismiss())
+        page.click("#restoreStudyAnswer")
+        expect(source).to_have_value("수정한 기본 답안입니다.")
+        page.once("dialog", lambda d: d.accept())
+        page.click("#restoreStudyAnswer")
+        page.reload()
+        expect(source).to_have_value(original)
+        expect(page.locator("#restoreStudyAnswer")).to_be_hidden()
+        self.assertEqual(page.evaluate("state.topics.length"), 3)
+        page.click("#personalMode")
+        page.once("dialog", lambda d: d.accept())
+        page.click("#topicDeleteButton")
+        expect(source).to_have_value("")
+        page.click("#studyMode")
+        expect(source).to_have_value(original)
+
+    def test_mobile_practice_switching_and_resuming(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 780})
+        page.select_option("#studyTopic", "gw27-integrated")
+        page.click("#startButton")
+        page.click("#memorizeBtn")
+        page.fill("#userInput", "지각이 잦아진")
+        page.select_option("#practiceTopicSelect", "gw27-small")
+        expect(page.locator("#targetSentence")).to_contain_text("작은학교")
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        page.select_option("#practiceTopicSelect", "gw27-integrated")
+        expect(page.locator("#userInput")).to_have_value("지각이 잦아진")
+        page.click("#topicManageButton")
+        page.reload()
+        expect(page.locator("#studyTopic")).to_have_value("gw27-integrated")
+        expect(page.locator("#startButton")).to_have_text("이어하기")
+        page.click("#startButton")
+        expect(page.locator("#userInput")).to_have_value("지각이 잦아진")
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))

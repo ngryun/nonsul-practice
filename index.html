@@ -175,6 +175,118 @@
     .source-section[hidden] { display: none; }
     .source-section h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
     .source-section textarea { word-break: normal; }
+    .source-section [hidden] { display: none; }
+    .study-header, .study-modes, .study-meta {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .study-header, .study-meta { flex-wrap: wrap; justify-content: space-between; }
+    .study-header h2 { margin: 0; }
+    .study-modes { border-radius: 12px; padding: 4px; gap: 2px; background: var(--soft); }
+    .study-modes button { padding: 8px 16px; border-color: transparent; background: none; color: var(--muted); }
+    .study-modes button[aria-pressed="true"] { background: white; box-shadow: var(--shadow-sm); color: #a53f62; border-color: var(--line); }
+    .study-fields { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 10px 14px; margin: 16px 0; }
+    .study-format-row, .interview-clock {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 14px;
+    }
+    .study-format-row .study-modes button { min-width: 76px; }
+    #studyGoal, #interviewStatus, #interviewGuide { color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
+    #interviewGuide { flex-basis: 100%; }
+    #interviewStatus { color: #96395a; }
+    #interviewStatus:empty { display: none; }
+    #individualPrompt { padding: 12px 14px; border-radius: 10px; background: var(--soft); margin: 8px 0; }
+    #individualPrompt strong { display: block; color: #96395a; font-size: 0.86rem; margin-bottom: 4px; }
+    .interview-clock { margin: 12px 0; gap: 8px; }
+    .interview-clock select { width: auto; height: 40px; font-size: 0.88rem; }
+    .interview-clock button { font-size: 0.86rem; min-height: 40px; padding: 6px 12px; }
+    #interviewTime { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #96395a; margin-right: 4px; }
+    #interviewToggle { background: #b94d72; }
+    :is(.answer-covered, .writing-plan) :is(.study-focus, .study-meta, .study-outline, .source-toolbar,
+      #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
+    .study-question { font-size: 1.04rem; line-height: 1.6; font-weight: 700; }
+    .study-focus { color: #674e53; line-height: 1.65; margin: 6px 0; font-size: 0.91rem; }
+    .study-focus strong { color: #a53f62; margin-right: 6px; }
+    .study-meta { color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+    .study-meta button { font-size: 0.8rem; padding: 5px 10px; }
+    .study-outline { padding: 10px 12px 10px 36px; margin-top: 8px; border-left: 3px solid var(--accent);
+      background: var(--soft); font-size: 0.9rem; line-height: 1.65; }
+    .study-outline li { padding-left: 4px; }
+    .study-outline li + li { margin-top: 4px; }
+    .study-outline li::marker { color: #a53f62; font-weight: 700; }
+    .plan-materials {
+      margin: 12px 0; padding: 12px 16px; border-radius: var(--radius-md);
+      background: var(--soft); font-size: 0.91rem; line-height: 1.65;
+    }
+    .plan-materials p + p { margin-top: 6px; }
+    .plan-materials strong { color: #96395a; margin-right: 8px; }
+    .plan-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+    .plan-controls button { padding: 8px 12px; font-size: 0.86rem; min-height: 40px; }
+    #planWrite { background: #b94d72; }
+    #planTime { color: #96395a; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    .plan-controls span { font-size: 0.82rem; color: var(--muted); }
+    .plan-columns { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+    .plan-columns.comparing { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #planDraft, #planSample {
+      margin: 0; min-height: 320px; height: 48vh; padding: 14px; overflow: auto;
+      line-height: 1.75; border-radius: var(--radius-md); tab-size: 2;
+    }
+    #planDraft { background: white; }
+    #planPageCount { color: #89334e; font-weight: 600; }
+    #planPageCount.over-limit { color: var(--bad); }
+    .plan-format-hint { font-size: .82rem; line-height: 1.6; color: var(--muted); margin: 6px 0 12px; }
+    .plan-controls #planPageCount { margin-left: auto; }
+    #planViewer {
+      margin: auto; width: min(940px, 96vw); height: 94dvh; max-height: 96dvh; max-width: 98vw;
+      color: var(--text); border: 0; border-radius: var(--radius-md); background: #f1ece9;
+    }
+    #planViewer[open] { display: flex; flex-direction: column; }
+    #planViewer::backdrop { background: rgb(43 34 34 / .52); }
+    body:has(#planViewer[open]) { overflow: hidden; }
+    #planViewer .plan-controls { margin: 0; padding: 10px 16px; background: white; }
+    #planViewerTitle { font-size: 1rem; margin-right: auto; }
+    #planPageIndex { color: #87364e; font-variant-numeric: tabular-nums; }
+    #planViewport { overflow: auto; padding: 14px; flex: 1; min-height: 0; }
+    #planStage { margin: auto; overflow: hidden; background: white; box-shadow: 0 2px 12px #44343220; transition-property: none; }
+    .plan-sheet {
+      width: 210mm; height: 297mm; padding: 45mm 15mm; position: relative;
+      color: #111; background: white; transform-origin: top left; transition-property: none;
+    }
+    .plan-folio, .plan-identification {
+      position: absolute; left: 15mm; right: 15mm; font: 11pt/1.5 'Apple SD Gothic Neo', sans-serif;
+      color: #555; display: flex; align-items: center; justify-content: space-between;
+    }
+    .plan-identification { top: 18mm; border-bottom: 1px solid #999; padding-bottom: 3mm; }
+    .plan-folio { bottom: 17mm; justify-content: center; }
+    .plan-typeset {
+      width: 180mm; height: 207mm; text-align: left; letter-spacing: normal;
+      font: 13pt/1.6 '휴먼명조', 'HCR Batang', 'AppleMyungjo', 'Batang', 'Noto Serif CJK KR', serif;
+      color: #111; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4;
+      -webkit-text-size-adjust: none; text-size-adjust: none;
+    }
+    .plan-typeset > div { min-height: 1.6em; }
+    .plan-typeset .sheet-title { font-weight: 700; text-align: center; font-size: 15pt; }
+    .plan-typeset .sheet-agency { text-align: right; }
+    .plan-typeset .sheet-section { font-weight: bold; padding-top: .22em; }
+    .plan-typeset .sheet-subhead { font-weight: bold; }
+    .plan-typeset .sheet-item { padding-left: 2em; text-indent: -2em; }
+    .plan-typeset .sheet-table { display: grid; grid-template-columns: 44% 32% 24%; }
+    .plan-typeset .sheet-checks { grid-template-columns: 14% 40% 46%; }
+    .sheet-table > span {
+      min-width: 0; border: 1px solid #666; border-top: 0; padding: 1px 5px; align-content: center;
+    }
+    .sheet-table > span + span { border-left: 0; }
+    .sheet-table.sheet-head > span { border-top: 1px solid #666; font-weight: bold; background: #f3f3f3; text-align: center; }
+    #planMeasure { position: fixed; top: 0; left: -250mm; visibility: hidden; overflow: hidden; pointer-events: none; }
+    #planPrintSheets { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body:has(#planViewer[open]) { background: white; min-height: 0; overflow: visible; }
+      body:has(#planViewer[open]) > :not(#planPrintSheets) { display: none !important; }
+      body:has(#planViewer[open]) #planPrintSheets { display: block; }
+      #planPrintSheets .plan-sheet { height: 296.8mm; break-inside: avoid; }
+      #planPrintSheets .plan-sheet + .plan-sheet { break-before: page; }
+    }
+    .plan-sample-label { display: block; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; }
+    #planSample { font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); }
     .topic-manager {
       margin: 12px 0 16px;
       padding: 14px;
@@ -466,6 +578,7 @@
     textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
     textarea::placeholder { color: var(--muted); opacity: 0.5; }
     #sourceText { min-height: 180px; padding: 14px 16px; }
+    #sourceText.long-answer { min-height: clamp(260px, 44vh, 480px); }
     #userInput { min-height: 92px; padding: 12px 14px; font-size: 0.98rem; background: #fff; }
     .inline-note { margin-top: 8px; color: var(--muted); font-size: 0.83rem; }
     .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -778,7 +891,7 @@
     }
     .practice-strip-top {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 10px;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
     }
     .practice-strip-stats {
       display: flex; flex-wrap: wrap; gap: 8px;
@@ -789,6 +902,7 @@
       align-items: center;
       gap: 8px;
       min-width: min(250px, 44vw);
+      max-width: 100%;
       padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -838,7 +952,7 @@
     }
     .practice-stat strong { color: var(--text); font-size: 0.9rem; font-weight: 700; }
     .practice-strip-actions {
-      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
       flex-wrap: wrap; justify-content: flex-end;
     }
     .history-toggle-button {
@@ -1222,6 +1336,7 @@
     .sentence-card.cloze-active #clozeDisplay { display: block; }
     .cloze-blank {
       display: inline-block;
+      max-width: calc(100% - 4px);
       position: relative;
       margin: 0 2px;
       vertical-align: baseline;
@@ -1237,7 +1352,7 @@
       text-align: center;
       transition: all var(--transition-fast);
     }
-    .cloze-blank .cloze-input { margin: 0; }
+    .cloze-blank .cloze-input { margin: 0; max-width: 100%; }
     .cloze-blank.has-ghost-answer::after {
       content: attr(data-ghost-answer);
       position: absolute;
@@ -1444,6 +1559,25 @@
       }
     }
     @media (max-width: 740px) {
+      .study-fields { grid-template-columns: minmax(0,1fr); }
+      .study-header { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+      .study-modes button { flex: 1; min-height: 40px; padding: 6px; }
+      .study-format-row .study-modes { width: 100%; }
+      .study-format-row .study-modes button { min-width: 0; }
+      #studyFormats button { padding: 6px 2px; font-size: 0.85rem; }
+      #studyFormats button:first-child { flex: 1.45; }
+      .plan-columns.comparing { grid-template-columns: minmax(0,1fr); }
+      #planPageCount { flex-basis: 100%; }
+      #planViewport { padding: 6px; }
+      #planViewer .plan-controls { padding: 8px; gap: 6px; }
+      #planViewerTitle { flex: 1 0 100%; }
+      .plan-materials { padding: 10px 12px; }
+      .plan-controls button { flex: 1 0 auto; padding: 6px 8px; }
+      .interview-clock { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .interview-clock select { grid-column: span 2; }
+      .interview-clock button { padding: 6px 2px; }
+      #interviewPlan:not([hidden]) ~ #interviewReveal, #interviewStatus, #interviewGuide, #interviewNext { grid-column: 1 / -1; }
+      .study-question { font-size: 0.99rem; }
       .topic-manager { grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 12px; }
       .topic-field:nth-child(2) { grid-column: 1 / -1; }
       .topic-actions { grid-area: 1 / 2; gap: 5px; }
@@ -1476,7 +1610,7 @@
         min-width: 0;
         order: -1;
       }
-      .practice-strip-actions { margin-left: auto; }
+      .practice-strip-actions { width: 100%; }
       .source-trigger,
       .strip-icon-button { width: 38px; min-width: 38px; height: 38px; }
       .sentence-action-row { flex-direction: row; align-items: stretch; }
@@ -1564,8 +1698,104 @@
 
     <!-- 연습 전: 모범답안 입력 영역 -->
     <section class="source-section" id="sourceSection">
-      <h2>주제 관리</h2>
-      <div class="topic-manager">
+      <div class="study-header">
+        <h2 id="sourceHeading">주제 관리</h2>
+        <div class="study-modes" role="group" aria-label="공부 모드" id="studyModes" hidden>
+          <button type="button" id="studyMode" aria-pressed="false">기본 공부</button>
+          <button type="button" id="personalMode" aria-pressed="true">내 주제</button>
+        </div>
+      </div>
+      <div id="studyPanel" hidden>
+        <div class="study-fields">
+          <div class="topic-field">
+            <label for="studyPolicy">정책 방향</label>
+            <select class="topic-select" id="studyPolicy"></select>
+          </div>
+          <div class="topic-field">
+            <label for="studyTopic">공부할 주제</label>
+            <select class="topic-select" id="studyTopic"></select>
+          </div>
+        </div>
+        <div class="study-format-row">
+          <div class="study-modes" role="group" aria-label="답안 유형" id="studyFormats">
+            <button type="button" data-format="core" aria-pressed="true">핵심 정리</button>
+            <button type="button" data-format="essay" aria-pressed="false">논술</button>
+            <button type="button" data-format="plan" aria-pressed="false">기획</button>
+            <button type="button" data-format="interview" aria-pressed="false">면접</button>
+          </div>
+          <span id="studyGoal"></span>
+        </div>
+        <div aria-live="polite">
+          <h3 class="study-question" id="studyQuestion"></h3>
+        </div>
+        <div id="planPanel" hidden>
+          <div class="plan-materials">
+            <p><strong>가상 자료 1</strong><span id="planCaseA"></span></p>
+            <p><strong>가상 자료 2</strong><span id="planCaseB"></span></p>
+            <p><strong>작성 조건</strong><span id="planCondition"></span></p>
+          </div>
+          <div class="plan-controls">
+            <button type="button" class="button-primary" id="planWrite" aria-expanded="false" aria-controls="planWorkspace">기획안 직접 쓰기</button>
+            <button type="button" class="button-secondary" id="planPreviewButton" aria-haspopup="dialog">예시 A4 보기</button>
+            <span id="planDraftStatus" role="status"></span>
+            <span id="planPageCount" role="status"></span>
+          </div>
+          <p class="plan-format-hint">강원 응시 후기 기준 A4 4쪽(양면 2장) · 연습지 본문 13pt, 줄 간격 160%, 위아래 45mm, 좌우 15mm. 실제 시험 서식과 글꼴에 따라 쪽 수가 달라질 수 있습니다.</p>
+          <div id="planWorkspace" hidden>
+            <div class="plan-controls">
+              <strong id="planTime" role="timer" aria-label="기획 연습 남은 시간">80:00</strong>
+              <button type="button" class="button-secondary" id="planTimerToggle">시간 재기</button>
+              <button type="button" class="button-secondary" id="planTimerReset">시간 초기화</button>
+              <span id="planTimeStatus" role="status"></span>
+              <span>80분은 과거 응시 후기를 참고한 연습 시간입니다.</span>
+            </div>
+            <div class="plan-columns" id="planColumns">
+              <div>
+                <label for="planDraft">내 기획안</label>
+                <textarea id="planDraft" placeholder="제시된 현장 자료를 바탕으로 기획안을 작성해 보세요." aria-describedby="planPageCount"></textarea>
+              </div>
+              <div id="planComparison" hidden>
+                <strong class="plan-sample-label">예시 기획안</strong>
+                <pre id="planSample" role="region" tabindex="0" aria-label="비교용 예시 기획안"></pre>
+              </div>
+            </div>
+            <div class="plan-controls">
+              <button type="button" class="button-secondary" id="planTemplate">빈 목차 넣기</button>
+              <button type="button" class="button-secondary" id="planCompare" aria-expanded="false" aria-controls="planComparison">예시와 비교</button>
+            </div>
+            <p class="inline-note">내 글은 주제별로 이 브라우저에 자동 저장됩니다. 작성창을 닫으면 시간이 멈춥니다. ‘항목 | 내용 | 시기’처럼 세 칸을 구분하면 A4에서 표로 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="interview-clock" id="interviewClock" hidden>
+          <strong id="interviewTime" role="timer" aria-label="남은 시간">05:00</strong>
+          <select class="topic-select" id="interviewDuration" aria-label="면접 연습 시간">
+            <option value="300">두 문항 합계 5분</option>
+            <option value="150">한 문항 2분 30초</option>
+            <option value="120">한 문항 2분</option>
+          </select>
+          <button type="button" class="button-secondary" id="interviewPlan">구상 5분</button>
+          <button type="button" class="button-primary" id="interviewToggle">답변 시작</button>
+          <button type="button" class="button-secondary" id="interviewReset">초기화</button>
+          <button type="button" class="button-secondary" id="interviewReveal" aria-controls="sourceText" aria-expanded="true">답안 가리기</button>
+          <button type="button" class="button-secondary" id="interviewNext" aria-controls="individualPrompt" aria-expanded="false" hidden>개별형 열기</button>
+          <span role="status" id="interviewStatus"></span>
+          <p id="interviewGuide"></p>
+        </div>
+        <div id="individualPrompt" hidden>
+          <strong>개별형 · 본인의 경험으로 답해 보세요.</strong>
+          <h3 class="study-question" id="individualQuestion"></h3>
+        </div>
+        <p class="study-focus"><strong>2027 핵심</strong> <span id="studyFocus"></span></p>
+        <div class="study-meta">
+          <span id="studySource"></span>
+          <div>
+            <button class="button-secondary" type="button" id="showOutline" aria-expanded="false" aria-controls="studyOutline">개요 보기</button>
+            <button class="button-secondary" type="button" id="restoreStudyAnswer" hidden>기본 답안 복원</button>
+          </div>
+        </div>
+        <ol class="study-outline" id="studyOutline" aria-label="기본 답안 개요" hidden></ol>
+      </div>
+      <div class="topic-manager" id="personalPanel">
         <div class="topic-field">
           <label for="topicSelect">저장된 주제</label>
           <select id="topicSelect" class="topic-select" aria-label="저장된 주제 선택"></select>
@@ -1581,7 +1811,7 @@
         <p class="topic-manager-note">주제별 답안과 연습 진행 상황은 이 브라우저에 자동 저장됩니다.</p>
       </div>
       <div class="source-toolbar">
-        <label for="sourceText">모범 답안</label>
+        <label for="sourceText" id="sourceLabel">모범 답안</label>
         <div class="meta-list">
           <strong id="sentenceCount">0문장</strong>
           <span>공백 포함 <strong id="charCountWithSpaces">0자</strong></span>
@@ -1589,7 +1819,8 @@
         </div>
       </div>
       <textarea id="sourceText" placeholder="여기에 모범 답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
-      <p class="inline-note">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
+      <p class="inline-note" id="studyNote" hidden>2027 계획안을 바탕으로 만든 연습용 답안입니다. 분량과 시간은 강원 기출 복기와 응시 후기를 참고한 연습 기준입니다. 실제 시험은 해당 연도 공고와 수험생 안내를 따르세요. 수정 내용과 진도는 답안별로 이 브라우저에 저장됩니다.</p>
+      <p class="inline-note" id="personalNote">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
       <div class="source-actions">
         <button id="startButton" class="button-primary">연습 시작</button>
         <button id="saveTopicButton" class="button-secondary" type="button">저장하기</button>
@@ -1838,6 +2069,23 @@
     </div>
   </div>
 
+  <div id="planMeasure" class="plan-typeset" aria-hidden="true"></div>
+  <div id="planPrintSheets" aria-hidden="true"></div>
+  <dialog id="planViewer" aria-labelledby="planViewerTitle">
+    <div class="plan-controls">
+      <h2 id="planViewerTitle">A4 미리보기</h2>
+      <button type="button" class="button-secondary" id="planZoom">원본 크기</button>
+      <button type="button" class="button-secondary" id="planPrint">인쇄 · PDF 저장</button>
+      <button type="button" class="button-primary" id="planClose" autofocus>닫기</button>
+    </div>
+    <div id="planViewport" tabindex="0"><div id="planStage"></div></div>
+    <div class="plan-controls" style="justify-content:center">
+      <button type="button" class="button-secondary" id="planPrev">이전 쪽</button>
+      <strong id="planPageIndex" aria-live="polite"></strong>
+      <button type="button" class="button-secondary" id="planNext">다음 쪽</button>
+    </div>
+  </dialog>
+  <script src="study-2027.js"></script>
   <script>
     // ═══════════════════════════════════════════════════════════
     // Daily warm quote
@@ -2399,6 +2647,7 @@
       if (!current || !next) return true;
       if (/[!?！？:：]["'’”)\]」』）》〉）]*$/.test(current)) return true;
       if (/^(?:[-•·]|[0-9]+[.)])/.test(next)) return true;
+      if (/^(?:[ⅠⅡⅢⅣⅤⅥ]|[가나다]\))\s/.test(next)) return true;
       return false;
     }
     function shouldMergeSourceSentences(current, next) {
@@ -2755,6 +3004,7 @@
     }
     function createTopicRecord(options) {
       var topicOptions = options || {};
+      const writing = topicOptions.planWriting;
       var manualSourceSentences = sanitizeManualSourceSentences(topicOptions.manualSourceSentences || topicOptions.manualSentences);
       var practiceSession = normalizeStoredPracticeSession(topicOptions.practiceSession || topicOptions.session);
       var sentenceHighlights = normalizeStoredSentenceHighlights(
@@ -2764,6 +3014,12 @@
         id: topicOptions.id || createTopicId(),
         title: normalizeTopicTitleValue(topicOptions.title) || getNextTopicDefaultTitle(topicOptions.topicsContext),
         sourceText: healDecimalSplitSourceText(String(topicOptions.sourceText || "")),
+        ...(writing && typeof writing.draft === "string" && String(topicOptions.id).endsWith(":plan") ? {
+          planWriting: {
+            draft: writing.draft,
+            remaining: Number.isFinite(writing.remaining) ? Math.max(0, Math.min(PLAN_TIME, writing.remaining)) : PLAN_TIME
+          }
+        } : {}),
         manualSourceSentences: manualSourceSentences,
         sentenceHighlights: sentenceHighlights,
         practiceSession: practiceSession,
@@ -2776,6 +3032,7 @@
         id: typeof topic.id === "string" && topic.id ? topic.id : "",
         title: topic.title,
         sourceText: topic.sourceText,
+        planWriting: topic.planWriting,
         manualSourceSentences: topic.manualSourceSentences || topic.manualSentences,
         sentenceHighlights: topic.sentenceHighlights,
         practiceSession: topic.practiceSession || topic.session,
@@ -2836,26 +3093,517 @@
       if (getSelectedTopicIndex() === -1) state.selectedTopicId = state.topics[0].id;
       return getSelectedTopic();
     }
-    function renderTopicSelector() {
-      if (!elements.topicSelect || !elements.practiceTopicSelect) return;
-      var selectedId = state.selectedTopicId;
-      var selects = [elements.topicSelect, elements.practiceTopicSelect];
-      for (var s = 0; s < selects.length; s++) selects[s].innerHTML = "";
-      for (var i = 0; i < state.topics.length; i++) {
-        for (var s2 = 0; s2 < selects.length; s2++) {
-          var option = document.createElement("option");
-          option.value = state.topics[i].id;
-          option.textContent = state.topics[i].title;
-          selects[s2].appendChild(option);
+    // Only visited lessons need an editable copy in the existing topic library.
+    const lessons = typeof STUDY_LESSONS === "undefined" ? [] : STUDY_LESSONS;
+    const PLAN_TIME = 80 * 60 * 1000;
+    const planSections = ["Ⅰ. 추진 근거", "Ⅱ. 추진 배경", "Ⅲ. 추진 목적", "Ⅳ. 추진 방침",
+      "Ⅴ. 추진 개요", "Ⅵ. 세부 추진 계획", "Ⅶ. 평가 및 환류 계획", "Ⅷ. 기대 효과", "Ⅸ. 행정 사항"];
+    const planTableTitle = "추진 과제 | 주관 | 추진 시기";
+    const planCheckTitle = "구분 | 점검 질문 | 확인 자료";
+    function planVariant(lesson) {
+      const p = lesson.plan;
+      const lines = [
+        "2027학년도 " + p.title + " 계획",
+        "○○교육지원청 교육과",
+        planSections[0],
+        "  ○ 2027 강원교육 주요업무계획(안) " + (lesson.task || "5대 정책") + " (" + lesson.pages + "쪽)",
+        planSections[1],
+        "  가. (현황) " + p.need,
+        "  나. (시사점) " + p.implication,
+        planSections[2],
+        "  ○ " + p.goal,
+        planSections[3],
+        "  ○ " + p.rule,
+        planSections[4],
+        "  ○ (기간) 2027학년도 및 학년 전환기",
+        "  ○ (대상) " + p.target,
+        planTableTitle,
+        ...p.tasks.map((task, i) => [i + 1 + ". " + task.name, task.lead, task.period].join(" | ")),
+        planSections[5]
+      ];
+      p.tasks.forEach((task, i) => {
+        lines.push(i + 1 + ". " + task.name,
+          "  ○ (대상) " + task.audience,
+          "  ○ (주관) " + task.lead,
+          "  ○ (시기) " + task.period,
+          ...task.actions.map((action, j) => "  " + "가나다"[j] + ". " + action),
+          "  ○ (산출물) " + task.product, "");
+      });
+      lines.push("4. 과제별 이행 점검",
+        "  ○ 담당 교사가 학생과 진행 상황을 확인하고 해결하기 어려운 사항은 교육지원청과 협의",
+        planCheckTitle,
+        ...p.tasks.map((task, i) => ["과제 " + (i + 1), task.check + "?", task.product].join(" | ")),
+        "  ○ (추가 확인) " + p.followUp,
+        planSections[6],
+        "1. 평가",
+        "  가. (시기) 학기 중 중간 점검 및 학년 말 결과 분석",
+        "  나. (방법) " + p.metric,
+        "  다. (지표) " + p.indicator,
+        "2. 환류",
+        "  가. (현장 지원) " + p.adjust,
+        "  나. (차년도 반영) " + p.share,
+        "", planSections[7], "  ○ " + p.effect,
+        "", planSections[8],
+        "  가. (학교) " + p.admin[0],
+        "  나. (교육지원청) " + p.admin[1],
+        "  다. (결과 제출) 학년 말까지 과제별 주요 변화와 추가 지원 요청을 정리하여 교육지원청 교육과로 제출",
+        "    ※ 제출 자료에는 학생을 식별할 수 있는 개별 기록 제외");
+      return {
+        question: "교육지원청 담당자로서 두 자료를 반영한 ‘" + p.title + " 계획’을 수립하시오.",
+        outline: [p.need, ...p.tasks.map(task => task.name + " — " + task.product), p.metric],
+        answer: lines.join("\n")
+      };
+    }
+    const studyFormats = {
+      core: { label: "모범 답안", goal: "논술 · 기획 · 면접으로 같은 주제를 연습합니다." },
+      essay: { name: "논술", label: "논술 모범 답안", goal: "연습 목표 · 공백과 줄바꿈 포함 1,700자 안팎" },
+      plan: { name: "기획", label: "예시 기획안", goal: "1차 기획 연습 · A4 4쪽 이내 · 80분" },
+      interview: { name: "면접", label: "구상형 모범 답변", goal: "면접 연습 · 시작하면 답안을 가립니다." }
+    };
+    // Keep the original ID for existing notes, recordings and progress on the core answer.
+    function studyId(baseId, format) {
+      return format === "core" ? baseId : baseId + ":" + format;
+    }
+    const lessonById = new Map();
+    for (const lesson of lessons) {
+      const baseId = lesson.id;
+      lessonById.set(baseId, { ...lesson, baseId, format: "core" });
+      const variants = {
+        essay: { answer: lesson.essay },
+        plan: planVariant(lesson),
+        interview: { question: lesson.interviewQuestion, outline: lesson.interviewOutline, answer: lesson.interview }
+      };
+      for (const [format, variant] of Object.entries(variants)) {
+        const id = studyId(baseId, format);
+        lessonById.set(id, {
+          ...lesson, ...variant, id, baseId, format,
+          title: studyFormats[format].name + " · " + lesson.title
+        });
+      }
+    }
+    function createStudyTopic(lesson) {
+      return createTopicRecord({ id: lesson.id, title: lesson.title, sourceText: lesson.answer });
+    }
+    // Refresh only unchanged copies of the previous edition, including those restored from a backup.
+    function refreshStoredLessons(library) {
+      let changed = false;
+      for (const topic of library.topics) {
+        const id = topic.id.replace(/^gw27-budget(?=:|$)/, "gw27-evaluation");
+        const lesson = lessonById.get(id);
+        if (!lesson || topic.manualSourceSentences || lesson.previous?.[lesson.format] !== hashText(topic.sourceText)) continue;
+        // Preserve in-progress practice on the shorter model until the learner chooses to restore it.
+        if (lesson.format === "plan" && (topic.practiceSession || Object.keys(topic.sentenceHighlights).length)) continue;
+        if (id !== topic.id && library.topics.some(other => other.id === id)) continue;
+        if (library.selectedTopicId === topic.id) library.selectedTopicId = id;
+        // Replaced sentences have different positions, so old scoring and highlights cannot be reused.
+        Object.assign(topic, createStudyTopic(lesson), { updatedAt: topic.updatedAt });
+        changed = true;
+      }
+      return changed;
+    }
+    function ensureStudyTopic(id) {
+      const lesson = lessonById.get(id);
+      if (lesson && !state.topics.some(topic => topic.id === id)) state.topics.push(createStudyTopic(lesson));
+    }
+    function changeStudyMode(useLessons) {
+      if (lessonById.has(state.selectedTopicId) === useLessons) return;
+      const recent = state.topics.filter(topic => lessonById.has(topic.id) === useLessons)
+        .sort((a, b) => b.updatedAt - a.updatedAt)[0];
+      if (!recent && !useLessons) return createNewTopic();
+      selectTopic(recent ? recent.id : lessons[0].id, false);
+    }
+    function appendStudyOptions(select, policy, format = "core") {
+      const groups = new Map();
+      for (const lesson of lessons) {
+        const groupId = lesson.task.charAt(0);
+        if (policy && policy !== groupId) continue;
+        if (!groups.has(groupId)) {
+          const group = document.createElement("optgroup");
+          group.label = STUDY_POLICIES[Number(groupId)];
+          groups.set(groupId, group);
+          select.appendChild(group);
         }
+        const variant = lessonById.get(studyId(lesson.id, format));
+        groups.get(groupId).appendChild(new Option(variant.title, variant.id));
       }
-      if (selectedId) {
-        elements.topicSelect.value = selectedId;
-        elements.practiceTopicSelect.value = selectedId;
+    }
+    function renderTopicSelector() {
+      const personal = state.topics.filter(topic => !lessonById.has(topic.id));
+      elements.topicSelect.replaceChildren(...personal.map(topic => new Option(topic.title, topic.id)));
+      elements.topicSelect.value = state.selectedTopicId;
+      elements.topicDeleteButton.disabled = !personal.length;
+      const practice = elements.practiceTopicSelect;
+      practice.replaceChildren();
+      if (personal.length) {
+        const group = document.createElement("optgroup");
+        group.label = "내 주제";
+        group.append(...personal.map(topic => new Option(topic.title, topic.id)));
+        practice.appendChild(group);
       }
-      elements.topicDeleteButton.disabled = state.topics.length === 0;
-      elements.practiceTopicSelect.disabled = state.topics.length <= 1;
+      appendStudyOptions(practice, "", lessonById.get(state.selectedTopicId)?.format);
+      practice.value = state.selectedTopicId;
+      practice.disabled = practice.options.length <= 1;
       updatePracticeTopicSwitcher();
+    }
+    function renderStudyPanel() {
+      const lesson = lessonById.get(state.selectedTopicId);
+      const format = lesson?.format;
+      elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
+      $("sourceLabel").textContent = studyFormats[format || "core"].label;
+      $("planPanel").hidden = format !== "plan";
+      $("studyMode").setAttribute("aria-pressed", String(!!lesson));
+      $("personalMode").setAttribute("aria-pressed", String(!lesson));
+      $("sourceHeading").textContent = lesson ? "2027 강원교육" : "주제 관리";
+      $("studyPanel").hidden = $("studyNote").hidden = !lesson;
+      $("personalPanel").hidden = $("personalNote").hidden = !!lesson;
+      if (!lesson) return;
+      const policy = $("studyPolicy");
+      if (policy.value && !lesson.task.startsWith(policy.value)) policy.value = "";
+      const select = $("studyTopic");
+      select.replaceChildren();
+      appendStudyOptions(select, policy.value);
+      select.value = lesson.baseId;
+      for (const button of $("studyFormats").children) {
+        button.setAttribute("aria-pressed", String(button.dataset.format === format));
+      }
+      $("interviewClock").hidden = format !== "interview";
+      $("studyGoal").textContent = studyFormats[format].goal;
+      if (format === "plan") {
+        $("planCaseA").textContent = lesson.plan.materials[0];
+        $("planCaseB").textContent = lesson.plan.materials[1];
+      $("planCondition").textContent = lesson.plan.condition + " 추진 과제 세 가지의 대상, 주관, 시기, 실행 방법, 산출물과 평가·환류 방안을 포함하여 A4 4쪽 이내로 작성하시오.";
+      }
+      $("individualQuestion").textContent = lesson.individualQuestion;
+      $("studyQuestion").textContent = lesson.question;
+      $("studyFocus").textContent = lesson.focus;
+      $("studySource").textContent = "강원교육 주요업무계획(안) · 수립보고회용(11. 25.) · " + lesson.pages + "쪽";
+      $("studyOutline").setAttribute("aria-label", format === "interview" ? "면접 답변 개요" : format === "plan" ? "기획안 개요" : "답안 개요");
+      $("studyOutline").replaceChildren(...lesson.outline.map(point => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        return li;
+      }));
+    }
+    function restoreStudyAnswer() {
+      const lesson = lessonById.get(state.selectedTopicId);
+      if (!lesson || !confirm("현재 답안 유형의 수정 내용과 문장 구분, 연습 진도를 초기화하고 기본 답안을 복원할까요?")) return;
+      resetInterviewClock();
+      stopTopicRecordingPlayback();
+      elements.sourceText.value = lesson.answer;
+      state.manualSourceSentences = null;
+      clearTopicPracticeSession(getSelectedTopic());
+      const saved = saveSourceDraft();
+      refreshSourceMeta();
+      if (saved) setFeedback("기본 답안을 복원했습니다.", lesson.title, "good");
+    }
+    // Use the same Korean type, line breaks and table widths for counting, preview and printing.
+    const planPaper = { pages: [], index: 0, zoom: false, pending: 0 };
+    function planRows(text) {
+      let table = "";
+      return text.split(/\r?\n/).map((line, index) => {
+        const row = document.createElement("div");
+        const cells = line.split(" | ");
+        if (cells.length === 3) {
+          const head = !table;
+          if (head) table = line === planCheckTitle ? "checks" : "tasks";
+          row.className = "sheet-table" + (head ? " sheet-head" : "") + (table === "checks" ? " sheet-checks" : "");
+          for (const cell of cells) {
+            const span = document.createElement("span");
+            span.textContent = cell;
+            row.appendChild(span);
+          }
+          return row;
+        }
+        table = "";
+        row.textContent = line;
+        if (!index && line.length <= 72) row.className = "sheet-title";
+        else if (line === "○○교육지원청 교육과") row.className = "sheet-agency";
+        else if (/^[Ⅰ-Ⅸ][.\s]/.test(line)) row.className = "sheet-section";
+        else if (/^\d+\. /.test(line)) row.className = "sheet-subhead";
+        else if (/^\s*(?:[가-하]\.|○|※) /.test(line)) row.className = "sheet-item";
+        return row;
+      });
+    }
+    function paginatePlan(text) {
+      if (!text) return [];
+      const measure = $("planMeasure");
+      const rows = planRows(text);
+      measure.replaceChildren(...rows);
+      const limit = measure.getBoundingClientRect().height;
+      const heights = rows.map(row => row.getBoundingClientRect().height);
+      const pages = [[]];
+      let used = 0;
+      function add(row, height, keep = 0) {
+        if (used && used + height + keep > limit) {
+          pages.push([]);
+          used = 0;
+        }
+        pages[pages.length - 1].push(row);
+        used += height;
+      }
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const height = heights[i];
+        if (height > limit) {
+          // A long pasted paragraph must still flow onto the next sheet, including a single unbroken word.
+          const chars = Array.from(row.classList.contains("sheet-table")
+            ? Array.from(row.children, cell => cell.textContent).join(" | ") : row.textContent);
+          row.className = "";
+          let start = 0;
+          while (start < chars.length) {
+            let lo = start, hi = Math.min(chars.length, start + 4096);
+            while (lo < hi) {
+              const mid = Math.ceil((lo + hi) / 2);
+              row.textContent = chars.slice(start, mid).join("");
+              if (row.getBoundingClientRect().height <= limit - used) lo = mid;
+              else hi = mid - 1;
+            }
+            if (lo === start && used) { pages.push([]); used = 0; continue; }
+            const end = Math.max(start + 1, lo);
+            row.textContent = chars.slice(start, end).join("");
+            add(row.cloneNode(true), row.getBoundingClientRect().height);
+            start = end;
+          }
+          continue;
+        }
+        let keep = 0;
+        // Keep a heading with its first paragraph and short tables together.
+        if (row.matches(".sheet-section, .sheet-subhead, .sheet-head")) {
+          let j = i;
+          if (row.matches(".sheet-head")) {
+            while (rows[j+1]?.matches(".sheet-table")) keep += heights[++j];
+          } else {
+            if (row.matches(".sheet-section") && rows[j+1]?.matches(".sheet-subhead")) keep += heights[++j];
+            const stop = row.textContent === planSections[6] ? ".sheet-section" : ".sheet-section, .sheet-subhead";
+            while (rows[j+1] && !rows[j+1].matches(stop) && rows[j+1].textContent.trim()) {
+              keep += heights[++j];
+            }
+          }
+        }
+        add(row, height, height + keep <= limit ? keep : 0);
+      }
+      measure.replaceChildren();
+      return pages;
+    }
+    function updatePlanSize() {
+      clearTimeout(planPaper.pending);
+      if ($("planPanel").hidden) return;
+      const writing = !$("planWorkspace").hidden;
+      const value = writing ? $("planDraft").value : elements.sourceText.value;
+      const pages = paginatePlan(value);
+      const size = pages.length;
+      const label = writing ? "내 글" : "예시";
+      $("planPageCount").textContent = label + " 예상 " + size + " / 4쪽" + (size > 4 ? " · " + (size - 4) + "쪽 초과" : "");
+      $("planPageCount").classList.toggle("over-limit", size > 4);
+      $("planPreviewButton").disabled = !size;
+      $("planPreviewButton").textContent = label + " A4 보기";
+      return pages;
+    }
+    function schedulePlanSize() {
+      if ($("planPanel").hidden) return;
+      clearTimeout(planPaper.pending);
+      planPaper.pending = setTimeout(updatePlanSize, 180);
+    }
+    function makePlanSheet(rows, number) {
+      const sheet = document.createElement("section");
+      sheet.className = "plan-sheet";
+      sheet.innerHTML = '<div class="plan-identification"><span>교육기획 연습 답안지</span><span>수험번호　　　　　성명　　　　　</span></div><div class="plan-typeset"></div><div class="plan-folio"></div>';
+      sheet.querySelector(".plan-typeset").append(...rows);
+      sheet.querySelector(".plan-folio").textContent = "－ " + number + " －";
+      return sheet;
+    }
+    function scalePlanSheet() {
+      const stage = $("planStage");
+      const page = stage.firstElementChild;
+      if (!page) return;
+      const viewport = $("planViewport");
+      const width = viewport.clientWidth - parseFloat(getComputedStyle(viewport).paddingLeft) * 2;
+      const scale = planPaper.zoom ? 1 : Math.min(1, width / page.offsetWidth);
+      page.style.transform = "scale(" + scale + ")";
+      stage.style.width = page.offsetWidth * scale + "px";
+      stage.style.height = page.offsetHeight * scale + "px";
+      $("planZoom").textContent = planPaper.zoom ? "폭 맞춤" : "원본 크기";
+      $("planZoom").hidden = width >= page.offsetWidth;
+    }
+    function showPlanSheet(index) {
+      const pages = planPaper.pages;
+      if (index < 0 || index >= pages.length) return;
+      planPaper.index = index;
+      $("planStage").replaceChildren(pages[index].cloneNode(true));
+      $("planPageIndex").textContent = index + 1 + " / " + pages.length + "쪽";
+      $("planPrev").disabled = index === 0;
+      $("planNext").disabled = index === pages.length - 1;
+      scalePlanSheet();
+      $("planViewport").scrollTo(0, 0);
+    }
+    function openPlanViewer() {
+      const pages = updatePlanSize();
+      if (!pages?.length) return;
+      planPaper.pages = pages.map((rows, i) => makePlanSheet(rows, i + 1));
+      planPaper.zoom = false;
+      $("planPrintSheets").replaceChildren(...planPaper.pages);
+      $("planViewerTitle").textContent = ($("planWorkspace").hidden ? "예시 기획안" : "내 기획안") + " · A4 " +
+        pages.length + "쪽" + (pages.length > 4 ? " (" + (pages.length - 4) + "쪽 초과)" : "");
+      $("planViewer").showModal();
+      showPlanSheet(0);
+    }
+    // The writing exercise is separate from the editable model and its sentence practice.
+    const planClock = { interval: null, deadline: 0, owner: null };
+    function planWritingStatus(topic) {
+      const draft = topic.planWriting?.draft || "";
+      const open = !$("planWorkspace").hidden;
+      $("planDraftStatus").textContent = draft ? "내 기획안 · 공백 포함 " + Array.from(draft).length + "자" : "";
+      $("planTemplate").disabled = !!draft.length;
+      $("planWrite").textContent = open ? "작성창 닫기" : draft ? "기획안 이어 쓰기" : "기획안 직접 쓰기";
+      $("planWrite").setAttribute("aria-expanded", String(open));
+    }
+    function comparePlan(show) {
+      $("planSample").textContent = show ? elements.sourceText.value : "";
+      $("planComparison").hidden = !show;
+      $("planColumns").classList.toggle("comparing", show);
+      $("planCompare").setAttribute("aria-expanded", String(show));
+      $("planCompare").textContent = show ? "예시 접기" : "예시와 비교";
+    }
+    function renderPlanClock() {
+      const {remaining} = planClock.owner.planWriting;
+      const running = planClock.interval !== null;
+      $("planTime").textContent = formatElapsed(Math.ceil(remaining / 1000) * 1000);
+      $("planTimerToggle").textContent = running ? "일시정지" : remaining === PLAN_TIME ? "시간 재기" : "계속하기";
+      $("planTimerToggle").disabled = !remaining;
+      $("planTimeStatus").textContent = !remaining ? "시간 종료 · 작성한 글은 유지됩니다." : running ? "작성 중" : remaining < PLAN_TIME ? "일시정지" : "";
+    }
+    function pausePlanClock() {
+      if (planClock.interval === null) return;
+      clearInterval(planClock.interval);
+      planClock.interval = null;
+      planClock.owner.planWriting.remaining = Math.max(0, planClock.deadline - Date.now());
+      renderPlanClock();
+      persistTopicLibrary();
+    }
+    function togglePlanClock() {
+      if (planClock.interval !== null) return pausePlanClock();
+      const writing = planClock.owner.planWriting;
+      planClock.deadline = Date.now() + writing.remaining;
+      planClock.interval = setInterval(() => {
+        writing.remaining = Math.max(0, planClock.deadline - Date.now());
+        if (!writing.remaining) return pausePlanClock();
+        const time = formatElapsed(Math.ceil(writing.remaining / 1000) * 1000);
+        if ($("planTime").textContent !== time) $("planTime").textContent = time;
+      }, 250);
+      renderPlanClock();
+    }
+    function setPlanWorkspace(open) {
+      const topic = getSelectedTopic();
+      pausePlanClock();
+      planClock.owner = open ? topic : null;
+      $("planWorkspace").hidden = !open;
+      elements.sourceSection.classList.toggle("writing-plan", open);
+      comparePlan(false);
+      $("planDraft").value = open ? topic.planWriting?.draft || "" : "";
+      if (open) {
+        stopTopicRecordingPlayback();
+        if (!topic.planWriting) topic.planWriting = {draft: "", remaining: PLAN_TIME};
+        renderPlanClock();
+        $("planDraft").focus({preventScroll: true});
+      }
+      if (topic) planWritingStatus(topic);
+      if (!$("planPanel").hidden) updatePlanSize();
+    }
+    function savePlanDraft() {
+      const topic = planClock.owner;
+      if (!topic) return;
+      topic.planWriting.draft = $("planDraft").value;
+      topic.updatedAt = Date.now();
+      planWritingStatus(topic);
+      schedulePlanSize();
+      persistTopicLibrary();
+    }
+    // Preparation has its own clock. Both interview questions share one deadline.
+    const interview = { phase: "ready", interval: null, remaining: 0, deadline: 0 };
+    function pairedInterview() {
+      return $("interviewDuration").value === "300";
+    }
+    function coverStudyAnswer(covered) {
+      elements.sourceSection.classList.toggle("answer-covered", covered);
+      $("interviewReveal").setAttribute("aria-expanded", String(!covered));
+      $("interviewReveal").textContent = covered ? "답안 보기" : "답안 가리기";
+    }
+    function showIndividualQuestion(show) {
+      $("individualPrompt").hidden = !show;
+      $("interviewNext").setAttribute("aria-expanded", String(show));
+      $("interviewNext").textContent = show ? "개별형 접기" : "개별형 열기";
+      if (show) $("individualQuestion").scrollIntoView({block: "nearest"});
+    }
+    function renderInterviewTime() {
+      const label = formatElapsed(Math.ceil(interview.remaining / 1000) * 1000);
+      if ($("interviewTime").textContent !== label) $("interviewTime").textContent = label;
+    }
+    function renderInterviewClock() {
+      renderInterviewTime();
+      const planning = interview.phase === "planning";
+      const answering = interview.phase === "answering";
+      const running = interview.interval !== null;
+      $("interviewPlan").hidden = !pairedInterview() || !(planning || interview.phase === "ready");
+      $("interviewPlan").textContent = planning ? "구상 마침" : "구상 5분";
+      $("interviewNext").hidden = !pairedInterview() || !(answering || interview.phase === "done");
+      $("interviewToggle").textContent = running ? "일시정지" : planning || answering ? "계속하기"
+        : interview.phase === "done" ? "다시 시작" : "답변 시작";
+      $("interviewGuide").textContent = pairedInterview()
+        ? "구상 5분 후 두 문항에 총 5분 동안 답합니다. 문항당 2분 30초는 배분 예시입니다. 개별형을 열어도 시간이 이어집니다."
+        : "구상형 한 문항을 선택한 시간 안에 말해 보세요.";
+      const status = {
+        ready: "", planning: "구상 중", prepared: "구상 완료 · 답변을 시작하세요.",
+        answering: "답변 중", done: "연습 시간이 끝났습니다."
+      };
+      $("interviewStatus").textContent = status[interview.phase] + (!running && (planning || answering) ? " · 일시정지" : "");
+    }
+    function stopInterviewTick() {
+      clearInterval(interview.interval);
+      interview.interval = null;
+    }
+    function resetInterviewClock(prepared = false) {
+      stopInterviewTick();
+      interview.phase = prepared ? "prepared" : "ready";
+      interview.remaining = Number($("interviewDuration").value) * 1000;
+      showIndividualQuestion(false);
+      coverStudyAnswer(prepared);
+      renderInterviewClock();
+    }
+    function tickInterviewClock() {
+      interview.remaining = Math.max(0, interview.deadline - Date.now());
+      if (!interview.remaining) {
+        if (interview.phase === "planning") return resetInterviewClock(true);
+        stopInterviewTick();
+        interview.phase = "done";
+        renderInterviewClock();
+      } else {
+        renderInterviewTime();
+      }
+    }
+    function toggleInterviewClock() {
+      if (interview.interval !== null) {
+        stopInterviewTick();
+        tickInterviewClock();
+        renderInterviewClock();
+        return;
+      }
+      if (interview.phase === "done") resetInterviewClock();
+      if (interview.phase === "ready" || interview.phase === "prepared") {
+        interview.phase = "answering";
+        stopTopicRecordingPlayback();
+        coverStudyAnswer(true);
+      }
+      interview.deadline = Date.now() + interview.remaining;
+      interview.interval = setInterval(tickInterviewClock, 200);
+      renderInterviewClock();
+    }
+    function toggleInterviewPlanning() {
+      if (interview.phase === "planning") return resetInterviewClock(true);
+      stopTopicRecordingPlayback();
+      coverStudyAnswer(true);
+      interview.phase = "planning";
+      interview.remaining = 300000;
+      toggleInterviewClock();
     }
     function syncSelectedTopicFields() {
       var topic = ensureSelectedTopic();
@@ -2864,10 +3612,14 @@
     }
     function applySelectedTopicToSource() {
       var topic = ensureSelectedTopic();
+      resetInterviewClock();
+      setPlanWorkspace(false);
       syncSelectedTopicFields();
+      renderStudyPanel();
       elements.sourceText.value = topic && topic.sourceText ? topic.sourceText : "";
       state.manualSourceSentences = topic && topic.manualSourceSentences ? topic.manualSourceSentences.slice() : null;
       refreshSourceMeta();
+      if (!$("planPanel").hidden) updatePlanSize();
     }
     function migrateLegacyTopics() {
       var sourceText = "";
@@ -2909,12 +3661,21 @@
       var newLibrary = !topicLibraryUnreadable && !restoredTopics.length;
       if (newLibrary) restoredTopics = migrateLegacyTopics();
       var migrated = newLibrary && restoredTopics.length > 0;
+      const first = restoredTopics[0];
+      const emptyStarter = restoredTopics.length === 1 && !lessonById.has(first.id) && first.title === "주제 1" &&
+        !first.sourceText && !first.practiceSession && !Object.keys(first.sentenceHighlights).length;
+      if (lessons.length && !topicLibraryUnreadable && (!first || emptyStarter)) {
+        const initial = createStudyTopic(lessons[0]);
+        restoredTopics.push(initial);
+        selectedTopicId = initial.id;
+      }
       if (!restoredTopics.length) restoredTopics = [createTopicRecord({ title: "주제 1", topicsContext: [] })];
       state.topics = restoredTopics;
       state.selectedTopicId = restoredTopics.some(function(topic) { return topic.id === selectedTopicId; })
         ? selectedTopicId
         : restoredTopics[0].id;
-      if (newLibrary && persistTopicLibrary() && migrated) {
+      const refreshed = refreshStoredLessons(state);
+      if ((newLibrary || refreshed) && persistTopicLibrary() && migrated) {
         try {
           localStorage.removeItem(SOURCE_DRAFT_KEY);
           localStorage.removeItem(SOURCE_SENTENCE_LIST_KEY);
@@ -3836,6 +4597,10 @@
       if (manualSourceSentences && normalizeSourceText(cleaned) === normalizeSourceText(getManualSourceText(manualSourceSentences))) {
         return mergeDecimalSplitSourceSentences(manualSourceSentences.slice());
       }
+      // Each numbered item or table row is a unit in a planning answer, including "가." and "나.".
+      if (cleaned.includes(planTableTitle) && cleaned.includes(planSections[5])) {
+        return cleaned.split("\n").map(normalizeSourceSentenceValue).filter(Boolean);
+      }
       return mergeShortSourceSentences(mergeDecimalSplitSourceSentences(cleaned.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean)
         .flatMap(function(line) {
           return splitSourceLineIntoSentences(line);
@@ -3867,6 +4632,9 @@
 
     function refreshSourceMeta() {
       var sourceText = elements.sourceText.value || "";
+      const lesson = lessonById.get(state.selectedTopicId);
+      if (lesson?.format === "plan") schedulePlanSize();
+      $("restoreStudyAnswer").hidden = !lesson || (sourceText === lesson.answer && !state.manualSourceSentences);
       var n = splitIntoSentences(sourceText).length;
       var charsWithSpaces = Array.from(sourceText).length;
       var charsWithoutSpaces = Array.from(sourceText.replace(/\s+/g, "")).length;
@@ -3923,7 +4691,7 @@
       updateTopicRecordingButtons();
       requestAnimationFrame(function() {
         elements.sourceSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (elements.topicTitleInput) elements.topicTitleInput.focus();
+        (lessonById.has(state.selectedTopicId) ? $("studyTopic") : elements.topicTitleInput).focus({ preventScroll: true });
       });
       setFeedback("주제 관리로 이동했습니다.", "원하는 주제를 고르거나 모범 답안을 수정한 뒤 저장하거나 이어하기를 누르세요.", "", "note");
     }
@@ -3968,6 +4736,9 @@
           ? payload.topicLibrary.selectedTopicId
           : topics[0].id;
       if (!topics.some(function(topic) { return topic.id === selectedTopicId; })) selectedTopicId = topics[0].id;
+      const library = { topics, selectedTopicId };
+      refreshStoredLessons(library);
+      selectedTopicId = library.selectedTopicId;
       // 구버전의 주제 전용 백업에는 녹음 목록이 없다. 명시적인 빈 목록과 구분한다.
       var recordings = null;
       if (payload.recordings !== undefined) {
@@ -4445,9 +5216,11 @@
       if (!topicId || topicId === state.selectedTopicId) return;
       stopTopicRecordingPlayback();
       saveSourceDraft();
+      ensureStudyTopic(topicId);
       state.selectedTopicId = topicId;
       persistTopicLibrary();
       applySelectedTopicToSource();
+      elements.sourceFeedback.hidden = true;
       if (announce) {
         var topic = getSelectedTopic();
         var hasSession = !!getRestorableTopicPracticeSession(topic, createSentenceRecordsFromText(elements.sourceText.value));
@@ -4491,16 +5264,16 @@
     }
     function deleteSelectedTopic() {
       var topic = ensureSelectedTopic();
-      if (!topic) return;
+      if (!topic || lessonById.has(topic.id)) return;
       if (!confirm('"' + topic.title + '" 주제를 삭제할까요? 저장된 모범 답안과 문장 편집 내용이 함께 지워집니다.')) return;
       stopTopicRecordingPlayback();
       var index = getSelectedTopicIndex();
       if (index === -1) return;
       state.topics.splice(index, 1);
-      if (!state.topics.length) {
-        state.topics.push(createTopicRecord({ title: "주제 1", topicsContext: [] }));
-      }
-      state.selectedTopicId = state.topics[Math.min(index, state.topics.length - 1)].id;
+      const personal = state.topics.filter(entry => !lessonById.has(entry.id));
+      const next = state.topics.slice(index).find(entry => !lessonById.has(entry.id)) || personal.at(-1);
+      if (!next) state.topics.push(createTopicRecord({ title: "주제 1", topicsContext: [] }));
+      state.selectedTopicId = (next || state.topics.at(-1)).id;
       state.manualSourceSentences = null;
       persistTopicLibrary();
       applySelectedTopicToSource();
@@ -4726,6 +5499,7 @@
       return true;
     }
     function startSelectedTopicPractice() {
+      resetInterviewClock();
       if (restoreSelectedTopicPracticeSession()) return;
       startPractice();
     }
@@ -4736,6 +5510,7 @@
       stopTopicRecordingPlayback();
       stopSpeaking();
       saveSelectedTopicPracticeSession(false);
+      ensureStudyTopic(topicId);
       state.selectedTopicId = topicId;
       persistTopicLibrary();
       applySelectedTopicToSource();
@@ -7677,6 +8452,100 @@
     }
 
     // Events
+    if (lessons.length) {
+      $("studyModes").hidden = false;
+      $("studyPolicy").add(new Option("전체 · " + lessons.length + "개 주제", ""));
+      STUDY_POLICIES.slice(1).forEach((name, i) => {
+        $("studyPolicy").add(new Option((i + 1) + ". " + name, String(i + 1)));
+      });
+      $("studyPolicy").addEventListener("change", function() {
+        const policy = this.value;
+        const lesson = lessonById.get(state.selectedTopicId);
+        if (lesson.task.startsWith(policy)) renderStudyPanel();
+        else selectTopic(studyId(lessons.find(entry => entry.task.startsWith(policy)).id, lesson.format), false);
+      });
+    } else {
+      $("sourceHeading").textContent = "주제 관리";
+      setFeedback("기본 공부 자료를 불러오지 못했습니다.", "index.html과 study-2027.js를 같은 폴더에 두고 다시 여세요.", "bad");
+    }
+    $("studyMode").addEventListener("click", () => changeStudyMode(true));
+    $("personalMode").addEventListener("click", () => changeStudyMode(false));
+    $("studyTopic").addEventListener("change", () => {
+      selectTopic(studyId($("studyTopic").value, lessonById.get(state.selectedTopicId).format), false);
+    });
+    for (const button of $("studyFormats").children) {
+      button.addEventListener("click", () => selectTopic(studyId($("studyTopic").value, button.dataset.format), false));
+    }
+    $("interviewDuration").addEventListener("change", () => resetInterviewClock());
+    $("planWrite").addEventListener("click", () => setPlanWorkspace($("planWorkspace").hidden));
+    $("planPreviewButton").addEventListener("click", openPlanViewer);
+    $("planClose").addEventListener("click", () => $("planViewer").close());
+    $("planPrint").addEventListener("click", () => window.print());
+    $("planViewer").addEventListener("close", () => {
+      planPaper.pages = [];
+      $("planStage").replaceChildren();
+      $("planPrintSheets").replaceChildren();
+    });
+    $("planPrev").addEventListener("click", () => showPlanSheet(planPaper.index - 1));
+    $("planNext").addEventListener("click", () => showPlanSheet(planPaper.index + 1));
+    $("planViewer").addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPlanSheet(planPaper.index + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    $("planZoom").addEventListener("click", () => {
+      planPaper.zoom = !planPaper.zoom;
+      scalePlanSheet();
+    });
+    window.addEventListener("resize", scalePlanSheet);
+    $("planDraft").addEventListener("input", savePlanDraft);
+    $("planTemplate").addEventListener("click", () => {
+      if ($("planDraft").value) return;
+      const titleStart = "2027학년도 ";
+      const rows = [
+        titleStart + " 계획", "○○교육지원청 교육과",
+        planSections[0], "  ○ ", planSections[1], "  가. (현황) ", "  나. (시사점) ",
+        planSections[2], "  ○ ", planSections[3], "  ○ ",
+        planSections[4], "  ○ (기간) ", "  ○ (대상) ", planTableTitle,
+        "1.  |  | ", "2.  |  | ", "3.  |  | ", planSections[5]
+      ];
+      for (let i = 1; i <= 3; i++) {
+        rows.push(i + ". ", "  ○ (대상) ", "  ○ (주관) ", "  ○ (시기) ", "  가. ", "  나. ", "  다. ", "  ○ (산출물) ", "");
+      }
+      rows.push("4. 과제별 이행 점검", "  ○ ", planCheckTitle, "과제 1 |  | ", "과제 2 |  | ", "과제 3 |  | ",
+        "  ○ (추가 확인) ", planSections[6], "1. 평가", "  가. (시기) ", "  나. (방법) ", "  다. (지표) ",
+        "2. 환류", "  가. (현장 지원) ", "  나. (차년도 반영) ",
+        "", planSections[7], "  ○ ", "", planSections[8], "  가. (학교) ", "  나. (교육지원청) ", "  다. (결과 제출) ");
+      $("planDraft").value = rows.join("\n");
+      $("planDraft").focus();
+      $("planDraft").setSelectionRange(titleStart.length, titleStart.length);
+      $("planDraft").scrollTop = 0;
+      savePlanDraft();
+    });
+    $("planCompare").addEventListener("click", () => comparePlan($("planComparison").hidden));
+    $("planTimerToggle").addEventListener("click", togglePlanClock);
+    $("planTimerReset").addEventListener("click", () => {
+      pausePlanClock();
+      planClock.owner.planWriting.remaining = PLAN_TIME;
+      renderPlanClock();
+      persistTopicLibrary();
+    });
+    window.addEventListener("pagehide", pausePlanClock);
+    $("interviewPlan").addEventListener("click", toggleInterviewPlanning);
+    $("interviewNext").addEventListener("click", () => showIndividualQuestion($("individualPrompt").hidden));
+    $("interviewToggle").addEventListener("click", toggleInterviewClock);
+    $("interviewReset").addEventListener("click", () => resetInterviewClock());
+    $("interviewReveal").addEventListener("click", () => {
+      coverStudyAnswer(!elements.sourceSection.classList.contains("answer-covered"));
+    });
+    $("showOutline").addEventListener("click", function() {
+      const show = $("studyOutline").hidden;
+      $("studyOutline").hidden = !show;
+      this.setAttribute("aria-expanded", String(show));
+      this.textContent = show ? "개요 접기" : "개요 보기";
+    });
+    $("restoreStudyAnswer").addEventListener("click", restoreStudyAnswer);
     elements.topicSelect.addEventListener("change",function(){selectTopic(elements.topicSelect.value, true);});
     elements.practiceTopicSelect.addEventListener("change",function(){switchPracticeTopic(elements.practiceTopicSelect.value);});
     elements.topicTitleInput.addEventListener("input",function(){elements.sourceFeedback.hidden=true;updateTopicTitle(false);});

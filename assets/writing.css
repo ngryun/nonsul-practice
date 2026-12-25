@@ -133,8 +133,8 @@ body:has(#paperLab[open]) { overflow: hidden; }
 #wrBody th { text-align: center; font-weight: 600; background: #f3f7fa; }
 #wrBody td .wr-field { min-height: 1.6em; }
 #wrBody td textarea { background: #f5faff; }
-#wrBody .wr-table-82 td:nth-last-child(2) :is(textarea,output) { text-align: right; width: 100%; display: block; }
-#wrBody .wr-table-82 output { color: #095b93; font-weight: bold; }
+#wrBody .wr-table-79 td:nth-last-child(2) :is(textarea,output) { text-align: right; width: 100%; display: block; }
+#wrBody .wr-table-79 output { color: #095b93; font-weight: bold; }
 .wr-bottom { color: var(--muted); font-size: .79rem; border-top: 1px solid var(--rule); }
 .wr-engine { margin-left: auto; font-size: .76rem; color: #567083; }
 #paperLab #wrFresh { color: var(--muted); padding: 4px 9px; min-height: 30px; font-size: .78rem; }
@@ -167,8 +167,8 @@ body:has(#paperLab[open]) { overflow: hidden; }
   .wr-tools, .wr-bottom { padding: 6px 10px; }
   #wrSheet { padding: 17px; }
   .wr-running { margin-bottom: 12px; padding-bottom: 8px; }
-  #wrBody :is(.wr-table-16,.wr-table-20,.wr-table-53) { min-width: 510px; }
-  #wrBody table[class$="-82"] { min-width: 625px; }
+  #wrBody :is(.wr-table-16,.wr-table-20,.wr-table-51) { min-width: 510px; }
+  #wrBody table[class$="-79"] { min-width: 625px; }
   #wrBody table textarea { font-size: 16px; }
   .wr-engine { display: none; }
   #wrHint { flex: 1 1 100%; }

@@ -390,7 +390,7 @@ class StudyTests(BrowserCase):
                 for task in plan["tasks"]:
                     self.assertEqual(len(task["actions"]), 3)
                     for detail in (task["name"], task["audience"], task["lead"], task["period"], task["product"],
-                                   task["check"], *task["actions"]):
+                                   *task["actions"]):
                         self.assertTrue(detail and detail in answer)
         self.assertEqual(page.evaluate("state.topics.length"), 1)
         page.select_option("#studyTopic", "gw27-basic")
@@ -424,6 +424,23 @@ class StudyTests(BrowserCase):
                 topic.practiceSession.sourceSignature === signature(answer) &&
                 topic.practiceSession.totalAttempts === 3 && topic.planWriting.draft === "작성 중" &&
                 topic.planWriting.remaining === 12345 && !refreshStoredLessons(library);
+        })"""))
+
+    def test_saved_plans_lose_the_checking_questions_unless_practice_is_under_way(self):
+        self.assertTrue(self.page.evaluate(r"""() => studyTopics.every(l => {
+            const {id, answer} = lessonById.get(l.id + ":plan");
+            const old = answer.replace(/^(    4\) \(결과물\) .*\n)/gm, "$1    5) (점검 질문) 확인했는가?\n");
+            const saved = createTopicRecord({id, sourceText: old, sentenceHighlights: {abc: [1]},
+                planWriting: {draft: "작성 중", remaining: 12345}});
+            const practised = createTopicRecord({id, sourceText: old,
+                practiceSession: {sourceSignature: "old", currentQueueIds: [2, 4], totalAttempts: 3}});
+            const edited = createTopicRecord({id, sourceText: old.replace("1. 배경", "1. 추진 배경")});
+            const library = {topics: [saved, practised, edited], selectedTopicId: id};
+            return !answer.includes("점검 질문") && old.split("\n").length === answer.split("\n").length + 3 &&
+                refreshStoredLessons(library) && saved.sourceText === answer &&
+                Object.keys(saved.sentenceHighlights).length === 1 && saved.planWriting.draft === "작성 중" &&
+                practised.sourceText === old && practised.practiceSession.totalAttempts === 3 &&
+                edited.sourceText.includes("점검 질문") && !refreshStoredLessons(library);
         })"""))
 
     def test_every_example_fits_four_a4_pages_with_intact_numbered_sections(self):
@@ -474,7 +491,7 @@ class StudyTests(BrowserCase):
         expect(page.locator("#planStage")).to_contain_text("학생별 단기 목표 설정")
         page.keyboard.press("ArrowRight")
         expect(page.locator("#planStage")).to_contain_text("두드림학교")
-        expect(page.locator("#planStage")).to_contain_text("점검 질문")
+        expect(page.locator("#planStage")).not_to_contain_text("점검 질문")
         page.click("#planNext")
         expect(page.locator("#planStage")).to_contain_text("행정 사항")
         expect(page.locator("#planStage .sheet-cost")).to_have_count(7)

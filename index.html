@@ -3080,12 +3080,22 @@
         compareState: cloneCompareStateForSession()
       };
     }
+    // A plan field is named after its paragraph in the practice form. Drafts without a form number
+    // were written when paragraphs 29, 47 and 76 asked a checking question.
+    const PAPER_FORM = 2;
     function normalizePaperDraft(draft) {
       if (!draft?.fields || typeof draft.fields !== "object") return null;
-      const fields = Object.fromEntries(Object.entries(draft.fields).filter(([key, value]) =>
-        /^(essay|\d{1,2}(:\d{1,2}:\d{1,2})?)$/.test(key) && typeof value === "string"));
+      const dropped = [29, 47, 76];
+      const fields = {};
+      for (const [key, value] of Object.entries(draft.fields)) {
+        if (!/^(essay|\d{1,2}(:\d{1,2}:\d{1,2})?)$/.test(key) || typeof value !== "string") continue;
+        const row = parseInt(key, 10);
+        if (draft.form === PAPER_FORM || key === "essay") fields[key] = value;
+        else if (!dropped.includes(row)) fields[key.replace(/^\d+/, row - dropped.filter(n => n < row).length)] = value;
+      }
       return {
         fields,
+        form: PAPER_FORM,
         elapsed: Number.isFinite(draft.elapsed) ? Math.max(0, draft.elapsed) : 0,
         sheet: Number.isInteger(draft.sheet) ? Math.max(0, Math.min(3, draft.sheet)) : 0
       };
@@ -3265,7 +3275,7 @@
           item(2, "주관 및 기간", t.lead && t.lead + ", " + t.period),
           "    3) (내용)",
           ...(t.actions || ["", "", ""]).map((value, j) => "      " + "가나다"[j] + ") " + value),
-          item(4, "결과물", t.product), item(5, "점검 질문", t.check && t.check + "?")
+          item(4, "결과물", t.product)
         ];
       }
       return [
@@ -3400,6 +3410,8 @@
     function createStudyTopic(lesson) {
       return createTopicRecord({ id: lesson.id, title: lesson.title, sourceText: lesson.answer });
     }
+    // Earlier editions ended three projects in every plan with a checking question.
+    const dropPlanChecks = text => text.replace(/^    5\) \(점검 질문\) .*\n/gm, "");
     // Refresh only unchanged copies of the previous edition, including those restored from a backup.
     function refreshStoredLessons(library) {
       let changed = false;
@@ -3409,10 +3421,10 @@
         if (!lesson || topic.manualSourceSentences) continue;
         // Never change the row positions in a saved practice session or rewrite personal edits.
         if (lesson.format === "plan" && !topic.practiceSession && topic.sourceText.includes("7. 예산 운용\n")) {
-          const upgraded = topic.sourceText.replace(
+          const upgraded = dropPlanChecks(topic.sourceText.replace(
             "7. 예산 운용\n  가. 기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조",
             costLines(lesson).join("\n")
-          ).replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1");
+          ).replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1"));
           if (upgraded === lesson.answer) {
             topic.sourceText = upgraded;
             changed = true;
@@ -3425,6 +3437,13 @@
           if (session && session.sourceSignature === getSourceSentenceSignature(splitSourceTextIntoSentences(topic.sourceText))) {
             session.sourceSignature = getSourceSentenceSignature(splitSourceTextIntoSentences(lesson.answer));
           }
+          topic.sourceText = lesson.answer;
+          changed = true;
+          continue;
+        }
+        // Dropping the checking questions moves the rows after them, so a practice session keeps the old text.
+        if (lesson.format === "plan" && !topic.practiceSession && topic.sourceText !== lesson.answer &&
+            dropPlanChecks(topic.sourceText) === lesson.answer) {
           topic.sourceText = lesson.answer;
           changed = true;
           continue;

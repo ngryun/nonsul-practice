@@ -60,8 +60,8 @@ def form():
             rows.append([[[int(cell.find("{*}cellSpan").get("colSpan")),
                            ["".join(p.itertext()) for p in cell.findall(".//{*}p")]]
                           for cell in row.findall("{*}tc")] for row in table.findall("{*}tr")])
-    assert len(rows) == 90 and [i for i, row in enumerate(rows) if isinstance(row, list)] == [
-        16, 18, 20, 35, 51, 53, 65, 82]
+    assert len(rows) == 87 and [i for i, row in enumerate(rows) if isinstance(row, list)] == [
+        16, 18, 20, 34, 49, 51, 63, 79]
     data = {"rows": rows, "document": b64(source.read_bytes())}
     (DEST / "plan-form.js").write_text(
         "// Generated from study-2027-plan-form.hwpx by tools/bundle_rhwp.py\n"

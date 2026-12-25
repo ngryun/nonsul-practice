@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timedelta
 
 from playwright.sync_api import expect
 
@@ -6,6 +7,12 @@ from browser_case import BrowserCase
 
 
 class StudyTests(BrowserCase):
+    def pause_clock(self):
+        # While Playwright's clock follows real time, its sync loop can undo a
+        # fast_forward that lands mid-tick. Paused, time moves only when a test advances it.
+        self.page.clock.install()
+        self.page.clock.pause_at(datetime.now() + timedelta(seconds=1))
+
     def test_empty_starter_opens_study_and_keeps_personal_topic(self):
         page = self.page
         data = {"topics": [{"id": "blank", "title": "주제 1", "sourceText": ""}], "selectedTopicId": "blank"}
@@ -108,7 +115,7 @@ class StudyTests(BrowserCase):
     def test_spoken_countdown_mask_pause_expiry_and_switch(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 780})
-        page.clock.install()
+        self.pause_clock()
         page.click('[data-format="interview"]')
         timer = page.locator("#interviewTime")
         source = page.locator("#sourceText")
@@ -305,7 +312,7 @@ class StudyTests(BrowserCase):
     def test_plan_draft_clock_comparison_and_backup_by_topic(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 790})
-        page.clock.install()
+        self.pause_clock()
         page.select_option("#studyTopic", "gw27-basic")
         page.click('[data-format="plan"]')
         sample = page.input_value("#sourceText")
@@ -414,7 +421,7 @@ class StudyTests(BrowserCase):
     def test_preparation_is_separate_and_two_answers_share_one_clock(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 790})
-        page.clock.install()
+        self.pause_clock()
         page.select_option("#studyTopic", "gw27-basic")
         page.click('[data-format="interview"]')
         timer = page.locator("#interviewTime")

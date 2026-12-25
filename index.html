@@ -3427,7 +3427,7 @@
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
       $("studyFocus").textContent = lesson.focus;
-      $("studySource").textContent = "강원교육 주요업무계획(안) · 수립보고회용(11. 25.)";
+      $("studySource").textContent = "강원교육 주요업무계획";
       $("studyOutline").setAttribute("aria-label", format === "interview" ? "면접 답변 개요" : format === "plan" ? "기획안 개요" : "답안 개요");
       $("studyOutline").replaceChildren(...lesson.outline.map(point => {
         const li = document.createElement("li");

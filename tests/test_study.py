@@ -69,7 +69,7 @@ class StudyTests(BrowserCase):
         page = self.page
         expect(page.locator("#studyMode")).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#studyTopic option")).to_have_count(35)
-        expect(page.locator("#studySource")).to_contain_text("주요업무계획(안)")
+        expect(page.locator("#studySource")).to_have_text("강원교육 주요업무계획")
         expect(page.locator("#studyFocus")).to_contain_text("모두가 빛나는 강원교육")
         self.assertEqual(page.evaluate("state.topics.length"), 1)
         self.assertTrue(page.evaluate("""() => {

@@ -1669,6 +1669,7 @@
   <link rel="stylesheet" href="assets/study.css">
   <link rel="stylesheet" href="assets/writing.css">
   <link rel="stylesheet" href="assets/interview.css">
+  <link rel="stylesheet" href="assets/cases.css">
 </head>
 <body>
   <header class="site-header">
@@ -1728,6 +1729,12 @@
             <button type="button" id="topicPrev"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>이전 주제</button>
             <button type="button" id="topicNext">다음 주제<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
           </div>
+          <nav id="caseNav" aria-label="자료 분석형 기획 추가 문제" hidden>
+            <div class="case-heading"><strong>자료 분석형 기획</strong>
+              <a href="output/pdf/education-planning-cases.pdf" id="caseBook" target="_blank" rel="noopener" aria-label="기획 모의문제 2개와 예시답안 PDF 열기">문제·답안 PDF</a>
+            </div>
+            <div id="caseLinks"></div>
+          </nav>
         </section>
       </aside>
 
@@ -1776,6 +1783,7 @@
             면접 연습 열기
           </button>
         </div>
+        <section id="caseSources" aria-label="자료 분석형 모의문항" hidden></section>
         <details class="case-review" id="essayReview" hidden>
           <summary>예상 문제점과 극복 방안 연습</summary>
           <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 예시답안과 비교해 보세요.</p>
@@ -2341,6 +2349,8 @@
     </div>
   </dialog>
   <script src="study-2027.js"></script>
+  <script src="study-cases.js"></script>
+  <script src="assets/cases.js"></script>
   <script>
     // ═══════════════════════════════════════════════════════════
     // Daily warm quote
@@ -3177,6 +3187,9 @@
     }
     // Only visited lessons need an editable copy in the existing topic library.
     const lessons = typeof STUDY_LESSONS === "undefined" ? [] : STUDY_LESSONS;
+    // Keep supplementary cases outside the 35-day calendar and the printed book's page numbers.
+    const dataCases = typeof STUDY_CASES === "undefined" ? [] : STUDY_CASES;
+    const studyTopics = [...lessons, ...dataCases];
     const PLAN_TIME = 80 * 60 * 1000;
     const planSections = ["1. 배경", "2. 근거", "3. 목적", "4. 방침", "5. 개요",
       "6. 세부 추진 계획", "7. 예산 운영 계획", "8. 기대 효과", "9. 행정 사항"];
@@ -3186,7 +3199,8 @@
     function practiceCosts(id) {
       const number = n => n.toLocaleString("ko-KR");
       let total = 0;
-      const rows = PLAN_COST_EXAMPLES[id].map(([name, item, price, count, unit, times, note]) => {
+      const items = dataCases.find(item => item.id === id)?.plan.costs || PLAN_COST_EXAMPLES[id];
+      const rows = items.map(([name, item, price, count, unit, times, note]) => {
         const amount = price * count * times;
         total += amount;
         return [name, item, number(price) + "천원씩 " + count + unit + " " + times + "회", number(amount), note];
@@ -3246,7 +3260,7 @@
         "  가. " + (p.need || ""),
         "  나. " + (p.implication || ""),
         planSections[1],
-        "  가. " + fill("2027 강원교육 주요업무계획(안)"),
+        "  가. " + fill(lesson?.caseStudy ? "강원교육 주요업무계획" : "2027 강원교육 주요업무계획(안)"),
         "  나. " + fill("관내 학교 현황 및 지원 요구 분석 결과(제시 자료 1, 2)"),
         planSections[2],
         "  가. " + (p.goal || ""),
@@ -3317,11 +3331,11 @@
     }
     function planVariant(lesson) {
       const p = lesson.plan;
-      const outline = [p.need, "2027 강원교육 주요업무계획(안)", p.goal, p.rule, p.framework.goal,
+      const outline = [p.need, lesson.caseStudy ? "강원교육 주요업무계획" : "2027 강원교육 주요업무계획(안)", p.goal, p.rule, p.framework.goal,
         planPrograms(p).map(group => group.slice(1).join(", ")).join("\n"),
         "사업별 단가, 수량, 횟수를 정하고 산출 금액과 총액 확인", p.effect, "학교와 교육지원청의 역할 및 제출 기한"];
       return {
-        question: "교육지원청 담당자로서 두 자료를 반영한 ‘" + p.title + " 계획’을 수립하시오.",
+        question: p.prompt || "교육지원청 담당자로서 두 자료를 반영한 ‘" + p.title + " 계획’을 수립하시오.",
         outline: planSections.map((section, i) => section.slice(3) + "  " + outline[i]),
         answer: planText(lesson)
       };
@@ -3340,7 +3354,7 @@
       return studyId(baseId, "interview-extra");
     }
     const lessonById = new Map();
-    for (const lesson of lessons) {
+    for (const lesson of studyTopics) {
       const baseId = lesson.id;
       lessonById.set(baseId, { ...lesson, baseId, format: "core" });
       const variants = {
@@ -3635,12 +3649,12 @@
     }
     function appendStudyOptions(select, policy, format = "core") {
       const groups = new Map();
-      for (const lesson of lessons) {
-        const groupId = lesson.task.charAt(0);
-        if (policy && policy !== groupId) continue;
+      for (const lesson of studyTopics) {
+        if (policy && !lesson.task.startsWith(policy)) continue;
+        const groupId = lesson.caseStudy ? "case" : lesson.task.charAt(0);
         if (!groups.has(groupId)) {
           const group = document.createElement("optgroup");
-          group.label = STUDY_POLICIES[Number(groupId)];
+          group.label = lesson.caseStudy ? "자료 분석형 추가 문제" : STUDY_POLICIES[Number(groupId)];
           groups.set(groupId, group);
           select.appendChild(group);
         }
@@ -3744,6 +3758,14 @@
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
+      $("caseSources").hidden = !lesson?.caseStudy;
+      $("caseSources").replaceChildren();
+      if (lesson?.caseStudy) {
+        $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));
+      }
+      for (const button of $("caseLinks").children) {
+        button.setAttribute("aria-pressed", String(button.dataset.topic === lesson?.baseId && format === "plan"));
+      }
       renderWriterEntry();
       renderCaseReview("essay", format === "essay" ? lesson.essayCases : null);
       renderCaseReview("interview", format === "interview" ? lesson.interviewCases : null);
@@ -3752,7 +3774,7 @@
       $("studyRail").hidden = !lesson;
       if (!lesson) $("courseToday").hidden = true;
       $("studyPanel").hidden = !lesson;
-      $("studyNote").hidden = !lesson || !!lesson.isExtra;
+      $("studyNote").hidden = !lesson || !!lesson.isExtra || !!lesson.caseStudy;
       $("personalPanel").hidden = $("personalNote").hidden = !!lesson;
       if (lesson && !studySchedule && !scheduleError) {
         studySchedule = { start: localStudyDate(), completed: [] };
@@ -3772,7 +3794,11 @@
       }
       $("interviewClock").hidden = format !== "interview";
       $("studyGoal").textContent = lesson.isExtra ? lesson.context : studyFormats[format].goal;
+      if (lesson.caseStudy) {
+        $("studyGoal").textContent = "추가 모의문항 · " + (format === "core" ? "자료 분석 연습" : studyFormats[format].goal);
+      }
       if (format === "plan") {
+        for (const id of ["planCaseA", "planCaseB"]) $(id).parentElement.hidden = !!lesson.caseStudy;
         $("planCaseA").textContent = lesson.plan.materials[0];
         $("planCaseB").textContent = lesson.plan.materials[1];
         $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오.";
@@ -3781,8 +3807,8 @@
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
       $("studyFocus").textContent = lesson.focus;
-      $("focusHeading").textContent = lesson.isExtra ? "답변 점검" : "2027 핵심";
-      $("studySource").textContent = lesson.isExtra ? lesson.source : "강원교육 주요업무계획";
+      $("focusHeading").textContent = lesson.caseStudy ? "핵심 관점" : lesson.isExtra ? "답변 점검" : "2027 핵심";
+      $("studySource").textContent = lesson.caseStudy ? "창작 모의문항 · 연습용 가상 자료" : lesson.isExtra ? lesson.source : "강원교육 주요업무계획";
       $("studyOutline").setAttribute("aria-label", format === "interview" ? "면접 답변 개요" : format === "plan" ? "기획안 개요" : "답안 개요");
       $("studyOutline").replaceChildren(...lesson.outline.map(point => {
         const li = document.createElement("li");
@@ -4437,7 +4463,7 @@
     const studyInk = new Map();
     function indexStudyInk(lesson) {
       const key = lesson.isExtra ? lesson.id : lesson.baseId;
-      const terms = [...(STUDY_HIGHLIGHT_TERMS[key] || [])];
+      const terms = [...(lesson.keywords || STUDY_HIGHLIGHT_TERMS[key] || [])];
       if (lesson.format === "plan") {
         // Pair the three featured activities with their products. Each plan
         // also has its own examples of classroom, teacher and community support.
@@ -9213,7 +9239,20 @@
         check.addEventListener("change", () => setStudyDone(state.selectedTopicId, check.checked));
       }
       $("studyModes").hidden = false;
-      $("studyPolicy").add(new Option("전체 · " + lessons.length + "개 주제", ""));
+      $("studyPolicy").add(new Option("전체 · 기본 " + lessons.length + "개" + (dataCases.length ? " + 추가 " + dataCases.length + "개" : ""), ""));
+      $("caseNav").hidden = !dataCases.length;
+      for (const lesson of dataCases) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.topic = lesson.id;
+        button.textContent = lesson.caseStudy.short;
+        button.onclick = () => {
+          selectTopic(studyId(lesson.id, "plan"), false);
+          $("studyFormats").querySelector('[data-format="plan"]').focus({preventScroll:true});
+          $("studyFormats").scrollIntoView({block:"start"});
+        };
+        $("caseLinks").append(button);
+      }
       STUDY_POLICIES.slice(1).forEach((name, i) => {
         $("studyPolicy").add(new Option((i + 1) + ". " + name, String(i + 1)));
       });

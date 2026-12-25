@@ -69,7 +69,7 @@ class StudyTests(BrowserCase):
     def test_lesson_catalogue_matches_plan_and_is_loaded_on_demand(self):
         page = self.page
         expect(page.locator("#studyMode")).to_have_attribute("aria-pressed", "true")
-        expect(page.locator("#studyTopic option")).to_have_count(35)
+        expect(page.locator("#studyTopic option")).to_have_count(37)
         expect(page.locator("#studySource")).to_have_text("강원교육 주요업무계획")
         expect(page.locator("#studyFocus")).to_contain_text("모두가 빛나는 강원교육")
         self.assertEqual(page.evaluate("state.topics.length"), 1)
@@ -77,7 +77,7 @@ class StudyTests(BrowserCase):
             const tasks = new Set(lessons.map(l => l.task).filter(Boolean));
             return tasks.size === 26 &&
                 [4, 6, 5, 4, 7].every((n, i) => Array.from({length: n}, (_, j) => (i + 1) + "-" + (j + 1)).every(t => tasks.has(t))) &&
-                lessonById.size === lessons.length * 4 + 1 &&
+                lessons.length === 35 && dataCases.length === 2 && lessonById.size === studyTopics.length * 4 + 1 &&
                 lessons.every(l => l.question && l.focus && !("pages" in l) && l.outline.length >= 3 &&
                     l.interviewOutline.length === 3 && l.interviewOutline.every(point => point.trim()) &&
                     splitSourceTextIntoSentences(l.answer).length >= 5 &&

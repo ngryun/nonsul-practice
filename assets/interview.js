@@ -35,6 +35,7 @@
     $("oralQuestion").textContent = second ? lesson.individualQuestion : lesson.question;
     const passage = $("oralPassage");
     passage.replaceChildren();
+    if (!second && lesson.caseStudy) passage.append(caseMaterials(lesson));
     if (!second && lesson.passage) {
       passage.append(node("h4", "제시문"), ...lesson.passage.map(line => node("p", line)));
     }
@@ -45,6 +46,7 @@
       const points = node("ol");
       points.append(...lesson.outline.map(line => node("li", line)));
       body.append(node("h4", "답변의 핵심"), node("p", lesson.focus), node("h4", "말할 순서"), points);
+      if (lesson.caseStudy) body.append(caseReviewNotes(lesson));
       for (const pair of lesson.interviewCases || []) {
         const more = node("details");
         more.append(node("summary", pair.problem), node("p", pair.response));

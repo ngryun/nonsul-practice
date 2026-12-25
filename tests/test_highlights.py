@@ -15,7 +15,7 @@ class StudyHighlightsTests(BrowserCase):
             });
             return [lesson.id, doc.highlightedTokenCount, original, topic.sentenceHighlights];
         })""")
-        self.assertEqual(len(results), 141)
+        self.assertEqual(len(results), 149)  # 35 daily topics + two case sets + one extra interview
         for identity, count, original, personal in results:
             with self.subTest(identity=identity):
                 self.assertGreater(count, 0)

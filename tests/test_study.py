@@ -76,7 +76,7 @@ class StudyTests(BrowserCase):
             const tasks = new Set(lessons.map(l => l.task).filter(Boolean));
             return tasks.size === 26 &&
                 [4, 6, 5, 4, 7].every((n, i) => Array.from({length: n}, (_, j) => (i + 1) + "-" + (j + 1)).every(t => tasks.has(t))) &&
-                lessonById.size === lessons.length * 4 &&
+                lessonById.size === lessons.length * 4 + 1 &&
                 lessons.every(l => l.question && l.focus && !("pages" in l) && l.outline.length >= 3 &&
                     l.interviewOutline.length === 3 && l.interviewOutline.every(point => point.trim()) &&
                     splitSourceTextIntoSentences(l.answer).length >= 5 &&
@@ -97,6 +97,57 @@ class StudyTests(BrowserCase):
         page.select_option("#studyTopic", "gw27-teacher")
         expect(page.locator("#studyOutline")).to_contain_text("학교민원대응지원팀")
         expect(page.locator("#studyOutline")).not_to_contain_text("관심학교")
+
+    def test_small_school_extra_interview_preserves_primary_answer_and_daily_checks(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 840})
+        page.select_option("#studyTopic", "gw27-small")
+        page.click('[data-format="interview"]')
+        primary = page.input_value("#sourceText")
+        page.click("#extraInterview")
+        expect(page.locator("#extraInterview")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#interviewPassage")).to_contain_text("편도 50분")
+        expect(page.locator("#studyQuestion")).to_contain_text("세 가지")
+        expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=213")
+        expect(page.locator("#lessonMark")).to_be_hidden()
+        expect(page.locator("#sourceText")).to_be_hidden()
+        expect(page.locator("#competencyReview")).to_be_hidden()
+        page.click("#interviewReveal")
+        page.click("#competencyReview > summary")
+        names = ["자기 주도 역량", "지식정보활용 역량", "창의적 사고 역량",
+                 "감성과 공감 역량", "소통과 협력 역량", "공동체 역량"]
+        expect(page.locator("#competencyList strong")).to_have_text(names)
+        answer = page.input_value("#sourceText")
+        self.assertTrue(550 <= len(answer) <= 650)
+        self.assertTrue(all(name in answer for name in names))
+        expect(page.locator("#studySource")).to_contain_text("유치원 교육과정")
+        expect(page.locator("#interviewReview")).to_be_hidden()
+        page.click("#interviewPlan")
+        expect(page.locator("#interviewPassage")).to_be_visible()
+        expect(page.locator("#competencyReview")).to_be_hidden()
+        page.click("#interviewPlan")
+        page.click("#interviewToggle")
+        page.click("#interviewNext")
+        expect(page.locator("#individualQuestion")).to_contain_text("한 학생의 제안")
+        page.click("#interviewReset")
+        page.click("#interviewReveal")
+        page.fill("#sourceText", "내가 고른 세 가지 역량입니다.")
+        page.click("#basicInterview")
+        expect(page.locator("#sourceText")).to_have_value(primary)
+        expect(page.locator("#lessonDone")).not_to_be_checked()
+        page.click("#extraInterview")
+        page.reload()
+        page.click("#interviewReveal")
+        expect(page.locator("#sourceText")).to_have_value("내가 고른 세 가지 역량입니다.")
+        page.click("#startButton")
+        expect(page.locator("#practiceTopicSelect")).to_have_value("gw27-small:interview-extra")
+        expect(page.locator("#practiceMark")).to_be_hidden()
+        page.click("#topicManageButton")
+        page.select_option("#studyTopic", "gw27-overview")
+        expect(page.locator("#interviewChoice")).to_be_hidden()
+        expect(page.locator("#interviewPassage")).to_be_hidden()
+        expect(page.locator("#studySource")).to_have_text("강원교육 주요업무계획")
+        expect(page.locator("#courseTotal")).to_have_text("0 / 35일 완료 · 0 / 105개")
 
     def test_every_topic_has_a_full_essay_and_a_spoken_answer(self):
         page = self.page

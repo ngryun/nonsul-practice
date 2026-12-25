@@ -553,7 +553,7 @@
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    /* "모범 답안 보기" trigger */
+    /* "예시답안 보기" trigger */
     .source-trigger {
       width: 38px; height: 38px; padding: 0;
       display: inline-flex; align-items: center; justify-content: center;
@@ -1650,7 +1650,7 @@
   <main class="page">
     <p id="storageWarning" class="storage-warning" role="alert" hidden></p>
 
-    <!-- 연습 전: 모범답안 입력 영역 -->
+    <!-- 연습 전: 예시답안 입력 영역 -->
     <section class="source-section" id="sourceSection">
       <button id="courseToday" type="button" hidden>
         <span class="today-info"><span id="courseWhen"></span><span id="sourceHeading">2027 강원교육</span></span>
@@ -1722,7 +1722,7 @@
         </div>
         <details class="case-review" id="essayReview" hidden>
           <summary>예상 문제점과 극복 방안 연습</summary>
-          <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 모범답안과 비교해 보세요.</p>
+          <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 예시답안과 비교해 보세요.</p>
           <ol id="essayCases"></ol>
         </details>
         <div id="planPanel" hidden>
@@ -1823,7 +1823,7 @@
         <p class="topic-manager-note">주제별 답안과 연습 진행 상황은 이 브라우저에 자동 저장됩니다.</p>
       </div>
       <div class="source-toolbar">
-        <label for="sourceText"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg><span id="sourceLabel">모범 답안</span></label>
+        <label for="sourceText"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg><span id="sourceLabel">예시답안</span></label>
         <div class="meta-list">
           <strong id="sentenceCount">0문장</strong>
           <span>공백 포함 <strong id="charCountWithSpaces">0자</strong></span>
@@ -1831,7 +1831,7 @@
         </div>
         <button id="startButton" class="button-primary" type="button">연습 시작</button>
       </div>
-      <textarea id="sourceText" placeholder="여기에 모범 답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
+      <textarea id="sourceText" placeholder="여기에 예시답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
       <p class="inline-note" id="studyNote" hidden>2027 계획안을 바탕으로 만든 연습용 답안입니다. 분량과 시간은 강원 기출 복기와 응시 후기를 참고한 연습 기준입니다. 실제 시험은 해당 연도 공고와 수험생 안내를 따르세요. 수정 내용과 진도는 답안별로 이 브라우저에 저장됩니다.</p>
       <p class="inline-note" id="personalNote">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
       <div class="source-actions">
@@ -1894,9 +1894,9 @@
               <select id="practiceTopicSelect" class="practice-topic-select" aria-label="연습 중 주제 전환"></select>
             </div>
             <button id="topicManageButton" class="button-secondary history-toggle-button" type="button" hidden>주제 관리</button>
-            <button id="sourceTrigger" class="source-trigger" type="button" hidden aria-label="모범 답안 보기" title="모범 답안 보기">
+            <button id="sourceTrigger" class="source-trigger" type="button" hidden aria-label="예시답안 보기" title="예시답안 보기">
               <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg>
-              <span class="sr-only">모범 답안 보기</span>
+              <span class="sr-only">예시답안 보기</span>
             </button>
             <button id="practiceShareButton" class="button-secondary strip-icon-button" type="button" hidden aria-label="현재 공부 내용을 휴대폰으로 보내기" title="휴대폰으로 보내기">
               <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2"></path><path d="M5 15V7a2 2 0 0 1 2-2h2"></path><path d="M12 15V5"></path><path d="m8.5 8.5 3.5-3.5 3.5 3.5"></path></svg>
@@ -1994,7 +1994,7 @@
             </div>
             <div class="feedback-body">
               <h3 id="feedbackTitle" class="feedback-title">아직 시작 전입니다.</h3>
-              <p id="feedbackText" class="feedback-text">위에 모범 답안을 붙여넣고 연습을 시작하면, 한 문장씩 읽고 기억해서 쓸 수 있습니다.</p>
+              <p id="feedbackText" class="feedback-text">위에 예시답안을 붙여넣고 연습을 시작하면, 한 문장씩 읽고 기억해서 쓸 수 있습니다.</p>
               <div id="difficultyRow" class="difficulty-row" hidden>
                 <button id="difficultyToggleButton" class="difficulty-toggle-button" data-difficulty-toggle type="button" aria-pressed="false" aria-label="현재 문장을 중요 표시" title="중요 표시">
                   <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h9a1 1 0 0 1 1 1V19l-5-3-5 3V6.5a1 1 0 0 1 1-1Z"></path></svg>
@@ -2021,13 +2021,13 @@
     <p class="daily-quote" id="dailyQuote">&nbsp;</p>
   </main>
 
-  <!-- 모범 답안 모달 -->
+  <!-- 예시답안 모달 -->
   <div id="sourceModal" class="source-modal" hidden>
     <div class="source-modal-body">
       <div class="source-modal-header">
-        <h2>모범 답안</h2>
+        <h2>예시답안</h2>
         <div class="source-modal-actions">
-          <button id="sourceModalCopy" class="source-modal-copy" type="button" aria-label="모범 답안 복사" title="모범 답안 복사">
+          <button id="sourceModalCopy" class="source-modal-copy" type="button" aria-label="예시답안 복사" title="예시답안 복사">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="9" y="9" width="10" height="10" rx="2"></rect>
               <path d="M6 15V7a2 2 0 0 1 2-2h8"></path>
@@ -3074,8 +3074,8 @@
       };
     }
     const studyFormats = {
-      core: { label: "모범 답안", goal: "논술 · 기획 · 면접으로 같은 주제를 연습합니다." },
-      essay: { name: "논술", label: "논술 모범 답안", goal: "연습 목표 · 공백과 줄바꿈 포함 1,700자 안팎" },
+      core: { label: "예시답안", goal: "논술 · 기획 · 면접으로 같은 주제를 연습합니다." },
+      essay: { name: "논술", label: "논술 예시답안", goal: "연습 목표 · 공백과 줄바꿈 포함 1,700자 안팎" },
       plan: { name: "기획", label: "예시 기획안", goal: "1차 기획 연습 · A4 4쪽 이내 · 80분" },
       interview: { name: "면접", label: "구상형 모범 답변", goal: "면접 연습 · 시작하면 답안을 가립니다." }
     };
@@ -4942,7 +4942,7 @@
         setFeedback("저장하지 못했습니다.", "창을 닫기 전에 전체 백업을 내보내세요.", "bad", "warning");
         return;
       }
-      setFeedback("저장 완료", "현재 주제와 모범 답안을 이 브라우저에 저장했습니다.", "", "success");
+      setFeedback("저장 완료", "현재 주제와 예시답안을 이 브라우저에 저장했습니다.", "", "success");
     }
     function openTopicManager() {
       if (state.active) {
@@ -4958,7 +4958,7 @@
         elements.sourceSection.scrollIntoView({ behavior: "smooth", block: "start" });
         (lessonById.has(state.selectedTopicId) ? $("studyTopic") : elements.topicTitleInput).focus({ preventScroll: true });
       });
-      setFeedback("주제 관리로 이동했습니다.", "원하는 주제를 고르거나 모범 답안을 수정한 뒤 저장하거나 이어하기를 누르세요.", "", "note");
+      setFeedback("주제 관리로 이동했습니다.", "원하는 주제를 고르거나 예시답안을 수정한 뒤 저장하거나 이어하기를 누르세요.", "", "note");
     }
     function normalizeImportedHeatmap(data) {
       if (data === undefined) return null;
@@ -5290,7 +5290,7 @@
       }
       var data = collectTopicDocumentExportData(topic);
       if (!data.sentenceCount) {
-        setFeedback("내보낼 문장이 없습니다.", "먼저 이 주제의 모범 답안을 입력해 주세요.", "bad", "warning");
+        setFeedback("내보낼 문장이 없습니다.", "먼저 이 주제의 예시답안을 입력해 주세요.", "bad", "warning");
         return null;
       }
       return { topic: topic, data: data };
@@ -5499,7 +5499,7 @@
         var hasSession = !!getRestorableTopicPracticeSession(topic, createSentenceRecordsFromText(elements.sourceText.value));
         setFeedback(
           "주제를 불러왔습니다.",
-          hasSession ? "저장된 진행이 있습니다. 이어하기를 누르면 같은 지점에서 다시 시작할 수 있습니다." : "선택한 주제의 모범 답안을 이어서 연습할 수 있습니다.",
+          hasSession ? "저장된 진행이 있습니다. 이어하기를 누르면 같은 지점에서 다시 시작할 수 있습니다." : "선택한 주제의 예시답안을 이어서 연습할 수 있습니다.",
           "",
           "note"
         );
@@ -5533,12 +5533,12 @@
       applySelectedTopicToSource();
       elements.topicTitleInput.focus();
       elements.topicTitleInput.select();
-      setFeedback("새 주제를 만들었습니다.", "주제명과 모범 답안을 입력해 주세요.", "", "note");
+      setFeedback("새 주제를 만들었습니다.", "주제명과 예시답안을 입력해 주세요.", "", "note");
     }
     function deleteSelectedTopic() {
       var topic = ensureSelectedTopic();
       if (!topic || lessonById.has(topic.id)) return;
-      if (!confirm('"' + topic.title + '" 주제를 삭제할까요? 저장된 모범 답안과 문장 편집 내용이 함께 지워집니다.')) return;
+      if (!confirm('"' + topic.title + '" 주제를 삭제할까요? 저장된 예시답안과 문장 편집 내용이 함께 지워집니다.')) return;
       stopTopicRecordingPlayback();
       var index = getSelectedTopicIndex();
       if (index === -1) return;
@@ -5793,7 +5793,7 @@
         return;
       }
       resetPracticeStateToIdle();
-      setFeedback("주제를 바꿨습니다.", "이 주제에는 아직 모범 답안이 없습니다. 내용을 입력한 뒤 시작해 주세요.", "", "note");
+      setFeedback("주제를 바꿨습니다.", "이 주제에는 아직 예시답안이 없습니다. 내용을 입력한 뒤 시작해 주세요.", "", "note");
     }
     function setSpeechRate(rate) {
       var next = parseFloat(rate);
@@ -6305,15 +6305,15 @@
       var isBusy = recordingState.isRecording || recordingState.loading;
       var isExportingTopic = topicAudioState.exportLoading && topicAudioState.exportMode === "topic";
       var isExportingAll = topicAudioState.exportLoading && topicAudioState.exportMode === "all";
-      var documentDisabledReason = !hasSource ? "먼저 이 주제의 모범 답안을 입력해 주세요." : "";
+      var documentDisabledReason = !hasSource ? "먼저 이 주제의 예시답안을 입력해 주세요." : "";
       var playbackDisabledReason = !hasSource
-        ? "먼저 이 주제의 모범 답안을 입력해 주세요."
+        ? "먼저 이 주제의 예시답안을 입력해 주세요."
         : playbackSupportMessage || (isBusy ? "문장 녹음 중이거나 녹음 정보를 준비하는 중입니다." : "") || (topicAudioState.playbackLoading ? "주제 녹음을 준비하는 중입니다." : "") || (topicAudioState.exportLoading ? "주제 WAV 파일을 준비하는 중입니다." : "");
       var exportDisabledReason = !hasSource
-        ? "먼저 이 주제의 모범 답안을 입력해 주세요."
+        ? "먼저 이 주제의 예시답안을 입력해 주세요."
         : exportSupportMessage || (isBusy ? "문장 녹음 중이거나 녹음 정보를 준비하는 중입니다." : "") || (isPlaying || topicAudioState.playbackLoading ? "이어듣기를 멈춘 뒤 WAV로 내보낼 수 있습니다." : "");
       var exportAllDisabledReason = !hasAnySource
-        ? "먼저 하나 이상의 주제에 모범 답안을 입력해 주세요."
+        ? "먼저 하나 이상의 주제에 예시답안을 입력해 주세요."
         : exportSupportMessage || (isBusy ? "문장 녹음 중이거나 녹음 정보를 준비하는 중입니다." : "") || (isPlaying || topicAudioState.playbackLoading ? "이어듣기를 멈춘 뒤 WAV로 내보낼 수 있습니다." : "");
 
       playButton.textContent = topicAudioState.playbackLoading ? "주제 녹음 준비 중..." : isPlaying ? "이어듣기 멈추기" : "주제 녹음 이어듣기";
@@ -6478,7 +6478,7 @@
         return;
       }
       if (!createTopicSentenceRecordsForAudio(topic).length) {
-        setFeedback("모범 답안이 없습니다.", "먼저 이 주제의 모범 답안을 입력해 주세요.", "", "warning");
+        setFeedback("예시답안이 없습니다.", "먼저 이 주제의 예시답안을 입력해 주세요.", "", "warning");
         return;
       }
       stopSpeaking();
@@ -6702,7 +6702,7 @@
         return;
       }
       if (!hasAnyTopicSourceForAudio()) {
-        setFeedback("저장된 모범 답안이 없습니다.", "먼저 하나 이상의 주제에 모범 답안을 입력해 주세요.", "", "warning");
+        setFeedback("저장된 예시답안이 없습니다.", "먼저 하나 이상의 주제에 예시답안을 입력해 주세요.", "", "warning");
         return;
       }
       setTopicRecordingGapInput(getStoredTopicRecordingGapMs());
@@ -6733,7 +6733,7 @@
         return;
       }
       if (!hasAnyTopicSourceForAudio()) {
-        setFeedback("저장된 모범 답안이 없습니다.", "먼저 하나 이상의 주제에 모범 답안을 입력해 주세요.", "", "warning");
+        setFeedback("저장된 예시답안이 없습니다.", "먼저 하나 이상의 주제에 예시답안을 입력해 주세요.", "", "warning");
         return;
       }
       stopTopicRecordingPlayback();
@@ -6791,7 +6791,7 @@
         return;
       }
       if (!createTopicSentenceRecordsForAudio(topic).length) {
-        setFeedback("모범 답안이 없습니다.", "먼저 이 주제의 모범 답안을 입력해 주세요.", "", "warning");
+        setFeedback("예시답안이 없습니다.", "먼저 이 주제의 예시답안을 입력해 주세요.", "", "warning");
         return;
       }
       stopTopicRecordingPlayback();
@@ -7674,7 +7674,7 @@
         clearTimeout(sourceModalCopyResetId);
         sourceModalCopyResetId = null;
       }
-      setSourceModalCopyState("", "모범 답안 복사");
+      setSourceModalCopyState("", "예시답안 복사");
     }
     function fallbackCopyText(text) {
       var textarea = document.createElement("textarea");
@@ -7770,7 +7770,7 @@
     function shareCurrentStudyToPhone() {
       var text = buildPhoneShareText();
       if (!text) {
-        setFeedback("보낼 내용이 없습니다.", "먼저 모범 답안을 넣거나 연습을 시작해 주세요.", "", "warning");
+        setFeedback("보낼 내용이 없습니다.", "먼저 예시답안을 넣거나 연습을 시작해 주세요.", "", "warning");
         return;
       }
       var fallbackMessage = "브라우저 공유가 어려워 현재 공부 내용을 클립보드에 복사했습니다. 휴대폰에서 붙여넣어 보낼 수 있습니다.";
@@ -8004,7 +8004,7 @@
         startPractice();
         return;
       }
-      if (saved) setFeedback("모범 답안을 수정했습니다.","수정하지 않은 문장의 진행 상황은 유지됩니다.","good","note");
+      if (saved) setFeedback("예시답안을 수정했습니다.","수정하지 않은 문장의 진행 상황은 유지됩니다.","good","note");
     }
     function showSourceModal(options) {
       resetSourceModalCopyState();
@@ -8461,7 +8461,7 @@
     function startPractice(){
       var topic = getSelectedTopic();
       var sentences=splitIntoSentences(elements.sourceText.value);
-      if(!sentences.length){alert("먼저 모범 답안을 붙여넣어 주세요.");return;}
+      if(!sentences.length){alert("먼저 예시답안을 붙여넣어 주세요.");return;}
       finishSentenceRecording("auto");
       stopSentencePlayback();
       stopTopicRecordingPlayback();
@@ -8577,7 +8577,7 @@
       } else {
         setFeedback(
           "빈칸 " + result.correct + "/" + result.total + " 정답",
-          "빨간 빈칸 안에 모범 답안이 희미하게 표시됩니다. 다시 도전하거나 다음/이전 문장으로 이동할 수 있습니다.",
+          "빨간 빈칸 안에 예시답안이 희미하게 표시됩니다. 다시 도전하거나 다음/이전 문장으로 이동할 수 있습니다.",
           "bad", "close"
         );
         setTimeout(function(){ if(state.waitingForNext && !elements.nextButton.disabled) elements.nextButton.focus(); },260);

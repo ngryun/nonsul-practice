@@ -1,37 +1,58 @@
-// Keep the question and worked interpretation separate in all three practice modes.
+// One problem sheet for the study page, both practice windows and the printed book.
 function caseMaterials(lesson) {
   const data = lesson.caseStudy;
   const box = document.createElement("div");
   box.className = "case-materials";
-  const title = document.createElement("strong");
-  title.textContent = "자료 1 · " + data.caption;
-  const source = document.createElement("p");
-  source.textContent = lesson.plan.materials[0];
-  const table = document.createElement("table");
-  table.setAttribute("aria-label", data.caption);
-  const row = table.createTHead().insertRow();
-  for (const name of data.headers) {
-    const th = document.createElement("th");
-    th.scope = "col";
-    th.textContent = name;
-    row.append(th);
+  const add = (tag, text, kind) => {
+    const item = document.createElement(tag);
+    if (kind) item.className = kind;
+    item.textContent = text;
+    box.append(item);
+    return item;
+  };
+  [data, data.second].forEach((source, i) => {
+    add("strong", "자료 " + (i + 1) + " · " + source.caption);
+    add("p", lesson.plan.materials[i]);
+    const table = document.createElement("table");
+    table.setAttribute("aria-label", source.caption);
+    if (i) table.className = "case-compare";
+    const row = table.createTHead().insertRow();
+    for (const name of source.headers) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = name;
+      row.append(th);
+    }
+    const tbody = table.createTBody();
+    for (const [label, ...values] of source.rows) {
+      const tr = tbody.insertRow();
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = label;
+      tr.append(th);
+      for (const value of values) tr.insertCell().textContent = value;
+    }
+    box.append(table);
+  });
+  const voices = add("ul", "", "case-voices");
+  for (const [speaker, words] of data.second.voices) {
+    const line = document.createElement("li");
+    const name = document.createElement("b");
+    name.textContent = speaker;
+    line.append(name, "“" + words + "”");
+    voices.append(line);
   }
-  const tbody = table.createTBody();
-  for (const [label, ...values] of data.rows) {
-    const tr = tbody.insertRow();
-    const th = document.createElement("th");
-    th.scope = "row";
-    th.textContent = label;
-    tr.append(th);
-    for (const value of values) tr.insertCell().textContent = value;
+  add("small", "모의문항을 위해 만든 가상 수치와 사례입니다.");
+  // The conditions belong to the planning task. The essay and interview ask their own questions.
+  if (lesson.format === "plan") {
+    add("strong", "작성 조건");
+    const list = add("ol", "", "case-conditions");
+    for (const text of lesson.plan.conditions) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      list.append(li);
+    }
   }
-  const second = document.createElement("strong");
-  second.textContent = "자료 2 · 학교 현장의 목소리";
-  const situation = document.createElement("p");
-  situation.textContent = lesson.plan.materials[1];
-  const note = document.createElement("small");
-  note.textContent = "모의문항을 위해 만든 가상 수치와 사례입니다.";
-  box.append(title, source, table, second, situation, note);
   return box;
 }
 

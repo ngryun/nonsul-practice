@@ -140,11 +140,13 @@
       for (const point of lesson.outline) flow.append(node("li", "", point));
       panel.append(node("h3", "", plan ? "기획안 구성" : "논술 전개 순서"), flow);
     } else {
+      // A case sheet already carries its materials and, for a plan, its conditions.
       if (lesson.caseStudy) panel.append(caseMaterials(lesson));
-      if (plan) {
-        if (!lesson.caseStudy) lesson.plan.materials.forEach((s, i) => section("가상 자료 " + (i + 1), s));
+      else if (plan) {
+        lesson.plan.materials.forEach((s, i) => section("가상 자료 " + (i + 1), s));
         section("작성 조건", $("planCondition").textContent);
-      } else {
+      }
+      if (!plan) {
         section("분량", "공백과 줄바꿈을 포함해 1,700자 안팎으로 작성하세요.");
         section("퇴고할 때", "예상되는 어려움마다 원인과 해결 방법을 짝지었나요? 지원 후 학생에게 어떤 변화가 나타날지도 확인해 보세요.");
       }

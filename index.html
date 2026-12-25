@@ -3223,6 +3223,19 @@
       }));
       panel.querySelector("tfoot td").textContent = costs.total;
     }
+    // Lines every daily topic shares. A data-analysis case replaces the ones its own materials should decide.
+    const planWording = {
+      basis: ["2027 강원교육 주요업무계획(안)", "관내 학교 현황 및 지원 요구 분석 결과(제시 자료 1, 2)"],
+      goals: ["교원 공동 설계와 실습을 통한 현장 실행력 강화", "학교와 지역이 협력하는 지속적인 지원 체계 구축"],
+      rules: ["학교별 여건에 따라 운영 방법을 정하고 기존 교육활동과 연계", "참여자의 변화를 점검하여 다음 학기 지원 방법에 반영"],
+      briefing: ["학교별 추진 여건과 담당 부서 확인", "대상 선정 절차 및 학교별 운영 방법 협의", "학생과 가정의 참여 희망 및 지원 요구 확인"],
+      pilot: "관내 희망교, 2027. 3.부터 12.까지",
+      members: "공동 실천을 희망하는 동학년 또는 교과 교사",
+      records: ["계획한 활동에 학생이 참여한 장면 기록", "참여가 어려웠던 장면과 교사의 지원 내용 기록"],
+      sharing: "11월 권역별 나눔의 날에 실천 전후의 변화와 타교 적용 방안 협의",
+      teachers: "공동 실천과 사례 나눔을 통한 교원의 수업 개선 역량 향상",
+      feedback: "차년도 반영"
+    };
     // Use the same twelve programme names in the overview and the detailed plan.
     function planPrograms(p) {
       const f = p?.framework;
@@ -3238,6 +3251,7 @@
       const p = lesson?.plan || {};
       const f = p.framework || {};
       const s = p.support || {};
+      const w = { ...planWording, ...p.wording };
       const programs = planPrograms(p);
       const group = i => "추진과제 " + (i + 1) + "  " + programs[i][0];
       const label = (i, j) => "  " + "가나다"[j] + ". " + (programs[i][j+1] || "");
@@ -3260,16 +3274,16 @@
         "  가. " + (p.need || ""),
         "  나. " + (p.implication || ""),
         planSections[1],
-        "  가. " + fill(lesson?.caseStudy ? "강원교육 주요업무계획" : "2027 강원교육 주요업무계획(안)"),
-        "  나. " + fill("관내 학교 현황 및 지원 요구 분석 결과(제시 자료 1, 2)"),
+        "  가. " + fill(w.basis[0]),
+        "  나. " + fill(w.basis[1]),
         planSections[2],
         "  가. " + (p.goal || ""),
-        "  나. " + fill("교원 공동 설계와 실습을 통한 현장 실행력 강화"),
-        "  다. " + fill("학교와 지역이 협력하는 지속적인 지원 체계 구축"),
+        "  나. " + fill(w.goals[0]),
+        "  다. " + fill(w.goals[1]),
         planSections[3],
         "  가. " + (p.rule || ""),
-        "  나. " + fill("학교별 여건에 따라 운영 방법을 정하고 기존 교육활동과 연계"),
-        "  다. " + fill("참여자의 변화를 점검하여 다음 학기 지원 방법에 반영"),
+        "  나. " + fill(w.rules[0]),
+        "  다. " + fill(w.rules[1]),
         planSections[4],
         "비전  " + fill("모두가 빛나는 강원교육"),
         "목표  " + (f.goal || ""),
@@ -3278,9 +3292,9 @@
         planSections[5],
         group(0), label(0, 0),
         "구분  시기  주요 내용",
-        "관리자 협의회  " + fill("2월") + "  " + fill("학교별 추진 여건과 담당 부서 확인"),
-        "담당자 설명회  " + fill("3월 초") + "  " + fill("대상 선정 절차 및 학교별 운영 방법 협의"),
-        "교육공동체 의견 수렴  " + fill("3월 중") + "  " + fill("학생과 가정의 참여 희망 및 지원 요구 확인"),
+        "관리자 협의회  " + fill("2월") + "  " + fill(w.briefing[0]),
+        "담당자 설명회  " + fill("3월 초") + "  " + fill(w.briefing[1]),
+        "교육공동체 의견 수렴  " + fill("3월 중") + "  " + fill(w.briefing[2]),
         ...project(0),
         label(0, 2),
         item(1, "대상", p.target),
@@ -3293,7 +3307,7 @@
 
         ...project(1),
         label(1, 2),
-        item(1, "대상 및 기간", fill("관내 희망교, 2027. 3.부터 12.까지")),
+        item(1, "대상 및 기간", fill(w.pilot)),
         item(2, "운영", s.modelSchool),
         group(2), label(2, 0),
         "구분  시기  주요 내용",
@@ -3301,16 +3315,16 @@
         "적용 실습  " + fill("5월") + "  " + (s.design || ""),
         "사례 협의  " + fill("9월") + "  " + (s.review || ""),
         label(2, 1),
-        item(1, "구성", fill("공동 실천을 희망하는 동학년 또는 교과 교사")),
+        item(1, "구성", fill(w.members)),
         "    2) (운영 방법)",
         "      가) 공동 설계 " + (s.design || ""),
         "      나) 수업 실천과 성찰",
         "        (1) 동료 교사와 관찰 기록 작성",
-        "          (가) " + fill("계획한 활동에 학생이 참여한 장면 기록"),
-        "          (나) " + fill("참여가 어려웠던 장면과 교사의 지원 내용 기록"),
+        "          (가) " + fill(w.records[0]),
+        "          (나) " + fill(w.records[1]),
         "        (2) " + (s.review || ""),
         label(2, 2),
-        item(1, "방법", fill("11월 권역별 나눔의 날에 실천 전후의 변화와 타교 적용 방안 협의")),
+        item(1, "방법", fill(w.sharing)),
 
         group(3), label(3, 0),
         item(1, "지원 내용", s.consulting),
@@ -3318,11 +3332,11 @@
         label(3, 2),
         item(1, "지역 협력", s.community),
         item(2, "성과 지표", p.indicator),
-        item(3, "차년도 반영", p.share),
+        item(3, w.feedback, p.share),
         ...costLines(lesson),
         planSections[7],
         "  가. " + (f.change || ""),
-        "  나. " + fill("공동 실천과 사례 나눔을 통한 교원의 수업 개선 역량 향상"),
+        "  나. " + fill(w.teachers),
         "  다. " + (p.effect || ""),
         planSections[8],
         "  가. (학교) " + (p.admin?.[0] || ""),
@@ -3331,7 +3345,7 @@
     }
     function planVariant(lesson) {
       const p = lesson.plan;
-      const outline = [p.need, lesson.caseStudy ? "강원교육 주요업무계획" : "2027 강원교육 주요업무계획(안)", p.goal, p.rule, p.framework.goal,
+      const outline = [p.need, (p.wording?.basis || planWording.basis)[0], p.goal, p.rule, p.framework.goal,
         planPrograms(p).map(group => group.slice(1).join(", ")).join("\n"),
         "사업별 단가, 수량, 횟수를 정하고 산출 금액과 총액 확인", p.effect, "학교와 교육지원청의 역할 및 제출 기한"];
       return {
@@ -3798,10 +3812,10 @@
         $("studyGoal").textContent = "추가 모의문항 · " + (format === "core" ? "자료 분석 연습" : studyFormats[format].goal);
       }
       if (format === "plan") {
-        for (const id of ["planCaseA", "planCaseB"]) $(id).parentElement.hidden = !!lesson.caseStudy;
+        $("planCondition").closest(".plan-materials").hidden = !!lesson.caseStudy;
         $("planCaseA").textContent = lesson.plan.materials[0];
         $("planCaseB").textContent = lesson.plan.materials[1];
-        $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오.";
+        if (!lesson.caseStudy) $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오.";
         renderPracticeCosts(lesson.baseId);
       }
       $("individualQuestion").textContent = lesson.individualQuestion;

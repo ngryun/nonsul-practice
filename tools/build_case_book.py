@@ -12,24 +12,23 @@ body { background: white; padding: 0; margin: 0; display: block; print-color-adj
 body > section { width: 210mm; height: 296.8mm !important; position: relative; break-inside: avoid; }
 body > section + section { break-before: page; }
 .case-page {
-  padding: 13mm 16mm 18mm; color: #172e43; word-break: keep-all;
-  font: 11pt/1.62 'Apple SD Gothic Neo', sans-serif;
+  padding: 12mm 16mm 18mm; color: #172e43; word-break: keep-all;
+  font: 10.5pt/1.55 'Apple SD Gothic Neo', sans-serif;
 }
 .case-page p { margin: 0; }
 .case-head, .case-foot { display: flex; justify-content: space-between; font-size: 10pt; color: #315266; }
 .case-head { border-bottom: 2px solid #175986; padding-bottom: 2.5mm; }
 .case-foot { position: absolute; bottom: 9mm; left: 16mm; right: 16mm; padding-top: 2mm; border-top: 1px solid #a2bdce; }
 .case-foot a { color: #145884; text-decoration: none; }
-.case-topic { font-size: 20pt; font-weight: bold; letter-spacing: -.02em; margin: 5mm 0 3mm; }
-.case-task { padding: 3.5mm 4mm; background: #eef5fa; font-size: 12pt; font-weight: 600; }
+.case-topic { font-size: 19pt; font-weight: bold; letter-spacing: -.02em; margin: 3.5mm 0 2.5mm; }
+.case-task { padding: 3mm 4mm; background: #eef5fa; font-size: 11.5pt; font-weight: 600; }
 .case-page .case-materials { font-size: inherit; line-height: inherit; }
-.case-page strong { color: #145884; font-size: 11.5pt; display: block; margin: 4mm 0 1mm; }
-.case-page .case-materials :is(td,th) { padding: 1.6mm 3mm; }
-.case-page .case-materials table { margin: 2mm 0 4mm; }
-.case-page .case-materials small { font-size: 9pt; margin-top: 1mm; }
-.case-page ol { margin: 0; padding-left: 1.5em; }
-.case-page li + li { margin-top: 1mm; }
-.case-page li::marker { color: #145884; font-weight: 600; }
+.case-page strong { color: #145884; font-size: 11pt; display: block; margin: 3.5mm 0 .8mm; }
+.case-page .case-materials :is(td,th) { padding: 1mm 3mm; }
+.case-page .case-materials table { margin: 1.5mm 0 2mm; }
+.case-page .case-materials small { font-size: 8.5pt; margin-top: .8mm; }
+.case-page .case-materials small + strong { margin-top: 3.5mm; }
+.case-page :is(.case-voices,.case-conditions) li + li { margin-top: .5mm; }
 .case-lines { background: repeating-linear-gradient(transparent 0 8.7mm, #c8d5de 8.7mm 9mm); }
 .plan-identification { color: #315266; border-color: #a2bdce; }
 """
@@ -50,18 +49,10 @@ BUILD = r"""() => {
       <div class="case-head"><b>강원교육을 생각하다</b><span>자료 분석형 기획　모의문항 ${number}</span></div>
       <div class="case-topic">${item.caseStudy.short}</div>
       <div class="case-task">${lesson.question}</div>
-      <div class="case-conditions"><strong>작성 조건</strong><ol></ol></div>
       <div class="case-memo"><strong>구상 메모</strong><div class="case-lines"></div></div>
       <div class="case-foot"><span>연습 기준　80분 · A4 4쪽 이내</span>
         <a href="#answer-${i}">예시답안　${first}~${first + rows.length - 1}쪽</a><b>${i + 1}</b></div>`;
-    question.querySelector('.case-conditions').before(caseMaterials(lesson));
-    const condition = $('planCondition').textContent;
-    if (!condition.startsWith(lesson.plan.condition)) throw Error('Wrong prompt for ' + item.id);
-    for (const line of [lesson.plan.condition, condition.slice(lesson.plan.condition.length).trim()]) {
-      const li = document.createElement('li');
-      li.textContent = line;
-      question.querySelector('ol').append(li);
-    }
+    question.querySelector('.case-memo').before(caseMaterials(lesson));
     questions.push(question);
     rows.forEach((lines, n) => {
       const sheet = makePlanSheet(lines, first + n);
@@ -74,11 +65,17 @@ BUILD = r"""() => {
   }
   document.body.replaceChildren(...questions, ...answers);
   for (const q of questions) {
+    // Memo lines appear only with room for three. The materials and conditions must fit above the footer.
     const lines = q.querySelector('.case-lines');
-    const room = q.querySelector('.case-foot').offsetTop - lines.offsetTop - 12;
-    if (room < 0) throw Error('Question exceeds page by ' + (-room) + 'px');
-    if (room < 35) lines.parentElement.remove();
-    else lines.style.height = Math.floor(room / 34.02) * 9 + 'mm';
+    const foot = q.querySelector('.case-foot').offsetTop;
+    const room = foot - lines.offsetTop - 12;
+    if (room >= 103) lines.style.height = Math.floor(room / 34.02) * 9 + 'mm';
+    else {
+      lines.parentElement.remove();
+      const sheet = q.querySelector('.case-materials');
+      const over = sheet.offsetTop + sheet.offsetHeight + 12 - foot;
+      if (over > 0) throw Error('Question exceeds page by ' + over + 'px');
+    }
   }
   for (const sheet of answers) {
     const text = sheet.querySelector('.plan-typeset');

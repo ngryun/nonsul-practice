@@ -14,16 +14,20 @@ class CaseTests(BrowserCase):
         page.click("#courseToday")
         page.check("#wrDone")
         page.click("#wrClose")
+        # rows counts both tables of the problem sheet
         for name, rows, amount, text in [
-            ("sel", 5, "4,000", "도움 요청 경로 확인"),
-            ("concept", 4, "3,000", "전이 과제 설계"),
+            ("sel", 8, "4,000", "도움 요청 경로 확인"),
+            ("concept", 6, "3,000", "전이 과제 설계"),
         ]:
             page.click(f'#caseLinks [data-topic="gw27-{name}"]')
             expect(page.locator("#studyFormats [data-format=plan]")).to_have_attribute("aria-pressed", "true")
             expect(page.locator("#lessonMark")).to_be_hidden()
             expect(page.locator("#caseSources tbody tr")).to_have_count(rows)
             expect(page.locator("#caseSources .case-analysis li").first).to_be_hidden()
-            expect(page.locator("#planCondition")).to_contain_text(amount)
+            expect(page.locator("#caseSources .case-voices li")).to_have_count(3)
+            expect(page.locator("#caseSources .case-conditions li")).to_have_count(6)
+            expect(page.locator("#caseSources .case-conditions")).to_contain_text(amount)
+            expect(page.locator("#planCondition")).to_be_hidden()
             expect(page.locator("#planCosts tfoot td").first).to_have_text(amount)
             expect(page.locator("#planPageCount")).to_contain_text("4 / 4쪽")
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
@@ -31,14 +35,18 @@ class CaseTests(BrowserCase):
             expect(page.locator("#wrMark")).to_be_hidden()
             expect(page.locator("#wrReference tbody tr")).to_have_count(rows)
             expect(page.locator("#wrReference .case-analysis")).to_have_count(0)
+            expect(page.locator("#wrReference .case-conditions li")).to_have_count(6)
+            expect(page.locator("#wrReference h3")).to_have_count(1)
             self.assertTrue(page.evaluate("$('wrReference').scrollWidth <= $('wrReference').clientWidth"))
             page.fill('#wrBody [data-field="2"]', text)
             page.click("#wrOutlineTab")
             expect(page.locator("#wrReference .case-analysis input")).to_have_count(4)
             page.click("#wrClose")
             page.click("[data-format=essay]")
+            expect(page.locator("#caseSources .case-conditions")).to_have_count(0)
             page.click("#openWriter")
             expect(page.locator("#wrReference tbody tr")).to_have_count(rows)
+            expect(page.locator("#wrReference .case-conditions")).to_have_count(0)
             page.click("#wrClose")
             page.click("[data-format=interview]")
             page.click("#openOral")
@@ -65,7 +73,9 @@ class CaseTests(BrowserCase):
     def test_data_and_answers(self):
         page = self.page
         cases = page.evaluate("""() => dataCases.map(c => ({
-            ...c, output:lessonById.get(c.id+':plan').answer, costs:practiceCosts(c.id)
+            ...c, output:lessonById.get(c.id+':plan').answer, costs:practiceCosts(c.id),
+            editions:Object.keys(c.previous).map(format =>
+                [c.previous[format], hashText(lessonById.get(studyId(c.id, format)).answer)])
         }))""")
         self.assertEqual([c["id"] for c in cases], ["gw27-sel", "gw27-concept"])
         for c, budget in zip(cases, [4000, 3000]):
@@ -78,9 +88,23 @@ class CaseTests(BrowserCase):
             self.assertTrue(550 <= len(c["interview"]) <= 650)
             self.assertEqual(len(c["interviewCases"]), 2)
             self.assertEqual(len(c["essayCases"]), 2)
-        self.assertIn("19퍼센트포인트", cases[0]["output"])
-        self.assertIn("비공개", cases[0]["output"])
-        for term in ["63퍼센트포인트", "일반화 문장", "사실적 질문", "개념적 질문", "논쟁적 질문", "공동 채점"]:
+            # Each case writes its own lines where the daily topics share wording.
+            self.assertNotRegex(answer, "대상 선정 절차|관내 희망교|권역별 나눔의 날|차년도 반영|퍼센트")
+            self.assertIn("(미달 시 조치)", answer)
+            for wording in c["plan"]["wording"].values():
+                for line in [wording] if isinstance(wording, str) else wording:
+                    self.assertIn(line, answer)
+            # A listed earlier edition must differ from the current answer, or its saved copy would reset on every visit.
+            self.assertTrue(c["editions"])
+            for earlier, current in c["editions"]:
+                self.assertNotEqual(earlier, current)
+        for term in ["19%포인트", "비공개", "순회상담 2교", "48%", "첫 면담"]:
+            self.assertIn(term, cases[0]["output"])
+        awareness = dict((row[0], row[1:]) for row in cases[0]["caseStudy"]["rows"])["도움을 청할 어른과 방법을 알고 있다"]
+        by_school = cases[0]["caseStudy"]["second"]["rows"][1]
+        self.assertEqual(by_school[0], "도움을 청할 어른과 방법을 알고 있다")
+        self.assertEqual(sum(int(rate[:-1]) for rate in by_school[1:]) / 2, int(awareness[1][:-1]))
+        for term in ["63%포인트", "일반화 문장", "사실적 질문", "개념적 질문", "논쟁적 질문", "공동 채점"]:
             self.assertIn(term, cases[1]["output"])
         for _, students, rate in cases[1]["caseStudy"]["rows"]:
             self.assertEqual(int(students[:-1]) / 2, int(rate[:-1]))

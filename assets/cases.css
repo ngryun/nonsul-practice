@@ -18,9 +18,18 @@
 .case-materials table { background: white; border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0 17px; font-size: .96em; }
 .case-materials :is(td,th) { padding: 8px 10px; border: 1px solid #d7e3ec; line-height: 1.55; text-align: center; vertical-align: middle; }
 .case-materials th:first-child { width: 60%; text-align: left; }
+.case-materials .case-compare th:first-child { width: 40%; }
 .case-materials thead th { background: #edf5fc; color: #275373; font-weight: 650; }
 .case-materials tbody th { font-weight: 500; }
 .case-materials td { font-variant-numeric: tabular-nums; font-weight: 600; }
+.case-materials :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
+.case-voices li { padding-left: 7.6em; text-indent: -7.6em; }
+.case-voices li + li, .case-conditions li + li { margin-top: 4px; }
+.case-voices b { display: inline-block; width: 7.6em; text-indent: 0; color: #38546d; font-weight: 650; }
+.case-materials small + strong { margin-top: 16px; }
+.case-conditions { counter-reset: condition; }
+.case-conditions li { counter-increment: condition; padding-left: 1.5em; text-indent: -1.5em; }
+.case-conditions li::before { content: counter(condition) "."; display: inline-block; width: 1.5em; text-indent: 0; color: #075e96; font-weight: 650; }
 .case-analysis { margin-top: 14px; padding: 11px 15px; border: 1px solid #dce5ec; background: #fcfdfe; border-radius: 10px; }
 .case-analysis summary { font-size: .92em; font-weight: 650; color: #095785; cursor: pointer; }
 .case-analysis ul { margin: 12px 0; padding-left: 19px; }
@@ -31,6 +40,9 @@
 #wrReference :is(.case-analysis,.case-materials) { font-size: .89rem; }
 #wrReference .case-materials :is(td,th) { padding: 6px 4px; font-size: .81rem; }
 #wrReference .case-materials th:first-child { width: 54%; }
+#wrReference .case-materials .case-compare th:first-child { width: 38%; }
+#wrReference .case-voices li { padding-left: 0; text-indent: 0; }
+#wrReference .case-voices b { display: block; width: auto; }
 @media(max-width: 850px) {
   #caseNav { margin: 2px 0 0; padding-top: 10px; }
   #caseLinks { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -40,5 +52,8 @@
 @media(max-width: 580px) {
   .case-materials :is(td,th) { padding: 6px 4px; font-size: .82rem; }
   .case-materials th:first-child { width: 54%; }
+  .case-materials .case-compare th:first-child { width: 38%; }
+  .case-voices li { padding-left: 0; text-indent: 0; }
+  .case-voices b { display: block; width: auto; }
   .case-materials, .case-analysis { font-size: .88rem; }
 }

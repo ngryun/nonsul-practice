@@ -85,7 +85,7 @@
     #interviewTime { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #075f9e; margin-right: 4px; }
     #interviewToggle { background: #076abc; }
     :is(.answer-covered, .writing-plan) :is(.case-review, .study-focus, .study-meta, .study-outline, .source-toolbar,
-      #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
+      #sourceEditor, #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
     .study-question { font-size: 1.04rem; line-height: 1.6; font-weight: 700; }
     .case-review { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px;
       background: var(--soft); font-size: 0.91rem; line-height: 1.65; }
@@ -218,6 +218,32 @@
     }
     .plan-materials p + p { margin-top: 6px; }
     .plan-materials strong { color: #075f9e; margin-right: 8px; }
+    #planCosts { margin: 8px 0 14px; }
+    #planCosts summary { color: #075f9e; font-size: .9rem; font-weight: 600; cursor: pointer; }
+    #planCosts > div { overflow: auto; margin-top: 8px; }
+    #planCosts table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .86rem; }
+    #planCosts caption { text-align: right; color: var(--muted); margin-bottom: 5px; }
+    #planCosts th, #planCosts td { padding: 6px 8px; border: 1px solid var(--line); text-align: center; }
+    #planCosts th, #planCosts tfoot { background: var(--soft); }
+    #planCosts tbody td:first-child { text-align: left; }
+    #planCosts td:nth-last-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+    .writing-plan #planCosts { display: none; }
+    @media (max-width: 760px) {
+      #planCosts table, #planCosts tbody, #planCosts tfoot { display: block; min-width: 0; }
+      #planCosts caption { display: block; text-align: left; margin-bottom: 8px; }
+      #planCosts thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      #planCosts tr {
+        display: grid; grid-template-columns: 1fr auto auto; align-items: baseline;
+        gap: 3px 6px; padding: 9px 6px; border-top: 1px solid var(--line);
+      }
+      #planCosts th, #planCosts td { padding: 0; text-align: left; border: none; }
+      #planCosts tbody td:first-child { grid-column: 1 / 3; font-weight: 600; }
+      #planCosts tbody td:nth-child(4) { grid-area: 1 / 3; font-weight: 600; }
+      #planCosts tbody :is(td:nth-child(2),td:nth-child(3),td:last-child) { font-size: .75rem; color: var(--muted); }
+      #planCosts tbody td:last-child { text-align: right; }
+      #planCosts tfoot tr { grid-template-columns: 1fr auto; }
+      #planCosts tfoot td:last-child { display: none; }
+    }
     .plan-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
     .plan-controls button { padding: 8px 12px; font-size: 0.86rem; min-height: 40px; }
     #planWrite { background: #076abc; }
@@ -282,6 +308,18 @@
     .sheet-map > span:not(:last-child), .sheet-agenda > span:not(:last-child) { text-align: center; }
     .sheet-map > span:first-child, .sheet-vision > span:first-child { background: #f3f5f6; font-weight: bold; }
     .sheet-top > span { border-top: 1px solid #666; }
+    .sheet-cost-title { display: flex; align-items: baseline; justify-content: space-between; }
+    .sheet-cost-title span + span { font-size: 10.5pt; font-weight: normal; }
+    .plan-typeset .sheet-cost { grid-template-columns: 30% 20% 27% 12% 11%; font-size: 11pt; line-height: 1.3; min-height: 1.4em; }
+    .sheet-cost > span { text-align: center; padding: 0 4px; }
+    .sheet-cost:not(.sheet-head,.sheet-total) > span:first-child { text-align: left; }
+    .sheet-cost:not(.sheet-head) > span:nth-last-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+    .sheet-cost.sheet-total > span:first-child { grid-column: span 3; }
+    .sheet-cost.sheet-total { font-weight: bold; }
+    /* Keep the cost table and closing sections together on the last practice sheet. */
+    .plan-typeset .sheet-project.sheet-break:has(~ .sheet-cost) ~ div:not(.sheet-cost) {
+      line-height: 1.42; min-height: 1.42em;
+    }
     .sheet-project { display: grid; grid-template-columns: 7.5em 1fr; gap: .6em; padding: .24em 0 .14em; }
     .sheet-project > span { border: 1.5px solid #333; text-align: center; font-weight: bold; }
     #planMeasure { position: fixed; top: 0; left: -250mm; visibility: hidden; overflow: hidden; pointer-events: none; }
@@ -1731,6 +1769,17 @@
             <p><strong>가상 자료 2</strong><span id="planCaseB"></span></p>
             <p><strong>작성 조건</strong><span id="planCondition"></span></p>
           </div>
+          <details id="planCosts">
+            <summary>예산 운영 계획 예시 보기</summary>
+            <div tabindex="0" role="region" aria-label="주제별 예산 운영 계획">
+              <table>
+                <caption>연습용 가상 금액　(단위 천원)</caption>
+                <thead><tr><th>사업명</th><th>항목</th><th>산출내역</th><th>금액</th><th>비고</th></tr></thead>
+                <tbody></tbody>
+                <tfoot><tr><th colspan="3" scope="row">총액</th><td></td><td></td></tr></tfoot>
+              </table>
+            </div>
+          </details>
           <div class="plan-controls">
             <button type="button" class="button-primary" id="planWrite" aria-expanded="false" aria-controls="planWorkspace">기획안 직접 쓰기</button>
             <button type="button" class="button-secondary" id="planPreviewButton" aria-haspopup="dialog">예시 A4 보기</button>
@@ -1739,7 +1788,7 @@
             <span id="planDraftStatus" role="status"></span>
             <span id="planPageCount" role="status"></span>
           </div>
-          <p class="plan-format-hint">기획 연습용 A4 4쪽(양면 2장) · 본문 13pt, 줄 간격 160%, 좌우 10mm. 첫 쪽에 비전과 목표, 추진과제 4개를 정리하고 다음 쪽부터 세부 사업을 작성하세요. 실제 시험 서식에 따라 분량은 달라질 수 있습니다.</p>
+          <p class="plan-format-hint">기획 연습용 A4 4쪽(양면 2장) · 본문 13pt, 줄 간격 160%(마지막 쪽 142%), 좌우 10mm. 첫 쪽에는 개요를, 마지막 쪽에는 예산 표와 기대 효과, 행정 사항을 적으세요. 실제 시험 서식에 따라 분량은 달라질 수 있습니다.</p>
           <p class="plan-format-hint" id="planNumbering"><strong>항목 번호 순서</strong>　1.　가.　1)　가)　(1)　(가)<br>목적에는 이루려는 목표를, 기대 효과에는 목표가 실현됐을 때의 변화를 적으세요.</p>
           <p class="course-warning" id="planNumberWarning" role="status" hidden></p>
           <div id="planWorkspace" hidden>
@@ -1824,6 +1873,9 @@
       </div>
       <div class="source-toolbar">
         <label for="sourceText"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 1v5h5M8 12h8m-8 4h6"/></svg><span id="sourceLabel">예시답안</span></label>
+        <button type="button" id="sourceHighlightToggle" aria-pressed="true" aria-controls="sourceHighlights" title="예시답안에서 형광펜 표시를 보거나 숨깁니다. 연습 중에는 어절을 눌러 표시를 바꿀 수 있습니다." hidden>
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 15-3-3L17 2l4 4-10 10-1-1ZM7 12l-4 5h6l2-2M3 21h18"/></svg>형광펜
+        </button>
         <div class="meta-list">
           <strong id="sentenceCount">0문장</strong>
           <span>공백 포함 <strong id="charCountWithSpaces">0자</strong></span>
@@ -1831,7 +1883,10 @@
         </div>
         <button id="startButton" class="button-primary" type="button">연습 시작</button>
       </div>
-      <textarea id="sourceText" placeholder="여기에 예시답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
+      <div id="sourceEditor">
+        <div id="sourceHighlights" aria-hidden="true"></div>
+        <textarea id="sourceText" placeholder="여기에 예시답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
+      </div>
       <p class="inline-note" id="studyNote" hidden>2027 계획안을 바탕으로 만든 연습용 답안입니다. 분량과 시간은 강원 기출 복기와 응시 후기를 참고한 연습 기준입니다. 실제 시험은 해당 연도 공고와 수험생 안내를 따르세요. 수정 내용과 진도는 답안별로 이 브라우저에 저장됩니다.</p>
       <p class="inline-note" id="personalNote">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
       <div class="source-actions">
@@ -2006,7 +2061,7 @@
           <div id="compareCard" class="compare-card" hidden>
             <span class="section-label">비교</span>
             <div class="compare-grid">
-              <div class="compare-box"><h3>모범 문장</h3><div id="expectedDiff" class="diff-line"></div></div>
+              <div class="compare-box"><h3>예시 문장</h3><div id="expectedDiff" class="diff-line"></div></div>
               <div class="compare-box"><h3>입력 문장</h3><div id="actualDiff" class="diff-line"></div></div>
             </div>
             <p class="compare-note">빠진 글자는 <strong>∅</strong>로 표시됩니다.</p>
@@ -2790,11 +2845,15 @@
       topic.updatedAt = Date.now();
       return true;
     }
-    function persistSelectedTopicSentenceHighlights() {
+    function persistSelectedTopicSentenceHighlights(recommendationsChanged) {
       var topic = getSelectedTopic();
       if (!topic) return;
-      if (!syncTopicSentenceHighlights(topic)) return;
+      if (!syncTopicSentenceHighlights(topic) && !recommendationsChanged) return;
+      // Keep a resumed session from restoring the last mark after it was erased.
+      if (topic.practiceSession) topic.practiceSession.sentenceHighlights = topic.sentenceHighlights;
+      topic.updatedAt = Date.now();
       persistTopicLibrary();
+      renderSourceHighlights();
     }
     function cloneDifficultyMapForSession() {
       return normalizeStoredDifficultyMap(state.difficultyMap);
@@ -2879,6 +2938,7 @@
         } : {}),
         manualSourceSentences: manualSourceSentences,
         sentenceHighlights: sentenceHighlights,
+        hiddenStudyHighlights: normalizeStoredSentenceHighlights(topicOptions.hiddenStudyHighlights),
         practiceSession: practiceSession,
         updatedAt: Number.isFinite(topicOptions.updatedAt) ? topicOptions.updatedAt : Date.now()
       };
@@ -2892,6 +2952,7 @@
         planWriting: topic.planWriting,
         manualSourceSentences: topic.manualSourceSentences || topic.manualSentences,
         sentenceHighlights: topic.sentenceHighlights,
+        hiddenStudyHighlights: topic.hiddenStudyHighlights,
         practiceSession: topic.practiceSession || topic.session,
         updatedAt: topic.updatedAt,
         topicsContext: topicsContext
@@ -2954,7 +3015,36 @@
     const lessons = typeof STUDY_LESSONS === "undefined" ? [] : STUDY_LESSONS;
     const PLAN_TIME = 80 * 60 * 1000;
     const planSections = ["1. 배경", "2. 근거", "3. 목적", "4. 방침", "5. 개요",
-      "6. 세부 추진 계획", "7. 예산 운용", "8. 기대 효과", "9. 행정 사항"];
+      "6. 세부 추진 계획", "7. 예산 운영 계획", "8. 기대 효과", "9. 행정 사항"];
+    const costHeader = "사업명  항목  산출내역  금액  비고";
+    const costCaption = "연습용 가상 금액  (단위 천원)";
+    // Calculate each amount once from practice values, including the total in the same unit.
+    function practiceCosts(id) {
+      const number = n => n.toLocaleString("ko-KR");
+      let total = 0;
+      const rows = PLAN_COST_EXAMPLES[id].map(([name, item, price, count, unit, times, note]) => {
+        const amount = price * count * times;
+        total += amount;
+        return [name, item, number(price) + "천원씩 " + count + unit + " " + times + "회", number(amount), note];
+      });
+      return { rows, total: number(total) };
+    }
+    function costLines(lesson) {
+      const costs = lesson && practiceCosts(lesson.baseId || lesson.id);
+      const rows = costs ? costs.rows.map(row => row.join("  ")) : Array(5).fill("\t\t\t\t");
+      return [planSections[6], costCaption, costHeader, ...rows, "총액  " + (costs?.total || "")];
+    }
+    function renderPracticeCosts(id) {
+      const costs = practiceCosts(id);
+      const panel = $("planCosts");
+      panel.open = false;
+      panel.querySelector("tbody").replaceChildren(...costs.rows.map(values => {
+        const row = document.createElement("tr");
+        for (const value of values) row.insertCell().textContent = value;
+        return row;
+      }));
+      panel.querySelector("tfoot td").textContent = costs.total;
+    }
     // Use the same twelve programme names in the overview and the detailed plan.
     function planPrograms(p) {
       const f = p?.framework;
@@ -3051,8 +3141,7 @@
         item(1, "지역 협력", s.community),
         item(2, "성과 지표", p.indicator),
         item(3, "차년도 반영", p.share),
-        planSections[6],
-        "  가. " + fill("기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조"),
+        ...costLines(lesson),
         planSections[7],
         "  가. " + (f.change || ""),
         "  나. " + fill("공동 실천과 사례 나눔을 통한 교원의 수업 개선 역량 향상"),
@@ -3066,7 +3155,7 @@
       const p = lesson.plan;
       const outline = [p.need, "2027 강원교육 주요업무계획(안)", p.goal, p.rule, p.framework.goal,
         planPrograms(p).map(group => group.slice(1).join(", ")).join("\n"),
-        "중복 지출 점검과 정산", p.effect, "학교와 교육지원청의 역할 및 제출 기한"];
+        "사업별 단가, 수량, 횟수를 정하고 산출 금액과 총액 확인", p.effect, "학교와 교육지원청의 역할 및 제출 기한"];
       return {
         question: "교육지원청 담당자로서 두 자료를 반영한 ‘" + p.title + " 계획’을 수립하시오.",
         outline: planSections.map((section, i) => section.slice(3) + "  " + outline[i]),
@@ -3077,7 +3166,7 @@
       core: { label: "예시답안", goal: "논술 · 기획 · 면접으로 같은 주제를 연습합니다." },
       essay: { name: "논술", label: "논술 예시답안", goal: "연습 목표 · 공백과 줄바꿈 포함 1,700자 안팎" },
       plan: { name: "기획", label: "예시 기획안", goal: "1차 기획 연습 · A4 4쪽 이내 · 80분" },
-      interview: { name: "면접", label: "구상형 모범 답변", goal: "면접 연습 · 시작하면 답안을 가립니다." }
+      interview: { name: "면접", label: "구상형 예시 답변", goal: "면접 연습 · 시작하면 답안을 가립니다." }
     };
     // Keep the original ID for existing notes, recordings and progress on the core answer.
     function studyId(baseId, format) {
@@ -3126,7 +3215,18 @@
         const id = topic.id.replace(/^gw27-budget(?=:|$)/, "gw27-evaluation");
         const lesson = lessonById.get(id);
         if (!lesson || topic.manualSourceSentences) continue;
-        // Only the source citation changed. Planning answers still have the same numbered rows.
+        // Never change the row positions in a saved practice session or rewrite personal edits.
+        if (lesson.format === "plan" && !topic.practiceSession && topic.sourceText.includes("7. 예산 운용\n")) {
+          const upgraded = topic.sourceText.replace(
+            "7. 예산 운용\n  가. 기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조",
+            costLines(lesson).join("\n")
+          ).replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1");
+          if (upgraded === lesson.answer) {
+            topic.sourceText = upgraded;
+            changed = true;
+            continue;
+          }
+        }
         if (lesson.format === "plan" && topic.sourceText !== lesson.answer &&
             topic.sourceText.replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1") === lesson.answer) {
           const session = topic.practiceSession;
@@ -3479,7 +3579,8 @@
       if (format === "plan") {
         $("planCaseA").textContent = lesson.plan.materials[0];
         $("planCaseB").textContent = lesson.plan.materials[1];
-        $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산 운용은 금액 없이 원칙만 쓰시오.";
+        $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오.";
+        renderPracticeCosts(lesson.baseId);
       }
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
@@ -3531,6 +3632,23 @@
         const line = lines[i];
         const cells = line.split(" | ");
         const parts = line.trimStart().split(/ {2}|\t/);
+        if (line === costHeader) {
+          table = "cost";
+          makeRow("sheet-table sheet-cost sheet-head", ...parts);
+          continue;
+        }
+        if (table === "cost") {
+          const values = line.split(/ {2}|\t/);
+          if (values.length === 5) {
+            makeRow("sheet-table sheet-cost", ...values);
+            continue;
+          }
+          if (values.length === 2 && values[0] === "총액") {
+            makeRow("sheet-table sheet-cost sheet-total", ...values, "");
+            table = "";
+            continue;
+          }
+        }
         // A pasted or edited line that no longer matches the form stays visible as text.
         const head = line === "구분  시기  주요 내용";
         if (head || (table === "agenda" && parts.length === 3)) {
@@ -3548,7 +3666,9 @@
         const groupMatch = line.match(/^추진과제 (\d+)\s+(.*)$/);
         if (/^\d+\.\s/.test(line)) {
           section = line.replace(/\s/g, "");
-          const row = makeRow("sheet-section", line);
+          const row = line === planSections[6] && lines[i+1] === costCaption
+            ? makeRow("sheet-section sheet-cost-title", line, lines[++i])
+            : makeRow("sheet-section", line);
           if (section === "6.세부추진계획") row.classList.add("sheet-break");
         } else if (section === "5.개요" && /^(비전|목표)\s/.test(line)) {
           makeRow("sheet-table sheet-vision" + (line.startsWith("비전") ? " sheet-top" : ""), line.slice(0, 2), line.slice(2).trim());
@@ -3880,6 +4000,7 @@
       syncSelectedTopicFields();
       renderStudyPanel();
       elements.sourceText.value = topic && topic.sourceText ? topic.sourceText : "";
+      elements.sourceText.scrollTop = 0;
       state.manualSourceSentences = topic && topic.manualSourceSentences ? topic.manualSourceSentences.slice() : null;
       refreshSourceMeta();
       if (!$("planPanel").hidden) updatePlanSize();
@@ -4115,6 +4236,101 @@
     function getSentenceHighlightSet(text) {
       return state.sentenceHighlights[getSentenceKey(text)] || {};
     }
+    // Index only the original lesson. An edited or personal sentence must not
+    // inherit marks from similar wording elsewhere in the library.
+    const studyInk = new Map();
+    function indexStudyInk(lesson) {
+      const key = lesson.isExtra ? lesson.id : lesson.baseId;
+      const terms = [...(STUDY_HIGHLIGHT_TERMS[key] || [])];
+      if (lesson.format === "plan") {
+        // Pair the three featured activities with their products. Each plan
+        // also has its own examples of classroom, teacher and community support.
+        const { framework, support } = lesson.plan;
+        terms.push(framework.preparation, support.curriculum, support.modelSchool,
+          support.design, support.consulting, support.community);
+        for (const task of lesson.plan.tasks) terms.push(task.name, task.product);
+      }
+      const sentences = splitSourceTextIntoSentences(lesson.answer);
+      const ink = new Map();
+      // Give longer names precedence. Mark just the phrase, leaving quotes,
+      // particles and sentence endings outside the ink.
+      for (const phrase of terms.sort((a, b) => b.length - a.length)) {
+        if (!phrase) continue;
+        for (const text of sentences) {
+          const start = text.indexOf(phrase);
+          if (start < 0 || (start && /[가-힣A-Za-z0-9]/.test(text[start - 1]))) continue;
+          const end = start + phrase.length;
+          const ranges = ink.get(text) || {};
+          const words = Array.from(text.matchAll(/\S+/g));
+          const first = words.findIndex(word => word.index + word[0].length > start);
+          if (words.some((word, i) => ranges[i] && word.index < end &&
+              word.index + word[0].length > start)) break;
+          for (let i = first; i < words.length && words[i].index < end; i++) {
+            const word = words[i];
+            ranges[i] = [Math.max(0, start - word.index), Math.min(word[0].length, end - word.index)];
+          }
+          ink.set(text, ranges);
+          break;
+        }
+      }
+      return ink;
+    }
+    function studyRanges(topic, text, includeHidden = false) {
+      const lesson = lessonById.get(topic?.id);
+      if (!lesson || typeof STUDY_HIGHLIGHT_TERMS === "undefined") return {};
+      if (!studyInk.has(lesson.id)) studyInk.set(lesson.id, indexStudyInk(lesson));
+      const ranges = studyInk.get(lesson.id).get(text) || {};
+      const hidden = topic.hiddenStudyHighlights?.[getSentenceKey(text)];
+      if (includeHidden || !hidden) return ranges;
+      const visible = { ...ranges };
+      for (const index of hidden) delete visible[index];
+      return visible;
+    }
+    function markedWordHtml(word, range, className = "study-keyword") {
+      if (!range) return escapeHtml(word);
+      const [from, to] = range;
+      const tag = className === "export-highlight" ? "span" : "mark";
+      return escapeHtml(word.slice(0, from)) + '<' + tag + ' class="' + className + '">' +
+        escapeHtml(word.slice(from, to)) + '</' + tag + '>' + escapeHtml(word.slice(to));
+    }
+    function alignSourceHighlights() {
+      const input = elements.sourceText;
+      const mirror = $("sourceHighlights");
+      if (!input.clientWidth || mirror.hidden) return;
+      mirror.style.width = (input.clientWidth + 2) + "px";
+      mirror.scrollTop = input.scrollTop;
+      mirror.scrollLeft = input.scrollLeft;
+    }
+    function renderSourceHighlights() {
+      const topic = getSelectedTopic();
+      const input = elements.sourceText.value;
+      const mirror = $("sourceHighlights");
+      const toggle = $("sourceHighlightToggle");
+      const manual = getStoredTopicSentenceHighlights(topic);
+      const pieces = [];
+      let offset = 0;
+      if (topic && (lessonById.has(topic.id) || Object.keys(manual).length)) {
+        for (const sentence of splitIntoSentences(input)) {
+          const ranges = studyRanges(topic, sentence);
+          const selected = manual[getSentenceKey(sentence)] || [];
+          let index = 0;
+          for (const word of sentence.match(/\S+/g) || []) {
+            const pos = input.indexOf(word, offset);
+            if (pos < 0) break;
+            const personal = selected.includes(index);
+            const range = personal ? [0, word.length] : ranges[index];
+            pieces.push(escapeHtml(input.slice(offset, pos)), markedWordHtml(word, range,
+              personal ? "manual-keyword" : "study-keyword"));
+            offset = pos + word.length;
+            index++;
+          }
+        }
+      }
+      mirror.innerHTML = offset ? pieces.join("") + escapeHtml(input.slice(offset)) : "";
+      toggle.hidden = !mirror.querySelector("mark");
+      mirror.hidden = toggle.hidden || toggle.getAttribute("aria-pressed") !== "true";
+      alignSourceHighlights();
+    }
     function getHighlightedTokenIndices(text, tokenInfo) {
       var info = tokenInfo || splitSentenceTokens(text);
       var highlightSet = getSentenceHighlightSet(text);
@@ -4128,19 +4344,29 @@
       if (displayIndex < 0) return;
       var key = getSentenceKey(text);
       var set = state.sentenceHighlights[key] || {};
-      if (set[displayIndex]) delete set[displayIndex];
+      const topic = getSelectedTopic();
+      const recommended = !!studyRanges(topic, text, true)[displayIndex];
+      if (recommended) {
+        const hidden = new Set(topic.hiddenStudyHighlights[key] || []);
+        if (set[displayIndex] || !hidden.has(displayIndex)) hidden.add(displayIndex);
+        else hidden.delete(displayIndex);
+        if (hidden.size) topic.hiddenStudyHighlights[key] = [...hidden];
+        else delete topic.hiddenStudyHighlights[key];
+        delete set[displayIndex];
+      } else if (set[displayIndex]) delete set[displayIndex];
       else set[displayIndex] = true;
       if (Object.keys(set).length) state.sentenceHighlights[key] = set;
       else delete state.sentenceHighlights[key];
-      persistSelectedTopicSentenceHighlights();
+      persistSelectedTopicSentenceHighlights(recommended);
       scheduleSelectedTopicPracticeSessionSave();
     }
     function renderHistorySentenceHtml(text) {
       var info = splitSentenceTokens(text);
       var highlightSet = getSentenceHighlightSet(text);
+      const ranges = studyRanges(getSelectedTopic(), text);
       var html = "";
       for (var i = 0; i < info.display.length; i++) {
-        var token = escapeHtml(info.display[i]);
+        var token = markedWordHtml(info.display[i], !highlightSet[i] && ranges[i]);
         if (highlightSet[i]) token = '<span class="history-token user-highlight">' + token + '</span>';
         html += token;
         if (i < info.display.length - 1) html += " ";
@@ -4155,16 +4381,16 @@
       for (var i = 0; i < displayTokens.length; i++) {
         var token = document.createElement("span");
         token.className = "sentence-token";
-        if (keywordSet[i]) token.classList.add("keyword-mark");
+        if (keywordSet[i] && !options.ranges) token.classList.add("keyword-mark");
         if (diffSet[i]) token.classList.add("diff-mark");
         if (highlightSet[i]) token.classList.add("user-highlight");
         token.setAttribute("data-display-index", String(i));
-        token.textContent = displayTokens[i];
+        token.innerHTML = markedWordHtml(displayTokens[i], !highlightSet[i] && options.ranges?.[i]);
         frag.appendChild(token);
         if (i < displayTokens.length - 1) frag.appendChild(document.createTextNode(" "));
       }
       elements.targetSentence.classList.add("is-markable");
-      elements.targetSentence.title = "어절을 눌러 형광펜 표시/해제 · 표시한 어절은 빈칸 모드에서 반드시 빈칸으로 출제";
+      elements.targetSentence.title = "어절을 눌러 형광펜 표시 또는 해제 · 직접 추가한 어절은 반드시 빈칸으로, 추천 핵심어는 우선 출제";
       elements.targetSentence.replaceChildren(frag);
     }
     function setSentenceHard(sentenceId, isHard) {
@@ -4193,6 +4419,11 @@
     }
     function getSentenceKeywordIndices(text) {
       var info = splitSentenceTokens(text);
+      const topic = getSelectedTopic();
+      if (lessonById.has(topic?.id)) {
+        const ranges = studyRanges(topic, text);
+        return { info, indices: Object.keys(ranges).map(Number), ranges };
+      }
       var stats = state.keywordStats;
       var totalDocs = stats && stats.totalDocs ? stats.totalDocs : Math.max(1, getGlobalKeywordDocuments().length || state.sourceSentences.length);
       var tf = {};
@@ -4230,6 +4461,7 @@
       state.targetSentenceView = { mode: "keyword", diffActualText: "" };
       renderTargetSentenceTokens(keywordData.info.display, {
         keywordSet: buildIndexSet(keywordData.indices),
+        ranges: keywordData.ranges,
         highlightSet: getSentenceHighlightSet(text)
       });
     }
@@ -4262,6 +4494,7 @@
       state.targetSentenceView = { mode: "diff", diffActualText: actualText || "" };
       renderTargetSentenceTokens(diff.info.display, {
         diffSet: buildIndexSet(diff.indices),
+        ranges: studyRanges(getSelectedTopic(), expectedText),
         highlightSet: getSentenceHighlightSet(expectedText)
       });
     }
@@ -4411,9 +4644,10 @@
       var errorMap = (heatmap[key] && heatmap[key].tokenErrors) || {};
       var highlightIndices = getHighlightedTokenIndices(text, info);
       var highlightSet = buildIndexSet(highlightIndices);
+      const ranges = studyRanges(getSelectedTopic(), text);
       var eligible = [];
       for (var i = 0; i < tokens.length; i++) {
-        if (highlightSet[i] || isKeywordCandidate(tokens[i])) eligible.push(i);
+        if (highlightSet[i] || ranges[info.map[i]] || isKeywordCandidate(tokens[i])) eligible.push(i);
       }
       if (!eligible.length) {
         for (var f = 0; f < tokens.length; f++) {
@@ -4432,9 +4666,9 @@
         var score = scoreClozeCandidate(tokens[idx], errorMap);
         if (randomize) score *= 0.35 + rng() * 1.3;
         else score += rng() * 0.01;
-        return { idx: idx, score: score };
+        return { idx: idx, score: score, recommended: !!ranges[info.map[idx]] };
       });
-      scored.sort(function (a, b) { return b.score - a.score; });
+      scored.sort((a, b) => b.recommended - a.recommended || b.score - a.score);
       var settings = getClozeSettings(mode);
       var baseTargetCount = Math.max(1, Math.min(eligible.length, settings.maxBlanks, Math.ceil(eligible.length * settings.ratio)));
       var targetCount = Math.min(eligible.length, Math.max(baseTargetCount, forcedBlankCount));
@@ -4898,6 +5132,7 @@
     function refreshSourceMeta() {
       var sourceText = elements.sourceText.value || "";
       const lesson = lessonById.get(state.selectedTopicId);
+      renderSourceHighlights();
       if (lesson?.format === "plan") schedulePlanSize();
       $("restoreStudyAnswer").hidden = !lesson || (sourceText === lesson.answer && !state.manualSourceSentences);
       var n = splitIntoSentences(sourceText).length;
@@ -5176,16 +5411,13 @@
     function createTopicDocumentFileName(topic, extension) {
       return createTopicDocumentFileStem(topic) + "." + extension;
     }
-    function getTopicSentenceHighlightMapForExport(topic) {
-      return getStoredTopicSentenceHighlights(topic);
-    }
-    function renderTopicDocumentSentenceHtml(text, highlightIndices) {
+    function renderTopicDocumentSentenceHtml(text, highlightIndices, ranges) {
       var info = splitSentenceTokens(text);
       var highlightSet = buildIndexSet(highlightIndices || []);
       var html = "";
       for (var i = 0; i < info.display.length; i++) {
-        var token = escapeHtml(info.display[i]);
-        if (highlightSet[i]) token = '<span class="export-highlight">' + token + '</span>';
+        const word = info.display[i];
+        var token = markedWordHtml(word, highlightSet[i] ? [0, word.length] : ranges[i], "export-highlight");
         html += token;
         if (i < info.display.length - 1) html += " ";
       }
@@ -5198,22 +5430,24 @@
     }
     function collectTopicDocumentExportData(topic) {
       var sentenceTexts = getTopicSentenceTexts(topic);
-      var highlightMap = getTopicSentenceHighlightMapForExport(topic);
+      var highlightMap = getStoredTopicSentenceHighlights(topic);
       var sentences = [];
       var highlightedSentenceCount = 0;
       var highlightedTokenCount = 0;
       for (var i = 0; i < sentenceTexts.length; i++) {
         var text = sentenceTexts[i];
         var highlightIndices = highlightMap[getSentenceKey(text)] || [];
-        if (highlightIndices.length) {
+        const ranges = studyRanges(topic, text);
+        const count = new Set([...highlightIndices, ...Object.keys(ranges).map(Number)]).size;
+        if (count) {
           highlightedSentenceCount += 1;
-          highlightedTokenCount += highlightIndices.length;
+          highlightedTokenCount += count;
         }
         sentences.push({
           index: i + 1,
           text: text,
-          html: renderTopicDocumentSentenceHtml(text, highlightIndices),
-          highlightCount: highlightIndices.length
+          html: renderTopicDocumentSentenceHtml(text, highlightIndices, ranges),
+          highlightCount: count
         });
       }
       return {
@@ -8877,6 +9111,14 @@
     elements.importBackupButton.addEventListener("click",promptBackupImport);
     elements.backupFileInput.addEventListener("change",handleBackupFileSelection);
     elements.topicManageButton.addEventListener("click",openTopicManager);
+    $("sourceHighlightToggle").addEventListener("click", function() {
+      const visible = this.getAttribute("aria-pressed") !== "true";
+      this.setAttribute("aria-pressed", String(visible));
+      $("sourceHighlights").hidden = !visible;
+      alignSourceHighlights();
+    });
+    elements.sourceText.addEventListener("scroll", alignSourceHighlights);
+    new ResizeObserver(alignSourceHighlights).observe(elements.sourceText);
     elements.sourceText.addEventListener("input",function(){elements.sourceFeedback.hidden=true;state.manualSourceSentences=null;saveSourceDraft();refreshSourceMeta();});
     elements.startButton.addEventListener("click",startSelectedTopicPractice);
     elements.restartButton.addEventListener("click",startPractice);

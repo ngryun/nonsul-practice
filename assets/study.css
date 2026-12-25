@@ -195,9 +195,33 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
 }
 #startButton::before { content: ""; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%); }
 #startButton:hover:not(:disabled) { background: var(--brand); }
-#sourceText {
+#sourceHighlightToggle {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 31px;
+  padding: 4px 9px; border: 1px solid var(--line); border-radius: 8px;
+  background: white; color: #586b81; font-size: .8rem; font-weight: 600;
+}
+#sourceHighlightToggle[hidden] { display: none; }
+#sourceHighlightToggle .line-icon { width: 16px; height: 16px; color: inherit; }
+#sourceHighlightToggle[aria-pressed=true] { border-color: #f3da80; background: #fff8d8; color: #755509; }
+#sourceEditor { position: relative; background: #fbfcfe; border-radius: 10px; }
+/* Put the ink behind the editable text. Keep the two layers' line wrapping identical. */
+#sourceText, #sourceHighlights {
+  box-sizing: border-box; font: inherit; white-space: pre-wrap; word-break: normal; overflow-wrap: break-word;
   display: block; min-height: 230px; font-size: 1rem; padding: 16px 18px;
-  background: #fbfcfe; line-height: 1.88; color: #223952; border-radius: 10px;
+  background: transparent; line-height: 1.88; color: #223952; border-radius: 10px;
+}
+#sourceText { position: relative; margin: 0; }
+#sourceEditor #sourceHighlights {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none;
+  border: 1px solid transparent; min-height: 0; color: transparent;
+}
+#sourceHighlights[hidden] { display: none; }
+#sourceHighlights mark, mark.study-keyword {
+  color: inherit; background: linear-gradient(transparent 36%, #ffe978 36%, #ffe978 94%, transparent 94%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0;
+}
+#sourceHighlights mark.manual-keyword {
+  background: linear-gradient(transparent 30%, #ffdb50 30%, #ffdb50 94%, transparent 94%);
 }
 .source-actions { gap: 9px; }
 .source-actions button { padding-inline: 15px; }
@@ -314,7 +338,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   .source-toolbar label { font-size: .95rem; }
   .meta-list { order: 3; flex: 1 0 100%; font-size: .75rem; gap: 7px; }
   #startButton { font-size: .83rem; padding: 7px 12px; }
-  #sourceText { padding: 12px; line-height: 1.74; min-height: 194px; }
+  #sourceText, #sourceHighlights { padding: 12px; line-height: 1.74; min-height: 194px; }
   .source-actions button { padding: 7px; }
   .source-tools button { font-size: .77rem; }
   .topic-manager h2 { grid-column: 1 / -1; }

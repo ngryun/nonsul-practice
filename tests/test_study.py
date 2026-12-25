@@ -359,16 +359,16 @@ class StudyTests(BrowserCase):
                 self.assertTrue(plan["condition"])
                 self.assertNotIn("undefined", answer)
                 sections = ["배경", "근거", "목적", "방침", "개요", "세부 추진 계획",
-                            "예산 운용", "기대 효과", "행정 사항"]
+                            "예산 운영 계획", "기대 효과", "행정 사항"]
                 self.assertEqual(re.findall(r"^\d+\. .+$", answer, re.M),
                                  [f"{i}. {name}" for i, name in enumerate(sections, 1)])
-                self.assertNotRegex(answer, r"[Ⅰ-ⅿa-zA-Z○●□■※①-⑳㉠-㉻|]|교당|사업비|[억만천] *원")
+                self.assertNotRegex(answer, r"[Ⅰ-ⅿa-zA-Z○●□■※①-⑳㉠-㉻|]|교당|사업비|[억만] *원")
                 overview, details = answer.split("5. 개요\n")[1].split("6. 세부 추진 계획\n")
                 self.assertIn("목표  " + plan["framework"]["goal"], overview)
                 def programs(text):
                     return re.findall(r"^(?:추진과제 \d+|  [가나다]\.) .+$", text, re.M)
                 self.assertEqual(len(programs(overview)), 16)
-                self.assertEqual(programs(overview), programs(details.split("7. 예산 운용")[0]))
+                self.assertEqual(programs(overview), programs(details.split("7. 예산 운영 계획")[0]))
                 self.assertEqual(details.count("구분  시기  주요 내용"), 2)
                 for line in answer.splitlines()[1:]:
                     if not line.startswith(" ") and "  " in line:
@@ -451,7 +451,7 @@ class StudyTests(BrowserCase):
             with self.subTest(topic=topic):
                 self.assertTrue(intact)
                 self.assertEqual(len(layout), 4)
-                self.assertEqual([s[3] for s in layout], [6, 4, 4, 0])
+                self.assertEqual([s[3] for s in layout], [6, 4, 4, 7])
                 for (title, ratio, overflow, _), start in zip(layout, ("2027", "6. 세부", "  나.", "추진과제 4")):
                     self.assertTrue(title.startswith(start), title)
                     self.assertLessEqual(overflow, 1)
@@ -476,6 +476,8 @@ class StudyTests(BrowserCase):
         expect(page.locator("#planStage")).to_contain_text("점검 질문")
         page.click("#planNext")
         expect(page.locator("#planStage")).to_contain_text("행정 사항")
+        expect(page.locator("#planStage .sheet-cost")).to_have_count(7)
+        expect(page.locator("#planStage .sheet-total")).to_contain_text("총액")
         expect(page.locator("#planNext")).to_be_disabled()
         page.click("#planPrev")
         expect(page.locator("#planPageIndex")).to_have_text("3 / 4쪽")
@@ -630,11 +632,70 @@ class StudyTests(BrowserCase):
         page.click("#planWrite")
         expect(page.locator("#planDraft")).to_have_value("내가 작성한 기획안")
 
-    def test_plan_has_no_financial_table_or_project_amounts(self):
+    def test_example_amounts_are_separate_from_the_study_materials(self):
         page = self.page
         expect(page.locator("#studyBudget, #budgetResults")).to_have_count(0)
         self.assertTrue(page.evaluate("typeof STUDY_BUDGETS === 'undefined'"))
         self.assertNotRegex(page.evaluate("JSON.stringify(lessons)"), r"예산|교당|사업비|\d[억만천] ?원|projects")
+
+    def test_plan_cost_tables_use_fictional_figures_and_correct_arithmetic(self):
+        entries = self.page.evaluate("""() => lessons.map(l =>
+            [l.id, lessonById.get(l.id + ':plan').answer.split('7. 예산 운영 계획\\n')[1].split('\\n8. 기대 효과')[0]])""")
+        self.assertEqual(len({table for _, table in entries}), 35)
+        for topic, table in entries:
+            with self.subTest(topic=topic):
+                caption, header, *items, total = table.splitlines()
+                self.assertEqual(caption, "연습용 가상 금액  (단위 천원)")
+                self.assertEqual(header, "사업명  항목  산출내역  금액  비고")
+                self.assertNotRegex(table, r"출처|주요업무계획|보고회|쪽")
+                self.assertEqual(len(items), 5)
+                amounts = []
+                for row in items:
+                    name, category, formula, value, note = row.split("  ")
+                    self.assertTrue(name and category and note)
+                    price, units, times = re.fullmatch(
+                        r"(\d+)천원씩 (\d+)[가-힣]+ (\d+)회", formula.replace(",", "")
+                    ).groups()
+                    amount = int(price) * int(units) * int(times)
+                    self.assertEqual(value, f"{amount:,}")
+                    amounts.append(amount)
+                self.assertEqual(total, f"총액  {sum(amounts):,}")
+
+    def test_plan_cost_example_switch_and_blank_exercise(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 810})
+        p.click('[data-format="plan"]')
+        p.click("#planCosts summary")
+        expect(p.locator("#planCosts tbody tr")).to_have_count(5)
+        expect(p.locator("#planCosts")).to_contain_text("하천 탐구 동아리")
+        self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        p.select_option("#studyTopic", "gw27-basic")
+        p.click("#planCosts summary")
+        expect(p.locator("#planCosts")).to_contain_text("두드림학교 맞춤 지도")
+        expect(p.locator("#planCosts")).not_to_contain_text("하천 탐구 동아리")
+        p.click("#planWrite")
+        expect(p.locator("#planCosts")).to_be_hidden()
+        p.click("#planTemplate")
+        draft = p.input_value("#planDraft")
+        self.assertIn("사업명  항목  산출내역  금액  비고", draft)
+        self.assertNotIn("천원씩", draft)
+        p.click("#planPreviewButton")
+        expect(p.locator("#planPrintSheets .sheet-cost")).to_have_count(7)
+        expect(p.locator("#planPrintSheets .sheet-cost-title")).to_have_count(1)
+
+    def test_plan_cost_update_preserves_custom_edits_marks_and_drafts(self):
+        self.assertTrue(self.page.evaluate(r"""() => lessons.every(l => {
+            const lesson = lessonById.get(l.id + ":plan");
+            const old = lesson.answer.replace(/7\. 예산 운영 계획\n[\s\S]+?(?=\n8\. 기대 효과)/,
+                "7. 예산 운용\n  가. 기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조");
+            const topic = createTopicRecord({id:lesson.id, sourceText:old, sentenceHighlights:{"1":[2]},
+                planWriting:{draft:"연습 중", remaining:14000}});
+            const library = { topics:[topic], selectedTopicId:topic.id };
+            if (!refreshStoredLessons(library) || topic.sourceText !== lesson.answer ||
+                topic.planWriting.draft !== "연습 중" || topic.sentenceHighlights["1"][0] !== 2) return false;
+            topic.sourceText = old + "\n직접 수정한 부분";
+            return !refreshStoredLessons(library) && topic.sourceText.endsWith("직접 수정한 부분");
+        })"""))
 
     def test_answer_updates_preserve_practice_and_marked_sentences(self):
         self.assertTrue(self.page.evaluate("""() => ["essay", "interview"].every(format => {

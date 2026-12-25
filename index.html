@@ -246,7 +246,6 @@
     }
     .plan-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
     .plan-controls button { padding: 8px 12px; font-size: 0.86rem; min-height: 40px; }
-    #planWrite { background: #076abc; }
     #planTime { color: #075f9e; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
     .plan-controls span { font-size: 0.82rem; color: var(--muted); }
     .plan-columns { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
@@ -1669,6 +1668,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/study.css">
+  <link rel="stylesheet" href="assets/writing.css">
 </head>
 <body>
   <header class="site-header">
@@ -1758,6 +1758,19 @@
           <span aria-hidden="true">Q.</span>
           <h3 class="study-question" id="studyQuestion"></h3>
         </div>
+        <div id="writerEntry" hidden>
+          <div class="writer-intro">
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg>
+            <div><strong>한글 실전 연습</strong><span id="writerContext"></span></div>
+          </div>
+          <div id="writerChoices" hidden>
+            <button type="button" data-write="essay" aria-haspopup="dialog">논술 쓰기</button>
+            <button type="button" data-write="plan" aria-haspopup="dialog">기획안 쓰기</button>
+          </div>
+          <button id="openWriter" class="button-primary" type="button" aria-haspopup="dialog" aria-label="한글 실전 연습" hidden>
+            <span id="writerAction"></span><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
         <details class="case-review" id="essayReview" hidden>
           <summary>예상 문제점과 극복 방안 연습</summary>
           <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 예시답안과 비교해 보세요.</p>
@@ -1781,7 +1794,7 @@
             </div>
           </details>
           <div class="plan-controls">
-            <button type="button" class="button-primary" id="planWrite" aria-expanded="false" aria-controls="planWorkspace">기획안 직접 쓰기</button>
+            <button type="button" class="button-secondary" id="planWrite" aria-expanded="false" aria-controls="planWorkspace">텍스트로 쓰기</button>
             <button type="button" class="button-secondary" id="planPreviewButton" aria-haspopup="dialog">예시 A4 보기</button>
             <a class="course-pdf" href="study-2027-plan-form.pdf" target="_blank" rel="noopener noreferrer" aria-label="손글씨 연습용 빈 서식 PDF 4쪽 열기 (새 탭)">빈 서식 PDF 4쪽</a>
             <a class="course-pdf plan-download" href="study-2027-plan-form.hwpx" download="교육기획_공통_연습지.hwpx">한글 서식 받기</a>
@@ -2186,6 +2199,65 @@
       <button type="button" class="button-secondary" id="planPrev">이전 쪽</button>
       <strong id="planPageIndex" aria-live="polite"></strong>
       <button type="button" class="button-secondary" id="planNext">다음 쪽</button>
+    </div>
+  </dialog>
+  <dialog id="paperLab" aria-labelledby="wrTitle">
+    <header class="wr-head">
+      <div class="wr-heading"><span id="wrKind"></span><h2 id="wrTitle"></h2></div>
+      <span id="wrSave" role="status"></span>
+      <select aria-label="저장 형식" id="wrType"><option>HWPX</option><option>HWP</option></select>
+      <button type="button" id="wrDownload" class="button-primary" aria-label="한글 파일 저장" title="한글 파일 저장 (Ctrl 또는 ⌘ + S)">
+        <svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>저장
+      </button>
+      <button type="button" id="wrClose" aria-label="연습장 닫기" title="닫기">
+        <svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </header>
+    <div class="wr-layout">
+      <aside class="wr-side">
+        <div class="wr-clock">
+          <div><span id="wrClockLabel"></span><strong id="wrTime" role="timer"></strong></div>
+          <button type="button" id="wrRun"></button>
+          <button type="button" id="wrReset" aria-label="시간만 초기화" title="시간만 초기화">
+            <svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+          </button>
+        </div>
+        <div class="wr-tabs">
+          <button type="button" id="wrPromptTab" aria-pressed="true">문제</button>
+          <button type="button" id="wrOutlineTab" aria-pressed="false">전체 흐름</button>
+          <button type="button" id="wrSampleTab" aria-pressed="false">예시답안 비교</button>
+          <button type="button" id="wrCollapse" aria-expanded="false">펼치기</button>
+        </div>
+        <div id="wrReference" tabindex="0"></div>
+      </aside>
+      <section class="wr-main" aria-label="답안 작성">
+        <div class="wr-tools">
+          <div class="wr-switch">
+            <button id="wrWrite" type="button" aria-pressed="true">직접 쓰기</button>
+            <button id="wrPreview" type="button" aria-pressed="false">한글 미리보기</button>
+          </div>
+          <div id="wrMeasure"></div>
+          <button id="wrPrint" type="button" hidden>인쇄</button>
+          <label class="course-mark" id="wrMark" hidden>
+            <input type="checkbox" id="wrDone"><span></span>
+          </label>
+        </div>
+        <p class="course-warning" id="wrScheduleWarning" role="alert" hidden></p>
+        <div id="wrNotice" role="status" hidden></div>
+        <div id="wrStage" tabindex="0">
+          <div id="wrSheet">
+            <div class="wr-running"><span>강원교육을 생각하다</span><span id="wrRunning"></span></div>
+            <div id="wrBody"></div>
+          </div>
+          <div id="wrPages" hidden></div>
+        </div>
+        <footer class="wr-bottom">
+          <span id="wrHint"></span>
+          <nav id="wrNav" aria-label="기획 서식 쪽 이동"></nav>
+          <span class="wr-engine">rhwp</span>
+          <button type="button" id="wrFresh">새로 쓰기</button>
+        </footer>
+      </section>
     </div>
   </dialog>
   <script src="study-2027.js"></script>
@@ -2918,6 +2990,16 @@
         compareState: cloneCompareStateForSession()
       };
     }
+    function normalizePaperDraft(draft) {
+      if (!draft?.fields || typeof draft.fields !== "object") return null;
+      const fields = Object.fromEntries(Object.entries(draft.fields).filter(([key, value]) =>
+        /^(essay|\d{1,2}(:\d{1,2}:\d{1,2})?)$/.test(key) && typeof value === "string"));
+      return {
+        fields,
+        elapsed: Number.isFinite(draft.elapsed) ? Math.max(0, draft.elapsed) : 0,
+        sheet: Number.isInteger(draft.sheet) ? Math.max(0, Math.min(3, draft.sheet)) : 0
+      };
+    }
     function createTopicRecord(options) {
       var topicOptions = options || {};
       const writing = topicOptions.planWriting;
@@ -2930,6 +3012,7 @@
         id: topicOptions.id || createTopicId(),
         title: normalizeTopicTitleValue(topicOptions.title) || getNextTopicDefaultTitle(topicOptions.topicsContext),
         sourceText: healDecimalSplitSourceText(String(topicOptions.sourceText || "")),
+        ...(topicOptions.paperDraft ? { paperDraft: normalizePaperDraft(topicOptions.paperDraft) } : {}),
         ...(writing && typeof writing.draft === "string" && String(topicOptions.id).endsWith(":plan") ? {
           planWriting: {
             draft: writing.draft,
@@ -2950,6 +3033,7 @@
         title: topic.title,
         sourceText: topic.sourceText,
         planWriting: topic.planWriting,
+        paperDraft: topic.paperDraft,
         manualSourceSentences: topic.manualSourceSentences || topic.manualSentences,
         sentenceHighlights: topic.sentenceHighlights,
         hiddenStudyHighlights: topic.hiddenStudyHighlights,
@@ -3409,11 +3493,11 @@
     }
     function renderStudySchedule() {
       const lesson = lessonById.get(state.selectedTopicId);
-      for (const warning of [$("courseWarning"), $("scheduleWarning"), $("practiceScheduleWarning")]) {
+      for (const warning of [$("courseWarning"), $("scheduleWarning"), $("practiceScheduleWarning"), $("wrScheduleWarning")]) {
         warning.textContent = scheduleError;
         warning.hidden = !scheduleError || !lesson;
       }
-      for (const mark of [$("lessonMark"), $("practiceMark")]) {
+      for (const mark of [$("lessonMark"), $("practiceMark"), $("wrMark")]) {
         mark.hidden = !scheduledAnswers.has(lesson?.id) || !studySchedule;
         if (!mark.hidden) {
           const day = lessons.findIndex(item => item.id === lesson.baseId) + 1;
@@ -3451,8 +3535,15 @@
       const status = first === -1 ? "전체 완료" : today < 0 ? "시작 전" : today >= lessons.length ? "미완료" : "오늘";
       $("courseWhen").textContent = status + " · " + (day+1) + "일차";
       $("courseTopic").textContent = lessons[day].title;
-      $("courseAction").textContent = next ? studyFormats[lessonById.get(next).format].name + " 열기" : "학습 완료 · 복습";
-      $("courseToday").onclick = () => openCourseDay(day);
+      const format = lessonById.get(next)?.format;
+      const write = format === "essay" || format === "plan";
+      $("courseAction").textContent = write ? studyFormats[format].name + " · 한글 실전 연습" : next ? "면접 열기" : "학습 완료 · 복습";
+      if (write) $("courseToday").setAttribute("aria-haspopup", "dialog");
+      else $("courseToday").removeAttribute("aria-haspopup");
+      $("courseToday").onclick = () => {
+        openCourseDay(day);
+        if (write) $("openWriter").click();
+      };
       if ($("scheduleDialog").open) renderScheduleTable(today, done, totalDays, counts);
     }
     function changeStudyMode(useLessons) {
@@ -3542,6 +3633,26 @@
       }));
       $("competencyAlternative").textContent = lesson.alternative;
     }
+    function renderWriterEntry() {
+      const topic = getSelectedTopic();
+      const format = lessonById.get(topic?.id)?.format;
+      const core = format === "core";
+      const write = format === "essay" || format === "plan";
+      $("writerEntry").hidden = !core && !write;
+      $("writerChoices").hidden = !core;
+      $("openWriter").hidden = !write;
+      if (!core && !write) return;
+      const fields = topic.paperDraft?.fields;
+      const resume = write && fields && Object.values(fields).some(s => s.trim());
+      const action = resume ? "이어 쓰기" : "시작하기";
+      $("writerAction").textContent = action;
+      $("openWriter").setAttribute("aria-label", "한글 실전 연습 " + action);
+      let context = core ? "이 주제로 답안 전체를 써 보세요." : "문제를 보며 쓰고, 전체 흐름과 예시답안을 확인하세요.";
+      if (resume) context = format === "essay"
+        ? "저장된 논술 답안 · 공백 포함 " + Array.from(fields.essay || "").length.toLocaleString("ko-KR") + "자"
+        : "저장된 기획안 · 마지막으로 쓴 서식 " + (topic.paperDraft.sheet + 1) + "쪽";
+      $("writerContext").textContent = context;
+    }
     function renderStudyPanel() {
       const lesson = lessonById.get(state.selectedTopicId);
       const format = lesson?.format;
@@ -3549,6 +3660,7 @@
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
+      renderWriterEntry();
       renderCaseReview("essay", format === "essay" ? lesson.essayCases : null);
       renderCaseReview("interview", format === "interview" ? lesson.interviewCases : null);
       $("studyMode").setAttribute("aria-pressed", String(!!lesson));
@@ -3832,7 +3944,7 @@
       const open = !$("planWorkspace").hidden;
       $("planDraftStatus").textContent = draft ? "내 기획안 · 공백 포함 " + Array.from(draft).length + "자" : "";
       $("planTemplate").disabled = !!draft.length;
-      $("planWrite").textContent = open ? "작성창 닫기" : draft ? "기획안 이어 쓰기" : "기획안 직접 쓰기";
+      $("planWrite").textContent = open ? "작성창 닫기" : draft ? "기획안 이어 쓰기" : "텍스트로 쓰기";
       $("planWrite").setAttribute("aria-expanded", String(open));
     }
     function comparePlan(show) {
@@ -5157,8 +5269,14 @@
       if (!elements.startButton) return;
       var topic = getSelectedTopic();
       var hasSession = !!getRestorableTopicPracticeSession(topic, createSentenceRecordsFromText(elements.sourceText.value));
-      elements.startButton.textContent = hasSession ? "이어하기" : "연습 시작";
-      elements.startButton.title = hasSession ? "저장된 진행 상황 이어하기" : "선택한 주제로 연습 시작";
+      const format = lessonById.get(topic?.id)?.format;
+      const secondary = !!format && format !== "interview";
+      elements.startButton.classList.toggle("sentence-practice", secondary);
+      elements.startButton.textContent = secondary
+        ? (hasSession ? "문장별 이어하기" : "문장별 연습")
+        : (hasSession ? "이어하기" : "연습 시작");
+      elements.startButton.title = secondary ? elements.startButton.textContent :
+        hasSession ? "저장된 진행 상황 이어하기" : "선택한 주제로 연습 시작";
       elements.startButton.setAttribute("aria-label", elements.startButton.title);
     }
     function updatePracticeTopicSwitcher() {
@@ -8873,6 +8991,7 @@
       if(typeof e.stopImmediatePropagation==="function")e.stopImmediatePropagation();
     }
     function handlePracticeShortcuts(e){
+      if ($("paperLab").open) return;
       if(isHintShortcut(e)&&canShowHint()){
         consumeShortcutEvent(e);showHint();return;
       }
@@ -8994,7 +9113,7 @@
       });
       $("scheduleToday").addEventListener("click", () => showScheduleDay(scheduleDay()));
       $("scheduleNext").addEventListener("click", () => showScheduleDay(courseIds.findIndex((_, i) => remainingAnswer(i))));
-      for (const check of [$("lessonDone"), $("practiceDone")]) {
+      for (const check of [$("lessonDone"), $("practiceDone"), $("wrDone")]) {
         check.addEventListener("change", () => setStudyDone(state.selectedTopicId, check.checked));
       }
       $("studyModes").hidden = false;
@@ -9025,6 +9144,13 @@
     });
     for (const button of $("studyFormats").children) {
       button.addEventListener("click", () => selectTopic(studyId($("studyTopic").value, button.dataset.format), false));
+    }
+    for (const button of $("writerChoices").children) {
+      button.addEventListener("click", () => {
+        selectTopic(studyId($("studyTopic").value, button.dataset.write), false);
+        $("openWriter").focus({preventScroll: true});
+        $("openWriter").click();
+      });
     }
     $("basicInterview").addEventListener("click", () => selectTopic(studyId($("studyTopic").value, "interview"), false));
     $("extraInterview").addEventListener("click", () => selectTopic(extraInterviewId($("studyTopic").value), false));
@@ -9305,5 +9431,6 @@
     updatePracticeTopicSwitcher();
     refreshSourceMeta();refreshStats();refreshProgress();
   </script>
+  <script src="assets/writing.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ class PracticeTests(BrowserCase):
         self.page.locator("#topicManageButton").click()
         self.page.reload()
         start = self.page.locator("#startButton")
-        expect(start).to_have_text("이어하기")
+        expect(start).to_have_text("문장별 이어하기")
         start.click()
         expect(self.page.locator("#sentenceActionRow")).not_to_have_attribute("hidden", "")
 

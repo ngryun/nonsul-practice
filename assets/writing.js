@@ -1,0 +1,516 @@
+// Local HWP practice. The study page owns the topic library and backup format.
+(() => {
+  "use strict";
+  const lab = $("paperLab");
+  const sheetStarts = [0, 17, 39, 65, 90];
+  const sheetNames = ["기본 방향과 개요", "추진 기반과 교육과정", "중점학교와 교원 연수", "지원 체계와 예산"];
+  // Outline titles and corresponding headings share one draft field.
+  const linked = {
+    "16:6:0": "19", "16:6:1": "21", "16:6:2": "30",
+    "16:9:0": "36", "16:9:1": "39", "16:9:2": "48",
+    "16:12:0": "52", "16:12:1": "54", "16:12:2": "63",
+    "16:15:0": "66", "16:15:1": "68", "16:15:2": "77"
+  };
+  const subheads = new Set(Object.values(linked));
+  const marker = text => text.match(/^\s*[가나다]\. /)[0];
+  const scripts = new Map();
+  let current, engine, running, tick, saveTimer, generation = 0;
+  const images = [];
+  const node = (tag, name, text) => {
+    const n = document.createElement(tag);
+    if (name) n.className = name;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  function load(script) {
+    if (!scripts.has(script)) {
+      scripts.set(script, new Promise((resolve, reject) => {
+        const tag = document.createElement("script");
+        tag.src = "assets/rhwp/" + script + ".js";
+        tag.onload = resolve;
+        tag.onerror = () => {
+          scripts.delete(script);
+          reject(new Error("연습장 파일을 불러오지 못했습니다."));
+        };
+        document.head.append(tag);
+      }));
+    }
+    return scripts.get(script);
+  }
+  function bytes(base64) {
+    const raw = atob(base64);
+    const data = new Uint8Array(raw.length);
+    for (let i = 0; i < data.length; i++) data[i] = raw.charCodeAt(i);
+    return data;
+  }
+  async function inflate(encoded) {
+    const stream = new Blob([bytes(encoded)]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new Response(stream).arrayBuffer();
+  }
+  async function initCore() {
+    await load("core.min");
+    const [glue, wasm] = await Promise.all(window.rhwpPacked.map(inflate));
+    const url = URL.createObjectURL(new Blob([glue], {type: "text/javascript"}));
+    const ctx = document.createElement("canvas").getContext("2d");
+    window.measureTextWidth = (font, text) => {
+      ctx.font = font;
+      return ctx.measureText(text).width;
+    };
+    try {
+      const mod = await import(url);
+      await mod.default({module_or_path: wasm});
+      delete window.rhwpPacked;
+      return mod.HwpDocument;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function notice(text = "") {
+    $("wrNotice").hidden = !text;
+    $("wrNotice").textContent = text;
+  }
+  function elapsed() {
+    const ms = current.draft.elapsed + (running ? Date.now() - running : 0);
+    return current.plan ? Math.min(PLAN_TIME, ms) : ms;
+  }
+  function clock() {
+    const ms = elapsed();
+    const end = current.plan && ms >= PLAN_TIME;
+    $("wrTime").textContent = formatElapsed(current.plan ? Math.ceil((PLAN_TIME - ms) / 1000) * 1000 : ms);
+    $("wrTime").classList.toggle("expired", end);
+    $("wrRun").disabled = end;
+    $("wrRun").textContent = end ? "시간 종료" : running ? "일시정지" : ms ? "계속" : "시간 재기";
+    if (end && running) pause();
+  }
+  function save() {
+    clearTimeout(saveTimer);
+    if (!current) return;
+    const {topic, draft} = current;
+    topic.paperDraft = {...draft, elapsed: elapsed()};
+    topic.updatedAt = Date.now();
+    const ok = persistTopicLibrary();
+    $("wrSave").textContent = ok ? "자동 저장됨" : "저장 실패";
+    $("wrSave").classList.toggle("warn", !ok);
+    if (!ok) notice("브라우저 저장 공간을 확인하세요. 닫기 전에 한글 파일로 저장할 수 있습니다.");
+  }
+  function pause() {
+    if (!current) return;
+    current.draft.elapsed = elapsed();
+    clearInterval(tick);
+    running = 0;
+    clock();
+    save();
+  }
+  $("wrRun").onclick = () => {
+    if (running) return pause();
+    running = Date.now();
+    tick = setInterval(clock, 250);
+    clock();
+  };
+  $("wrReset").onclick = () => {
+    pause();
+    current.draft.elapsed = 0;
+    clock();
+    save();
+  };
+  window.addEventListener("pagehide", () => { if (current) pause(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && current) save();
+  });
+
+  const tabs = [$("wrPromptTab"), $("wrOutlineTab"), $("wrSampleTab")];
+  function reference(tab = $("wrPromptTab")) {
+    const {lesson, topic, plan} = current;
+    const panel = $("wrReference");
+    if (current.tab) current.positions.set(current.tab, panel.scrollTop);
+    current.tab = tab;
+    tabs.forEach(item => item.setAttribute("aria-pressed", String(item === tab)));
+    panel.replaceChildren();
+    const section = (label, body, kind) => panel.append(node("h3", "", label), node("p", kind, body));
+    section(plan ? "기획 과제" : "논제", lesson.question, "wr-question");
+    if (tab === $("wrSampleTab")) {
+      const answer = topic.sourceText || lesson.answer;
+      const text = node("p", "wr-answer", answer);
+      const mirror = $("sourceHighlights");
+      if (!mirror.hidden && mirror.textContent === answer) {
+        text.replaceChildren(...Array.from(mirror.childNodes, part => part.cloneNode(true)));
+      }
+      panel.append(node("h3", "", "예시답안"), text);
+    } else if (tab === $("wrOutlineTab")) {
+      section("핵심 생각", lesson.focus);
+      const flow = node("ol", "wr-flow");
+      for (const point of lesson.outline) flow.append(node("li", "", point));
+      panel.append(node("h3", "", plan ? "기획안 구성" : "논술 전개 순서"), flow);
+    } else if (plan) {
+      lesson.plan.materials.forEach((s, i) => section("가상 자료 " + (i + 1), s));
+      section("작성 조건", $("planCondition").textContent);
+    } else {
+      section("분량", "공백과 줄바꿈을 포함해 1,700자 안팎으로 작성하세요.");
+      section("퇴고할 때", "예상되는 어려움마다 원인과 해결 방법을 짝지었나요? 지원 후 학생에게 어떤 변화가 나타날지도 확인해 보세요.");
+    }
+    panel.scrollTop = current.positions.get(tab) || 0;
+  }
+  function expand(value) {
+    lab.classList.toggle("reference-open", value);
+    $("wrCollapse").setAttribute("aria-expanded", String(value));
+    $("wrCollapse").textContent = value ? "접기" : "펼치기";
+  }
+  $("wrCollapse").onclick = () => expand(!lab.classList.contains("reference-open"));
+  for (const tab of tabs) tab.onclick = () => { expand(true); reference(tab); };
+
+  function totalCost(fields) {
+    const amounts = [8, 13, 18, 23, 28].map(i => (fields["82:" + i + ":0"] || "").trim());
+    if (!amounts.some(Boolean)) return "";
+    if (amounts.some(s => s && !/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s))) return null;
+    const total = amounts.reduce((sum, s) => sum + Number(s.replaceAll(",", "")), 0);
+    return Number.isSafeInteger(total) ? total.toLocaleString("ko-KR") : null;
+  }
+  function updateCounter() {
+    const {plan, draft} = current;
+    const meter = $("wrMeasure");
+    const count = Array.from(draft.fields.essay || "").length;
+    meter.classList.toggle("over", !plan && count > 1700);
+    if (plan) {
+      meter.textContent = "서식 " + (draft.sheet + 1) + " / 4쪽";
+      if ($("wrTotal")) {
+        const amount = totalCost(draft.fields);
+        $("wrTotal").textContent = amount === null ? "확인" : amount;
+        $("wrTotal").title = amount === null ? "금액 칸에 숫자만 입력하세요." : "입력한 금액의 합계";
+      }
+    } else {
+      meter.replaceChildren(node("strong", "", count.toLocaleString("ko-KR")), " / 1,700자");
+    }
+  }
+  function fit(area) {
+    if (!area.clientWidth) return;
+    const stage = $("wrStage");
+    const top = stage.scrollTop;
+    area.style.height = "auto";
+    area.style.height = (area.scrollHeight + area.offsetHeight - area.clientHeight) + "px";
+    stage.scrollTop = top;
+  }
+  const fitFields = () => $("wrBody").querySelectorAll("textarea").forEach(fit);
+  new ResizeObserver(fitFields).observe($("wrStage"));
+  function field(key, label, placeholder = "") {
+    const area = node("textarea");
+    const id = linked[key] || String(key);
+    area.rows = 1;
+    area.spellcheck = false;
+    area.setAttribute("aria-label", label);
+    area.dataset.field = id;
+    const row = subheads.has(id) ? window.rhwpPlan.rows[id] : "";
+    area.value = current.draft.fields[id] ?? (row ? row.slice(marker(row).length) : "");
+    area.placeholder = placeholder;
+    area.addEventListener("input", () => {
+      const value = current.plan ? area.value.replace(/\n/g, " ") : area.value;
+      if (area.value !== value) area.value = value;
+      current.draft.fields[id] = value;
+      fit(area);
+      updateCounter();
+      $("wrSave").textContent = "저장 중";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(save, 300);
+    });
+    return area;
+  }
+  function formTable(idx, rows) {
+    const wrap = node("div", "wr-table-wrap");
+    const table = node("table", "wr-table-" + idx);
+    const widths = {16:[16,33,51], 20:[28,16,56], 53:[28,16,56], 82:[28,20,27,14,11]};
+    const captions = {16:"개요표", 20:"사전 협의", 53:"교사 연수", 82:"예산 운영 계획"};
+    table.setAttribute("aria-label", captions[idx] || rows[0][0][1][0]);
+    const group = node("colgroup");
+    for (const width of widths[idx] || [25,5,70]) {
+      const col = node("col");
+      col.style.width = width + "%";
+      group.append(col);
+    }
+    table.append(group);
+    let cell = 0;
+    rows.forEach((row, r) => {
+      const tr = table.insertRow();
+      row.forEach(([span, lines], c) => {
+        const header = (!r && [20,53,82].includes(idx)) || (!c && idx !== 82) || (idx === 82 && r === 6 && !c);
+        const td = node(header ? "th" : "td");
+        td.colSpan = span;
+        tr.append(td);
+        lines.forEach((prefix, p) => {
+          const key = [idx, cell, p].join(":");
+          if (idx === 82 && cell === 31) {
+            const total = node("output");
+            total.id = "wrTotal";
+            td.append(total);
+          } else if (linked[key] || (!prefix && widths[idx] && !(idx === 82 && r === 6))) {
+            const line = node("div", "wr-field");
+            const number = linked[key] ? marker(prefix) : "";
+            const label = idx === 16 ? row[0][1][0] + " " + number : captions[idx] + " " + r + "행 " + rows[0][c][1][0];
+            if (number) line.append(node("span", "", number));
+            const input = field(key, label);
+            if (idx === 82 && c === 3) input.inputMode = "numeric";
+            line.append(input);
+            td.append(line);
+          } else {
+            td.append(node("div", "", prefix));
+          }
+        });
+        cell++;
+      });
+    });
+    wrap.append(table);
+    return wrap;
+  }
+  function planSheet(page) {
+    const body = $("wrBody");
+    let heading = "";
+    for (let n = sheetStarts[page]; n < sheetStarts[page + 1]; n++) {
+      const row = window.rhwpPlan.rows[n];
+      if (Array.isArray(row)) {
+        body.append(formTable(n, row));
+        continue;
+      }
+      if (!n) {
+        const title = node("div", "wr-field wr-plan-name");
+        title.append(node("span", "", "2027학년도"), field("0","기획안 제목","사업명 입력"), node("span","","계획"));
+        body.append(title);
+      } else if (/^\d+\./.test(row)) {
+        const [name, caption] = row.split(/ {5,}/);
+        heading = name;
+        const title = node("h3", "", name);
+        if (caption) title.append(node("small", "", caption));
+        body.append(title);
+      } else {
+        const label = subheads.has(String(n)) ? marker(row).trim() : row.trim();
+        const active = row.endsWith(" ") || subheads.has(String(n));
+        const line = node("div", active ? "wr-field" : "wr-fixed");
+        line.style.setProperty("--indent", (row.search(/\S/) * .45) + "em");
+        line.append(node("span", "", label));
+        if (active) line.append(field(n, (heading || sheetNames[page]) + " " + label));
+        body.append(line);
+      }
+    }
+    sheetNames.forEach((label, i) => {
+      const button = node("button", "", (i+1) + "쪽");
+      button.type = "button";
+      button.title = label;
+      if (page === i) button.setAttribute("aria-current","page");
+      button.onclick = () => {
+        current.draft.sheet = i;
+        save();
+        edit();
+      };
+      $("wrNav").append(button);
+    });
+  }
+  function mode(preview) {
+    $("wrWrite").setAttribute("aria-pressed", String(!preview));
+    $("wrPreview").setAttribute("aria-pressed", String(preview));
+    $("wrSheet").hidden = preview;
+    $("wrNav").hidden = preview;
+    $("wrPages").hidden = !preview;
+    $("wrPrint").hidden = !preview;
+    $("wrFresh").hidden = preview;
+    $("wrStage").scrollTop = 0;
+  }
+  function clearPreview() {
+    $("wrPages").replaceChildren();
+    for (const url of images.splice(0)) URL.revokeObjectURL(url);
+  }
+  function edit(resume = false) {
+    mode(false);
+    notice();
+    clearPreview();
+    const {plan, draft} = current;
+    $("wrHint").textContent = !plan ? "공백·줄바꿈 포함" : [
+      "개요와 세부 계획의 사업명은 함께 바뀝니다.", "Tab 키로 다음 칸 이동",
+      "Tab 키로 다음 칸 이동", "금액을 입력하면 총액이 계산됩니다."
+    ][draft.sheet];
+    if (resume) {
+      updateCounter();
+      fitFields();
+      $("wrStage").scrollTop = current.scrollTop;
+      return;
+    }
+    $("wrBody").replaceChildren();
+    $("wrNav").replaceChildren();
+    $("wrRunning").textContent = plan ? sheetNames[draft.sheet] : "논술 답안지";
+    if (plan) planSheet(draft.sheet);
+    else {
+      const area = field("essay","논술 답안","여기에 논술 답안을 작성하세요.");
+      area.id = "wrEssay";
+      $("wrBody").append(area);
+    }
+    updateCounter();
+    fitFields();
+  }
+
+  // Materialize only fields from this trusted template. User content is always
+  // inserted as plain text and the preview uses non-executable image elements.
+  function fillPlan(doc, fields) {
+    const amount = totalCost(fields);
+    if (amount === null) throw new RangeError("예산 표의 금액을 천원 단위의 정수로 입력해 주세요.");
+    if (fields[0]) doc.replaceText(0, 0, 0, doc.getParagraphLength(0,0), "2027학년도 " + fields[0] + " 계획");
+    window.rhwpPlan.rows.forEach((row, i) => {
+      if (typeof row === "string") {
+        if (subheads.has(String(i)) && fields[i] !== undefined) {
+          doc.replaceText(0, i, 0, doc.getParagraphLength(0,i), marker(row) + fields[i]);
+        } else if (i && row.endsWith(" ") && fields[i]) {
+          doc.insertText(0, i, doc.getParagraphLength(0,i), fields[i]);
+        }
+        return;
+      }
+      // Leave room between each inline table and the following section.
+      if (i !== 16) doc.applyParaFormat(0, i + 1, JSON.stringify({spacingBefore:1200}));
+      if (![16,20,53,82].includes(i)) return;
+      let cell = 0;
+      for (const tr of row) for (const [, lines] of tr) {
+        lines.forEach((prefix, p) => {
+          const key = [i, cell, p].join(":");
+          if (prefix && !linked[key]) return;
+          const value = key === "82:31:0" ? amount : fields[linked[key] || key];
+          if (linked[key] && value !== undefined) {
+            const offset = marker(prefix).length;
+            if (prefix.length > offset) doc.deleteTextInCell(0, i, 0, cell, p, offset, prefix.length - offset);
+          }
+          if (value) doc.insertTextInCell(0, i, 0, cell, p, doc.getCellParagraphLength(0,i,0,cell,p), value);
+        });
+        cell++;
+      }
+    });
+  }
+  function fillEssay(doc, text) {
+    doc.createBlankDocument();
+    doc.setPageDef(0, JSON.stringify({
+      marginLeft:5100, marginRight:5100, marginTop:4300, marginBottom:4300, marginHeader:1700, marginFooter:1700
+    }));
+    doc.beginBatch();
+    text.split("\n").forEach((line, i) => {
+      if (i) doc.splitParagraph(0, i-1, doc.getParagraphLength(0,i-1));
+      if (line) doc.insertText(0, i, 0, line);
+    });
+    doc.endBatch();
+  }
+  async function output(download) {
+    const action = download ? $("wrDownload") : $("wrPreview");
+    const extension = $("wrType").value.toLowerCase();
+    if (action.disabled || !current) return;
+    const token = ++generation;
+    save();
+    notice("한글 문서를 준비하고 있습니다.");
+    $("wrFresh").disabled = $("wrDownload").disabled = $("wrPreview").disabled = true;
+    let doc;
+    try {
+      if (!engine) engine = initCore().catch(error => { engine = null; throw error; });
+      const HwpDocument = await engine;
+      if (token !== generation || !current) return;
+      const {plan, draft, topic} = current;
+      doc = plan ? new HwpDocument(bytes(window.rhwpPlan.document)) : HwpDocument.createEmpty();
+      if (plan) fillPlan(doc, draft.fields);
+      else fillEssay(doc, draft.fields.essay || "");
+      const pages = doc.pageCount();
+      if (!pages) throw new Error("빈 문서");
+      notice(plan && pages > 4 ? "작성한 내용이 4쪽을 넘었습니다. 긴 항목과 표의 내용을 확인하세요." : "");
+      if (download) {
+        const binary = extension === "hwp" ? doc.exportHwp() : doc.exportHwpx();
+        const name = createTopicDocumentFileStem(topic).replace(/-highlights$/, "");
+        downloadBlobFile(name + "." + extension, new Blob([binary], {type: "application/octet-stream"}));
+      } else {
+        clearPreview();
+        for (let i = 0; i < pages; i++) {
+          const svg = doc.renderPageSvg(i);
+          const url = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml"}));
+          images.push(url);
+          const img = node("img");
+          img.alt = (i+1) + "쪽 미리보기";
+          img.src = url;
+          $("wrPages").append(img);
+        }
+        await Promise.all(Array.from($("wrPages").children, img => img.decode()));
+        if (token !== generation) return;
+        if (!$("wrSheet").hidden) current.scrollTop = $("wrStage").scrollTop;
+        mode(true);
+        $("wrMeasure").textContent = "A4 " + pages + "쪽";
+        $("wrHint").textContent = "한글 문서 기준 · 글꼴에 따라 줄바꿈이 달라질 수 있습니다.";
+      }
+    } catch (e) {
+      if (token !== generation) return;
+      notice(e instanceof RangeError ? e.message : "한글 문서를 만들지 못했습니다. 작성한 내용은 유지됩니다. 다시 시도해 주세요.");
+      console.error("rhwp", e);
+    } finally {
+      doc?.free();
+      if (token === generation) $("wrFresh").disabled = $("wrDownload").disabled = $("wrPreview").disabled = false;
+    }
+  }
+  $("wrWrite").onclick = () => { if ($("wrSheet").hidden) edit(true); };
+  $("wrPreview").onclick = () => output(false);
+  $("wrDownload").onclick = () => output(true);
+  $("wrPrint").onclick = () => window.print();
+  $("wrFresh").onclick = () => {
+    if (!confirm("이 주제의 한글 연습 답안과 시간을 지우고 다시 쓸까요?\n보관하려면 취소한 뒤 먼저 한글 파일로 저장하세요.")) return;
+    clearInterval(tick);
+    running = 0;
+    current.draft = {fields:{}, sheet:0, elapsed:0};
+    current.positions.clear();
+    current.tab = null;
+    reference();
+    edit();
+    clock();
+    save();
+  };
+  lab.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+      event.preventDefault();
+      output(true);
+    } else if (current?.plan && event.target.matches("textarea") && event.key === "Enter") {
+      event.preventDefault();
+      const inputs = Array.from($("wrBody").querySelectorAll("textarea"));
+      inputs[inputs.indexOf(event.target)+1]?.focus();
+    }
+  });
+  $("openWriter").onclick = async () => {
+    const topic = getSelectedTopic();
+    const lesson = lessonById.get(topic?.id);
+    if (!lesson || !["essay","plan"].includes(lesson.format)) return;
+    const plan = lesson.format === "plan";
+    if (!$("planWorkspace").hidden) setPlanWorkspace(false);
+    stopTopicRecordingPlayback();
+    const token = ++generation;
+    const draft = normalizePaperDraft(topic.paperDraft) || {fields:{}, sheet:0, elapsed:0};
+    current = {topic, lesson, draft, plan, positions:new Map()};
+    $("wrKind").textContent = plan ? "기획" : "논술";
+    $("wrTitle").textContent = lessonById.get(lesson.baseId).title;
+    $("wrClockLabel").textContent = plan ? "남은 시간" : "경과 시간";
+    $("wrSave").textContent = topic.paperDraft ? "자동 저장됨" : "이 브라우저에 자동 저장";
+    $("wrSave").classList.remove("warn");
+    $("wrFresh").disabled = $("wrDownload").disabled = $("wrPreview").disabled = true;
+    $("wrBody").replaceChildren();
+    $("wrNav").replaceChildren();
+    expand(true);
+    mode(false);
+    clock();
+    lab.showModal();
+    reference();
+    try {
+      if (plan) await load("plan-form");
+      if (!current || token !== generation) return;
+      edit();
+      $("wrFresh").disabled = $("wrDownload").disabled = $("wrPreview").disabled = false;
+      if (!matchMedia("(max-width: 820px)").matches) $("wrBody").querySelector("textarea")?.focus({preventScroll:true});
+    } catch (e) {
+      notice("연습 서식을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.");
+      console.error(e);
+    }
+  };
+  $("wrClose").onclick = () => lab.close();
+  lab.addEventListener("close", () => {
+    ++generation;
+    pause();
+    current = null;
+    clearPreview();
+    notice();
+    $("wrBody").replaceChildren();
+    $("wrReference").replaceChildren();
+    renderWriterEntry();
+  });
+})();

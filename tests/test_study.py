@@ -53,12 +53,13 @@ class StudyTests(BrowserCase):
             saveStudySchedule({start: start.toISOString().slice(0,10), completed: []});
         }""")
         page.click("#courseToday")
+        page.click("#wrClose")
         for width in (320, 390, 768, 851, 1024, 1400):
             with self.subTest(width=width):
                 page.set_viewport_size({"width": width, "height": 840})
                 self.assertEqual(page.evaluate("""() => {
                     const controls = document.querySelectorAll('.brand img, .book-link, #studyModes button, ' +
-                        '#courseToday, #courseTopic, #openSchedule, #studyTopic, #studyFormats button, #startButton');
+                        '#courseToday, #courseTopic, #openSchedule, #studyTopic, #studyFormats button, #openWriter, #startButton');
                     return [...controls].filter(el => {
                         const r = el.getBoundingClientRect();
                         return !r.width || r.left < 0 || r.right > innerWidth + 1;
@@ -338,7 +339,7 @@ class StudyTests(BrowserCase):
         page.reload()
         for fmt, text in (("essay", "논술 쓰는 중"), ("interview", "면접 말하는 중")):
             page.click(f'[data-format="{fmt}"]')
-            expect(page.locator("#startButton")).to_have_text("이어하기")
+            expect(page.locator("#startButton")).to_have_text("문장별 이어하기" if fmt == "essay" else "이어하기")
             page.click("#startButton")
             expect(page.locator("#userInput")).to_have_value(text)
             page.click("#topicManageButton")
@@ -827,7 +828,7 @@ class StudyTests(BrowserCase):
         page.click("#topicManageButton")
         page.reload()
         expect(page.locator("#studyTopic")).to_have_value("gw27-integrated")
-        expect(page.locator("#startButton")).to_have_text("이어하기")
+        expect(page.locator("#startButton")).to_have_text("문장별 이어하기")
         page.click("#startButton")
         expect(page.locator("#userInput")).to_have_value("지각이 잦아진")
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))

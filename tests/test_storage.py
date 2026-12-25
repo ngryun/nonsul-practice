@@ -67,7 +67,7 @@ class StorageTests(BrowserCase):
         expect(self.feedback).to_contain_text("녹음 1개")
         page.reload()
         self.assertEqual(self.recordings(), [["old", "voice"]])
-        expect(page.locator("#startButton")).to_have_text("이어하기")
+        expect(page.locator("#startButton")).to_have_text("문장별 이어하기")
         page.click("#startButton")
         expect(page.locator("#userInput")).to_have_value("작성 중")
 

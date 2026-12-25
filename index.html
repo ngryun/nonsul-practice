@@ -200,18 +200,18 @@
     .interview-clock button { font-size: 0.86rem; min-height: 40px; padding: 6px 12px; }
     #interviewTime { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #96395a; margin-right: 4px; }
     #interviewToggle { background: #b94d72; }
-    :is(.answer-covered, .writing-plan) :is(.study-focus, .study-meta, .study-outline, .source-toolbar,
+    :is(.answer-covered, .writing-plan) :is(.case-review, .study-focus, .study-meta, .study-outline, .source-toolbar,
       #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
     .study-question { font-size: 1.04rem; line-height: 1.6; font-weight: 700; }
-    .essay-review { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px;
+    .case-review { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px;
       background: var(--soft); font-size: 0.91rem; line-height: 1.65; }
-    .essay-review summary { color: #96395a; font-weight: 700; cursor: pointer; }
-    .essay-review > summary { padding: 10px 14px; }
-    .essay-review > p { padding: 0 14px 8px; color: var(--muted); font-size: 0.85rem; }
-    .essay-review li { padding: 12px 14px; border-top: 1px solid var(--line); list-style: none; }
-    .essay-review strong { margin-right: 8px; color: #96395a; }
-    .essay-review li summary { padding: 7px 0 3px; font-size: 0.86rem; }
-    .essay-review li details p { margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: white; }
+    .case-review summary { color: #96395a; font-weight: 700; cursor: pointer; }
+    .case-review > summary { padding: 10px 14px; }
+    .case-review > p { padding: 0 14px 8px; color: var(--muted); font-size: 0.85rem; }
+    .case-review li { padding: 12px 14px; border-top: 1px solid var(--line); list-style: none; }
+    .case-review strong { margin-right: 8px; color: #96395a; }
+    .case-review li summary { padding: 7px 0 3px; font-size: 0.86rem; }
+    .case-review li details p { margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: white; }
     .study-focus { color: #674e53; line-height: 1.65; margin: 6px 0; font-size: 0.91rem; }
     .study-focus strong { color: #a53f62; margin-right: 6px; }
     .study-meta { color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
@@ -1904,7 +1904,7 @@
         <div aria-live="polite">
           <h3 class="study-question" id="studyQuestion"></h3>
         </div>
-        <details class="essay-review" id="essayReview" hidden>
+        <details class="case-review" id="essayReview" hidden>
           <summary>예상 문제점과 극복 방안 연습</summary>
           <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 모범답안과 비교해 보세요.</p>
           <ol id="essayCases"></ol>
@@ -1961,7 +1961,7 @@
           <button type="button" class="button-secondary" id="interviewPlan">구상 5분</button>
           <button type="button" class="button-primary" id="interviewToggle">답변 시작</button>
           <button type="button" class="button-secondary" id="interviewReset">초기화</button>
-          <button type="button" class="button-secondary" id="interviewReveal" aria-controls="sourceText" aria-expanded="true">답안 가리기</button>
+          <button type="button" class="button-secondary" id="interviewReveal" aria-controls="sourceText interviewReview" aria-expanded="true">답안 가리기</button>
           <button type="button" class="button-secondary" id="interviewNext" aria-controls="individualPrompt" aria-expanded="false" hidden>개별형 열기</button>
           <span role="status" id="interviewStatus"></span>
           <p id="interviewGuide"></p>
@@ -1970,6 +1970,11 @@
           <strong>개별형 · 본인의 경험으로 답해 보세요.</strong>
           <h3 class="study-question" id="individualQuestion"></h3>
         </div>
+        <details class="case-review" id="interviewReview" hidden>
+          <summary>예상 문제점과 극복 방안 말하기</summary>
+          <p>문제를 하나씩 읽고, 누구에게 먼저 무엇을 묻고 어떻게 도울지 소리 내어 답해 보세요. 그런 다음 극복 방안을 펼쳐 비교해 보세요.</p>
+          <ol id="interviewCases"></ol>
+        </details>
         <p class="study-focus"><strong>2027 핵심</strong> <span id="studyFocus"></span></p>
         <div class="study-meta">
           <span id="studySource"></span>
@@ -3354,7 +3359,7 @@
         "  가. " + (p.need || ""),
         "  나. " + (p.implication || ""),
         planSections[1],
-        "  가. " + (lesson ? "2027 강원교육 주요업무계획(안) " + lesson.pages + "쪽" : ""),
+        "  가. " + fill("2027 강원교육 주요업무계획(안)"),
         "  나. " + fill("관내 학교 현황 및 지원 요구 분석 결과(제시 자료 1, 2)"),
         planSections[2],
         "  가. " + (p.goal || ""),
@@ -3476,12 +3481,23 @@
         const id = topic.id.replace(/^gw27-budget(?=:|$)/, "gw27-evaluation");
         const lesson = lessonById.get(id);
         if (!lesson || topic.manualSourceSentences) continue;
+        // Only the source citation changed. Planning answers still have the same numbered rows.
+        if (lesson.format === "plan" && topic.sourceText !== lesson.answer &&
+            topic.sourceText.replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1") === lesson.answer) {
+          const session = topic.practiceSession;
+          if (session && session.sourceSignature === getSourceSentenceSignature(splitSourceTextIntoSentences(topic.sourceText))) {
+            session.sourceSignature = getSourceSentenceSignature(splitSourceTextIntoSentences(lesson.answer));
+          }
+          topic.sourceText = lesson.answer;
+          changed = true;
+          continue;
+        }
         const version = hashText(topic.sourceText);
         if (lesson.previous?.[lesson.format] !== version &&
-            !(lesson.format === "essay" && lesson.previous?.essayOriginal === version) &&
+            lesson.previous?.[lesson.format + "Original"] !== version &&
             !(lesson.format === "plan" && [lesson.previous?.planRoman, lesson.previous?.planEight].includes(version))) continue;
         // Preserve existing practice on the old model until the learner chooses to restore it.
-        if (["plan", "essay"].includes(lesson.format) &&
+        if (["plan", "essay", "interview"].includes(lesson.format) &&
             (topic.practiceSession || Object.keys(topic.sentenceHighlights).length)) continue;
         if (id !== topic.id && library.topics.some(other => other.id === id)) continue;
         if (library.selectedTopicId === topic.id) library.selectedTopicId = id;
@@ -3727,11 +3743,11 @@
       practice.disabled = practice.options.length <= 1;
       updatePracticeTopicSwitcher();
     }
-    function renderEssayReview(cases) {
-      const review = $("essayReview");
+    function renderCaseReview(format, cases) {
+      const review = $(format + "Review");
       review.hidden = !cases;
       review.open = false;
-      $("essayCases").replaceChildren(...(cases || []).map(({ problem, response }, index) => {
+      $(format + "Cases").replaceChildren(...(cases || []).map(({ problem, response }, index) => {
         const item = document.createElement("li");
         const label = document.createElement("strong");
         label.textContent = "문제 " + (index + 1);
@@ -3741,7 +3757,8 @@
         const answer = document.createElement("p");
         answer.textContent = response;
         details.append(summary, answer);
-        item.append(label, problem, details);
+        const prompt = format === "interview" ? problem.replace(/^(첫째|둘째), /, "") : problem;
+        item.append(label, prompt, details);
         return item;
       }));
     }
@@ -3751,7 +3768,8 @@
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
-      renderEssayReview(format === "essay" ? lesson.essayCases : null);
+      renderCaseReview("essay", format === "essay" ? lesson.essayCases : null);
+      renderCaseReview("interview", format === "interview" ? lesson.interviewCases : null);
       $("studyMode").setAttribute("aria-pressed", String(!!lesson));
       $("personalMode").setAttribute("aria-pressed", String(!lesson));
       $("sourceHeading").textContent = lesson ? "2027 강원교육" : "주제 관리";
@@ -3781,7 +3799,7 @@
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
       $("studyFocus").textContent = lesson.focus;
-      $("studySource").textContent = "강원교육 주요업무계획(안) · 수립보고회용(11. 25.) · " + lesson.pages + "쪽";
+      $("studySource").textContent = "강원교육 주요업무계획(안) · 수립보고회용(11. 25.)";
       $("studyOutline").setAttribute("aria-label", format === "interview" ? "면접 답변 개요" : format === "plan" ? "기획안 개요" : "답안 개요");
       $("studyOutline").replaceChildren(...lesson.outline.map(point => {
         const li = document.createElement("li");
@@ -4079,6 +4097,10 @@
     }
     function coverStudyAnswer(covered) {
       elements.sourceSection.classList.toggle("answer-covered", covered);
+      if (covered) {
+        $("interviewReview").open = false;
+        for (const item of $("interviewCases").querySelectorAll("details")) item.open = false;
+      }
       $("interviewReveal").setAttribute("aria-expanded", String(!covered));
       $("interviewReveal").textContent = covered ? "답안 보기" : "답안 가리기";
     }

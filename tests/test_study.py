@@ -37,7 +37,7 @@ class StudyTests(BrowserCase):
             return tasks.size === 26 &&
                 [4, 6, 5, 4, 7].every((n, i) => Array.from({length: n}, (_, j) => (i + 1) + "-" + (j + 1)).every(t => tasks.has(t))) &&
                 lessonById.size === lessons.length * 4 &&
-                lessons.every(l => l.question && l.focus && l.pages && l.outline.length >= 3 &&
+                lessons.every(l => l.question && l.focus && !("pages" in l) && l.outline.length >= 3 &&
                     l.interviewOutline.length === 3 && l.interviewOutline.every(point => point.trim()) &&
                     splitSourceTextIntoSentences(l.answer).length >= 5 &&
                     l.individualQuestion && l.individualQuestion !== l.interviewQuestion) &&
@@ -51,7 +51,7 @@ class StudyTests(BrowserCase):
         page.select_option("#studyTopic", "gw27-ib")
         expect(page.locator("#studyFocus")).to_contain_text("10교")
         expect(page.locator("#studyFocus")).to_contain_text("5교")
-        expect(page.locator("#studySource")).to_contain_text("36~37, 112쪽")
+        expect(page.locator("#studySource")).not_to_contain_text("쪽")
         page.click("#showOutline")
         expect(page.locator("#studyOutline")).to_contain_text("관심학교·후보학교·인증학교")
         page.select_option("#studyTopic", "gw27-teacher")
@@ -64,12 +64,12 @@ class StudyTests(BrowserCase):
             const essay = lessonById.get(lesson.id + ':essay');
             const oral = lessonById.get(lesson.id + ':interview');
             return [lesson.id, essay.question, oral.question,
-                    essay.answer, oral.answer, essay.essayCases];
+                    essay.answer, oral.answer, essay.essayCases, oral.interviewCases];
         })""")
         self.assertEqual(len(entries), 35)
         for column in range(5):
             self.assertEqual(len({entry[column] for entry in entries}), 35)
-        for topic, prompt, question, essay, oral, cases in entries:
+        for topic, prompt, question, essay, oral, cases, spoken_cases in entries:
             with self.subTest(topic=topic):
                 self.assertIn("예상되는 문제점 두 가지", prompt)
                 self.assertIn("극복 방안", prompt)
@@ -77,12 +77,48 @@ class StudyTests(BrowserCase):
                 for case in cases:
                     self.assertIn(case["problem"] + " " + case["response"], essay.split("\n\n"))
                 self.assertTrue(question.endswith("?"))
+                self.assertIn("문제점 두 가지", question)
+                self.assertEqual(len(spoken_cases), 2)
+                for case in spoken_cases:
+                    self.assertIn(case["problem"] + "\n" + case["response"], oral.split("\n\n"))
                 self.assertTrue(1650 <= len(essay) <= 1750)
                 self.assertTrue(550 <= len(oral) <= 650)
                 self.assertNotIn("@", essay + oral)
         self.assertEqual(page.evaluate("state.topics.length"), 1)
-        self.assertEqual(len({c["problem"] for entry in entries for c in entry[5]}), 70)
-        self.assertEqual(len({c["response"] for entry in entries for c in entry[5]}), 70)
+        for column in (5, 6):
+            self.assertEqual(len({c["problem"] for entry in entries for c in entry[column]}), 70)
+            self.assertEqual(len({c["response"] for entry in entries for c in entry[column]}), 70)
+
+    def test_spoken_cases_are_hidden_during_planning_and_timed_answers(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 780})
+        review = page.locator("#interviewReview")
+        expect(review).to_be_hidden()
+        page.select_option("#studyTopic", "gw27-ai")
+        page.click('[data-format="interview"]')
+        expect(page.locator("#sourceText")).to_have_value(re.compile("인공지능 튜터"))
+        items = review.locator("li")
+        expect(items).to_have_count(2)
+        expect(items.first).not_to_contain_text("첫째,")
+        expect(items.last).not_to_contain_text("둘째,")
+        for button in ("#interviewPlan", "#interviewToggle"):
+            review.locator(":scope > summary").click()
+            expect(items.first.locator("p")).to_be_hidden()
+            items.first.locator("summary").click()
+            expect(items.first.locator("p")).to_contain_text("통계표")
+            expect(items.last.locator("p")).to_be_hidden()
+            self.assertTrue(review.evaluate("el => el.scrollWidth <= el.clientWidth"))
+            page.click(button)
+            expect(review).to_be_hidden()
+            page.click("#interviewReset")
+            expect(review).to_be_visible()
+            expect(items.first).to_be_hidden()
+        page.select_option("#studyTopic", "gw27-coaching")
+        review.locator(":scope > summary").click()
+        expect(items.first).to_contain_text("장학을 평가로")
+        expect(items.first.locator("p")).to_be_hidden()
+        page.click('[data-format="essay"]')
+        expect(review).to_be_hidden()
 
     def test_essay_reveals_each_response_separately_and_resets_on_topic_change(self):
         page = self.page
@@ -279,6 +315,24 @@ class StudyTests(BrowserCase):
         page.click("#showOutline")
         expect(page.locator("#studyOutline li")).to_have_count(9)
         expect(page.locator("#studyOutline")).to_contain_text("두드림학교")
+
+    def test_plans_drop_draft_page_references_without_resetting_practice(self):
+        self.assertTrue(self.page.evaluate(r"""() => lessons.every(l => {
+            const {id, answer} = lessonById.get(l.id + ":plan");
+            const source = "2027 강원교육 주요업무계획(안)";
+            if (!answer.includes(source + "\n") || /\d쪽/.test(answer)) return false;
+            const old = answer.replace(source, source + " 7~8, 10쪽");
+            const signature = text => getSourceSentenceSignature(splitSourceTextIntoSentences(text));
+            const topic = createTopicRecord({
+                id, sourceText: old, planWriting: {draft: "작성 중", remaining: 12345},
+                practiceSession: {sourceSignature: signature(old), currentQueueIds: [2, 4], totalAttempts: 3}
+            });
+            const library = {topics: [topic], selectedTopicId: id};
+            return refreshStoredLessons(library) && topic.sourceText === answer &&
+                topic.practiceSession.sourceSignature === signature(answer) &&
+                topic.practiceSession.totalAttempts === 3 && topic.planWriting.draft === "작성 중" &&
+                topic.planWriting.remaining === 12345 && !refreshStoredLessons(library);
+        })"""))
 
     def test_every_example_fits_four_a4_pages_with_intact_numbered_sections(self):
         page = self.page
@@ -491,12 +545,12 @@ class StudyTests(BrowserCase):
         self.assertTrue(page.evaluate("typeof STUDY_BUDGETS === 'undefined'"))
         self.assertNotRegex(page.evaluate("JSON.stringify(lessons)"), r"예산|교당|사업비|\d[억만천] ?원|projects")
 
-    def test_essay_update_preserves_practice_and_marked_sentences(self):
-        self.assertTrue(self.page.evaluate("""() => {
-            const old = "이전 논술 예시입니다.";
+    def test_answer_updates_preserve_practice_and_marked_sentences(self):
+        self.assertTrue(self.page.evaluate("""() => ["essay", "interview"].every(format => {
+            const old = "이전 답안 예시입니다.";
             const topics = ["basic", "ai", "integrated", "small"].map(key => {
-                const id = "gw27-" + key + ":essay";
-                lessonById.get(id).previous.essayOriginal = hashText(old);
+                const id = "gw27-" + key + ":" + format;
+                lessonById.get(id).previous[format + "Original"] = hashText(old);
                 return createTopicRecord({id, sourceText: old});
             });
             topics[1].practiceSession = {totalAttempts: 3};
@@ -507,7 +561,7 @@ class StudyTests(BrowserCase):
             return refreshStoredLessons(library) &&
                 topics[0].sourceText === lessonById.get(topics[0].id).answer &&
                 JSON.stringify(topics.slice(1)) === saved && !refreshStoredLessons(library);
-        }"""))
+        })"""))
 
     def test_previous_default_is_upgraded_while_custom_work_stays_intact(self):
         page = self.page

@@ -1,5 +1,7 @@
 import json
+import re
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from playwright.sync_api import expect
 
@@ -193,10 +195,28 @@ class StudyTests(BrowserCase):
                 self.assertEqual(len(set(plan["materials"])), 2)
                 self.assertTrue(plan["condition"])
                 self.assertNotIn("undefined", answer)
-                sections = ["추진 근거", "추진 배경", "추진 목적", "추진 방침", "추진 개요",
-                            "세부 추진 계획", "평가 및 환류 계획", "기대 효과", "행정 사항"]
-                self.assertEqual([line[3:] for line in answer.splitlines()
-                                  if line and line[0] in "ⅠⅡⅢⅣⅤⅥⅦⅧⅨ"], sections)
+                sections = ["배경", "근거", "목적", "방침", "개요", "세부 추진 계획",
+                            "예산 운용", "기대 효과", "행정 사항"]
+                self.assertEqual(re.findall(r"^\d+\. .+$", answer, re.M),
+                                 [f"{i}. {name}" for i, name in enumerate(sections, 1)])
+                self.assertNotRegex(answer, r"[Ⅰ-ⅿa-zA-Z○●□■※①-⑳㉠-㉻|]|교당|사업비|[억만천] *원")
+                overview, details = answer.split("5. 개요\n")[1].split("6. 세부 추진 계획\n")
+                self.assertIn("목표  " + plan["framework"]["goal"], overview)
+                def programs(text):
+                    return re.findall(r"^(?:추진과제 \d+|  [가나다]\.) .+$", text, re.M)
+                self.assertEqual(len(programs(overview)), 16)
+                self.assertEqual(programs(overview), programs(details.split("7. 예산 운용")[0]))
+                self.assertEqual(details.count("구분  시기  주요 내용"), 2)
+                for line in answer.splitlines()[1:]:
+                    if not line.startswith(" ") and "  " in line:
+                        continue  # Overview and timetable cells
+                    self.assertRegex(line, r"^(\d+\.|  [가-하]\.|    \d+\)|      [가-하]\)|"
+                                           r"        \(\d+\)|          \([가-하]\)) \S")
+                for label in ("교육과정 연계", "중점학교 운영", "교사 연수", "더배움공동체",
+                              "학교 컨설팅", "지역사회 연계", "(1) 동료 교사", "(가) 계획한 활동"):
+                    self.assertIn(label, answer)
+                for example in plan["support"].values():
+                    self.assertIn(example, answer)
                 for key in ("implication", "indicator", "share", "metric", "adjust", "effect", "followUp"):
                     self.assertIn(plan[key], answer)
                 self.assertEqual(len(plan["tasks"]), 3)
@@ -214,12 +234,19 @@ class StudyTests(BrowserCase):
         expect(page.locator("#planCaseA")).to_contain_text("낱말")
         expect(page.locator("#planCaseB")).to_contain_text("방학")
         expect(page.locator("#planCondition")).to_contain_text("진급")
+        form = Path(__file__).resolve().parents[1] / "study-2027-plan-form.pdf"
+        self.assertTrue(form.is_file())
+        expect(page.locator("#planPanel a[target]")).to_have_attribute("href", form.name)
+        self.assertTrue(form.with_suffix(".hwpx").is_file())
+        expect(page.locator("#planPanel a[download]")).to_have_attribute("href", form.with_suffix(".hwpx").name)
+        expect(page.locator("#planNumbering")).to_contain_text("1. 가. 1) 가) (1) (가)")
         page.click("#showOutline")
+        expect(page.locator("#studyOutline li")).to_have_count(9)
         expect(page.locator("#studyOutline")).to_contain_text("두드림학교")
 
-    def test_every_example_fits_four_a4_pages_with_intact_tables(self):
+    def test_every_example_fits_four_a4_pages_with_intact_numbered_sections(self):
         page = self.page
-        results = page.evaluate("""() => lessons.map(l => {
+        results = page.evaluate(r"""() => lessons.map(l => {
             const answer = lessonById.get(l.id + ":plan").answer;
             const sheets = paginatePlan(answer).map((rows, i) => makePlanSheet(rows, i+1));
             const measurement = $("planMeasure");
@@ -235,15 +262,16 @@ class StudyTests(BrowserCase):
                 measurement.replaceChildren();
                 return result;
             });
-            return [l.id, shape, splitSourceTextIntoSentences(answer).filter(s => s === "가." || s === "나.")];
+            const lines = answer.split("\n").map(normalizeSourceSentenceValue);
+            return [l.id, shape, JSON.stringify(splitSourceTextIntoSentences(answer)) === JSON.stringify(lines)];
         })""")
         self.assertEqual(len(results), 35)
-        for topic, layout, fragments in results:
+        for topic, layout, intact in results:
             with self.subTest(topic=topic):
-                self.assertEqual(fragments, [])
+                self.assertTrue(intact)
                 self.assertEqual(len(layout), 4)
-                self.assertEqual([s[3] for s in layout], [4, 0, 4, 0])
-                for (title, ratio, overflow, _), start in zip(layout, ("2027", "Ⅵ.", "3.", "Ⅶ.")):
+                self.assertEqual([s[3] for s in layout], [6, 4, 4, 0])
+                for (title, ratio, overflow, _), start in zip(layout, ("2027", "6. 세부", "  나.", "추진과제 4")):
                     self.assertTrue(title.startswith(start), title)
                     self.assertLessEqual(overflow, 1)
                     self.assertTrue(.60 < ratio <= 1.001, ratio)
@@ -258,10 +286,12 @@ class StudyTests(BrowserCase):
         expect(page.locator("#planViewer")).to_be_visible()
         expect(page.locator("#planPrintSheets .plan-sheet")).to_have_count(4)
         expect(page.locator("#planStage")).to_contain_text("기초학력 책임지도")
+        expect(page.locator("#planStage .sheet-map")).to_have_count(4)
         self.assertTrue(page.evaluate('$("planViewport").scrollWidth <= $("planViewport").clientWidth + 1'))
         page.click("#planNext")
-        expect(page.locator("#planStage")).to_contain_text("두드림학교")
+        expect(page.locator("#planStage")).to_contain_text("학생별 단기 목표 설정")
         page.keyboard.press("ArrowRight")
+        expect(page.locator("#planStage")).to_contain_text("두드림학교")
         expect(page.locator("#planStage")).to_contain_text("점검 질문")
         page.click("#planNext")
         expect(page.locator("#planStage")).to_contain_text("행정 사항")
@@ -308,6 +338,37 @@ class StudyTests(BrowserCase):
         expect(page.locator("#planTime")).to_have_text("01:30")
         page.select_option("#studyTopic", "gw27-small")
         expect(page.locator("#sourceText")).to_have_value("수정한 예시 기획안")
+
+    def test_roman_plan_upgrade_and_numbering_feedback_preserve_draft(self):
+        p = self.page
+        old = "제목\nⅠ. 추진 근거\n  ○ 기존 예시"
+        p.evaluate("""sourceText => {
+            const id = "gw27-basic:plan";
+            lessonById.get(id).previous.planRoman = hashText(sourceText);
+            const planWriting = {draft:sourceText, remaining:123000};
+            localStorage.setItem(TOPIC_LIBRARY_KEY, JSON.stringify({selectedTopicId:id,
+              topics:[{id, title:"기획", sourceText, planWriting}]}));
+            restoreSourceDraft();
+        }""", old)
+        p.reload()
+        self.assertIn("1. 배경", p.input_value("#sourceText"))
+        expect(p.locator("#planNumberWarning")).to_be_hidden()
+        p.click("#planWrite")
+        expect(p.locator("#planDraft")).to_have_value(old)
+        expect(p.locator("#planTime")).to_have_text("02:03")
+        expect(p.locator("#planNumberWarning")).to_contain_text("2번째 줄")
+        p.fill("#planDraft", "1. 추진 근거\n가. 주요업무계획\n  □ 기호")
+        expect(p.locator("#planNumberWarning")).to_contain_text("3번째 줄")
+        p.fill("#planDraft", "")
+        p.click("#planTemplate")
+        draft = p.input_value("#planDraft")
+        self.assertEqual(re.findall(r"^\d+\. .+$", draft, re.M),
+                         re.findall(r"^\d+\. .+$", p.input_value("#sourceText"), re.M))
+        self.assertNotRegex(draft, r"[Ⅰ-ⅿ○●□■※|]")
+        self.assertIn("가) 공동 설계", draft)
+        self.assertEqual(draft.count("추진과제 "), 8)
+        expect(p.locator("#planPageCount")).to_contain_text("4 / 4쪽")
+        expect(p.locator("#planNumberWarning")).to_be_hidden()
 
     def test_plan_draft_clock_comparison_and_backup_by_topic(self):
         page = self.page

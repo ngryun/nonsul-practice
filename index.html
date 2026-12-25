@@ -212,6 +212,141 @@
     .study-outline li { padding-left: 4px; }
     .study-outline li + li { margin-top: 4px; }
     .study-outline li::marker { color: #a53f62; font-weight: 700; }
+    /* Daily study and the 35-day checklist */
+    .course {
+      margin-top: 14px; padding: 12px 16px 8px; border-radius: var(--radius-md);
+      border: 1px solid #f1dce1; background: linear-gradient(110deg, #fff6f7, #fcf8f5);
+    }
+    .course-head, .course-head h3, .course-progress, .course-dates, .course-nav, .course-mark {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .course-head { justify-content: space-between; gap: 8px 18px; }
+    .course-head h3 { font-size: .98rem; gap: 8px; }
+    .course-head svg { width: 20px; height: 20px; color: #a53f62; }
+    .course-progress { flex: 1; color: #80505e; font-size: .82rem; font-variant-numeric: tabular-nums; }
+    #courseMeter {
+      flex: 1; width: 100%; min-width: 44px; height: 7px; border: 0; border-radius: 9px;
+      background: #f2e2e3; overflow: hidden; appearance: none;
+    }
+    #courseMeter::-webkit-progress-bar { background: #f2e2e3; }
+    #courseMeter::-webkit-progress-value { background: #bc5577; border-radius: 9px; }
+    #courseMeter::-moz-progress-bar { background: #bc5577; border-radius: 9px; }
+    .course-head button, .course-nav button, .course-nav select, #scheduleStart {
+      font: inherit; font-size: .84rem; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line);
+      border-radius: 8px; background: #fff; color: var(--text); cursor: pointer;
+    }
+    .course-head button, .course-nav button { font-weight: 600; }
+    #openSchedule { color: #983e5c; border-color: #eccfd8; }
+    .course-next {
+      margin-top: 7px; width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+      gap: 5px 12px; align-items: center; text-align: left; font-size: .92rem;
+      border: none; border-top: 1px solid #f1e1e2; border-radius: 0; padding: 10px 0 3px; background: none;
+    }
+    #courseWhen, #courseAction { font-size: .82rem; font-weight: 600; color: #96395a; }
+    #courseAction::after { content: "  →"; }
+    .course-mark {
+      cursor: pointer; font-size: .83rem; gap: 7px; padding: 7px 11px; border: 1px solid var(--line);
+      border-radius: 10px; margin: 0; min-height: 38px; background: #fff; white-space: nowrap;
+    }
+    .course-mark[hidden], #scheduleRows [hidden] { display: none; }
+    #lessonMark { margin-left: auto; }
+    .course-mark:has(:checked) { color: #126949; border-color: #b8dece; background: #f0faf6; }
+    .course-mark input, #scheduleList input { width: 18px; height: 18px; accent-color: #187456; cursor: pointer; }
+    #studyFormats [data-done]::after { content: " ✓"; color: #147450; font-size: .86em; }
+    .course-warning { font-size: .83rem; color: #a63237; margin-top: 6px; }
+    body:has(#scheduleDialog[open]) { overflow: hidden; }
+    #scheduleDialog {
+      width: min(780px, 96vw); height: min(860px, 92dvh); max-width: 98vw; max-height: 96dvh;
+      color: var(--text); background: white; margin: auto; padding: 0;
+      border: none; border-radius: 18px; box-shadow: 0 18px 80px #32172738; word-break: keep-all;
+    }
+    #scheduleDialog[open] { display: flex; flex-direction: column; }
+    #scheduleDialog::backdrop { background: rgb(50 35 40 / .48); }
+    .course-header { padding: 20px 24px 12px; }
+    #scheduleTitle { font-size: 1.18rem; }
+    #scheduleDays { margin-right: auto; color: #973c5b; font-size: .88rem; font-weight: 600; }
+    .course-dates { margin: 12px 0; font-size: .86rem; color: var(--muted); }
+    .course-dates label { margin: 0; }
+    #scheduleStart { min-width: 0; }
+    .course-counts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .course-counts div {
+      display: flex; gap: 4px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      font-size: .88rem; padding: 9px 14px; border-radius: 9px; background: var(--accent-light); color: #913957;
+    }
+    .course-counts strong { font-variant-numeric: tabular-nums; }
+    .course-nav { margin: 12px 0 8px; }
+    #scheduleWeek { margin-right: auto; }
+    #scheduleHelp, .course-note { font-size: .8rem; color: var(--muted); }
+    .course-note { padding: 11px 24px; border-top: 1px solid var(--line); }
+    #scheduleList { flex: 1; overflow: auto; min-height: 0; overscroll-behavior: contain; scroll-padding-top: 40px; }
+    #scheduleList table { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0; }
+    .course-date-col { width: 104px; }
+    .course-check-col { width: 74px; }
+    #scheduleList th, #scheduleList td { text-align: center; border-bottom: 1px solid var(--line); }
+    #scheduleList thead th {
+      position: sticky; top: 0; z-index: 1; font-size: .82rem; background: #faf5f0; color: #705a5e; padding: 8px 0;
+    }
+    #scheduleList thead th:nth-child(2) { text-align: left; }
+    #scheduleRows th { font-size: .85rem; }
+    #scheduleRows th small, #scheduleRows button small { display: block; font-weight: 400; color: #79696c; font-size: .76rem; }
+    #scheduleRows tr[aria-current="date"] { background: #fff4f6; }
+    #scheduleRows tr[aria-current="date"] th { box-shadow: inset 4px 0 #c85b80; color: #9d3658; }
+    .course-material {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-right: 10px;
+    }
+    .course-pdf {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-width: 126px; min-height: 36px; padding: 4px 8px; border: 1px solid #eccfd8; border-radius: 8px;
+      color: #96395a; background: white; font-size: .8rem; font-weight: 600; text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .course-pdf::after { content: "↗"; }
+    .plan-download::after { content: "↓"; }
+    .course-pdf:hover { background: var(--accent-light); border-color: var(--accent); }
+    .course-pdf:focus-visible { outline: 2px solid #b64c71; outline-offset: 1px; }
+    #scheduleRows button {
+      width: 100%; background: none; border: 0; text-align: left; padding: 10px 4px 10px 0; overflow-wrap: anywhere;
+    }
+    #scheduleRows button:hover, .course-next:hover { color: #933254; transform: none; box-shadow: none; }
+    #scheduleRows button:focus { outline: 2px solid #b64c71; outline-offset: -2px; }
+    #scheduleRows .is-done button small { color: #116949; }
+    #scheduleRows label { display: grid; place-items: center; margin: 0; min-height: 46px; cursor: pointer; }
+    #scheduleRows input { height: 21px; width: 21px; }
+    @media (max-width: 740px) {
+      .course { padding: 10px; }
+      .course-head { gap: 7px; }
+      .course-progress { order: 1; flex-basis: 100%; font-size: .77rem; }
+      .course-head h3 { font-size: .92rem; gap: 4px; }
+      .course-head button { padding-inline: 8px; }
+      .course-next { grid-template-columns: 1fr auto; padding: 7px 0 0; gap: 2px; }
+      #courseTopic { grid-column: 1 / -1; grid-row: 2; font-size: .9rem; }
+      #courseAction { grid-row: 1; grid-column: 2; }
+      #lessonMark { margin-left: 0; }
+      #scheduleDialog { height: 96dvh; border-radius: 12px; }
+      #scheduleTitle { font-size: 1.02rem; }
+      #scheduleDays { font-size: .78rem; }
+      .course-header { padding: 10px 12px 8px; }
+      .course-dates, .course-nav { gap: 4px 7px; margin: 7px 0; }
+      .course-dates, .course-dates label, .course-nav button, .course-nav select, #scheduleStart { font-size: .79rem; }
+      .course-nav button, .course-nav select, #scheduleStart { padding: 5px 7px; }
+      .course-counts { gap: 5px; }
+      .course-counts div { font-size: .78rem; padding: 7px; justify-content: center; }
+      .course-date-col { width: 65px; }
+      .course-check-col { width: 40px; }
+      #scheduleHelp, .course-note { font-size: .74rem; line-height: 1.45; }
+      .course-note { padding: 8px 12px; }
+      #scheduleRows button, #scheduleRows th { font-size: .8rem; }
+      #scheduleRows th small, #scheduleRows button small { font-size: .71rem; }
+    }
+    @media (max-width: 540px) {
+      .course-material { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 3px 7px 0; }
+      #scheduleRows button { padding: 7px 0 4px; }
+      .course-pdf { justify-self: start; min-width: 0; min-height: 32px; padding: 3px 6px; font-size: .74rem; gap: 3px; }
+    }
+    @media (max-height: 570px) {
+      #scheduleDialog[open] { display: block; overflow: auto; }
+      #scheduleList { overflow: visible; }
+    }
     .plan-materials {
       margin: 12px 0; padding: 12px 16px; border-radius: var(--radius-md);
       background: var(--soft); font-size: 0.91rem; line-height: 1.65;
@@ -247,17 +382,17 @@
     #planViewport { overflow: auto; padding: 14px; flex: 1; min-height: 0; }
     #planStage { margin: auto; overflow: hidden; background: white; box-shadow: 0 2px 12px #44343220; transition-property: none; }
     .plan-sheet {
-      width: 210mm; height: 297mm; padding: 45mm 15mm; position: relative;
+      width: 210mm; height: 297mm; padding: 21mm 10mm 17mm; position: relative;
       color: #111; background: white; transform-origin: top left; transition-property: none;
     }
     .plan-folio, .plan-identification {
-      position: absolute; left: 15mm; right: 15mm; font: 11pt/1.5 'Apple SD Gothic Neo', sans-serif;
+      position: absolute; left: 10mm; right: 10mm; font: 10pt/1.5 'Apple SD Gothic Neo', sans-serif;
       color: #555; display: flex; align-items: center; justify-content: space-between;
     }
-    .plan-identification { top: 18mm; border-bottom: 1px solid #999; padding-bottom: 3mm; }
-    .plan-folio { bottom: 17mm; justify-content: center; }
+    .plan-identification { top: 8.5mm; border-bottom: 1px solid #999; padding-bottom: 3mm; }
+    .plan-folio { bottom: 6.5mm; justify-content: center; }
     .plan-typeset {
-      width: 180mm; height: 207mm; text-align: left; letter-spacing: normal;
+      width: 190mm; height: 258mm; text-align: left; letter-spacing: normal;
       font: 13pt/1.6 '휴먼명조', 'HCR Batang', 'AppleMyungjo', 'Batang', 'Noto Serif CJK KR', serif;
       color: #111; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4;
       -webkit-text-size-adjust: none; text-size-adjust: none;
@@ -267,7 +402,7 @@
     .plan-typeset .sheet-agency { text-align: right; }
     .plan-typeset .sheet-section { font-weight: bold; padding-top: .22em; }
     .plan-typeset .sheet-subhead { font-weight: bold; }
-    .plan-typeset .sheet-item { padding-left: 2em; text-indent: -2em; }
+    .plan-typeset .sheet-item { padding-left: var(--indent, 2em); text-indent: calc(-1 * var(--indent, 2em)); }
     .plan-typeset .sheet-table { display: grid; grid-template-columns: 44% 32% 24%; }
     .plan-typeset .sheet-checks { grid-template-columns: 14% 40% 46%; }
     .sheet-table > span {
@@ -275,6 +410,15 @@
     }
     .sheet-table > span + span { border-left: 0; }
     .sheet-table.sheet-head > span { border-top: 1px solid #666; font-weight: bold; background: #f3f3f3; text-align: center; }
+    .plan-typeset .sheet-vision { grid-template-columns: 16% 84%; text-align: center; }
+    .plan-typeset .sheet-map { grid-template-columns: 16% 33% 51%; }
+    .sheet-map > span, .sheet-vision > span { padding-block: 0; line-height: 1.42; }
+    .plan-typeset .sheet-agenda { margin-left: 2em; grid-template-columns: 28% 15% 57%; }
+    .sheet-map > span:not(:last-child), .sheet-agenda > span:not(:last-child) { text-align: center; }
+    .sheet-map > span:first-child, .sheet-vision > span:first-child { background: #f3f5f6; font-weight: bold; }
+    .sheet-top > span { border-top: 1px solid #666; }
+    .sheet-project { display: grid; grid-template-columns: 7.5em 1fr; gap: .6em; padding: .24em 0 .14em; }
+    .sheet-project > span { border: 1.5px solid #333; text-align: center; font-weight: bold; }
     #planMeasure { position: fixed; top: 0; left: -250mm; visibility: hidden; overflow: hidden; pointer-events: none; }
     #planPrintSheets { display: none; }
     @media print {
@@ -1706,6 +1850,26 @@
         </div>
       </div>
       <div id="studyPanel" hidden>
+        <section class="course" aria-labelledby="courseTitle">
+          <div class="course-head">
+            <h3 id="courseTitle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8.5 15.5l2.5 2.3 4.7-5"/>
+              </svg>35일 학습 계획
+            </h3>
+            <div class="course-progress">
+              <progress id="courseMeter" aria-label="전체 학습 완료율" value="0" max="105"></progress>
+              <span id="courseTotal" role="status"></span>
+            </div>
+            <button type="button" id="openSchedule" aria-haspopup="dialog" aria-controls="scheduleDialog">계획표 보기</button>
+          </div>
+          <button id="courseToday" type="button" class="course-next">
+            <span id="courseWhen"></span>
+            <strong id="courseTopic"></strong>
+            <span id="courseAction"></span>
+          </button>
+          <p class="course-warning" id="courseWarning" role="alert" hidden></p>
+        </section>
         <div class="study-fields">
           <div class="topic-field">
             <label for="studyPolicy">정책 방향</label>
@@ -1724,6 +1888,9 @@
             <button type="button" data-format="interview" aria-pressed="false">면접</button>
           </div>
           <span id="studyGoal"></span>
+          <label class="course-mark" id="lessonMark" hidden>
+            <input type="checkbox" id="lessonDone"><span></span>
+          </label>
         </div>
         <div aria-live="polite">
           <h3 class="study-question" id="studyQuestion"></h3>
@@ -1737,10 +1904,14 @@
           <div class="plan-controls">
             <button type="button" class="button-primary" id="planWrite" aria-expanded="false" aria-controls="planWorkspace">기획안 직접 쓰기</button>
             <button type="button" class="button-secondary" id="planPreviewButton" aria-haspopup="dialog">예시 A4 보기</button>
+            <a class="course-pdf" href="study-2027-plan-form.pdf" target="_blank" rel="noopener noreferrer" aria-label="손글씨 연습용 빈 서식 PDF 4쪽 열기 (새 탭)">빈 서식 PDF 4쪽</a>
+            <a class="course-pdf plan-download" href="study-2027-plan-form.hwpx" download="교육기획_공통_연습지.hwpx">한글 서식 받기</a>
             <span id="planDraftStatus" role="status"></span>
             <span id="planPageCount" role="status"></span>
           </div>
-          <p class="plan-format-hint">강원 응시 후기 기준 A4 4쪽(양면 2장) · 연습지 본문 13pt, 줄 간격 160%, 위아래 45mm, 좌우 15mm. 실제 시험 서식과 글꼴에 따라 쪽 수가 달라질 수 있습니다.</p>
+          <p class="plan-format-hint">기획 연습용 A4 4쪽(양면 2장) · 본문 13pt, 줄 간격 160%, 좌우 10mm. 첫 쪽에 비전과 목표, 추진과제 4개를 정리하고 다음 쪽부터 세부 사업을 작성하세요. 실제 시험 서식에 따라 분량은 달라질 수 있습니다.</p>
+          <p class="plan-format-hint" id="planNumbering"><strong>항목 번호 순서</strong>　1.　가.　1)　가)　(1)　(가)<br>목적에는 이루려는 목표를, 기대 효과에는 목표가 실현됐을 때의 변화를 적으세요.</p>
+          <p class="course-warning" id="planNumberWarning" role="status" hidden></p>
           <div id="planWorkspace" hidden>
             <div class="plan-controls">
               <strong id="planTime" role="timer" aria-label="기획 연습 남은 시간">80:00</strong>
@@ -1752,7 +1923,7 @@
             <div class="plan-columns" id="planColumns">
               <div>
                 <label for="planDraft">내 기획안</label>
-                <textarea id="planDraft" placeholder="제시된 현장 자료를 바탕으로 기획안을 작성해 보세요." aria-describedby="planPageCount"></textarea>
+                <textarea id="planDraft" placeholder="제시된 현장 자료를 바탕으로 기획안을 작성해 보세요." aria-describedby="planNumbering planNumberWarning planPageCount"></textarea>
               </div>
               <div id="planComparison" hidden>
                 <strong class="plan-sample-label">예시 기획안</strong>
@@ -1763,7 +1934,7 @@
               <button type="button" class="button-secondary" id="planTemplate">빈 목차 넣기</button>
               <button type="button" class="button-secondary" id="planCompare" aria-expanded="false" aria-controls="planComparison">예시와 비교</button>
             </div>
-            <p class="inline-note">내 글은 주제별로 이 브라우저에 자동 저장됩니다. 작성창을 닫으면 시간이 멈춥니다. ‘항목 | 내용 | 시기’처럼 세 칸을 구분하면 A4에서 표로 표시됩니다.</p>
+            <p class="inline-note">‘빈 목차 넣기’로 아홉 항목을 불러옵니다. 개요와 세부 계획의 사업명을 맞춰 쓰세요. 표는 A4 보기에서 확인할 수 있습니다. 내 글은 주제별로 이 브라우저에 자동 저장되며 작성창을 닫으면 시간이 멈춥니다.</p>
           </div>
         </div>
         <div class="interview-clock" id="interviewClock" hidden>
@@ -1871,6 +2042,9 @@
           <div class="practice-strip-stats">
             <span class="practice-stat">문장 <strong id="progressPosition">0 / 0</strong></span>
             <span class="practice-stat">통과 <strong id="progressDone">0 / 0</strong></span>
+            <label class="course-mark" id="practiceMark" hidden>
+              <input type="checkbox" id="practiceDone"><span></span>
+            </label>
           </div>
           <div class="practice-strip-actions">
             <div id="practiceTopicSwitcher" class="practice-topic-switcher" hidden>
@@ -1889,7 +2063,8 @@
             <button id="restartButton" class="button-secondary strip-icon-button" type="button" disabled aria-label="처음부터 다시" title="처음부터 다시">&#8634;</button>
           </div>
         </div>
-      <div class="progress-track">
+        <p class="course-warning" id="practiceScheduleWarning" role="alert" hidden></p>
+        <div class="progress-track">
           <div id="progressFill" class="progress-fill"></div>
         </div>
       </div>
@@ -2069,6 +2244,36 @@
     </div>
   </div>
 
+  <dialog id="scheduleDialog" aria-labelledby="scheduleTitle" aria-describedby="scheduleHelp">
+    <div class="course-header">
+      <div class="course-head">
+        <h2 id="scheduleTitle">35일 학습 계획표</h2>
+        <span id="scheduleDays" role="status"></span>
+        <button type="button" id="closeSchedule" autofocus>닫기</button>
+      </div>
+      <div class="course-dates">
+        <label for="scheduleStart">시작일</label>
+        <input type="date" id="scheduleStart" required>
+        <span id="scheduleEnd"></span>
+      </div>
+      <div class="course-counts" id="scheduleCounts" aria-label="유형별 진도"></div>
+      <div class="course-nav">
+        <select id="scheduleWeek" aria-label="주차 선택"><option value="0">전체 35일</option></select>
+        <button type="button" id="scheduleToday">오늘로 이동</button>
+        <button type="button" id="scheduleNext">남은 학습 찾기</button>
+      </div>
+      <p id="scheduleHelp">주제명을 누르면 남은 학습을 이어갑니다. PDF 쪽수를 누르면 해당 주제의 첫 쪽이 새 탭에서 열립니다.</p>
+      <p class="course-warning" id="scheduleWarning" role="alert" hidden></p>
+    </div>
+    <div id="scheduleList" tabindex="0" aria-label="일차별 학습 기록">
+      <table aria-label="35개 주제 학습 완료 체크">
+        <colgroup><col class="course-date-col"><col><col class="course-check-col" span="3"></colgroup>
+        <thead><tr><th scope="col">일차</th><th scope="col">학습 주제</th><th scope="col">논술</th><th scope="col">기획</th><th scope="col">면접</th></tr></thead>
+        <tbody id="scheduleRows"></tbody>
+      </table>
+    </div>
+    <p class="course-note">체크는 이 브라우저에 저장되며 전체 백업에 포함됩니다. 시작일을 바꿔도 체크는 유지됩니다.</p>
+  </dialog>
   <div id="planMeasure" class="plan-typeset" aria-hidden="true"></div>
   <div id="planPrintSheets" aria-hidden="true"></div>
   <dialog id="planViewer" aria-labelledby="planViewerTitle">
@@ -3096,62 +3301,124 @@
     // Only visited lessons need an editable copy in the existing topic library.
     const lessons = typeof STUDY_LESSONS === "undefined" ? [] : STUDY_LESSONS;
     const PLAN_TIME = 80 * 60 * 1000;
-    const planSections = ["Ⅰ. 추진 근거", "Ⅱ. 추진 배경", "Ⅲ. 추진 목적", "Ⅳ. 추진 방침",
-      "Ⅴ. 추진 개요", "Ⅵ. 세부 추진 계획", "Ⅶ. 평가 및 환류 계획", "Ⅷ. 기대 효과", "Ⅸ. 행정 사항"];
-    const planTableTitle = "추진 과제 | 주관 | 추진 시기";
-    const planCheckTitle = "구분 | 점검 질문 | 확인 자료";
+    const planSections = ["1. 배경", "2. 근거", "3. 목적", "4. 방침", "5. 개요",
+      "6. 세부 추진 계획", "7. 예산 운용", "8. 기대 효과", "9. 행정 사항"];
+    // Use the same twelve programme names in the overview and the detailed plan.
+    function planPrograms(p) {
+      const f = p?.framework;
+      const tasks = p?.tasks;
+      return [
+        [f?.foundation || "추진 기반 조성", "정책 공유와 사전 협의", tasks?.[0].name, f?.preparation],
+        [f?.practice || "교육활동 내실화", "교육과정 연계", tasks?.[1].name, "중점학교 운영"],
+        ["교원 역량 강화", "실습형 교사 연수", "더배움공동체 운영", "실천 사례 나눔"],
+        [f?.partnership || "현장 지원 체계 구축", "현장지원단과 학교 컨설팅", tasks?.[2].name, "지역사회 연계와 평가 및 환류"]
+      ];
+    }
+    function planText(lesson) {
+      const p = lesson?.plan || {};
+      const f = p.framework || {};
+      const s = p.support || {};
+      const programs = planPrograms(p);
+      const group = i => "추진과제 " + (i + 1) + "  " + programs[i][0];
+      const label = (i, j) => "  " + "가나다"[j] + ". " + (programs[i][j+1] || "");
+      const fill = value => lesson ? value : "";
+      const item = (number, name, value) => "    " + number + ") (" + name + ") " + (value || "");
+      function project(i) {
+        const t = p.tasks?.[i] || {};
+        return [
+          label(i === 2 ? 3 : i, 1),
+          item(1, "대상", t.audience),
+          item(2, "주관 및 기간", t.lead && t.lead + ", " + t.period),
+          "    3) (내용)",
+          ...(t.actions || ["", "", ""]).map((value, j) => "      " + "가나다"[j] + ") " + value),
+          item(4, "결과물", t.product), item(5, "점검 질문", t.check && t.check + "?")
+        ];
+      }
+      return [
+        "2027학년도 " + (p.title || "") + " 계획",
+        planSections[0],
+        "  가. " + (p.need || ""),
+        "  나. " + (p.implication || ""),
+        planSections[1],
+        "  가. " + (lesson ? "2027 강원교육 주요업무계획(안) " + lesson.pages + "쪽" : ""),
+        "  나. " + fill("관내 학교 현황 및 지원 요구 분석 결과(제시 자료 1, 2)"),
+        planSections[2],
+        "  가. " + (p.goal || ""),
+        "  나. " + fill("교원 공동 설계와 실습을 통한 현장 실행력 강화"),
+        "  다. " + fill("학교와 지역이 협력하는 지속적인 지원 체계 구축"),
+        planSections[3],
+        "  가. " + (p.rule || ""),
+        "  나. " + fill("학교별 여건에 따라 운영 방법을 정하고 기존 교육활동과 연계"),
+        "  다. " + fill("참여자의 변화를 점검하여 다음 학기 지원 방법에 반영"),
+        planSections[4],
+        "비전  " + fill("모두가 빛나는 강원교육"),
+        "목표  " + (f.goal || ""),
+        ...programs.flatMap((_, i) => [group(i), label(i, 0), label(i, 1), label(i, 2)]),
+
+        planSections[5],
+        group(0), label(0, 0),
+        "구분  시기  주요 내용",
+        "관리자 협의회  " + fill("2월") + "  " + fill("학교별 추진 여건과 담당 부서 확인"),
+        "담당자 설명회  " + fill("3월 초") + "  " + fill("대상 선정 절차 및 학교별 운영 방법 협의"),
+        "교육공동체 의견 수렴  " + fill("3월 중") + "  " + fill("학생과 가정의 참여 희망 및 지원 요구 확인"),
+        ...project(0),
+        label(0, 2),
+        item(1, "대상", p.target),
+        item(2, "방법", f.action),
+        item(3, "추가 확인", p.followUp),
+        item(4, "지원 조정", p.adjust),
+        group(1), label(1, 0),
+        item(1, "활동", s.curriculum),
+        item(2, "평가 방법", p.metric),
+
+        ...project(1),
+        label(1, 2),
+        item(1, "대상 및 기간", fill("관내 희망교, 2027. 3.부터 12.까지")),
+        item(2, "운영", s.modelSchool),
+        group(2), label(2, 0),
+        "구분  시기  주요 내용",
+        "기초 연수  " + fill("3월") + "  " + (s.training || ""),
+        "적용 실습  " + fill("5월") + "  " + (s.design || ""),
+        "사례 협의  " + fill("9월") + "  " + (s.review || ""),
+        label(2, 1),
+        item(1, "구성", fill("공동 실천을 희망하는 동학년 또는 교과 교사")),
+        "    2) (운영 방법)",
+        "      가) 공동 설계 " + (s.design || ""),
+        "      나) 수업 실천과 성찰",
+        "        (1) 동료 교사와 관찰 기록 작성",
+        "          (가) " + fill("계획한 활동에 학생이 참여한 장면 기록"),
+        "          (나) " + fill("참여가 어려웠던 장면과 교사의 지원 내용 기록"),
+        "        (2) " + (s.review || ""),
+        label(2, 2),
+        item(1, "방법", fill("11월 권역별 나눔의 날에 실천 전후의 변화와 타교 적용 방안 협의")),
+
+        group(3), label(3, 0),
+        item(1, "지원 내용", s.consulting),
+        ...project(2),
+        label(3, 2),
+        item(1, "지역 협력", s.community),
+        item(2, "성과 지표", p.indicator),
+        item(3, "차년도 반영", p.share),
+        planSections[6],
+        "  가. " + fill("기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조"),
+        planSections[7],
+        "  가. " + (f.change || ""),
+        "  나. " + fill("공동 실천과 사례 나눔을 통한 교원의 수업 개선 역량 향상"),
+        "  다. " + (p.effect || ""),
+        planSections[8],
+        "  가. (학교) " + (p.admin?.[0] || ""),
+        "  나. (교육지원청) " + (p.admin?.[1] || "")
+      ].join("\n");
+    }
     function planVariant(lesson) {
       const p = lesson.plan;
-      const lines = [
-        "2027학년도 " + p.title + " 계획",
-        "○○교육지원청 교육과",
-        planSections[0],
-        "  ○ 2027 강원교육 주요업무계획(안) " + (lesson.task || "5대 정책") + " (" + lesson.pages + "쪽)",
-        planSections[1],
-        "  가. (현황) " + p.need,
-        "  나. (시사점) " + p.implication,
-        planSections[2],
-        "  ○ " + p.goal,
-        planSections[3],
-        "  ○ " + p.rule,
-        planSections[4],
-        "  ○ (기간) 2027학년도 및 학년 전환기",
-        "  ○ (대상) " + p.target,
-        planTableTitle,
-        ...p.tasks.map((task, i) => [i + 1 + ". " + task.name, task.lead, task.period].join(" | ")),
-        planSections[5]
-      ];
-      p.tasks.forEach((task, i) => {
-        lines.push(i + 1 + ". " + task.name,
-          "  ○ (대상) " + task.audience,
-          "  ○ (주관) " + task.lead,
-          "  ○ (시기) " + task.period,
-          ...task.actions.map((action, j) => "  " + "가나다"[j] + ". " + action),
-          "  ○ (산출물) " + task.product, "");
-      });
-      lines.push("4. 과제별 이행 점검",
-        "  ○ 담당 교사가 학생과 진행 상황을 확인하고 해결하기 어려운 사항은 교육지원청과 협의",
-        planCheckTitle,
-        ...p.tasks.map((task, i) => ["과제 " + (i + 1), task.check + "?", task.product].join(" | ")),
-        "  ○ (추가 확인) " + p.followUp,
-        planSections[6],
-        "1. 평가",
-        "  가. (시기) 학기 중 중간 점검 및 학년 말 결과 분석",
-        "  나. (방법) " + p.metric,
-        "  다. (지표) " + p.indicator,
-        "2. 환류",
-        "  가. (현장 지원) " + p.adjust,
-        "  나. (차년도 반영) " + p.share,
-        "", planSections[7], "  ○ " + p.effect,
-        "", planSections[8],
-        "  가. (학교) " + p.admin[0],
-        "  나. (교육지원청) " + p.admin[1],
-        "  다. (결과 제출) 학년 말까지 과제별 주요 변화와 추가 지원 요청을 정리하여 교육지원청 교육과로 제출",
-        "    ※ 제출 자료에는 학생을 식별할 수 있는 개별 기록 제외");
+      const outline = [p.need, "2027 강원교육 주요업무계획(안)", p.goal, p.rule, p.framework.goal,
+        planPrograms(p).map(group => group.slice(1).join(", ")).join("\n"),
+        "중복 지출 점검과 정산", p.effect, "학교와 교육지원청의 역할 및 제출 기한"];
       return {
         question: "교육지원청 담당자로서 두 자료를 반영한 ‘" + p.title + " 계획’을 수립하시오.",
-        outline: [p.need, ...p.tasks.map(task => task.name + " — " + task.product), p.metric],
-        answer: lines.join("\n")
+        outline: planSections.map((section, i) => section.slice(3) + "  " + outline[i]),
+        answer: planText(lesson)
       };
     }
     const studyFormats = {
@@ -3190,8 +3457,11 @@
       for (const topic of library.topics) {
         const id = topic.id.replace(/^gw27-budget(?=:|$)/, "gw27-evaluation");
         const lesson = lessonById.get(id);
-        if (!lesson || topic.manualSourceSentences || lesson.previous?.[lesson.format] !== hashText(topic.sourceText)) continue;
-        // Preserve in-progress practice on the shorter model until the learner chooses to restore it.
+        if (!lesson || topic.manualSourceSentences) continue;
+        const version = hashText(topic.sourceText);
+        if (lesson.previous?.[lesson.format] !== version &&
+            !(lesson.format === "plan" && [lesson.previous?.planRoman, lesson.previous?.planEight].includes(version))) continue;
+        // Preserve existing practice on the old model until the learner chooses to restore it.
         if (lesson.format === "plan" && (topic.practiceSession || Object.keys(topic.sentenceHighlights).length)) continue;
         if (id !== topic.id && library.topics.some(other => other.id === id)) continue;
         if (library.selectedTopicId === topic.id) library.selectedTopicId = id;
@@ -3204,6 +3474,198 @@
     function ensureStudyTopic(id) {
       const lesson = lessonById.get(id);
       if (lesson && !state.topics.some(topic => topic.id === id)) state.topics.push(createStudyTopic(lesson));
+    }
+    // Daily checks use stable lesson IDs. Opening an answer or changing dates does not mark it complete.
+    const SCHEDULE_KEY = "nonsul-practice/study-schedule-2027";
+    const courseFormats = ["essay", "plan", "interview"];
+    // The printed page numbers start after the schedule and weekly review sheets.
+    const courseBook = { file: "study-2027.pdf", frontPages: 2, pagesPerTopic: 6 };
+    const courseIds = lessons.map(lesson => courseFormats.map(format => studyId(lesson.id, format)));
+    const dayMillis = 86400000;
+    let studySchedule = null;
+    let scheduleError = "";
+    let nextDayTimer;
+    function localStudyDate() {
+      const d = new Date();
+      return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
+    }
+    function validStartDate(value) {
+      return typeof value === "string" && /^\d{4}-\d\d-\d\d$/.test(value) &&
+        Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+    }
+    function normalizeSchedule(data) {
+      if (!validStartDate(data?.start) || !Array.isArray(data.completed) ||
+          !data.completed.every(id => typeof id === "string" && /^gw27-[a-z]+:(essay|plan|interview)$/.test(id))) {
+        throw new Error("invalid-study-schedule");
+      }
+      return { start: data.start, completed: [...new Set(data.completed)] };
+    }
+    function readStudySchedule() {
+      try {
+        const raw = localStorage.getItem(SCHEDULE_KEY);
+        studySchedule = raw === null ? null : normalizeSchedule(JSON.parse(raw));
+        scheduleError = "";
+      } catch (e) {
+        scheduleError = "저장된 계획표를 읽지 못했습니다. 브라우저 저장 설정을 확인하거나 전체 백업을 불러오세요.";
+      }
+    }
+    function saveStudySchedule(next) {
+      try {
+        localStorage.setItem(SCHEDULE_KEY, JSON.stringify(next));
+        studySchedule = next;
+        scheduleError = "";
+      } catch (e) {
+        scheduleError = "계획표 변경을 저장하지 못했습니다. 저장 공간과 브라우저 설정을 확인한 뒤 다시 시도하세요.";
+      }
+      renderStudySchedule();
+    }
+    function scheduleDay() {
+      // Count local calendar dates, independent of the time of day and daylight-saving changes.
+      return (Date.parse(localStudyDate()) - Date.parse(studySchedule.start)) / dayMillis;
+    }
+    function courseDate(day) {
+      return new Date(Date.parse(studySchedule.start) + day * dayMillis);
+    }
+    function scheduleNextDay() {
+      clearTimeout(nextDayTimer);
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+      nextDayTimer = setTimeout(() => {
+        renderStudySchedule();
+        scheduleNextDay();
+      }, midnight.getTime() - Date.now() + 50);
+    }
+    function setStudyDone(id, checked) {
+      if (!studySchedule || !courseFormats.includes(lessonById.get(id)?.format)) return;
+      const completed = new Set(studySchedule.completed);
+      if (checked) completed.add(id);
+      else completed.delete(id);
+      saveStudySchedule({start: studySchedule.start, completed: Array.from(completed)});
+    }
+    function remainingAnswer(day) {
+      return courseIds[day].find(id => !studySchedule.completed.includes(id));
+    }
+    function openCourseDay(day) {
+      const id = remainingAnswer(day) || courseIds[day][0];
+      if ($("scheduleDialog").open) $("scheduleDialog").close();
+      selectTopic(id, false);
+      const tab = $("studyFormats").querySelector('[aria-pressed="true"]');
+      tab.focus({preventScroll: true});
+      tab.scrollIntoView({block: "nearest"});
+    }
+    function createScheduleRows() {
+      for (let w = 0; w < Math.ceil(lessons.length / 7); w++) {
+        $("scheduleWeek").add(new Option((w + 1) + "주차", String(w + 1)));
+      }
+      for (const format of courseFormats) {
+        const stat = document.createElement("div");
+        stat.append(studyFormats[format].name, document.createElement("strong"));
+        $("scheduleCounts").appendChild(stat);
+      }
+      $("scheduleRows").replaceChildren(...lessons.map((lesson, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<th scope="row"><span></span><small></small></th>
+          <td><div class="course-material">
+            <button type="button"><span></span><small></small></button>
+            <a class="course-pdf" target="_blank" rel="noopener noreferrer"></a>
+          </div></td>`;
+        const topic = row.querySelector("button");
+        topic.firstChild.textContent = lesson.title;
+        topic.addEventListener("click", () => openCourseDay(i));
+        const pdf = row.querySelector(".course-pdf");
+        const start = i * courseBook.pagesPerTopic + 1;
+        const filePage = start + courseBook.frontPages;
+        pdf.href = courseBook.file + "#page=" + filePage;
+        pdf.textContent = "PDF " + start + "~" + (start + courseBook.pagesPerTopic - 1) + "쪽";
+        pdf.title = (i + 1) + "일차 " + lesson.title + " · 통합 " + pdf.textContent + " (파일 " + filePage + "쪽부터, 새 탭)";
+        pdf.setAttribute("aria-label", pdf.title);
+        for (const id of courseIds[i]) {
+          const cell = row.insertCell();
+          cell.innerHTML = '<label><input type="checkbox"></label>';
+          const input = cell.querySelector("input");
+          input.value = id;
+          input.setAttribute("aria-label", (i+1) + "일차 " + lessonById.get(id).title + " 완료");
+          input.addEventListener("change", () => setStudyDone(id, input.checked));
+        }
+        return row;
+      }));
+    }
+    function renderScheduleTable(today, done, totalDays) {
+      if (!$("scheduleRows").children.length) createScheduleRows();
+      const end = courseDate(lessons.length - 1);
+      $("scheduleStart").value = studySchedule.start;
+      $("scheduleEnd").textContent = "종료 " + end.getUTCFullYear() + ". " + (end.getUTCMonth()+1) + ". " + end.getUTCDate() + ".";
+      $("scheduleDays").textContent = totalDays + " / " + lessons.length + "일 완료";
+      courseFormats.forEach((format, j) => {
+        const count = courseIds.filter(ids => done.has(ids[j])).length;
+        $("scheduleCounts").children[j].lastChild.textContent = count + " / " + lessons.length;
+      });
+      $("scheduleToday").disabled = today < 0 || today >= lessons.length;
+      $("scheduleNext").disabled = totalDays === lessons.length;
+      const week = Number($("scheduleWeek").value);
+      Array.from($("scheduleRows").children).forEach((row, i) => {
+        row.hidden = !!week && Math.floor(i / 7) !== week - 1;
+        const date = courseDate(i);
+        const next = remainingAnswer(i);
+        if (today === i) row.setAttribute("aria-current", "date");
+        else row.removeAttribute("aria-current");
+        row.classList.toggle("is-done", !next);
+        row.querySelector("th span").textContent = (today === i ? "오늘 " : "") + (i+1) + "일차";
+        row.querySelector("th small").textContent = (date.getUTCMonth()+1) + "/" + date.getUTCDate() + "(" + "일월화수목금토"[date.getUTCDay()] + ")";
+        row.querySelector("button small").textContent = next ? studyFormats[lessonById.get(next).format].name + " 열기" : "완료 · 복습";
+        for (const input of row.querySelectorAll("input")) input.checked = done.has(input.value);
+      });
+    }
+    function showScheduleDay(day) {
+      if (day < 0 || day >= lessons.length) return;
+      const row = $("scheduleRows").children[day];
+      if (row.hidden) {
+        $("scheduleWeek").value = "0";
+        renderStudySchedule();
+      }
+      row.querySelector("button").focus({preventScroll:true});
+      row.scrollIntoView({block:"center"});
+    }
+    function renderStudySchedule() {
+      const lesson = lessonById.get(state.selectedTopicId);
+      for (const warning of [$("courseWarning"), $("scheduleWarning"), $("practiceScheduleWarning")]) {
+        warning.textContent = scheduleError;
+        warning.hidden = !scheduleError || !lesson;
+      }
+      for (const mark of [$("lessonMark"), $("practiceMark")]) {
+        mark.hidden = !courseFormats.includes(lesson?.format) || !studySchedule;
+        if (!mark.hidden) {
+          const day = lessons.findIndex(item => item.id === lesson.baseId) + 1;
+          mark.querySelector("span").textContent = day + "일차 " + studyFormats[lesson.format].name + " 완료";
+          mark.querySelector("input").checked = studySchedule.completed.includes(lesson.id);
+        }
+      }
+      if (!lesson) return;
+      $("openSchedule").disabled = !studySchedule;
+      $("courseToday").hidden = !studySchedule;
+      if (!studySchedule) {
+        if ($("scheduleDialog").open) $("scheduleDialog").close();
+        return;
+      }
+      const done = new Set(studySchedule.completed);
+      const totalDays = courseIds.filter(ids => ids.every(id => done.has(id))).length;
+      const checks = courseIds.flat().filter(id => done.has(id)).length;
+      $("courseMeter").max = lessons.length * courseFormats.length;
+      $("courseMeter").value = checks;
+      $("courseTotal").textContent = totalDays + " / " + lessons.length + "일 완료 · " + checks + " / " + $("courseMeter").max + "개";
+      for (const tab of $("studyFormats").children) {
+        tab.toggleAttribute("data-done", done.has(studyId(lesson.baseId, tab.dataset.format)));
+      }
+      const today = scheduleDay();
+      const first = courseIds.findIndex((_, i) => remainingAnswer(i));
+      const day = today < 0 ? 0 : today < lessons.length ? today : Math.max(first, 0);
+      const next = remainingAnswer(day);
+      const status = first === -1 ? "전체 완료" : today < 0 ? "시작 전" : today >= lessons.length ? "미완료" : "오늘";
+      $("courseWhen").textContent = status + " · " + (day+1) + "일차";
+      $("courseTopic").textContent = lessons[day].title;
+      $("courseAction").textContent = next ? studyFormats[lessonById.get(next).format].name + " 열기" : "학습 완료 · 복습";
+      $("courseToday").onclick = () => openCourseDay(day);
+      if ($("scheduleDialog").open) renderScheduleTable(today, done, totalDays);
     }
     function changeStudyMode(useLessons) {
       if (lessonById.has(state.selectedTopicId) === useLessons) return;
@@ -3256,6 +3718,10 @@
       $("sourceHeading").textContent = lesson ? "2027 강원교육" : "주제 관리";
       $("studyPanel").hidden = $("studyNote").hidden = !lesson;
       $("personalPanel").hidden = $("personalNote").hidden = !!lesson;
+      if (lesson && !studySchedule && !scheduleError) {
+        studySchedule = { start: localStudyDate(), completed: [] };
+        saveStudySchedule(studySchedule);
+      } else renderStudySchedule();
       if (!lesson) return;
       const policy = $("studyPolicy");
       if (policy.value && !lesson.task.startsWith(policy.value)) policy.value = "";
@@ -3271,7 +3737,7 @@
       if (format === "plan") {
         $("planCaseA").textContent = lesson.plan.materials[0];
         $("planCaseB").textContent = lesson.plan.materials[1];
-      $("planCondition").textContent = lesson.plan.condition + " 추진 과제 세 가지의 대상, 주관, 시기, 실행 방법, 산출물과 평가·환류 방안을 포함하여 A4 4쪽 이내로 작성하시오.";
+        $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산 운용은 금액 없이 원칙만 쓰시오.";
       }
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
@@ -3296,33 +3762,71 @@
       refreshSourceMeta();
       if (saved) setFeedback("기본 답안을 복원했습니다.", lesson.title, "good");
     }
-    // Use the same Korean type, line breaks and table widths for counting, preview and printing.
+    // Preserve the layout of tables in previously saved drafts.
+    const planTableTitle = "추진 과제 | 주관 | 추진 시기";
+    const planCheckTitle = "구분 | 점검 질문 | 확인 자료";
     const planPaper = { pages: [], index: 0, zoom: false, pending: 0 };
     function planRows(text) {
+      const rows = [];
+      const lines = text.split(/\r?\n/);
       let table = "";
-      return text.split(/\r?\n/).map((line, index) => {
-        const row = document.createElement("div");
+      let section = "";
+      let group = 0;
+      function makeRow(className, ...values) {
+        const node = document.createElement("div");
+        node.className = className;
+        if (values.length === 1) node.textContent = values[0];
+        else for (const value of values) {
+          const cell = document.createElement("span");
+          cell.textContent = value;
+          node.appendChild(cell);
+        }
+        rows.push(node);
+        return node;
+      }
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
         const cells = line.split(" | ");
+        const parts = line.trimStart().split(/ {2}|\t/);
+        // A pasted or edited line that no longer matches the form stays visible as text.
+        const head = line === "구분  시기  주요 내용";
+        if (head || (table === "agenda" && parts.length === 3)) {
+          table = "agenda";
+          makeRow("sheet-table sheet-agenda" + (head ? " sheet-head" : ""), ...parts);
+          continue;
+        }
         if (cells.length === 3) {
-          const head = !table;
-          if (head) table = line === planCheckTitle ? "checks" : "tasks";
-          row.className = "sheet-table" + (head ? " sheet-head" : "") + (table === "checks" ? " sheet-checks" : "");
-          for (const cell of cells) {
-            const span = document.createElement("span");
-            span.textContent = cell;
-            row.appendChild(span);
-          }
-          return row;
+          const first = !table || table === "agenda";
+          if (first) table = line === planCheckTitle ? "checks" : "tasks";
+          makeRow("sheet-table" + (first ? " sheet-head" : "") + (table === "checks" ? " sheet-checks" : ""), ...cells);
+          continue;
         }
         table = "";
-        row.textContent = line;
-        if (!index && line.length <= 72) row.className = "sheet-title";
-        else if (line === "○○교육지원청 교육과") row.className = "sheet-agency";
-        else if (/^[Ⅰ-Ⅸ][.\s]/.test(line)) row.className = "sheet-section";
-        else if (/^\d+\. /.test(line)) row.className = "sheet-subhead";
-        else if (/^\s*(?:[가-하]\.|○|※) /.test(line)) row.className = "sheet-item";
-        return row;
-      });
+        const groupMatch = line.match(/^추진과제 (\d+)\s+(.*)$/);
+        if (/^\d+\.\s/.test(line)) {
+          section = line.replace(/\s/g, "");
+          const row = makeRow("sheet-section", line);
+          if (section === "6.세부추진계획") row.classList.add("sheet-break");
+        } else if (section === "5.개요" && /^(비전|목표)\s/.test(line)) {
+          makeRow("sheet-table sheet-vision" + (line.startsWith("비전") ? " sheet-top" : ""), line.slice(0, 2), line.slice(2).trim());
+        } else if (section === "5.개요" && groupMatch &&
+                   ["가", "나", "다"].every((mark, k) => lines[i+k+1]?.trimStart().startsWith(mark + "."))) {
+          makeRow("sheet-table sheet-map", "추진과제 " + groupMatch[1], groupMatch[2],
+            lines.slice(i+1, i+4).map(t => t.trimStart()).join("\n"));
+          i += 3;
+        } else if (section === "6.세부추진계획" && groupMatch) {
+          group = Number(groupMatch[1]);
+          makeRow("sheet-project" + (group === 4 ? " sheet-break" : ""), "추진과제 " + group, groupMatch[2]);
+        } else if (!i && line.length <= 72) makeRow("sheet-title", line);
+        else if (line.endsWith("교육지원청 교육과")) makeRow("sheet-agency", line);
+        else if (/^[56]\.세부추진계획$/.test(section) && /^\s*[가-하]\.\s/.test(line)) {
+          makeRow("sheet-subhead" + (group === 2 && /^\s*나\./.test(line) ? " sheet-break" : ""), line);
+        } else if (/^\s*(?:[가-하]\.|\d+\)|[가-하]\)|\(\d+\)|\([가-하]\))\s/.test(line)) {
+          const row = makeRow("sheet-item", line);
+          row.style.setProperty("--indent", (2 + line.search(/\S/) * .5) + "em");
+        } else makeRow("", line);
+      }
+      return rows;
     }
     function paginatePlan(text) {
       if (!text) return [];
@@ -3344,6 +3848,11 @@
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
         const height = heights[i];
+        // Standard sheet starts for full examples. Short personal drafts flow continuously.
+        if (row.matches(".sheet-break") && used >= limit * .60) {
+          pages.push([]);
+          used = 0;
+        }
         if (height > limit) {
           // A long pasted paragraph must still flow onto the next sheet, including a single unbroken word.
           const chars = Array.from(row.classList.contains("sheet-table")
@@ -3368,14 +3877,14 @@
         }
         let keep = 0;
         // Keep a heading with its first paragraph and short tables together.
-        if (row.matches(".sheet-section, .sheet-subhead, .sheet-head")) {
+        if (row.matches(".sheet-section, .sheet-project, .sheet-subhead, .sheet-head")) {
           let j = i;
           if (row.matches(".sheet-head")) {
             while (rows[j+1]?.matches(".sheet-table")) keep += heights[++j];
           } else {
-            if (row.matches(".sheet-section") && rows[j+1]?.matches(".sheet-subhead")) keep += heights[++j];
-            const stop = row.textContent === planSections[6] ? ".sheet-section" : ".sheet-section, .sheet-subhead";
-            while (rows[j+1] && !rows[j+1].matches(stop) && rows[j+1].textContent.trim()) {
+            if (row.matches(".sheet-section") && rows[j+1]?.matches(".sheet-project")) keep += heights[++j];
+            if (rows[j]?.matches(".sheet-section, .sheet-project") && rows[j+1]?.matches(".sheet-subhead")) keep += heights[++j];
+            while (rows[j+1] && !rows[j+1].matches(".sheet-section, .sheet-project, .sheet-subhead") && rows[j+1].textContent.trim()) {
               keep += heights[++j];
             }
           }
@@ -3390,6 +3899,12 @@
       if ($("planPanel").hidden) return;
       const writing = !$("planWorkspace").hidden;
       const value = writing ? $("planDraft").value : elements.sourceText.value;
+      const warning = $("planNumberWarning");
+      const invalid = value.split("\n").findIndex(line =>
+        /^\s*(?:[Ⅰ-ⅿ○◯●◎◉□■◇◆△▲※•▪▶★①-⑳㉠-㉻⒜-ⓩ]|[IVXLCDM]+(?:[.)\s]|$)|[-*]\s)/i.test(line) || line.includes(" | "));
+      warning.hidden = invalid < 0;
+      warning.textContent = invalid < 0 ? "" : (writing ? "내 기획안 " : "저장된 예시 ")
+        + (invalid + 1) + "번째 줄의 항목 번호를 확인하세요. 숫자와 한글로 번호를 매기세요.";
       const pages = paginatePlan(value);
       const size = pages.length;
       const label = writing ? "내 글" : "예시";
@@ -3407,7 +3922,7 @@
     function makePlanSheet(rows, number) {
       const sheet = document.createElement("section");
       sheet.className = "plan-sheet";
-      sheet.innerHTML = '<div class="plan-identification"><span>교육기획 연습 답안지</span><span>수험번호　　　　　성명　　　　　</span></div><div class="plan-typeset"></div><div class="plan-folio"></div>';
+      sheet.innerHTML = '<div class="plan-identification"><span>교육기획 연습 답안지</span><span>수험번호　　　　　소속 시도　　　　　학교급　　　　성명　　　　　</span></div><div class="plan-typeset"></div><div class="plan-folio"></div>';
       sheet.querySelector(".plan-typeset").append(...rows);
       sheet.querySelector(".plan-folio").textContent = "－ " + number + " －";
       return sheet;
@@ -4598,7 +5113,9 @@
         return mergeDecimalSplitSourceSentences(manualSourceSentences.slice());
       }
       // Each numbered item or table row is a unit in a planning answer, including "가." and "나.".
-      if (cleaned.includes(planTableTitle) && cleaned.includes(planSections[5])) {
+      if ((cleaned.includes(planSections[0]) && cleaned.includes(planSections[5])) ||
+          (cleaned.includes("1. 추진 근거") && cleaned.includes("5. 세부 추진 계획")) ||
+          (cleaned.includes(planTableTitle) && cleaned.includes(planCheckTitle))) {
         return cleaned.split("\n").map(normalizeSourceSentenceValue).filter(Boolean);
       }
       return mergeShortSourceSentences(mergeDecimalSplitSourceSentences(cleaned.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean)
@@ -4752,6 +5269,7 @@
       return {
         topics: topics,
         selectedTopicId: selectedTopicId,
+        studySchedule: payload.studySchedule === undefined ? null : normalizeSchedule(payload.studySchedule),
         heatmap: normalizeImportedHeatmap(payload.heatmap),
         readSpeed: hasSpeed ? speed : null,
         recordings: recordings
@@ -4845,6 +5363,7 @@
     }
     async function storeImportedBackup(imported) {
       var changes = [[TOPIC_LIBRARY_KEY, serializeTopicLibrary(imported)]];
+      if (imported.studySchedule) changes.push([SCHEDULE_KEY, JSON.stringify(imported.studySchedule)]);
       if (imported.heatmap !== null) changes.push([HEATMAP_KEY, JSON.stringify(imported.heatmap)]);
       if (imported.readSpeed !== null) changes.push([READ_SPEED_KEY, String(imported.readSpeed)]);
       var previous = [];
@@ -5072,6 +5591,7 @@
           exportedAt: new Date().toISOString(),
           topics: state.topics,
           selectedTopicId: state.selectedTopicId,
+          studySchedule: studySchedule || undefined,
           heatmap: loadHeatmap(),
           readSpeed: speechState.rate,
           recordings: recordings || undefined
@@ -5096,6 +5616,10 @@
       await storeImportedBackup(imported);
       state.topics = imported.topics;
       state.selectedTopicId = imported.selectedTopicId;
+      if (imported.studySchedule) {
+        studySchedule = imported.studySchedule;
+        scheduleError = "";
+      }
       topicLibraryUnreadable = false;
       showStorageWarning("");
       if (imported.readSpeed !== null) setSpeechRate(imported.readSpeed);
@@ -5124,6 +5648,7 @@
         setFeedback("백업 확인 중", "주제와 녹음 파일을 확인하고 있습니다.", "", "note");
         imported = await prepareImportedBackup(file);
         var summary = "주제 " + imported.topics.length + "개";
+        if (imported.studySchedule) summary += ", 35일 학습 계획표";
         if (imported.recordings) summary += ", 녹음 " + imported.recordings.length + "개";
         var warning = imported.recordings
           ? "기존 녹음은 모두 교체됩니다."
@@ -8452,7 +8977,44 @@
     }
 
     // Events
+    readStudySchedule();
     if (lessons.length) {
+      scheduleNextDay();
+      window.addEventListener("storage", event => {
+        if (event.key !== SCHEDULE_KEY) return;
+        readStudySchedule();
+        renderStudySchedule();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          scheduleNextDay();
+          renderStudySchedule();
+        }
+      });
+      $("openSchedule").addEventListener("click", () => {
+        $("scheduleWeek").value = "0";
+        $("scheduleDialog").showModal();
+        renderStudySchedule();
+        const today = scheduleDay();
+        const day = today >= lessons.length ? courseIds.findIndex((_, i) => remainingAnswer(i)) : today;
+        if (day > 0) $("scheduleRows").children[day].scrollIntoView({block:"center"});
+        else $("scheduleList").scrollTop = 0;
+      });
+      $("closeSchedule").addEventListener("click", () => $("scheduleDialog").close());
+      $("scheduleStart").addEventListener("change", event => {
+        const start = event.target.value;
+        if (validStartDate(start)) saveStudySchedule({...studySchedule, start});
+        else event.target.value = studySchedule.start;
+      });
+      $("scheduleWeek").addEventListener("change", () => {
+        renderStudySchedule();
+        $("scheduleList").scrollTop = 0;
+      });
+      $("scheduleToday").addEventListener("click", () => showScheduleDay(scheduleDay()));
+      $("scheduleNext").addEventListener("click", () => showScheduleDay(courseIds.findIndex((_, i) => remainingAnswer(i))));
+      for (const check of [$("lessonDone"), $("practiceDone")]) {
+        check.addEventListener("change", () => setStudyDone(state.selectedTopicId, check.checked));
+      }
       $("studyModes").hidden = false;
       $("studyPolicy").add(new Option("전체 · " + lessons.length + "개 주제", ""));
       STUDY_POLICIES.slice(1).forEach((name, i) => {
@@ -8503,25 +9065,12 @@
     $("planTemplate").addEventListener("click", () => {
       if ($("planDraft").value) return;
       const titleStart = "2027학년도 ";
-      const rows = [
-        titleStart + " 계획", "○○교육지원청 교육과",
-        planSections[0], "  ○ ", planSections[1], "  가. (현황) ", "  나. (시사점) ",
-        planSections[2], "  ○ ", planSections[3], "  ○ ",
-        planSections[4], "  ○ (기간) ", "  ○ (대상) ", planTableTitle,
-        "1.  |  | ", "2.  |  | ", "3.  |  | ", planSections[5]
-      ];
-      for (let i = 1; i <= 3; i++) {
-        rows.push(i + ". ", "  ○ (대상) ", "  ○ (주관) ", "  ○ (시기) ", "  가. ", "  나. ", "  다. ", "  ○ (산출물) ", "");
-      }
-      rows.push("4. 과제별 이행 점검", "  ○ ", planCheckTitle, "과제 1 |  | ", "과제 2 |  | ", "과제 3 |  | ",
-        "  ○ (추가 확인) ", planSections[6], "1. 평가", "  가. (시기) ", "  나. (방법) ", "  다. (지표) ",
-        "2. 환류", "  가. (현장 지원) ", "  나. (차년도 반영) ",
-        "", planSections[7], "  ○ ", "", planSections[8], "  가. (학교) ", "  나. (교육지원청) ", "  다. (결과 제출) ");
-      $("planDraft").value = rows.join("\n");
+      $("planDraft").value = planText();
       $("planDraft").focus();
       $("planDraft").setSelectionRange(titleStart.length, titleStart.length);
       $("planDraft").scrollTop = 0;
       savePlanDraft();
+      updatePlanSize();
     });
     $("planCompare").addEventListener("click", () => comparePlan($("planComparison").hidden));
     $("planTimerToggle").addEventListener("click", togglePlanClock);

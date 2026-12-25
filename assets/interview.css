@@ -1,0 +1,136 @@
+/* Full-answer interview practice */
+body:has(#oralLab[open]) { overflow: hidden; }
+#oralLab {
+  --oral-blue: #006ab8; --oral-muted: #4d677f; --oral-rule: #d8e3ed;
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; height: 100dvh; max-width: none; max-height: none; overflow: auto;
+  background: #eff4f8; color: #193a55; word-break: keep-all; overflow-wrap: anywhere;
+}
+#oralLab [hidden] { display: none !important; }
+.oral-head, .oral-title, .oral-row, .oral-buttons, .oral-tabs, #oralLive {
+  display: flex; align-items: center; gap: 10px;
+}
+.oral-head {
+  background: white; border-bottom: 1px solid var(--oral-rule); padding: 13px 24px;
+  position: sticky; top: 0; z-index: 2;
+}
+.oral-title { flex: 1; min-width: 0; }
+.oral-title span {
+  flex: none; border-radius: 6px; padding: 5px 9px;
+  background: #e7f4fe; color: #075996; font-size: .81rem; font-weight: 700;
+}
+#oralTitle { font-size: 1.09rem; letter-spacing: -.035em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oralLab :is(button,select) {
+  font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.45; color: #254867;
+  background: white; border: 1px solid var(--oral-rule); border-radius: 9px; padding: 8px 12px;
+  cursor: pointer; box-shadow: none; transform: none; min-height: 38px; min-width: 0; max-width: 100%;
+}
+#oralLab button:hover:not(:disabled) { background: #f0f7ff; color: #0061aa; }
+#oralLab :disabled { opacity: .52; cursor: default; }
+#oralLab #oralClose { display: grid; place-items: center; border: none; padding: 8px; }
+#oralScheduleWarning { margin: 8px auto; max-width: 1150px; }
+.oral-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(344px,32vw,404px);
+  gap: 22px; align-items: start; width: min(1180px, 100% - 56px); margin: 28px auto;
+}
+.oral-card {
+  background: white; border-radius: 16px; border: 1px solid var(--oral-rule); min-width: 0;
+  box-shadow: 0 3px 12px #24496706, 0 12px 30px #24496704;
+}
+.oral-side { display: grid; gap: 16px; min-width: 0; }
+.oral-paper { display: flex; flex-direction: column; min-height: min(660px, 100dvh - 125px); max-height: calc(100dvh - 125px); position: sticky; top: 94px; }
+.oral-tabs { border-bottom: 1px solid var(--oral-rule); padding-inline: 32px; gap: 28px; }
+#oralLab .oral-tabs button {
+  padding: 18px 1px 15px; border-radius: 0; border: 0; border-bottom: 3px solid transparent;
+  color: var(--oral-muted); font-size: .96rem;
+}
+#oralLab .oral-tabs button[aria-pressed=true] { color: var(--oral-blue); border-color: currentColor; }
+.oral-reading { padding: 30px 34px; overflow: auto; line-height: 1.84; }
+.oral-reading .oral-label, .oral-reading h4, #oralNotes label {
+  display: block; font-size: .91rem; font-weight: 700; color: var(--oral-blue); margin-bottom: 7px;
+}
+#oralQuestion { font-size: clamp(1.18rem,1.6vw,1.38rem); line-height: 1.65; letter-spacing: -.034em; text-wrap: pretty; }
+#oralReference :is(h4,details), #oralNotes { margin-top: 25px; }
+#oralPassage:not(:empty), #oralReference details {
+  background: #f3f7fb; border-radius: 10px; padding: 16px 19px; margin-bottom: 20px; font-size: .96rem;
+}
+#oralPassage p + p, #oralReference details p { margin-top: 10px; }
+#oralReference summary { cursor: pointer; font-weight: 600; }
+#oralReference .oral-example { white-space: pre-wrap; }
+#oralReference ol { padding-left: 1.4em; }
+#oralReference li + li { margin-top: 8px; }
+#oralReference li::marker { color: var(--oral-blue); font-weight: 700; }
+#oralNotes { border-top: 1px solid var(--oral-rule); padding-top: 21px; }
+#oralMemo {
+  min-height: 116px; resize: vertical; margin: 0; display: block; padding: 13px 16px; border-radius: 10px;
+  font-size: 1rem; line-height: 1.8; width: 100%; color: #183854; background: #fbfdff;
+}
+#oralNotes small, .oral-privacy { color: var(--oral-muted); font-size: .8rem; line-height: 1.65; }
+.oral-privacy { padding-inline: 8px; }
+.oral-row { justify-content: space-between; }
+.oral-controls, .oral-history { padding: 23px 24px; }
+#oralPhase { display: inline-flex; align-items: center; gap: 7px; font-size: .91rem; }
+#oralPhase::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1679bb; }
+#oralLab[data-recording] #oralPhase { color: #ad3337; }
+#oralLab[data-recording] #oralPhase::before { background: #d33c41; box-shadow: 0 0 0 4px #fff1ee; }
+#oralLab #oralDuration { font-size: .83rem; padding: 5px 9px; min-height: 34px; }
+.oral-time-label { text-align: center; color: var(--oral-muted); font-size: .8rem; margin-top: 14px; }
+#oralTime { margin: 2px 0 13px; font-size: 4.2rem; line-height: 1.15; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+#oralTime.ending { color: #b64627; }
+#oralProgress { display: block; width: 100%; height: 7px; appearance: none; border: none; background: #e8eff5; border-radius: 10px; overflow: hidden; }
+#oralProgress::-webkit-progress-bar { background: #e8eff5; }
+#oralProgress::-webkit-progress-value { background: #137cc5; border-radius: 10px; }
+#oralProgress::-moz-progress-bar { background: #137cc5; }
+#oralGuide, #oralEmpty, #oralDetail, #oralStorage, #oralNotice { color: var(--oral-muted); font-size: .87rem; line-height: 1.7; margin-top: 13px; }
+#oralGuide { min-height: 3.4em; }
+#oralNotice, #oralStorage { color: #924526; }
+#oralStorage:empty { display: none; }
+#oralLive { margin-top: 10px; font-size: .8rem; color: var(--oral-muted); }
+#oralVolume { flex: 1; height: 12px; accent-color: #207e5a; }
+.oral-buttons { margin-top: 18px; }
+#oralLab .oral-buttons button { flex: 1; padding: 12px 6px; font-size: .95rem; }
+#oralLab .oral-buttons .oral-primary { background: var(--oral-blue); color: white; border-color: var(--oral-blue); }
+#oralLab .oral-buttons .oral-primary:hover:not(:disabled) { background: #005797; color: white; }
+#oralLab #oralRecord::before { display: inline-block; content: ""; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: currentColor; }
+#oralLab #oralStop { color: #ac333b; border-color: #ecc9c9; background: #fff7f7; }
+#oralLab #oralTimer { display: block; margin: 8px auto -9px; border: 0; font-size: .81rem; color: var(--oral-muted); }
+.oral-history h3 { font-size: 1.05rem; letter-spacing: -.025em; }
+#oralCount { font-size: .84rem; color: var(--oral-blue); }
+#oralLab #oralTakes { width: 100%; margin: 13px 0 10px; font-size: .84rem; }
+#oralAudio { width: 100%; display: block; height: 46px; }
+#oralDetail { margin: 10px 0; font-size: .83rem; }
+#oralSegments { display: flex; gap: 6px; margin-bottom: 14px; }
+#oralLab #oralSegments button { flex: 1; padding: 5px 2px; min-height: 34px; color: #075996; font-size: .8rem; background: #eff7ff; border-color: #c7deee; }
+#oralLab #oralDownload, #oralLab #oralDelete { padding: 6px 11px; font-size: .8rem; min-height: 32px; }
+#oralLab #oralDelete { color: #9d353b; }
+@media (max-width: 930px) {
+  .oral-layout { width: calc(100% - 32px); gap: 14px; }
+  .oral-tabs { padding-inline: 18px; gap: 18px; }
+  .oral-reading, .oral-controls, .oral-history { padding: 18px; }
+}
+@media (max-width: 780px), (max-height: 540px) {
+  .oral-layout { display: flex; flex-direction: column; align-items: stretch; margin: 12px auto 25px; width: min(660px,100% - 22px); }
+  .oral-head { padding: 8px 10px; gap: 6px; }
+  .oral-title { gap: 6px; }
+  .oral-title span { font-size: .71rem; padding: 4px 6px; }
+  #oralTitle { font-size: .94rem; }
+  #oralMark { font-size: .74rem; padding: 5px 6px; min-height: 32px; }
+  #oralMark input { width: 15px; height: 15px; }
+  .oral-paper { position: static; min-height: 0; max-height: max(225px,46dvh); }
+  .oral-tabs { gap: 16px; padding-inline: 15px; }
+  #oralLab .oral-tabs button { padding: 11px 0 9px; font-size: .84rem; }
+  #oralQuestion { font-size: 1.04rem; }
+  .oral-reading { font-size: .94rem; padding: 15px 17px; }
+  .oral-controls, .oral-history { padding: 15px 16px; }
+  .oral-time-label { margin-top: 6px; font-size: .74rem; }
+  #oralTime { font-size: 3rem; margin: 0 0 8px; }
+  #oralGuide { min-height: auto; margin-top: 8px; font-size: .82rem; }
+  .oral-buttons { margin-top: 11px; gap: 6px; }
+  #oralLab .oral-buttons button { padding: 10px 3px; font-size: .86rem; }
+  .oral-side { gap: 12px; }
+}
+@media(max-width:660px) {
+  #writerEntry #openOral { flex: 1 1 100%; }
+  #writerChoices { gap: 5px; }
+  #writerChoices button { padding-inline: 3px; font-size: .8rem; }
+}

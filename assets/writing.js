@@ -130,12 +130,8 @@
     const section = (label, body, kind) => panel.append(node("h3", "", label), node("p", kind, body));
     section(plan ? "기획 과제" : "논제", lesson.question, "wr-question");
     if (tab === $("wrSampleTab")) {
-      const answer = topic.sourceText || lesson.answer;
-      const text = node("p", "wr-answer", answer);
-      const mirror = $("sourceHighlights");
-      if (!mirror.hidden && mirror.textContent === answer) {
-        text.replaceChildren(...Array.from(mirror.childNodes, part => part.cloneNode(true)));
-      }
+      const text = node("p", "wr-answer");
+      showPracticeExample(text, topic.sourceText || lesson.answer);
       panel.append(node("h3", "", "예시답안"), text);
     } else if (tab === $("wrOutlineTab")) {
       section("핵심 생각", lesson.focus);

@@ -83,7 +83,6 @@
     .interview-clock select { width: auto; height: 40px; font-size: 0.88rem; }
     .interview-clock button { font-size: 0.86rem; min-height: 40px; padding: 6px 12px; }
     #interviewTime { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #075f9e; margin-right: 4px; }
-    #interviewToggle { background: #076abc; }
     :is(.answer-covered, .writing-plan) :is(.case-review, .study-focus, .study-meta, .study-outline, .source-toolbar,
       #sourceEditor, #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
     .study-question { font-size: 1.04rem; line-height: 1.6; font-weight: 700; }
@@ -1669,6 +1668,7 @@
   </style>
   <link rel="stylesheet" href="assets/study.css">
   <link rel="stylesheet" href="assets/writing.css">
+  <link rel="stylesheet" href="assets/interview.css">
 </head>
 <body>
   <header class="site-header">
@@ -1761,14 +1761,19 @@
         <div id="writerEntry" hidden>
           <div class="writer-intro">
             <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg>
-            <div><strong>한글 실전 연습</strong><span id="writerContext"></span></div>
+            <div><strong id="practiceHeading">한글 실전 연습</strong><span id="writerContext"></span></div>
           </div>
           <div id="writerChoices" hidden>
             <button type="button" data-write="essay" aria-haspopup="dialog">논술 쓰기</button>
             <button type="button" data-write="plan" aria-haspopup="dialog">기획안 쓰기</button>
+            <button type="button" data-write="interview" aria-haspopup="dialog">면접 녹음</button>
           </div>
           <button id="openWriter" class="button-primary" type="button" aria-haspopup="dialog" aria-label="한글 실전 연습" hidden>
             <span id="writerAction"></span><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button id="openOral" type="button" aria-haspopup="dialog" aria-controls="oralLab" hidden>
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
+            면접 연습 열기
           </button>
         </div>
         <details class="case-review" id="essayReview" hidden>
@@ -1837,7 +1842,7 @@
             <option value="120">한 문항 2분</option>
           </select>
           <button type="button" class="button-secondary" id="interviewPlan">구상 5분</button>
-          <button type="button" class="button-primary" id="interviewToggle">답변 시작</button>
+          <button type="button" class="button-secondary" id="interviewToggle">시간만 재기</button>
           <button type="button" class="button-secondary" id="interviewReset">초기화</button>
           <button type="button" class="button-secondary" id="interviewReveal" aria-controls="sourceText interviewReview competencyReview" aria-expanded="true">답안 가리기</button>
           <button type="button" class="button-secondary" id="interviewNext" aria-controls="individualPrompt" aria-expanded="false" hidden>개별형 열기</button>
@@ -2258,6 +2263,81 @@
           <button type="button" id="wrFresh">새로 쓰기</button>
         </footer>
       </section>
+    </div>
+  </dialog>
+  <dialog id="oralLab" aria-labelledby="oralTitle">
+    <header class="oral-head">
+      <div class="oral-title"><span>실전 면접</span><h2 id="oralTitle"></h2></div>
+      <label class="course-mark" id="oralMark" hidden>
+        <input type="checkbox" id="oralDone"><span></span>
+      </label>
+      <button id="oralClose" type="button" aria-label="면접 연습 닫기" title="닫기">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </header>
+    <p id="oralScheduleWarning" class="course-warning" role="alert" hidden></p>
+    <div class="oral-layout">
+      <section class="oral-card oral-paper" aria-label="면접 문항과 답변 자료">
+        <div class="oral-tabs" role="group" aria-label="면접 자료">
+          <button type="button" id="oralPrompt" aria-pressed="true">문제</button>
+          <button type="button" id="oralOutline" aria-pressed="false">전체 흐름</button>
+          <button type="button" id="oralExample" aria-pressed="false">예시답안 비교</button>
+        </div>
+        <div class="oral-reading" id="oralReading" tabindex="0">
+          <div id="oralPassage"></div>
+          <p class="oral-label" id="oralKind"></p>
+          <h3 id="oralQuestion" tabindex="-1"></h3>
+          <div id="oralReference"></div>
+          <div id="oralNotes">
+            <label for="oralMemo">구상 메모</label>
+            <textarea id="oralMemo" placeholder="첫 문장과 꼭 말할 핵심어를 적어 보세요." rows="5"></textarea>
+            <small>메모는 연습창을 닫을 때 지워집니다.</small>
+          </div>
+        </div>
+      </section>
+      <div class="oral-side">
+        <section class="oral-card oral-controls" aria-label="면접 시간과 녹음">
+          <div class="oral-row">
+            <strong id="oralPhase" role="status"></strong>
+            <select id="oralDuration" aria-label="답변 시간 선택"></select>
+          </div>
+          <div class="oral-time-label">남은 시간</div>
+          <div id="oralTime" role="timer" aria-label="남은 시간">05:00</div>
+          <progress id="oralProgress" aria-label="남은 시간 비율" max="300" value="300"></progress>
+          <p id="oralGuide"></p>
+          <div id="oralLive" hidden>
+            <span>마이크 입력</span>
+            <meter id="oralVolume" aria-label="마이크 입력 크기" min="0" max="1" value="0"></meter>
+          </div>
+          <div class="oral-buttons">
+            <button type="button" id="oralPrepare">구상 시작</button>
+            <button type="button" id="oralRecord" class="oral-primary">녹음 시작</button>
+            <button type="button" id="oralNext" class="oral-primary" hidden>개별형으로 이동</button>
+            <button type="button" id="oralStop" hidden>답변 종료</button>
+          </div>
+          <button id="oralTimer" type="button">녹음 없이 시간만 재기</button>
+          <p id="oralNotice" role="status" hidden></p>
+        </section>
+        <section class="oral-card oral-history" aria-labelledby="oralHistoryTitle" id="oralHistory">
+          <div class="oral-row"><h3 id="oralHistoryTitle">내 답변 다시 듣기</h3><span id="oralCount"></span></div>
+          <p id="oralEmpty">답변을 마치면 이곳에서 녹음을 다시 들을 수 있습니다.</p>
+          <div id="oralPlayer" hidden>
+            <select id="oralTakes" aria-label="이 주제의 녹음 선택"></select>
+            <audio id="oralAudio" aria-label="면접 답변 재생" controls preload="metadata" playsinline></audio>
+            <p id="oralDetail"></p>
+            <div id="oralSegments" hidden>
+              <button type="button" id="oralFirst">구상형부터 듣기</button>
+              <button type="button" id="oralSecond">개별형부터 듣기</button>
+            </div>
+            <div class="oral-row">
+              <button type="button" id="oralDownload">녹음 파일 저장</button>
+              <button type="button" id="oralDelete">삭제</button>
+            </div>
+          </div>
+          <p id="oralStorage" role="status"></p>
+        </section>
+        <p class="oral-privacy">‘녹음 시작’을 누르면 마이크를 사용합니다. 녹음은 이 브라우저에만 저장되며 전체 백업에 포함됩니다.</p>
+      </div>
     </div>
   </dialog>
   <script src="study-2027.js"></script>
@@ -3250,7 +3330,7 @@
       core: { label: "예시답안", goal: "논술 · 기획 · 면접으로 같은 주제를 연습합니다." },
       essay: { name: "논술", label: "논술 예시답안", goal: "연습 목표 · 공백과 줄바꿈 포함 1,700자 안팎" },
       plan: { name: "기획", label: "예시 기획안", goal: "1차 기획 연습 · A4 4쪽 이내 · 80분" },
-      interview: { name: "면접", label: "구상형 예시 답변", goal: "면접 연습 · 시작하면 답안을 가립니다." }
+      interview: { name: "면접", label: "구상형 예시 답변", goal: "면접 연습 · 구상 5분 · 두 문항 답변 합계 5분" }
     };
     // Keep the original ID for existing notes, recordings and progress on the core answer.
     function studyId(baseId, format) {
@@ -3493,11 +3573,11 @@
     }
     function renderStudySchedule() {
       const lesson = lessonById.get(state.selectedTopicId);
-      for (const warning of [$("courseWarning"), $("scheduleWarning"), $("practiceScheduleWarning"), $("wrScheduleWarning")]) {
+      for (const warning of [$("courseWarning"), $("scheduleWarning"), $("practiceScheduleWarning"), $("wrScheduleWarning"), $("oralScheduleWarning")]) {
         warning.textContent = scheduleError;
         warning.hidden = !scheduleError || !lesson;
       }
-      for (const mark of [$("lessonMark"), $("practiceMark"), $("wrMark")]) {
+      for (const mark of [$("lessonMark"), $("practiceMark"), $("wrMark"), $("oralMark")]) {
         mark.hidden = !scheduledAnswers.has(lesson?.id) || !studySchedule;
         if (!mark.hidden) {
           const day = lessons.findIndex(item => item.id === lesson.baseId) + 1;
@@ -3537,12 +3617,12 @@
       $("courseTopic").textContent = lessons[day].title;
       const format = lessonById.get(next)?.format;
       const write = format === "essay" || format === "plan";
-      $("courseAction").textContent = write ? studyFormats[format].name + " · 한글 실전 연습" : next ? "면접 열기" : "학습 완료 · 복습";
-      if (write) $("courseToday").setAttribute("aria-haspopup", "dialog");
+      $("courseAction").textContent = write ? studyFormats[format].name + " · 한글 실전 연습" : next ? "면접 실전 연습" : "학습 완료 · 복습";
+      if (next) $("courseToday").setAttribute("aria-haspopup", "dialog");
       else $("courseToday").removeAttribute("aria-haspopup");
       $("courseToday").onclick = () => {
         openCourseDay(day);
-        if (write) $("openWriter").click();
+        if (next) $(write ? "openWriter" : "openOral").click();
       };
       if ($("scheduleDialog").open) renderScheduleTable(today, done, totalDays, counts);
     }
@@ -3638,16 +3718,20 @@
       const format = lessonById.get(topic?.id)?.format;
       const core = format === "core";
       const write = format === "essay" || format === "plan";
-      $("writerEntry").hidden = !core && !write;
+      const oral = format === "interview";
+      $("writerEntry").hidden = !core && !write && !oral;
       $("writerChoices").hidden = !core;
       $("openWriter").hidden = !write;
+      $("openOral").hidden = !oral;
+      $("practiceHeading").textContent = oral ? "면접 실전 연습" : core ? "실전 연습" : "한글 실전 연습";
+      if (oral) $("writerContext").textContent = "답변의 흐름을 살펴보고, 시간을 재며 녹음한 뒤 다시 들어 보세요.";
       if (!core && !write) return;
       const fields = topic.paperDraft?.fields;
       const resume = write && fields && Object.values(fields).some(s => s.trim());
       const action = resume ? "이어 쓰기" : "시작하기";
       $("writerAction").textContent = action;
       $("openWriter").setAttribute("aria-label", "한글 실전 연습 " + action);
-      let context = core ? "이 주제로 답안 전체를 써 보세요." : "문제를 보며 쓰고, 전체 흐름과 예시답안을 확인하세요.";
+      let context = core ? "한글로 답안을 쓰거나 면접 답변을 녹음해 보세요." : "문제를 보며 쓰고, 전체 흐름과 예시답안을 확인하세요.";
       if (resume) context = format === "essay"
         ? "저장된 논술 답안 · 공백 포함 " + Array.from(fields.essay || "").length.toLocaleString("ko-KR") + "자"
         : "저장된 기획안 · 마지막으로 쓴 서식 " + (topic.paperDraft.sheet + 1) + "쪽";
@@ -4042,7 +4126,7 @@
       $("interviewPlan").textContent = planning ? "구상 마침" : "구상 5분";
       $("interviewNext").hidden = !pairedInterview() || !(answering || interview.phase === "done");
       $("interviewToggle").textContent = running ? "일시정지" : planning || answering ? "계속하기"
-        : interview.phase === "done" ? "다시 시작" : "답변 시작";
+        : interview.phase === "done" ? "다시 시작" : "시간만 재기";
       $("interviewGuide").textContent = pairedInterview()
         ? "구상 5분 후 두 문항에 총 5분 동안 답합니다. 문항당 2분 30초는 배분 예시입니다. 개별형을 열어도 시간이 이어집니다."
         : "구상형 한 문항을 선택한 시간 안에 말해 보세요.";
@@ -4412,6 +4496,12 @@
       mirror.style.width = (input.clientWidth + 2) + "px";
       mirror.scrollTop = input.scrollTop;
       mirror.scrollLeft = input.scrollLeft;
+    }
+    function showPracticeExample(target, answer) {
+      const mirror = $("sourceHighlights");
+      if (!mirror.hidden && mirror.textContent === answer) {
+        target.replaceChildren(...Array.from(mirror.childNodes, part => part.cloneNode(true)));
+      } else target.textContent = answer;
     }
     function renderSourceHighlights() {
       const topic = getSelectedTopic();
@@ -5270,7 +5360,7 @@
       var topic = getSelectedTopic();
       var hasSession = !!getRestorableTopicPracticeSession(topic, createSentenceRecordsFromText(elements.sourceText.value));
       const format = lessonById.get(topic?.id)?.format;
-      const secondary = !!format && format !== "interview";
+      const secondary = !!format;
       elements.startButton.classList.toggle("sentence-practice", secondary);
       elements.startButton.textContent = secondary
         ? (hasSession ? "문장별 이어하기" : "문장별 연습")
@@ -5337,6 +5427,11 @@
         sentenceText: typeof entry.sentenceText === "string" ? entry.sentenceText : "",
         mimeType: typeof entry.mimeType === "string" ? entry.mimeType : "",
         durationMs: Number.isFinite(entry.durationMs) ? entry.durationMs : 0,
+        ...(entry.storageKey.startsWith("oral|") && [120,150,300].includes(entry.oral?.seconds) ? {
+          oral: { seconds: entry.oral.seconds,
+            split: Number.isFinite(entry.oral.split) && entry.oral.split >= 0 &&
+              entry.oral.split <= entry.durationMs ? entry.oral.split : null }
+        } : {}),
         updatedAt: Number.isFinite(entry.updatedAt) ? entry.updatedAt : Date.now(),
         dataUrl: entry.dataUrl
       };
@@ -5442,6 +5537,7 @@
               sentenceText: record.sentenceText || "",
               mimeType: record.mimeType || (record.blob && record.blob.type) || "",
               durationMs: record.durationMs || 0,
+              ...(record.oral ? { oral: record.oral } : {}),
               updatedAt: record.updatedAt || 0,
               dataUrl: dataUrl
             };
@@ -8991,7 +9087,7 @@
       if(typeof e.stopImmediatePropagation==="function")e.stopImmediatePropagation();
     }
     function handlePracticeShortcuts(e){
-      if ($("paperLab").open) return;
+      if ($("paperLab").open || $("oralLab").open) return;
       if(isHintShortcut(e)&&canShowHint()){
         consumeShortcutEvent(e);showHint();return;
       }
@@ -9113,7 +9209,7 @@
       });
       $("scheduleToday").addEventListener("click", () => showScheduleDay(scheduleDay()));
       $("scheduleNext").addEventListener("click", () => showScheduleDay(courseIds.findIndex((_, i) => remainingAnswer(i))));
-      for (const check of [$("lessonDone"), $("practiceDone"), $("wrDone")]) {
+      for (const check of [$("lessonDone"), $("practiceDone"), $("wrDone"), $("oralDone")]) {
         check.addEventListener("change", () => setStudyDone(state.selectedTopicId, check.checked));
       }
       $("studyModes").hidden = false;
@@ -9148,8 +9244,9 @@
     for (const button of $("writerChoices").children) {
       button.addEventListener("click", () => {
         selectTopic(studyId($("studyTopic").value, button.dataset.write), false);
-        $("openWriter").focus({preventScroll: true});
-        $("openWriter").click();
+        const entry = $(button.dataset.write === "interview" ? "openOral" : "openWriter");
+        entry.focus({preventScroll: true});
+        entry.click();
       });
     }
     $("basicInterview").addEventListener("click", () => selectTopic(studyId($("studyTopic").value, "interview"), false));
@@ -9432,5 +9529,6 @@
     refreshSourceMeta();refreshStats();refreshProgress();
   </script>
   <script src="assets/writing.js"></script>
+  <script src="assets/interview.js"></script>
 </body>
 </html>

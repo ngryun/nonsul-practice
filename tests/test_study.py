@@ -331,7 +331,7 @@ class StudyTests(BrowserCase):
         expect(page.locator("#userInput")).to_have_value("논술 쓰는 중")
         page.click("#topicManageButton")
         page.click('[data-format="interview"]')
-        expect(page.locator("#startButton")).to_have_text("연습 시작")
+        expect(page.locator("#startButton")).to_have_text("문장별 연습")
         page.click("#startButton")
         page.click("#memorizeBtn")
         page.fill("#userInput", "면접 말하는 중")
@@ -339,7 +339,7 @@ class StudyTests(BrowserCase):
         page.reload()
         for fmt, text in (("essay", "논술 쓰는 중"), ("interview", "면접 말하는 중")):
             page.click(f'[data-format="{fmt}"]')
-            expect(page.locator("#startButton")).to_have_text("문장별 이어하기" if fmt == "essay" else "이어하기")
+            expect(page.locator("#startButton")).to_have_text("문장별 이어하기")
             page.click("#startButton")
             expect(page.locator("#userInput")).to_have_value(text)
             page.click("#topicManageButton")

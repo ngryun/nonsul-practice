@@ -203,6 +203,15 @@
     :is(.answer-covered, .writing-plan) :is(.study-focus, .study-meta, .study-outline, .source-toolbar,
       #sourceText, #studyNote, .source-actions, .source-tools, #sourceFeedback) { display: none; }
     .study-question { font-size: 1.04rem; line-height: 1.6; font-weight: 700; }
+    .essay-review { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--soft); font-size: 0.91rem; line-height: 1.65; }
+    .essay-review summary { color: #96395a; font-weight: 700; cursor: pointer; }
+    .essay-review > summary { padding: 10px 14px; }
+    .essay-review > p { padding: 0 14px 8px; color: var(--muted); font-size: 0.85rem; }
+    .essay-review li { padding: 12px 14px; border-top: 1px solid var(--line); list-style: none; }
+    .essay-review strong { margin-right: 8px; color: #96395a; }
+    .essay-review li summary { padding: 7px 0 3px; font-size: 0.86rem; }
+    .essay-review li details p { margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: white; }
     .study-focus { color: #674e53; line-height: 1.65; margin: 6px 0; font-size: 0.91rem; }
     .study-focus strong { color: #a53f62; margin-right: 6px; }
     .study-meta { color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
@@ -1895,6 +1904,11 @@
         <div aria-live="polite">
           <h3 class="study-question" id="studyQuestion"></h3>
         </div>
+        <details class="essay-review" id="essayReview" hidden>
+          <summary>예상 문제점과 극복 방안 연습</summary>
+          <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 모범답안과 비교해 보세요.</p>
+          <ol id="essayCases"></ol>
+        </details>
         <div id="planPanel" hidden>
           <div class="plan-materials">
             <p><strong>가상 자료 1</strong><span id="planCaseA"></span></p>
@@ -3436,7 +3450,11 @@
       const baseId = lesson.id;
       lessonById.set(baseId, { ...lesson, baseId, format: "core" });
       const variants = {
-        essay: { answer: lesson.essay },
+        essay: {
+          question: lesson.essayQuestion,
+          answer: lesson.essay,
+          outline: [...lesson.outline, "정책을 실행할 때 예상되는 문제 두 가지를 짚고 각각의 원인에 맞는 극복 방안을 제시한다."]
+        },
         plan: planVariant(lesson),
         interview: { question: lesson.interviewQuestion, outline: lesson.interviewOutline, answer: lesson.interview }
       };
@@ -3460,9 +3478,11 @@
         if (!lesson || topic.manualSourceSentences) continue;
         const version = hashText(topic.sourceText);
         if (lesson.previous?.[lesson.format] !== version &&
+            !(lesson.format === "essay" && lesson.previous?.essayOriginal === version) &&
             !(lesson.format === "plan" && [lesson.previous?.planRoman, lesson.previous?.planEight].includes(version))) continue;
         // Preserve existing practice on the old model until the learner chooses to restore it.
-        if (lesson.format === "plan" && (topic.practiceSession || Object.keys(topic.sentenceHighlights).length)) continue;
+        if (["plan", "essay"].includes(lesson.format) &&
+            (topic.practiceSession || Object.keys(topic.sentenceHighlights).length)) continue;
         if (id !== topic.id && library.topics.some(other => other.id === id)) continue;
         if (library.selectedTopicId === topic.id) library.selectedTopicId = id;
         // Replaced sentences have different positions, so old scoring and highlights cannot be reused.
@@ -3707,12 +3727,31 @@
       practice.disabled = practice.options.length <= 1;
       updatePracticeTopicSwitcher();
     }
+    function renderEssayReview(cases) {
+      const review = $("essayReview");
+      review.hidden = !cases;
+      review.open = false;
+      $("essayCases").replaceChildren(...(cases || []).map(({ problem, response }, index) => {
+        const item = document.createElement("li");
+        const label = document.createElement("strong");
+        label.textContent = "문제 " + (index + 1);
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "극복 방안 " + (index + 1);
+        const answer = document.createElement("p");
+        answer.textContent = response;
+        details.append(summary, answer);
+        item.append(label, problem, details);
+        return item;
+      }));
+    }
     function renderStudyPanel() {
       const lesson = lessonById.get(state.selectedTopicId);
       const format = lesson?.format;
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
+      renderEssayReview(format === "essay" ? lesson.essayCases : null);
       $("studyMode").setAttribute("aria-pressed", String(!!lesson));
       $("personalMode").setAttribute("aria-pressed", String(!lesson));
       $("sourceHeading").textContent = lesson ? "2027 강원교육" : "주제 관리";

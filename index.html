@@ -1756,10 +1756,6 @@
           <button type="button" data-format="plan" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 5h6"/></svg>기획</button>
           <button type="button" data-format="interview" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 1 0 14 0v-1m-7 8v4m-4 0h8"/></svg>면접</button>
         </div>
-        <div id="interviewChoice" role="group" aria-label="구상형 문항 선택" hidden>
-          <button type="button" id="basicInterview">기본 · 강원온마을유학</button>
-          <button type="button" id="extraInterview">추가 · 강원 학생의 핵심역량</button>
-        </div>
         <div class="study-format-row">
           <span id="studyGoal"></span>
           <a id="extraInterviewPdf" class="course-pdf" target="_blank" rel="noopener" hidden>면접 부록 PDF</a>
@@ -3218,6 +3214,7 @@
     // Keep supplementary cases outside the 35-day calendar and the printed book's page numbers.
     const dataCases = typeof STUDY_CASES === "undefined" ? [] : STUDY_CASES;
     const studyTopics = [...lessons, ...dataCases];
+    const competencyInterview = typeof STUDY_COMPETENCY_INTERVIEW === "undefined" ? null : STUDY_COMPETENCY_INTERVIEW;
     const PLAN_TIME = 80 * 60 * 1000;
     const planSections = ["1. 배경", "2. 근거", "3. 목적", "4. 방침", "5. 개요",
       "6. 세부 추진 계획", "7. 예산 운영 계획", "8. 기대 효과", "9. 행정 사항"];
@@ -3394,9 +3391,6 @@
     function studyId(baseId, format) {
       return format === "core" ? baseId : baseId + ":" + format;
     }
-    function extraInterviewId(baseId) {
-      return studyId(baseId, "interview-extra");
-    }
     const lessonById = new Map();
     for (const lesson of studyTopics) {
       const baseId = lesson.id;
@@ -3417,15 +3411,11 @@
           title: studyFormats[format].name + " · " + lesson.title
         });
       }
-      // Additional prompts have their own edits and practice history, outside the 105 daily checks.
-      if (lesson.extraInterview) {
-        const id = extraInterviewId(baseId);
-        const extra = lesson.extraInterview;
-        lessonById.set(id, {
-          ...extra, id, baseId, task: lesson.task, format: "interview", isExtra: true,
-          title: "추가 구상형 · " + extra.title
-        });
-      }
+    }
+    // This topic has only an interview, with its own edits and practice history outside the 105 daily checks.
+    if (competencyInterview) {
+      const { id } = competencyInterview;
+      lessonById.set(id, { ...competencyInterview, baseId: id, task: "", format: "interview", isExtra: true });
     }
     function createStudyTopic(lesson) {
       return createTopicRecord({ id: lesson.id, title: lesson.title, sourceText: lesson.answer });
@@ -3718,10 +3708,10 @@
         }
         const variant = lessonById.get(studyId(lesson.id, format));
         groups.get(groupId).appendChild(new Option(variant.title, variant.id));
-        if (format === "interview" && lesson.extraInterview) {
-          const extra = lessonById.get(extraInterviewId(lesson.id));
-          groups.get(groupId).appendChild(new Option(extra.title, extra.id));
-        }
+      }
+      if (competencyInterview && !policy && (format === "core" || format === "interview")) {
+        const prefix = format === "interview" ? studyFormats.interview.name + " · " : "";
+        groups.get("").appendChild(new Option(prefix + competencyInterview.title, competencyInterview.id));
       }
     }
     function renderTopicSelector() {
@@ -3761,11 +3751,18 @@
         return item;
       }));
     }
-    function renderInterviewChoice(lesson) {
+    // A topic with only an interview opens its interview. The tab in use before it comes back with the next topic.
+    let tabBeforeInterview = "";
+    function openStudyTopic(baseId) {
+      const current = lessonById.get(state.selectedTopicId);
+      const format = current.isExtra && tabBeforeInterview || current.format;
+      const id = studyId(baseId, format);
+      const available = lessonById.get(id)?.format === format;
+      tabBeforeInterview = available ? "" : format;
+      selectTopic(available ? id : baseId, false);
+    }
+    function renderCompetencyInterview(lesson) {
       const isExtra = !!lesson?.isExtra;
-      $("interviewChoice").hidden = lesson?.format !== "interview" || !lessonById.has(extraInterviewId(lesson.baseId));
-      $("basicInterview").setAttribute("aria-pressed", String(!isExtra));
-      $("extraInterview").setAttribute("aria-pressed", String(isExtra));
       $("extraInterviewPdf").hidden = $("interviewPassage").hidden = $("competencyReview").hidden = !isExtra;
       $("competencyReview").open = false;
       if (!isExtra) return;
@@ -3812,7 +3809,7 @@
     function renderStudyPanel() {
       const lesson = lessonById.get(state.selectedTopicId);
       const format = lesson?.format;
-      renderInterviewChoice(lesson);
+      renderCompetencyInterview(lesson);
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
@@ -3850,6 +3847,7 @@
       $("topicNext").disabled = select.selectedIndex >= select.options.length - 1;
       for (const button of $("studyFormats").children) {
         button.setAttribute("aria-pressed", String(button.dataset.format === format));
+        button.hidden = !!lesson.isExtra && button.dataset.format !== format;
       }
       $("interviewClock").hidden = format !== "interview";
       $("studyGoal").textContent = lesson.isExtra ? lesson.context : studyFormats[format].goal;
@@ -4576,8 +4574,7 @@
     // inherit marks from similar wording elsewhere in the library.
     const studyInk = new Map();
     function indexStudyInk(lesson) {
-      const key = lesson.isExtra ? lesson.id : lesson.baseId;
-      const terms = [...(lesson.keywords || STUDY_HIGHLIGHT_TERMS[key] || [])];
+      const terms = [...(lesson.keywords || STUDY_HIGHLIGHT_TERMS[lesson.baseId] || [])];
       if (lesson.format === "plan") {
         // Pair the three featured activities with their products. Each plan
         // also has its own examples of classroom, teacher and community support.
@@ -9353,7 +9350,7 @@
         check.addEventListener("change", () => setStudyDone(state.selectedTopicId, check.checked));
       }
       $("studyModes").hidden = false;
-      $("studyPolicy").add(new Option("전체 · 기본 " + lessons.length + "개" + (dataCases.length ? " + 추가 " + dataCases.length + "개" : ""), ""));
+      $("studyPolicy").add(new Option("전체 · 기본 " + lessons.length + "개 + 추가 " + (dataCases.length + (competencyInterview ? 1 : 0)) + "개", ""));
       $("caseNav").hidden = !dataCases.length;
       for (const lesson of dataCases) {
         const button = document.createElement("button");
@@ -9374,7 +9371,7 @@
         const policy = this.value;
         const lesson = lessonById.get(state.selectedTopicId);
         if (lesson.task.startsWith(policy)) renderStudyPanel();
-        else selectTopic(studyId(lessons.find(entry => entry.task.startsWith(policy)).id, lesson.format), false);
+        else openStudyTopic(lessons.find(entry => entry.task.startsWith(policy)).id);
       });
     } else {
       setFeedback("기본 공부 자료를 불러오지 못했습니다.", "index.html과 study-2027.js를 같은 폴더에 두고 다시 여세요.", "bad");
@@ -9383,14 +9380,16 @@
     $("personalMode").addEventListener("click", () => changeStudyMode(false));
     function stepStudyTopic(direction) {
       const select = $("studyTopic");
-      const option = select.options[select.selectedIndex + direction];
-      if (option) selectTopic(studyId(option.value, lessonById.get(state.selectedTopicId).format), false);
+      const writing = ["essay", "plan"].includes(lessonById.get(state.selectedTopicId).format);
+      let index = select.selectedIndex + direction;
+      // Paging through essays or plans passes over the topic that has only an interview.
+      if (writing && lessonById.get(select.options[index]?.value)?.isExtra) index += direction;
+      const option = select.options[index];
+      if (option) openStudyTopic(option.value);
     }
     $("topicPrev").addEventListener("click", () => stepStudyTopic(-1));
     $("topicNext").addEventListener("click", () => stepStudyTopic(1));
-    $("studyTopic").addEventListener("change", () => {
-      selectTopic(studyId($("studyTopic").value, lessonById.get(state.selectedTopicId).format), false);
-    });
+    $("studyTopic").addEventListener("change", () => openStudyTopic($("studyTopic").value));
     for (const button of $("studyFormats").children) {
       button.addEventListener("click", () => selectTopic(studyId($("studyTopic").value, button.dataset.format), false));
     }
@@ -9402,8 +9401,6 @@
         entry.click();
       });
     }
-    $("basicInterview").addEventListener("click", () => selectTopic(studyId($("studyTopic").value, "interview"), false));
-    $("extraInterview").addEventListener("click", () => selectTopic(extraInterviewId($("studyTopic").value), false));
     $("interviewDuration").addEventListener("change", () => resetInterviewClock());
     $("planWrite").addEventListener("click", () => setPlanWorkspace($("planWorkspace").hidden));
     $("planPreviewButton").addEventListener("click", () => openPlanViewer());

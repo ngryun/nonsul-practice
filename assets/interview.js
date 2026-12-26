@@ -422,7 +422,7 @@
       topic, lesson, prefix:"oral|" + lesson.id + "|", phase:"ready", positions:new Map(),
       limit, remaining:limit, split:null, lookup:0, request:0
     };
-    $("oralTitle").textContent = lesson.isExtra ? lesson.title : lessonById.get(lesson.baseId).title;
+    $("oralTitle").textContent = lessonById.get(lesson.baseId).title;
     $("oralMemo").value = "";
     $("oralStorage").textContent = "";
     $("oralCount").textContent = "";

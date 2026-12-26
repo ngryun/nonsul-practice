@@ -69,9 +69,7 @@ class StudyHighlightsTests(BrowserCase):
 
     def test_extra_prompt_hides_all_six_competencies_until_reveal(self):
         page = self.page
-        page.select_option("#studyTopic", "gw27-small")
-        page.click('[data-format="interview"]')
-        page.click("#extraInterview")
+        page.select_option("#studyTopic", "gw27-small:interview-extra")
         expect(page.locator("#sourceHighlights")).to_be_hidden()
         expect(page.locator("#sourceHighlightToggle")).to_be_hidden()
         page.click("#interviewReveal")

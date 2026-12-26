@@ -248,7 +248,7 @@ DATA = r"""() => lessons.map((l, i) => {
 
 
 APPENDIX = """() => {
-  const x = lessons.find(l => l.id === 'gw27-small').extraInterview;
+  const x = STUDY_COMPETENCY_INTERVIEW;
   return Object.fromEntries(['title', 'context', 'passage', 'question', 'source', 'competencies', 'outline', 'answer', 'focus',
     'alternative', 'individualQuestion'].map(k => [k, x[k]]));
 }"""

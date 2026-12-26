@@ -69,7 +69,7 @@ class StudyTests(BrowserCase):
     def test_lesson_catalogue_matches_plan_and_is_loaded_on_demand(self):
         page = self.page
         expect(page.locator("#studyMode")).to_have_attribute("aria-pressed", "true")
-        expect(page.locator("#studyTopic option")).to_have_count(37)
+        expect(page.locator("#studyTopic option")).to_have_count(38)
         expect(page.locator("#studySource")).to_have_text("강원교육 주요업무계획")
         expect(page.locator("#studyFocus")).to_contain_text("모두가 빛나는 강원교육")
         self.assertEqual(page.evaluate("state.topics.length"), 1)
@@ -99,14 +99,47 @@ class StudyTests(BrowserCase):
         expect(page.locator("#studyOutline")).to_contain_text("학교민원대응지원팀")
         expect(page.locator("#studyOutline")).not_to_contain_text("관심학교")
 
-    def test_small_school_extra_interview_preserves_primary_answer_and_daily_checks(self):
+    def test_competency_interview_is_a_topic_of_gangwon_direction(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 840})
+        extra = "gw27-small:interview-extra"
+        group = page.locator('#studyTopic optgroup[label="강원교육의 방향"] option')
+        expect(group).to_have_text(["5대 정책과 학교 지원", "작은학교와 강원 학생의 핵심역량"])
+        tabs = page.locator("#studyFormats button:visible")
+        # Paging through the core answers stops here and then goes back to the core answers.
+        page.click("#topicNext")
+        expect(page.locator("#studyTopic")).to_have_value(extra)
+        expect(tabs).to_have_text(["면접"])
+        page.click("#topicNext")
+        expect(tabs).to_have_count(4)
+        self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-literacy")
+        # There is no essay or plan to write for it, so paging through those passes over it.
+        for tab in ("essay", "plan"):
+            page.click(f'[data-format="{tab}"]')
+            page.click("#topicPrev")
+            self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-overview:" + tab)
+            page.click("#topicNext")
+            self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-literacy:" + tab)
+        page.click('[data-format="essay"]')
+        page.select_option("#studyTopic", extra)
+        page.select_option("#studyPolicy", "2")
+        self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-region:essay")
+        page.select_option("#studyPolicy", "")
         page.select_option("#studyTopic", "gw27-small")
         page.click('[data-format="interview"]')
+        expect(page.locator("#interviewPassage")).to_be_hidden()
+        page.select_option("#studyTopic", extra)
+        page.reload()
+        expect(page.locator("#studyTopic")).to_have_value(extra)
+        page.select_option("#studyTopic", "gw27-books")
+        self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-books:interview")
+
+    def test_competency_interview_preserves_other_answers_and_daily_checks(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 840})
+        page.select_option("#studyTopic", "gw27-overview")
+        page.click('[data-format="interview"]')
         primary = page.input_value("#sourceText")
-        page.click("#extraInterview")
-        expect(page.locator("#extraInterview")).to_have_attribute("aria-pressed", "true")
+        page.select_option("#studyTopic", "gw27-small:interview-extra")
         expect(page.locator("#interviewPassage")).to_contain_text("편도 50분")
         expect(page.locator("#studyQuestion")).to_contain_text("세 가지")
         expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=213")
@@ -133,10 +166,10 @@ class StudyTests(BrowserCase):
         page.click("#interviewReset")
         page.click("#interviewReveal")
         page.fill("#sourceText", "내가 고른 세 가지 역량입니다.")
-        page.click("#basicInterview")
+        page.select_option("#studyTopic", "gw27-overview")
         expect(page.locator("#sourceText")).to_have_value(primary)
         expect(page.locator("#lessonDone")).not_to_be_checked()
-        page.click("#extraInterview")
+        page.select_option("#studyTopic", "gw27-small:interview-extra")
         page.reload()
         page.click("#interviewReveal")
         expect(page.locator("#sourceText")).to_have_value("내가 고른 세 가지 역량입니다.")
@@ -145,7 +178,6 @@ class StudyTests(BrowserCase):
         expect(page.locator("#practiceMark")).to_be_hidden()
         page.click("#topicManageButton")
         page.select_option("#studyTopic", "gw27-overview")
-        expect(page.locator("#interviewChoice")).to_be_hidden()
         expect(page.locator("#interviewPassage")).to_be_hidden()
         expect(page.locator("#studySource")).to_have_text("강원교육 주요업무계획")
         expect(page.locator("#courseTotal")).to_have_text("0 / 35일 완료 · 0 / 105개")

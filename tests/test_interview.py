@@ -162,10 +162,9 @@ class InterviewTests(BrowserCase):
     def test_extra_question_and_mobile(self):
         p = self.page
         p.set_viewport_size({"width": 320, "height": 760})
-        p.select_option("#studyTopic", "gw27-small")
-        p.click("[data-format=interview]")
-        p.click("#extraInterview")
+        p.select_option("#studyTopic", "gw27-small:interview-extra")
         p.click("#openOral")
+        expect(p.locator("#oralTitle")).to_have_text("작은학교와 강원 학생의 핵심역량")
         expect(p.locator("#oralPassage")).to_contain_text("편도 50분")
         expect(p.locator("#oralMark")).to_be_hidden()
         p.click("#oralOutline")

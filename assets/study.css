@@ -145,6 +145,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   font-size: 1rem; font-weight: 600; padding: 18px 4px; transform: none; box-shadow: none;
   display: flex; align-items: center; justify-content: center; gap: 9px;
 }
+#studyFormats button[hidden] { display: none; }
 #studyFormats button:hover { color: var(--brand); }
 #studyFormats button[aria-pressed=true] { color: #0069b9; font-weight: 700; }
 #studyFormats button[aria-pressed=true]::before { inset-inline: 7%; }
@@ -152,15 +153,6 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
 #studyFormats .line-icon, #studyModes .line-icon { pointer-events: none; }
 #studyFormats:has([data-format="core"][aria-pressed=true]) + .study-format-row { display: none; }
 .study-format-row { margin-bottom: 16px; }
-#interviewChoice:not([hidden]) {
-  display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
-}
-#interviewChoice button {
-  padding: 8px 12px; font-size: .86rem; color: #405976; background: white;
-}
-#interviewChoice button[aria-pressed=true] {
-  background: #eaf5ff; color: #075b98; border-color: #93bedf;
-}
 #interviewPassage {
   margin-bottom: 17px; border-left: 3px solid #78a4b7; padding: 14px 18px;
   background: #f4f7fa; line-height: 1.78; font-size: .97rem;
@@ -294,7 +286,6 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   .study-fields .topic-field label { font-size: .78rem; margin-bottom: 5px; }
 }
 @media (max-width: 630px) {
-  #interviewChoice button { flex: 1; padding: 8px 4px; font-size: .8rem; }
   #interviewPassage { padding: 10px 12px; font-size: .92rem; }
   :root { --frame: calc(100% - 24px); --gutter: 12px; }
   .site-bar { display: grid; grid-template-columns: 1fr auto; gap: 0; min-height: 0; }

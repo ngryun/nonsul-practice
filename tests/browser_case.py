@@ -27,3 +27,14 @@ class BrowserCase(unittest.TestCase):
 
     def tearDown(self):
         self.assertEqual(self.errors, [])
+
+    def assert_essay_frame(self, essay, outline):
+        """Introduction, four claims from '첫째' to '넷째', and a conclusion that turns the topic from A to B."""
+        opening, *points, closing = essay.split("\n\n")
+        self.assertIn("‘모두가 빛나는 강원교육’", opening)
+        self.assertRegex(opening, r"이에 본 논고에서는 .*논하고자 한다\.$")
+        self.assertEqual(len(points), 4)
+        for order, point in zip(["첫째", "둘째", "셋째", "넷째"], points):
+            self.assertRegex(point, rf"^{order}, [^.]*야 한다\. ")
+        self.assertRegex(closing, r"핵심은 .*데 있지 않다\. .*데 있다\. .*’[이가] 아니라 ‘.*전환할 때, ")
+        self.assertEqual([line.split(maxsplit=1)[0] for line in outline], ["서론:", "첫째,", "둘째,", "셋째,", "넷째,", "결론:"])

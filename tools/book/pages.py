@@ -149,6 +149,12 @@ BUILD = r"""data => {
     p.append(el('b', '', text.slice(0, end)), text.slice(end).replace(/\n/g, join));
     return p;
   }
+  // Each main point of an answer opens its paragraph with the claim, from '첫째' to '넷째'.
+  function claim(text) {
+    const p = el('p'), named = text.match(/^(첫째|둘째|셋째|넷째), [^.]+\./);
+    if (named) p.append(el('b', '', named[0]), text.slice(named[0].length)); else p.textContent = text;
+    return p;
+  }
   const count = text => '공백·줄바꿈 포함 ' + text.length.toLocaleString('en-US') + '자';
   const report = [];
   if (data.kind === 'extra') {
@@ -186,12 +192,7 @@ BUILD = r"""data => {
     const second = sheet(2, '답변과 해설', '구상형 예시 답변', ['공백과 줄바꿈 포함 ' + x.answer.length.toLocaleString('en-US') + '자', el('i', '', '·'), lead],
       [el('i', '', '역량 근거'), '강원특별자치도교육청 고시 제2026-17호 및 제2026-20호']);
     const answer = el('div', 'answer');
-    answer.append(...x.answer.split('\n\n').map(text => {
-      // Each of the three competencies opens its paragraph with a sentence that names it.
-      const p = el('p'), named = text.match(/^(첫째|둘째|셋째|넷째), [^.]+\./);
-      if (named) p.append(el('b', '', named[0]), text.slice(named[0].length)); else p.textContent = text;
-      return p;
-    }));
+    answer.append(...x.answer.split('\n\n').map(claim));
     const meaning = el('div', 'meaning');
     meaning.append(...x.competencies.map(([name, text]) => { const row = el('div'); row.append(el('b', '', name), el('span', '', text)); return row; }));
     const source = el('p', 'source'), alt = el('p', 'alt', x.alternative), mine = el('div', 'mine');
@@ -210,13 +211,13 @@ BUILD = r"""data => {
       const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
       conditions.previousElementSibling.remove();
       flow.querySelector('small').remove();
-      memo.append(...['자료에서 읽은 문제와 원인', '나의 주장', '방안과 실행 주체', '예상되는 어려움과 대안', '맺음말'].map(text => el('div', '', text)));
+      memo.append(...['서론 · 현실과 관점', '첫째', '둘째', '셋째', '넷째', '결론 · 핵심은 ~에 있다'].map(text => el('div', '', text)));
       flow.append(ask('논제', item.essayQuestion), conditions, memo);
       sheet.append(flow);
       document.body.append(sheet);
       const page = frame('essay', '논술 예시답안', item, [count(item.essay)]);
       const body = el('div', 'body');
-      body.append(...item.essay.split('\n\n').map(text => paragraph(text, item.essayCases, ' ')));
+      body.append(...item.essay.split('\n\n').map(claim));
       page.append(ask('논제', item.essayQuestion), body);
       document.body.append(page);
       // The question may take one line or three: the text starts 16px under it.
@@ -269,7 +270,7 @@ DATA = r"""() => lessons.map((l, i) => {
     no: i + 1, title: l.title,
     policy: l.task ? l.task + ' ' + STUDY_POLICIES[+l.task[0]] : STUDY_POLICIES[0],
     materials: essayMaterials(essay).outerHTML,
-    essayQuestion: essay.question, essay: tidy(essay.answer), essayCases: l.essayCases,
+    essayQuestion: essay.question, essay: tidy(essay.answer),
     interviewQuestion: interview.question, interview: tidy(interview.answer), interviewCases: l.interviewCases,
     outline: interview.outline, individual: l.individualQuestion
   };

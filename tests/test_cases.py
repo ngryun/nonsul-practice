@@ -97,6 +97,9 @@ class CaseTests(BrowserCase):
             self.assertTrue(550 <= len(c["interview"]) <= 650)
             self.assertEqual(len(c["interviewCases"]), 2)
             self.assertEqual(len(c["essayCases"]), 2)
+            self.assert_essay_frame(c["essay"], c["essayOutline"])
+            for case in c["essayCases"]:
+                self.assertIn(case["problem"] + " " + case["response"], c["essay"])
             # Each case writes its own lines where the daily topics share wording.
             self.assertNotRegex(answer, "대상 선정 절차|관내 희망교|권역별 나눔의 날|차년도 반영|퍼센트")
             self.assertIn("(미달 시 조치)", answer)

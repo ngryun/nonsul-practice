@@ -487,6 +487,11 @@ class StudyTests(BrowserCase):
                 self.assertEqual(re.findall(r"^\d+\. .+$", answer, re.M),
                                  [f"{i}. {name}" for i, name in enumerate(sections, 1)])
                 self.assertNotRegex(answer, r"[Ⅰ-ⅿa-zA-Z○●□■※①-⑳㉠-㉻|]|교당|사업비|[억만] *원")
+                # The basis names a law, the plan above this one, and the task of the annual plan.
+                self.assertEqual(answer.split("2. 근거\n")[1].split("\n3. 목적")[0].split("\n"),
+                                 [f"  {mark}. {line}" for mark, line in zip("가나다", plan["basis"])])
+                self.assertRegex(plan["basis"][0], r"^「.+」 제\d+조")
+                self.assertRegex(plan["basis"][2], r"^2027 강원교육 주요업무계획\(안\) \S")
                 overview, details = answer.split("5. 개요\n")[1].split("6. 세부 추진 계획\n")
                 self.assertIn("목표  " + plan["framework"]["goal"], overview)
                 def programs(text):
@@ -540,22 +545,25 @@ class StudyTests(BrowserCase):
         expect(page.locator("#studyOutline li")).to_have_count(9)
         expect(page.locator("#studyOutline")).to_contain_text("두드림학교")
 
-    def test_plans_drop_draft_page_references_without_resetting_practice(self):
+    def test_plans_of_the_draft_with_page_references_are_replaced_unless_practice_is_under_way(self):
         self.assertTrue(self.page.evaluate(r"""() => lessons.every(l => {
-            const {id, answer} = lessonById.get(l.id + ":plan");
+            const lesson = lessonById.get(l.id + ":plan");
+            const {id, answer} = lesson;
             const source = "2027 강원교육 주요업무계획(안)";
-            if (!answer.includes(source + "\n") || /\d쪽/.test(answer)) return false;
-            const old = answer.replace(source, source + " 7~8, 10쪽");
-            const signature = text => getSourceSentenceSignature(splitSourceTextIntoSentences(text));
-            const topic = createTopicRecord({
-                id, sourceText: old, planWriting: {draft: "작성 중", remaining: 12345},
-                practiceSession: {sourceSignature: signature(old), currentQueueIds: [2, 4], totalAttempts: 3}
-            });
-            const library = {topics: [topic], selectedTopicId: id};
-            return refreshStoredLessons(library) && topic.sourceText === answer &&
-                topic.practiceSession.sourceSignature === signature(answer) &&
-                topic.practiceSession.totalAttempts === 3 && topic.planWriting.draft === "작성 중" &&
-                topic.planWriting.remaining === 12345 && !refreshStoredLessons(library);
+            if (/\d쪽/.test(answer)) return false;
+            // That edition named the annual plan alone, and its draft added the pages.
+            const earlier = answer.replace(/(\n2\. 근거\n)[^]*?(?=\n3\. 목적\n)/, "$1  가. " + source + "\n  나. 분석 결과");
+            const old = earlier.replace(source, source + " 7~8, 10쪽");
+            if (earlier === answer || old === earlier) return false;
+            lesson.previous = {...lesson.previous, plan: hashText(earlier)};
+            const saved = createTopicRecord({id, sourceText: old, planWriting: {draft: "작성 중", remaining: 12345}});
+            const practised = createTopicRecord({id, sourceText: old,
+                practiceSession: {sourceSignature: "old", currentQueueIds: [2, 4], totalAttempts: 3}});
+            const library = {topics: [saved, practised], selectedTopicId: id};
+            return refreshStoredLessons(library) && saved.sourceText === answer &&
+                saved.planWriting.draft === "작성 중" && saved.planWriting.remaining === 12345 &&
+                practised.sourceText === old && practised.practiceSession.totalAttempts === 3 &&
+                !refreshStoredLessons(library);
         })"""))
 
     def test_saved_plans_lose_the_checking_questions_unless_practice_is_under_way(self):

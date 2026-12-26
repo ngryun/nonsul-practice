@@ -3095,17 +3095,25 @@
       };
     }
     // A plan field is named after its paragraph in the practice form. Drafts without a form number
-    // were written when paragraphs 29, 47 and 76 asked a checking question.
-    const PAPER_FORM = 2;
+    // were written when paragraphs 29, 47 and 76 asked a checking question, and drafts of form 2
+    // before the basis had a third line, which is paragraph 7 now.
+    const PAPER_FORM = 3;
     function normalizePaperDraft(draft) {
       if (!draft?.fields || typeof draft.fields !== "object") return null;
       const dropped = [29, 47, 76];
       const fields = {};
       for (const [key, value] of Object.entries(draft.fields)) {
         if (!/^(essay|\d{1,2}(:\d{1,2}:\d{1,2})?)$/.test(key) || typeof value !== "string") continue;
-        const row = parseInt(key, 10);
-        if (draft.form === PAPER_FORM || key === "essay") fields[key] = value;
-        else if (!dropped.includes(row)) fields[key.replace(/^\d+/, row - dropped.filter(n => n < row).length)] = value;
+        let row = parseInt(key, 10);
+        if (draft.form === PAPER_FORM || key === "essay") {
+          fields[key] = value;
+          continue;
+        }
+        if (draft.form !== 2) {
+          if (dropped.includes(row)) continue;
+          row -= dropped.filter(n => n < row).length;
+        }
+        fields[key.replace(/^\d+/, row >= 7 ? row + 1 : row)] = value;
       }
       return {
         fields,
@@ -3251,7 +3259,6 @@
     }
     // Lines every daily topic shares. A data-analysis case replaces the ones its own materials should decide.
     const planWording = {
-      basis: ["2027 강원교육 주요업무계획(안)", "관내 학교 현황 및 지원 요구 분석 결과(제시 자료 1, 2)"],
       goals: ["교원 공동 설계와 실습을 통한 현장 실행력 강화", "학교와 지역이 협력하는 지속적인 지원 체계 구축"],
       rules: ["학교별 여건에 따라 운영 방법을 정하고 기존 교육활동과 연계", "참여자의 변화를 점검하여 다음 학기 지원 방법에 반영"],
       briefing: ["학교별 추진 여건과 담당 부서 확인", "대상 선정 절차 및 학교별 운영 방법 협의", "학생과 가정의 참여 희망 및 지원 요구 확인"],
@@ -3302,8 +3309,8 @@
         "  가. " + (p.need || ""),
         "  나. " + (p.implication || ""),
         planSections[1],
-        "  가. " + fill(w.basis[0]),
-        "  나. " + fill(w.basis[1]),
+        // The law, the plan above this one, and the task of the annual plan it carries out.
+        ...[0, 1, 2].map(i => "  " + "가나다"[i] + ". " + fill(p.basis?.[i])),
         planSections[2],
         "  가. " + (p.goal || ""),
         "  나. " + fill(w.goals[0]),
@@ -3373,7 +3380,7 @@
     }
     function planVariant(lesson) {
       const p = lesson.plan;
-      const outline = [p.need, (p.wording?.basis || planWording.basis)[0], p.goal, p.rule, p.framework.goal,
+      const outline = [p.need, p.basis[0], p.goal, p.rule, p.framework.goal,
         planPrograms(p).map(group => group.slice(1).join(", ")).join("\n"),
         "사업별 단가, 수량, 횟수를 정하고 산출 금액과 총액 확인", p.effect, "학교와 교육지원청의 역할 및 제출 기한"];
       return {
@@ -3423,6 +3430,9 @@
     }
     // Earlier editions ended three projects in every plan with a checking question.
     const dropPlanChecks = text => text.replace(/^    5\) \(점검 질문\) .*\n/gm, "");
+    // Editions before 2026-12-27 gave two lines of basis. The form shows their third line empty.
+    const padPlanBasis = text => text.replace(/(\n2\. 근거\n  가\. .*\n  나\. .*\n)(?=3\. 목적\n)/, "$1  다. \n");
+    // The first draft gave the pages of the annual plan after its name. Its copies are found without them.
     const dropPlanPages = text => text.replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1");
     // A plan saved from an earlier layout, with the pieces that have since changed brought up to date.
     const currentPlanLayout = (text, lesson) => dropPlanChecks(dropPlanPages(text.replace(
@@ -3443,16 +3453,6 @@
             changed = true;
             continue;
           }
-        }
-        if (lesson.format === "plan" && topic.sourceText !== lesson.answer &&
-            dropPlanPages(topic.sourceText) === lesson.answer) {
-          const session = topic.practiceSession;
-          if (session && session.sourceSignature === getSourceSentenceSignature(splitSourceTextIntoSentences(topic.sourceText))) {
-            session.sourceSignature = getSourceSentenceSignature(splitSourceTextIntoSentences(lesson.answer));
-          }
-          topic.sourceText = lesson.answer;
-          changed = true;
-          continue;
         }
         // Dropping the checking questions moves the rows after them, so a practice session keeps the old text.
         if (lesson.format === "plan" && !topic.practiceSession && topic.sourceText !== lesson.answer &&
@@ -4180,7 +4180,7 @@
     async function showPlanDocument() {
       const request = ++planPaper.request;
       // The form has no line for the checking questions of earlier editions.
-      const text = dropPlanChecks(planPaper.text);
+      const text = padPlanBasis(dropPlanChecks(planPaper.text));
       planViewerNote("한글 문서를 준비하고 있습니다.");
       let pictures;
       try {

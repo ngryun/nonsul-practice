@@ -117,18 +117,19 @@ class WritingTests(BrowserCase):
         self.open_desk("plan")
         expect(page.locator("#wrTime")).to_have_text("80:00")
         page.fill('[data-field="0"]', "학교 지원")
-        page.fill('[data-field="21"]', "학교 간 공동 수업")
+        page.fill('[data-field="7"]', "강원교육 주요업무계획의 과제")
+        page.fill('[data-field="22"]', "학교 간 공동 수업")
         page.click("#wrNav button:nth-child(2)")
-        expect(page.locator('[data-field="21"]')).to_have_value("학교 간 공동 수업")
-        page.fill('[data-field="19"]', "우리 지역 수업 협의")
+        expect(page.locator('[data-field="22"]')).to_have_value("학교 간 공동 수업")
+        page.fill('[data-field="20"]', "우리 지역 수업 협의")
         page.click("#wrNav button:nth-child(1)")
-        expect(page.locator('[data-field="19"]')).to_have_value("우리 지역 수업 협의")
+        expect(page.locator('[data-field="20"]')).to_have_value("우리 지역 수업 협의")
         page.click("#wrNav button:nth-child(4)")
-        page.fill('[data-field="79:5:0"]', "수업 연수")
-        page.fill('[data-field="79:8:0"]', "25,000")
-        page.fill('[data-field="79:13:0"]', "50원")
+        page.fill('[data-field="80:5:0"]', "수업 연수")
+        page.fill('[data-field="80:8:0"]', "25,000")
+        page.fill('[data-field="80:13:0"]', "50원")
         expect(page.locator("#wrTotal")).to_have_text("확인")
-        page.fill('[data-field="79:13:0"]', "500")
+        page.fill('[data-field="80:13:0"]', "500")
         expect(page.locator("#wrTotal")).to_have_text("25,500")
         page.click("#wrClose")
         page.reload()
@@ -140,6 +141,7 @@ class WritingTests(BrowserCase):
         section = self.hwpx_section()
         text = "".join(section.itertext())
         self.assertIn("2027학년도 학교 지원 계획", text)
+        self.assertIn("2. 근거  가.   나.   다. 강원교육 주요업무계획의 과제3. 목적", text)
         self.assertEqual(text.count("학교 간 공동 수업"), 2)
         self.assertEqual(text.count("가. 우리 지역 수업 협의"), 2)
         self.assertNotIn("정책 공유와 사전 협의", text)
@@ -152,7 +154,7 @@ class WritingTests(BrowserCase):
         page.set_viewport_size({"width": 320, "height": 780})
         page.click("#wrCollapse")
         expect(page.locator("#wrReference")).to_be_hidden()
-        self.assertGreater(page.locator(".wr-table-wrap:has(.wr-table-79)").bounding_box()["width"], 230)
+        self.assertGreater(page.locator(".wr-table-wrap:has(.wr-table-80)").bounding_box()["width"], 230)
         self.assertTrue(page.evaluate("['paperLab','wrStage','wrSheet'].every(id => $(id).scrollWidth <= $(id).clientWidth)"))
 
     def test_plan_form_follows_the_example_layout_and_moves_drafts_from_the_first_form(self):
@@ -165,29 +167,35 @@ class WritingTests(BrowserCase):
             }};
         }""")
         page.click("#openWriter")
-        expect(page.locator('[data-field="86"]')).to_have_value("협조")
-        expect(page.locator('[data-field="74"]')).to_have_value("평가")
+        expect(page.locator('[data-field="87"]')).to_have_value("협조")
+        expect(page.locator('[data-field="75"]')).to_have_value("평가")
         expect(page.locator("#wrTotal")).to_have_text("1,000")
         page.click("#wrNav button:nth-child(2)")
-        expect(page.locator('[data-field="28"]')).to_have_value("안내도")
-        expect(page.locator('[data-field="29"]')).to_have_value("셋째 사업")
+        expect(page.locator('[data-field="29"]')).to_have_value("안내도")
+        expect(page.locator('[data-field="30"]')).to_have_value("셋째 사업")
         labels, template = page.evaluate(r"""() => [
             rhwpPlan.rows.slice(1).filter(row => typeof row === "string").map(row => row.replace(/(\S) {5,}\S.*$/, "$1").trimEnd()),
             planText().split("\n").map(row => row.trimEnd())
         ]""")
-        self.assertEqual(len(labels), 78)
+        self.assertEqual(len(labels), 79)
         # Searching an iterator consumes it, so this also checks the order.
         rest = iter(template)
         self.assertEqual([row for row in labels if row not in rest], [])
-        page.fill('[data-field="29"]', "셋째 사업명")
+        page.fill('[data-field="30"]', "셋째 사업명")
         page.click("#wrClose")
         expect(page.locator("#writerAction")).to_have_text("이어 쓰기")
         draft = page.evaluate("getSelectedTopic().paperDraft")
         self.assertEqual(draft["fields"], {
-            "28": "안내도", "29": "셋째 사업명", "46": "중점학교", "51:5:0": "2시간",
-            "74": "평가", "79:8:0": "1,000", "86": "협조"
+            "29": "안내도", "30": "셋째 사업명", "47": "중점학교", "52:5:0": "2시간",
+            "75": "평가", "80:8:0": "1,000", "87": "협조"
         })
         self.assertEqual(page.evaluate("normalizePaperDraft(getSelectedTopic().paperDraft)"), draft)
+        # The second form had two lines of basis. Its fields after them move down one paragraph.
+        self.assertEqual(page.evaluate("""normalizePaperDraft({form: 2, sheet: 1, elapsed: 5, fields: {
+            essay: "글", "0": "제목", "6": "상위 계획", "8": "목적", "16:6:0": "사업", "79:8:0": "1,000", "86": "협조"
+        }})"""), {"form": 3, "sheet": 1, "elapsed": 5, "fields": {
+            "essay": "글", "0": "제목", "6": "상위 계획", "9": "목적", "17:6:0": "사업", "80:8:0": "1,000", "87": "협조"
+        }})
 
     def test_every_example_plan_becomes_a_four_page_hangul_document_with_the_same_text(self):
         page = self.page
@@ -253,11 +261,20 @@ class WritingTests(BrowserCase):
 
         # A copy from the edition with checking questions is shown without them.
         earlier = answer.replace("\n    4) (결과물) ", "\n    5) (점검 질문) 끝까지 참여했는가\n    4) (결과물) ")
-        self.assertEqual(len(earlier.split("\n")), 120)
+        self.assertEqual(len(earlier.split("\n")), 121)
         page.fill("#sourceText", earlier)
         button.click()
         expect(title).to_have_text("예시 기획안 · 한글 4쪽")
         expect(page.locator("#planViewerNote")).to_contain_text("점검 질문")
+        expect(page.locator("#planViewerNote")).not_to_have_class("warn")
+        page.click("#planClose")
+
+        # A copy from the edition with two lines of basis leaves the third line of the form empty.
+        lines = answer.split("\n")
+        self.assertEqual((lines[4], lines[7][:5], lines[8]), ("2. 근거", "  다. ", "3. 목적"))
+        page.fill("#sourceText", "\n".join(lines[:7] + lines[8:]))
+        button.click()
+        expect(title).to_have_text("예시 기획안 · 한글 4쪽")
         expect(page.locator("#planViewerNote")).not_to_have_class("warn")
         page.click("#planClose")
 

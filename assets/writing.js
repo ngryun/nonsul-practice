@@ -2,14 +2,16 @@
 (() => {
   "use strict";
   const lab = $("paperLab");
-  const sheetStarts = [0, 17, 38, 63, 87];
+  const sheetStarts = [0, 18, 39, 64, 88];
   const sheetNames = ["기본 방향과 개요", "추진 기반과 교육과정", "중점학교와 교원 연수", "지원 체계와 예산"];
+  // The tables of the form that are written in, named by their paragraph.
+  const OUTLINE = 17, BRIEFING = 21, TRAINING = 52, BUDGET = 80;
   // Outline titles and corresponding headings share one draft field.
   const linked = {
-    "16:6:0": "19", "16:6:1": "21", "16:6:2": "29",
-    "16:9:0": "35", "16:9:1": "38", "16:9:2": "46",
-    "16:12:0": "50", "16:12:1": "52", "16:12:2": "61",
-    "16:15:0": "64", "16:15:1": "66", "16:15:2": "74"
+    "17:6:0": "20", "17:6:1": "22", "17:6:2": "30",
+    "17:9:0": "36", "17:9:1": "39", "17:9:2": "47",
+    "17:12:0": "51", "17:12:1": "53", "17:12:2": "62",
+    "17:15:0": "65", "17:15:1": "67", "17:15:2": "75"
   };
   const subheads = new Set(Object.values(linked));
   const marker = text => text.match(/^\s*[가나다]\. /)[0];
@@ -175,7 +177,7 @@
   for (const tab of tabs) tab.onclick = () => { expand(true); reference(tab); };
 
   function totalCost(fields) {
-    const amounts = [8, 13, 18, 23, 28].map(i => (fields["79:" + i + ":0"] || "").trim());
+    const amounts = [8, 13, 18, 23, 28].map(i => (fields[BUDGET + ":" + i + ":0"] || "").trim());
     if (!amounts.some(Boolean)) return "";
     if (amounts.some(s => s && !/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s))) return null;
     const total = amounts.reduce((sum, s) => sum + Number(s.replaceAll(",", "")), 0);
@@ -232,8 +234,8 @@
   function formTable(idx, rows) {
     const wrap = node("div", "wr-table-wrap");
     const table = node("table", "wr-table-" + idx);
-    const widths = {16:[16,33,51], 20:[28,16,56], 51:[28,16,56], 79:[28,20,27,14,11]};
-    const captions = {16:"개요표", 20:"사전 협의", 51:"교사 연수", 79:"예산 운영 계획"};
+    const widths = {[OUTLINE]:[16,33,51], [BRIEFING]:[28,16,56], [TRAINING]:[28,16,56], [BUDGET]:[28,20,27,14,11]};
+    const captions = {[OUTLINE]:"개요표", [BRIEFING]:"사전 협의", [TRAINING]:"교사 연수", [BUDGET]:"예산 운영 계획"};
     table.setAttribute("aria-label", captions[idx] || rows[0][0][1][0]);
     const group = node("colgroup");
     for (const width of widths[idx] || [25,5,70]) {
@@ -246,23 +248,23 @@
     rows.forEach((row, r) => {
       const tr = table.insertRow();
       row.forEach(([span, lines], c) => {
-        const header = (!r && [20,51,79].includes(idx)) || (!c && idx !== 79) || (idx === 79 && r === 6 && !c);
+        const header = (!r && [BRIEFING,TRAINING,BUDGET].includes(idx)) || (!c && idx !== BUDGET) || (idx === BUDGET && r === 6 && !c);
         const td = node(header ? "th" : "td");
         td.colSpan = span;
         tr.append(td);
         lines.forEach((prefix, p) => {
           const key = [idx, cell, p].join(":");
-          if (idx === 79 && cell === 31) {
+          if (idx === BUDGET && cell === 31) {
             const total = node("output");
             total.id = "wrTotal";
             td.append(total);
-          } else if (linked[key] || (!prefix && widths[idx] && !(idx === 79 && r === 6))) {
+          } else if (linked[key] || (!prefix && widths[idx] && !(idx === BUDGET && r === 6))) {
             const line = node("div", "wr-field");
             const number = linked[key] ? marker(prefix) : "";
-            const label = idx === 16 ? row[0][1][0] + " " + number : captions[idx] + " " + r + "행 " + rows[0][c][1][0];
+            const label = idx === OUTLINE ? row[0][1][0] + " " + number : captions[idx] + " " + r + "행 " + rows[0][c][1][0];
             if (number) line.append(node("span", "", number));
             const input = field(key, label);
-            if (idx === 79 && c === 3) input.inputMode = "numeric";
+            if (idx === BUDGET && c === 3) input.inputMode = "numeric";
             line.append(input);
             td.append(line);
           } else {
@@ -375,14 +377,14 @@
         return;
       }
       // Leave room between each inline table and the following section.
-      if (i !== 16) doc.applyParaFormat(0, i + 1, JSON.stringify({spacingBefore:1200}));
-      if (![16,20,51,79].includes(i)) return;
+      if (i !== OUTLINE) doc.applyParaFormat(0, i + 1, JSON.stringify({spacingBefore:1200}));
+      if (![OUTLINE,BRIEFING,TRAINING,BUDGET].includes(i)) return;
       let cell = 0;
       for (const tr of row) for (const [, lines] of tr) {
         lines.forEach((prefix, p) => {
           const key = [i, cell, p].join(":");
           if (prefix && !linked[key]) return;
-          const value = key === "79:31:0" ? amount : fields[linked[key] || key];
+          const value = key === BUDGET + ":31:0" ? amount : fields[linked[key] || key];
           if (linked[key] && value !== undefined) {
             const offset = marker(prefix).length;
             if (prefix.length > offset) doc.deleteTextInCell(0, i, 0, cell, p, offset, prefix.length - offset);
@@ -436,11 +438,11 @@
         gap = false;
         return;
       }
-      gap = i !== 16;
+      gap = i !== OUTLINE;
       const banner = row.length === 1;
       let cell = 0;
       for (const tr of row) {
-        if (banner || i === 16) {
+        if (banner || i === OUTLINE) {
           // A label and a title: a task above its projects, or a row of the outline,
           // where the three projects of a task follow on lines of their own.
           put(i, cell + (banner ? 2 : 1), 0, cells(2, tr[0][1][0])[1]);

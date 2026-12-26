@@ -28,6 +28,14 @@ class BrowserCase(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def pick_topic(self, topic):
+        """Choose a topic the way the screen offers it: the list on wide screens, the select on narrow ones."""
+        select = self.page.locator("#studyTopic")
+        if select.is_visible():
+            select.select_option(topic)
+        else:
+            self.page.click(f'#topicList [data-topic="{topic}"]')
+
     def assert_essay_frame(self, essay, outline):
         """Introduction, four claims from '첫째' to '넷째', and a conclusion that turns the topic from A to B."""
         opening, *points, closing = essay.split("\n\n")

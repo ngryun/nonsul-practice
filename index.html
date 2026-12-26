@@ -1702,6 +1702,7 @@
     <!-- 연습 전: 예시답안 입력 영역 -->
     <section class="source-section" id="sourceSection">
       <button id="courseToday" type="button" hidden>
+        <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <span class="today-info"><span id="courseWhen"></span><span id="sourceHeading">2027 강원교육</span></span>
         <strong id="courseTopic"></strong>
         <span class="today-open"><span id="courseAction"></span><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
@@ -1726,19 +1727,23 @@
         </section>
 
         <section class="rail-card study-fields" aria-labelledby="fieldsTitle">
-          <h2 id="fieldsTitle"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>학습 주제</h2>
+          <div class="topic-head">
+            <h2 id="fieldsTitle"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>학습 주제</h2>
+            <div class="topic-pager">
+              <button type="button" id="topicPrev" aria-label="이전 주제" title="이전 주제"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+              <button type="button" id="topicNext" aria-label="다음 주제" title="다음 주제"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
           <div class="topic-field">
             <label for="studyPolicy">정책 방향</label>
             <select class="topic-select" id="studyPolicy"></select>
           </div>
-          <div class="topic-field">
+          <!-- Narrow screens choose from the select, wide screens from the list below it. -->
+          <div class="topic-field topic-picker">
             <label for="studyTopic">공부할 주제</label>
             <select class="topic-select" id="studyTopic"></select>
           </div>
-          <div class="topic-pager">
-            <button type="button" id="topicPrev"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>이전 주제</button>
-            <button type="button" id="topicNext">다음 주제<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-          </div>
+          <nav id="topicList" aria-label="공부할 주제"></nav>
         </section>
       </aside>
 
@@ -3644,6 +3649,7 @@
         }
       }
       if (!lesson) return;
+      renderTopicMarks();
       $("openSchedule").disabled = !studySchedule;
       $("courseToday").hidden = !studySchedule;
       if (!studySchedule) {
@@ -3802,6 +3808,66 @@
         : "저장된 기획안 · 마지막으로 쓴 서식 " + (topic.paperDraft.sheet + 1) + "쪽";
       $("writerContext").textContent = context;
     }
+    // Wide screens list the same topics, in the same order, as the select.
+    function renderTopicList() {
+      const list = $("topicList");
+      const select = $("studyTopic");
+      const topics = Array.from(select.options, option => option.value).join();
+      if (list.dataset.topics !== topics) {
+        list.dataset.topics = topics;
+        list.scrollTop = 0;
+        list.replaceChildren(...Array.from(select.children, group => {
+          const section = document.createElement("section");
+          const heading = document.createElement("h3");
+          heading.textContent = group.label;
+          section.append(heading, ...Array.from(group.children, option => {
+            const day = lessons.findIndex(lesson => lesson.id === option.value) + 1;
+            const row = document.createElement("button");
+            row.type = "button";
+            row.dataset.topic = option.value;
+            row.innerHTML = '<span class="topic-day"></span><span class="topic-name"></span><small hidden>오늘</small>' +
+              '<span class="topic-marks" role="img" hidden><i></i><i></i><i></i></span>';
+            row.children[0].textContent = day || "추가";
+            row.children[1].textContent = option.text;
+            row.addEventListener("click", () => openStudyTopic(option.value));
+            return row;
+          }));
+          return section;
+        }));
+      }
+      for (const row of list.querySelectorAll("button")) {
+        const open = row.dataset.topic === select.value;
+        if (open) row.setAttribute("aria-current", "true");
+        else row.removeAttribute("aria-current");
+        // Tab reaches only the open topic. The arrow keys move through the rest.
+        row.tabIndex = open ? 0 : -1;
+      }
+      renderTopicMarks();
+      showOpenTopic();
+    }
+    function renderTopicMarks() {
+      const today = studySchedule ? lessons[scheduleDay()]?.id : "";
+      for (const row of $("topicList").querySelectorAll("button")) {
+        const [, , badge, marks] = row.children;
+        badge.hidden = row.dataset.topic !== today;
+        const done = courseFormats.filter(format => studySchedule?.completed.includes(studyId(row.dataset.topic, format)));
+        marks.hidden = !done.length;
+        marks.setAttribute("aria-label", done.map(format => studyFormats[format].name).join(", ") + " 완료");
+        courseFormats.forEach((format, i) => marks.children[i].toggleAttribute("data-done", done.includes(format)));
+      }
+    }
+    // Scroll the list itself, never the page, and only when the open topic is out of sight.
+    function showOpenTopic() {
+      const list = $("topicList");
+      const row = list.querySelector("[aria-current]");
+      if (!row || !list.clientHeight) return;
+      const view = list.getBoundingClientRect();
+      const box = row.getBoundingClientRect();
+      const heading = row.parentElement.firstChild.offsetHeight;
+      if (box.top < view.top + heading || box.bottom > view.bottom) {
+        list.scrollTop += box.top - view.top - (view.height - box.height) / 2;
+      }
+    }
     function renderStudyPanel() {
       const lesson = lessonById.get(state.selectedTopicId);
       const format = lesson?.format;
@@ -3840,6 +3906,7 @@
       select.value = lesson.baseId;
       $("topicPrev").disabled = select.selectedIndex <= 0;
       $("topicNext").disabled = select.selectedIndex >= select.options.length - 1;
+      renderTopicList();
       for (const button of $("studyFormats").children) {
         button.setAttribute("aria-pressed", String(button.dataset.format === format));
         button.hidden = !!lesson.isExtra && button.dataset.format !== format;
@@ -5531,7 +5598,8 @@
       updateTopicRecordingButtons();
       requestAnimationFrame(function() {
         elements.sourceSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        (lessonById.has(state.selectedTopicId) ? $("studyTopic") : elements.topicTitleInput).focus({ preventScroll: true });
+        const openTopic = $("topicList").clientHeight ? $("topicList").querySelector("[aria-current]") : $("studyTopic");
+        (lessonById.has(state.selectedTopicId) ? openTopic : elements.topicTitleInput).focus({ preventScroll: true });
       });
       setFeedback("주제 관리로 이동했습니다.", "원하는 주제를 고르거나 예시답안을 수정한 뒤 저장하거나 이어하기를 누르세요.", "", "note");
     }
@@ -9372,6 +9440,16 @@
     $("topicPrev").addEventListener("click", () => stepStudyTopic(-1));
     $("topicNext").addEventListener("click", () => stepStudyTopic(1));
     $("studyTopic").addEventListener("change", () => openStudyTopic($("studyTopic").value));
+    $("topicList").addEventListener("keydown", event => {
+      const rows = Array.from($("topicList").querySelectorAll("button"));
+      const at = rows.indexOf(document.activeElement);
+      const to = {ArrowUp: at - 1, ArrowDown: at + 1, Home: 0, End: rows.length - 1}[event.key];
+      if (at < 0 || to === undefined) return;
+      event.preventDefault();
+      rows[to]?.focus();
+    });
+    // The list has no size while it is hidden, so find the open topic again once it appears.
+    new ResizeObserver(showOpenTopic).observe($("topicList"));
     for (const button of $("studyFormats").children) {
       button.addEventListener("click", () => selectTopic(studyId($("studyTopic").value, button.dataset.format), false));
     }

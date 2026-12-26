@@ -27,7 +27,7 @@ class WritingTests(BrowserCase):
 
     def test_core_opens_full_answer_for_selected_topic_and_preserves_context(self):
         page = self.page
-        page.select_option("#studyTopic", "gw27-integrated")
+        self.pick_topic("gw27-integrated")
         expect(page.locator("#startButton")).to_have_text("문장별 연습")
         page.click('[data-write="essay"]')
         expect(page.locator("#wrKind")).to_have_text("논술")

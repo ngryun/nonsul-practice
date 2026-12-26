@@ -39,7 +39,7 @@ class StudyTests(BrowserCase):
         expect(page.locator('[data-format="essay"]')).to_have_attribute("aria-pressed", "true")
         page.click("#topicPrev")
         expect(page.locator("#studyTopic")).to_have_value(topics[0])
-        page.select_option("#studyTopic", topics[-1])
+        self.pick_topic(topics[-1])
         expect(page.locator("#topicNext")).to_be_disabled()
 
     def test_study_header_and_controls_fit_long_topics(self):
@@ -61,12 +61,84 @@ class StudyTests(BrowserCase):
                 page.set_viewport_size({"width": width, "height": 840})
                 self.assertEqual(page.evaluate("""() => {
                     const controls = document.querySelectorAll('.brand h1, .brand p, .book-link, #studyModes button, ' +
-                        '#courseToday, #courseTopic, #openSchedule, #studyTopic, #studyFormats button, #openWriter, #startButton');
+                        '#courseToday, #courseTopic, #openSchedule, #studyFormats button, #openWriter, #startButton, ' +
+                        (innerWidth > 850 ? '#topicList, #topicList [aria-current]' : '#studyTopic'));
                     return [...controls].filter(el => {
                         const r = el.getBoundingClientRect();
                         return !r.width || r.left < 0 || r.right > innerWidth + 1;
                     }).map(el => el.id || el.tagName);
                 }"""), [])
+
+    def test_petals_stay_in_the_banner_and_stop_with_reduced_motion(self):
+        page = self.page
+        petals = page.locator("#courseToday .petals")
+        moving = "() => document.getAnimations().filter(a => /^petal/.test(a.animationName)).length"
+        expect(petals).to_be_hidden()
+        self.assertEqual(page.evaluate(moving), 0)
+        page.emulate_media(reduced_motion="no-preference")
+        for width, count in ((1280, 9), (390, 6)):
+            page.set_viewport_size({"width": width, "height": 800})
+            expect(petals.locator("i:visible")).to_have_count(count)
+            self.assertEqual(page.evaluate(moving), 2 * count)
+            self.assertEqual(page.evaluate("""() => {
+                const banner = $("courseToday").getBoundingClientRect();
+                const box = document.querySelector(".petals").getBoundingClientRect();
+                const title = $("courseTopic").getBoundingClientRect();
+                const above = document.elementFromPoint(box.right - 30, box.top + box.height / 2);
+                return [box.top === banner.top && box.bottom === banner.bottom && box.right === banner.right,
+                    getComputedStyle(document.querySelector(".petals")).overflow, above.closest("button")?.id, above.closest(".petals"),
+                    document.documentElement.scrollWidth <= innerWidth, title.width > 0];
+            }"""), [True, "hidden", "courseToday", None, True, True])
+
+    def test_topic_list_shows_whole_names_progress_and_the_open_topic(self):
+        page = self.page
+        rows = page.locator("#topicList button")
+        current = page.locator('#topicList [aria-current="true"]')
+        expect(page.locator("#studyTopic")).to_be_hidden()
+        self.assertEqual(rows.evaluate_all("rows => rows.map(r => r.dataset.topic)"),
+                         page.locator("#studyTopic").evaluate("s => Array.from(s.options, o => o.value)"))
+        self.assertEqual(rows.locator(".topic-name").evaluate_all(
+            "names => names.filter(n => n.scrollWidth > n.clientWidth).map(n => n.textContent)"), [])
+        expect(current.locator("small")).to_have_text("오늘")
+        expect(page.locator("#topicList .topic-marks:visible")).to_have_count(0)
+
+        # The open topic stays in view inside the list, and the list never stretches the page.
+        inside = """() => {
+            const list = $("topicList").getBoundingClientRect();
+            const row = document.querySelector("#topicList [aria-current]").getBoundingClientRect();
+            return row.top >= list.top && row.bottom <= list.bottom + 1 &&
+                $("studyRail").getBoundingClientRect().height <= document.querySelector(".workbook").getBoundingClientRect().height + 1;
+        }"""
+        self.pick_topic("gw27-small")
+        expect(current).to_have_attribute("data-topic", "gw27-small")
+        self.assertTrue(page.evaluate(inside))
+        page.evaluate("openStudyTopic('gw27-literacy')")
+        self.assertTrue(page.evaluate(inside))
+
+        page.click('[data-format="essay"]')
+        page.check("#lessonDone")
+        expect(current.get_by_role("img", name="논술 완료")).to_be_visible()
+        expect(current.locator("[data-done]")).to_have_count(1)
+
+        # One Tab stop for the list, then arrow keys and Enter.
+        expect(page.locator('#topicList [tabindex="0"]')).to_have_count(1)
+        current.focus()
+        page.keyboard.press("ArrowDown")
+        expect(page.locator('[data-topic="gw27-books"]')).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(current).to_have_attribute("data-topic", "gw27-books")
+
+        page.select_option("#studyPolicy", "3")
+        expect(page.locator("#topicList h3")).to_have_text(["모두를 품는 포용교육"])
+        expect(current).to_have_attribute("data-topic", "gw27-care")
+
+        page.set_viewport_size({"width": 390, "height": 800})
+        expect(page.locator("#topicList")).to_be_hidden()
+        expect(page.locator("#studyTopic")).to_have_value("gw27-care")
+        self.pick_topic("gw27-relations")
+        page.set_viewport_size({"width": 1280, "height": 720})
+        expect(current).to_be_in_viewport()
+        self.assertTrue(page.evaluate(inside))
 
     def test_lesson_catalogue_matches_plan_and_is_loaded_on_demand(self):
         page = self.page
@@ -91,13 +163,13 @@ class StudyTests(BrowserCase):
             self.assertTrue(page.evaluate("""policy => Array.from($("studyTopic").options)
                 .every(o => lessonById.get(o.value).task.startsWith(policy + "-"))""", str(policy)))
         page.select_option("#studyPolicy", "")
-        page.select_option("#studyTopic", "gw27-ib")
+        self.pick_topic("gw27-ib")
         expect(page.locator("#studyFocus")).to_contain_text("10교")
         expect(page.locator("#studyFocus")).to_contain_text("5교")
         expect(page.locator("#studySource")).not_to_contain_text("쪽")
         page.click("#showOutline")
         expect(page.locator("#studyOutline")).to_contain_text("관심학교·후보학교·인증학교")
-        page.select_option("#studyTopic", "gw27-teacher")
+        self.pick_topic("gw27-teacher")
         expect(page.locator("#studyOutline")).to_contain_text("학교민원대응지원팀")
         expect(page.locator("#studyOutline")).not_to_contain_text("관심학교")
 
@@ -122,26 +194,26 @@ class StudyTests(BrowserCase):
             page.click("#topicNext")
             self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-literacy:" + tab)
         page.click('[data-format="essay"]')
-        page.select_option("#studyTopic", extra)
+        self.pick_topic(extra)
         page.select_option("#studyPolicy", "2")
         self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-region:essay")
         page.select_option("#studyPolicy", "")
-        page.select_option("#studyTopic", "gw27-small")
+        self.pick_topic("gw27-small")
         page.click('[data-format="interview"]')
         expect(page.locator("#interviewPassage")).to_be_hidden()
-        page.select_option("#studyTopic", extra)
+        self.pick_topic(extra)
         page.reload()
         expect(page.locator("#studyTopic")).to_have_value(extra)
-        page.select_option("#studyTopic", "gw27-books")
+        self.pick_topic("gw27-books")
         self.assertEqual(page.evaluate("state.selectedTopicId"), "gw27-books:interview")
 
     def test_competency_interview_preserves_other_answers_and_daily_checks(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 840})
-        page.select_option("#studyTopic", "gw27-overview")
+        self.pick_topic("gw27-overview")
         page.click('[data-format="interview"]')
         primary = page.input_value("#sourceText")
-        page.select_option("#studyTopic", "gw27-small:interview-extra")
+        self.pick_topic("gw27-small:interview-extra")
         expect(page.locator("#interviewPassage")).to_contain_text("편도 50분")
         expect(page.locator("#studyQuestion")).to_contain_text("세 가지")
         expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=248")
@@ -168,10 +240,10 @@ class StudyTests(BrowserCase):
         page.click("#interviewReset")
         page.click("#interviewReveal")
         page.fill("#sourceText", "내가 고른 세 가지 역량입니다.")
-        page.select_option("#studyTopic", "gw27-overview")
+        self.pick_topic("gw27-overview")
         expect(page.locator("#sourceText")).to_have_value(primary)
         expect(page.locator("#lessonDone")).not_to_be_checked()
-        page.select_option("#studyTopic", "gw27-small:interview-extra")
+        self.pick_topic("gw27-small:interview-extra")
         page.reload()
         page.click("#interviewReveal")
         expect(page.locator("#sourceText")).to_have_value("내가 고른 세 가지 역량입니다.")
@@ -179,7 +251,7 @@ class StudyTests(BrowserCase):
         expect(page.locator("#practiceTopicSelect")).to_have_value("gw27-small:interview-extra")
         expect(page.locator("#practiceMark")).to_be_hidden()
         page.click("#topicManageButton")
-        page.select_option("#studyTopic", "gw27-overview")
+        self.pick_topic("gw27-overview")
         expect(page.locator("#interviewPassage")).to_be_hidden()
         expect(page.locator("#studySource")).to_have_text("강원교육 주요업무계획")
         expect(page.locator("#courseTotal")).to_have_text("0 / 35일 완료 · 0 / 105개")
@@ -231,7 +303,7 @@ class StudyTests(BrowserCase):
         page.set_viewport_size({"width": 320, "height": 780})
         review = page.locator("#interviewReview")
         expect(review).to_be_hidden()
-        page.select_option("#studyTopic", "gw27-ai")
+        self.pick_topic("gw27-ai")
         page.click('[data-format="interview"]')
         expect(page.locator("#sourceText")).to_have_value(re.compile("인공지능 튜터"))
         items = review.locator("li")
@@ -250,7 +322,7 @@ class StudyTests(BrowserCase):
             page.click("#interviewReset")
             expect(review).to_be_visible()
             expect(items.first).to_be_hidden()
-        page.select_option("#studyTopic", "gw27-coaching")
+        self.pick_topic("gw27-coaching")
         review.locator(":scope > summary").click()
         expect(items.first).to_contain_text("장학을 평가로")
         expect(items.first.locator("p")).to_be_hidden()
@@ -262,7 +334,7 @@ class StudyTests(BrowserCase):
         page.set_viewport_size({"width": 320, "height": 780})
         review = page.locator("#essayReview")
         expect(review).to_be_hidden()
-        page.select_option("#studyTopic", "gw27-integrated")
+        self.pick_topic("gw27-integrated")
         page.click('[data-format="essay"]')
         expect(page.locator("#studyQuestion")).to_contain_text("자료 1의 기록을 하나로 엮어")
         sources = page.locator("#caseSources")
@@ -280,7 +352,7 @@ class StudyTests(BrowserCase):
         expect(items.last.locator("p")).to_contain_text("첫 만남의 날짜")
         expect(items.first.locator("p")).to_be_hidden()
         self.assertTrue(review.evaluate("el => el.scrollWidth <= el.clientWidth"))
-        page.select_option("#studyTopic", "gw27-ai")
+        self.pick_topic("gw27-ai")
         expect(items.first).to_be_hidden()
         review.locator(":scope > summary").click()
         expect(items.first).to_contain_text("긴 대화를 모두")
@@ -295,7 +367,7 @@ class StudyTests(BrowserCase):
     def test_format_changes_preserve_edits_and_restore_only_one_answer(self):
         page = self.page
         source = page.locator("#sourceText")
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         prompt = page.locator("#studyQuestion").inner_text()
         source.fill("따로 정리한 핵심입니다.")
         page.click('[data-format="essay"]')
@@ -313,10 +385,10 @@ class StudyTests(BrowserCase):
         interview = source.input_value()
         source.fill("제 면접 답변입니다.")
         page.select_option("#studyPolicy", "5")
-        page.select_option("#studyTopic", "gw27-evaluation")
+        self.pick_topic("gw27-evaluation")
         expect(page.locator("#studyQuestion")).to_contain_text("학교평가")
         page.select_option("#studyPolicy", "")
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.reload()
         expect(page.locator('[data-format="interview"]')).to_have_attribute("aria-pressed", "true")
         expect(source).to_have_value("제 면접 답변입니다.")
@@ -371,7 +443,7 @@ class StudyTests(BrowserCase):
 
     def test_practice_resumes_separately_for_each_format(self):
         page = self.page
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.click('[data-format="essay"]')
         page.click("#startButton")
         page.click("#memorizeBtn")
@@ -453,7 +525,7 @@ class StudyTests(BrowserCase):
                                    *task["actions"]):
                         self.assertTrue(detail and detail in answer)
         self.assertEqual(page.evaluate("state.topics.length"), 1)
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.click('[data-format="plan"]')
         expect(page.locator("#planCaseA")).to_contain_text("낱말")
         expect(page.locator("#planCaseB")).to_contain_text("방학")
@@ -538,7 +610,7 @@ class StudyTests(BrowserCase):
     def test_mobile_plan_viewer_print_navigation_and_overflow(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 760})
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.click('[data-format="plan"]')
         expect(page.locator("#planPageCount")).to_contain_text("4 / 4쪽")
         page.click("#planPreviewButton")
@@ -597,7 +669,7 @@ class StudyTests(BrowserCase):
         page.click("#planWrite")
         expect(page.locator("#planDraft")).to_have_value("예전부터 쓴 내 기획안")
         expect(page.locator("#planTime")).to_have_text("01:30")
-        page.select_option("#studyTopic", "gw27-small")
+        self.pick_topic("gw27-small")
         expect(page.locator("#sourceText")).to_have_value("수정한 예시 기획안")
 
     def test_roman_plan_upgrade_and_numbering_feedback_preserve_draft(self):
@@ -635,7 +707,7 @@ class StudyTests(BrowserCase):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 790})
         self.pause_clock()
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.click('[data-format="plan"]')
         sample = page.input_value("#sourceText")
         page.click("#planWrite")
@@ -662,13 +734,13 @@ class StudyTests(BrowserCase):
         expect(timer).to_have_text(paused)
         page.click("#planTimerToggle")
         page.clock.fast_forward(4000)
-        page.select_option("#studyTopic", "gw27-small")
+        self.pick_topic("gw27-small")
         expect(page.locator("#planWorkspace")).to_be_hidden()
         page.click("#planWrite")
         expect(draft).to_have_value("")
         expect(timer).to_have_text("80:00")
         draft.fill("작은학교 기획안")
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.reload()
         expect(page.locator("#planWrite")).to_have_text("기획안 이어 쓰기")
         page.click("#planWrite")
@@ -691,7 +763,7 @@ class StudyTests(BrowserCase):
 
     def test_plan_sentence_practice_keeps_draft_separate(self):
         page = self.page
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.click('[data-format="plan"]')
         page.click("#planWrite")
         page.fill("#planDraft", "내가 작성한 기획안")
@@ -747,7 +819,7 @@ class StudyTests(BrowserCase):
         expect(p.locator("#planCosts tbody tr")).to_have_count(5)
         expect(p.locator("#planCosts")).to_contain_text("하천 탐구 동아리")
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
-        p.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         p.click("#planCosts summary")
         expect(p.locator("#planCosts")).to_contain_text("두드림학교 맞춤 지도")
         expect(p.locator("#planCosts")).not_to_contain_text("하천 탐구 동아리")
@@ -830,7 +902,7 @@ class StudyTests(BrowserCase):
         self.assertGreater(len(page.input_value("#sourceText")), 1650)
         page.reload()
         expect(page.locator("#studyTopic")).to_have_value("gw27-evaluation")
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         expect(page.locator("#sourceText")).to_have_value("내가 쓴 논술입니다.")
         page.click("#personalMode")
         expect(page.locator("#sourceText")).to_have_value("이전 버전에서 제공한 예시입니다.")
@@ -839,7 +911,7 @@ class StudyTests(BrowserCase):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 790})
         self.pause_clock()
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         page.click('[data-format="interview"]')
         timer = page.locator("#interviewTime")
         expect(timer).to_have_text("05:00")
@@ -868,7 +940,7 @@ class StudyTests(BrowserCase):
         expect(page.locator("#interviewStatus")).to_contain_text("구상 완료")
         page.click("#interviewToggle")
         page.click("#interviewNext")
-        page.select_option("#studyTopic", "gw27-evaluation")
+        self.pick_topic("gw27-evaluation")
         expect(page.locator("#individualPrompt")).to_be_hidden()
         expect(page.locator("#interviewPlan")).to_be_visible()
         expect(timer).to_have_text("05:00")
@@ -882,7 +954,7 @@ class StudyTests(BrowserCase):
         source = page.locator("#sourceText")
         expect(source).to_have_value("나의 기존 답안입니다.")
         page.click("#studyMode")
-        page.select_option("#studyTopic", "gw27-basic")
+        self.pick_topic("gw27-basic")
         original = source.input_value()
         self.assertIn("강원 채움 ON", original)
         source.fill("수정한 기본 답안입니다.")
@@ -911,7 +983,7 @@ class StudyTests(BrowserCase):
     def test_mobile_practice_switching_and_resuming(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 780})
-        page.select_option("#studyTopic", "gw27-integrated")
+        self.pick_topic("gw27-integrated")
         page.click("#startButton")
         page.click("#memorizeBtn")
         page.fill("#userInput", "지각이 잦아진")

@@ -66,6 +66,38 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   mask-image: linear-gradient(90deg, transparent, #0003 9%, #000 33%);
 }
 #courseToday[hidden] { display: none; }
+/* A few petals drift through the picture only. They fade out before the title, and stay away when motion is reduced. */
+.petals { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .petals {
+    display: block; position: absolute; inset: 0 0 0 auto; width: 64%; z-index: -1; overflow: hidden; pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 4%, #000 34%);
+  }
+  /* Each column is as tall as the picture, so 100% always means a fall from its top to its bottom. */
+  .petals i { position: absolute; top: 0; left: var(--x); width: calc(var(--size) * var(--grow, 1.4)); height: 100%; opacity: 0; animation: petal-fall var(--time) linear var(--wait) infinite; }
+  .petals i::before {
+    content: ""; display: block; aspect-ratio: 1; animation: petal-turn calc(var(--time) / 3.4) ease-in-out var(--wait) infinite alternate;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3CradialGradient id='a' cx='.5' cy='1' r='1'%3E%3Cstop stop-color='%23ec92ad'/%3E%3Cstop offset='.55' stop-color='%23f7bccb'/%3E%3Cstop offset='1' stop-color='%23fde4ea'/%3E%3C/radialGradient%3E%3Cpath d='M10 19C4 15 2 9 5 3c1-2 3-2 5 1 2-3 4-3 5-1 3 6 1 12-5 16Z' fill='url(%23a)'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .petals i:nth-child(1) { --x: 96%; --size: 13px; --time: 15s; --wait: -2s; }
+  .petals i:nth-child(2) { --x: 82%; --size: 10px; --time: 19s; --wait: -11s; }
+  .petals i:nth-child(3) { --x: 104%; --size: 11px; --time: 17s; --wait: -7s; }
+  .petals i:nth-child(4) { --x: 62%; --size: 9px; --time: 21s; --wait: -4s; }
+  .petals i:nth-child(5) { --x: 90%; --size: 9px; --time: 18s; --wait: -14s; }
+  .petals i:nth-child(6) { --x: 72%; --size: 12px; --time: 16s; --wait: -9s; }
+  .petals i:nth-child(7) { --x: 52%; --size: 8px; --time: 22s; --wait: -17s; }
+  .petals i:nth-child(8) { --x: 100%; --size: 8px; --time: 20s; --wait: -5s; }
+  .petals i:nth-child(9) { --x: 87%; --size: 11px; --time: 23s; --wait: -20s; }
+}
+@keyframes petal-fall {
+  from { transform: translate(0, -16px); opacity: 0; }
+  8%, 84% { opacity: .92; }
+  to { transform: translate(var(--drift, -290px), 100%); opacity: 0; }
+}
+@keyframes petal-turn {
+  from { transform: translateX(-9px) rotate(-35deg) rotateY(10deg); }
+  to { transform: translateX(15px) rotate(120deg) rotateY(58deg); }
+}
 #courseToday:hover { transform: none; box-shadow: none; }
 .today-info, .today-open { display: inline-flex; align-items: center; gap: 11px; }
 .today-info { font-size: .86rem; font-weight: 500; color: #465f76; }
@@ -122,6 +154,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
 #openSchedule { width: 100%; color: #0765ac; background: #edf6ff; border: 0; margin-top: 15px; }
 #openSchedule:hover:not(:disabled) { background: #dcefff; }
 #openSchedule .line-icon, .topic-pager .line-icon { width: 16px; height: 16px; color: inherit; }
+.topic-head { display: flex; align-items: center; justify-content: space-between; }
 .study-fields .topic-field { margin-top: 16px; }
 .study-fields .topic-field label { font-size: .85rem; font-weight: 600; color: #465d74; }
 .topic-select {
@@ -129,8 +162,47 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   background: white url("data:image/svg+xml,%3Csvg viewBox='0 0 18 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 7 5 5 5-5' stroke='%23475d74' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 17px;
   text-overflow: ellipsis;
 }
-.topic-pager { display: grid; gap: 9px; grid-template-columns: 1fr 1fr; margin-top: 17px; }
-.topic-pager button { color: #405976; gap: 4px; }
+.topic-pager { display: flex; gap: 6px; margin-block: -5px; }
+.topic-pager button { color: #405976; width: 34px; min-height: 34px; padding: 0; }
+#topicList { display: none; }
+@media (min-width: 851px) {
+  /* The rail takes its height from the answer beside it, so a long list never stretches the page. */
+  #studyRail:not([hidden]) { display: flex; flex-direction: column; align-self: stretch; contain: size; min-height: 640px; }
+  .rail-card { flex: none; }
+  .study-fields {
+    flex: 0 1 auto; min-height: 0; max-height: calc(100dvh - 32px); position: sticky; top: 16px;
+    display: flex; flex-direction: column; padding-bottom: 8px;
+  }
+  .study-fields .topic-field { margin-top: 14px; }
+  .study-fields .topic-field label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .study-fields .topic-picker { display: none; }
+  #topicList {
+    display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    margin: 10px -14px 0; padding: 0 6px 8px;
+  }
+}
+#topicList h3 {
+  position: sticky; top: 0; z-index: 1; padding: 9px 8px 6px; background: var(--panel);
+  font-size: .78rem; font-weight: 650; letter-spacing: -.02em; color: #5b6f86;
+}
+#topicList button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; text-align: left;
+  border: 0; border-radius: 8px; font-size: .88rem; font-weight: 500; line-height: 1.4; letter-spacing: -.025em;
+  color: #2b4059; background: none;
+}
+#topicList button:hover { background: #f1f6fb; box-shadow: none; transform: none; }
+#topicList button[aria-current] { background: #e6f2fd; color: #075a99; font-weight: 650; }
+#topicList button:focus-visible { outline-offset: -2px; }
+.topic-day { flex: none; width: 25px; text-align: center; font-size: .78rem; font-weight: 600; color: #6b7f95; font-variant-numeric: tabular-nums; }
+#topicList [aria-current] .topic-day { color: inherit; }
+.topic-name { flex: 1; min-width: 0; }
+#topicList small { flex: none; padding: 1px 6px; border-radius: 9px; font-size: .7rem; font-weight: 650; color: white; background: #255779; }
+.topic-marks { flex: none; display: flex; gap: 3px; }
+#topicList :is(small,.topic-marks)[hidden] { display: none; }
+.topic-marks i { width: 7px; height: 7px; border-radius: 50%; background: #d5dfe9; }
+.topic-marks i[data-done] { background: var(--sky); }
+.topic-marks i[data-done]:nth-child(2) { background: #5e6db3; }
+.topic-marks i[data-done]:nth-child(3) { background: #f47920; }
 /* Lesson and answer editor */
 .workbook { --inset: 28px; padding: 0 var(--inset) 24px; }
 .workbook:has(#studyPanel[hidden]) { padding-top: 16px; }
@@ -267,7 +339,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   #studyRail { gap: 0; border-radius: 15px; background: #fff; border: 1px solid var(--line); box-shadow: var(--card-shadow); }
   .rail-card { border: 0; padding: 14px 18px; box-shadow: none; background: none; }
   .course { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; }
-  .course h2 .line-icon, #courseBreakdown, .topic-pager, #fieldsTitle { display: none; }
+  .course h2 .line-icon, #courseBreakdown, .topic-head { display: none; }
   .source-section .rail-card h2 { font-size: .99rem; margin: 0; }
   .course-stats { grid-column: 1; grid-row: 1 / 3; margin: 0; }
   .progress-ring { width: 50px; }
@@ -299,6 +371,8 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
     width: 100%;
     mask-image: linear-gradient(90deg, #0001, #0002 30%, #0004 50%, #000 76%);
   }
+  .petals { width: 54%; --drift: -110px; --grow: 1; }
+  .petals i:nth-child(n+7) { display: none; }
   .today-info { font-size: .75rem; gap: 8px; }
   #sourceHeading { padding-left: 8px; }
   #courseTopic { font-size: clamp(1.14rem,4.95vw,1.5rem); max-width: 65%; margin: 9px 0 13px; }
@@ -310,6 +384,9 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   .progress-ring { width: 44px; }
   .progress-ring::before { inset: 4px; }
   .progress-ring strong { font-size: .75rem; }
+  .study-fields { grid-template-columns: 1fr; gap: 8px; }
+  .study-fields .topic-field { display: grid; align-items: center; grid-template-columns: 72px minmax(0,1fr); }
+  .study-fields .topic-field label { margin: 0; }
   .study-fields .topic-select { font-size: .84rem; padding: 6px 23px 6px 9px; background-position: right 6px center; height: 41px; }
   .workbook { --inset: 16px; border-radius: 15px; padding-bottom: 15px; }
   #studyFormats { grid-template-columns: 1.35fr 1fr 1fr 1fr; margin-bottom: 16px; }
@@ -343,9 +420,6 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   #scheduleCounts div::before { display: none; }
 }
 @media (max-width: 380px) {
-  .study-fields { grid-template-columns: 1fr; }
-  .study-fields .topic-field { display: grid; align-items: center; grid-template-columns: 72px minmax(0,1fr); }
-  .study-fields .topic-field label { margin: 0; }
   #courseToday { padding: 14px; }
   #courseToday::before { background-position: right -23px center; }
   .rail-card { padding-inline: 10px; }

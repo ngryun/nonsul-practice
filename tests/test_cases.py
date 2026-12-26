@@ -23,7 +23,7 @@ class CaseTests(BrowserCase):
             ("sel", 8, "4,000", "도움 요청 경로 확인"),
             ("concept", 6, "3,000", "전이 과제 설계"),
         ]:
-            page.select_option("#studyTopic", f"gw27-{name}")
+            self.pick_topic(f"gw27-{name}")
             for tab in ("core", "plan"):
                 page.click(f"#studyFormats [data-format={tab}]")
                 expect(page.locator("#caseBook")).to_be_visible()
@@ -65,12 +65,12 @@ class CaseTests(BrowserCase):
             expect(page.locator("#oralPassage table")).to_have_count(0)
             page.click("#oralClose")
         page.reload()
-        page.select_option("#studyTopic", "gw27-sel")
+        self.pick_topic("gw27-sel")
         page.click("#studyFormats [data-format=plan]")
         page.click("#openWriter")
         expect(page.locator('#wrBody [data-field="2"]')).to_have_value("도움 요청 경로 확인")
         page.click("#wrClose")
-        page.select_option("#studyTopic", "gw27-mind")
+        self.pick_topic("gw27-mind")
         expect(page.locator("#caseSources")).to_be_hidden()
         expect(page.locator("#caseBook")).to_be_hidden()
         expect(page.locator("#planCaseA")).to_be_visible()

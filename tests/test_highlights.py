@@ -25,7 +25,7 @@ class StudyHighlightsTests(BrowserCase):
     def test_preview_preserves_editor_text_scroll_and_user_changes(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 840})
-        page.select_option("#studyTopic", "gw27-credit")
+        self.pick_topic("gw27-credit")
         page.click('[data-format="essay"]')
         ink = page.locator("#sourceHighlights")
         answer = page.input_value("#sourceText")
@@ -69,7 +69,7 @@ class StudyHighlightsTests(BrowserCase):
 
     def test_extra_prompt_hides_all_six_competencies_until_reveal(self):
         page = self.page
-        page.select_option("#studyTopic", "gw27-small:interview-extra")
+        self.pick_topic("gw27-small:interview-extra")
         expect(page.locator("#sourceHighlights")).to_be_hidden()
         expect(page.locator("#sourceHighlightToggle")).to_be_hidden()
         page.click("#interviewReveal")

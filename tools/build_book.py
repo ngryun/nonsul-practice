@@ -1,12 +1,14 @@
-"""Rebuild study-2027.pdf, the 214-page book, from the site's current text.
+"""Rebuild study-2027.pdf, the 249-page book, from the site's current text.
 
     python3 tools/build_book.py              print, bind and check the book, then replace study-2027.pdf
     python3 tools/build_book.py --check      only check that the existing study-2027.pdf carries the site's text
     python3 tools/build_book.py --keep DIR   also keep the printed parts and the new book in DIR
 
-Run it after changing a question or an answer in study-2027.js. The book is the two front pages, six pages
-a day for 35 days (essay, four plan pages, interview) and a two-page appendix. The steps are in tools/book:
+Run it after changing a question or an answer in study-2027.js. The book is the two front pages, seven
+pages a day for 35 days (essay question, essay answer, four plan pages, interview) and a two-page appendix.
+The steps are in tools/book:
 
+    front.py     the 35-day schedule and the weekly record   Playwright
     pages.py     essay, interview and appendix pages         Playwright
     plans.py     plan pages, with the site's own pagination  Playwright
     bind.py      page numbers, labels, bookmarks and links   pypdf
@@ -14,9 +16,6 @@ a day for 35 days (essay, four plan pages, interview) and a two-page appendix. T
     compare.py   what changed since the last edition         pypdf, pypdfium2
 
 pdfenv.py says how the two sets of libraries are found.
-
-front.pdf holds the two front pages (the 35-day schedule and the weekly review record) as finished pages.
-Nothing here draws them, so bind.py stops when a topic's title no longer matches the schedule.
 """
 import argparse
 import json
@@ -27,18 +26,22 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from book.front import print_front
 from book.pages import APPENDIX, print_pages
 from book.plans import print_plans
 from pdfenv import INDEX, ROOT, pdf_python, run_pdf_step
 
 BOOK = ROOT / "study-2027.pdf"
 STEPS = Path(__file__).resolve().parent / "book"
+PER_DAY = 7  # pages a day, as bind.py puts them together
 
 TOPICS = r"""() => lessons.map((lesson, i) => {
   const get = format => lessonById.get(lesson.id + ':' + format);
   return {
     no: i + 1, id: lesson.id, title: lesson.title,
     essayQuestion: get('essay').question, essay: get('essay').answer,
+    // Everything the question sheet must show besides the question, piece by piece.
+    essaySheet: [...essayMaterials(get('essay')).querySelectorAll('strong, th, td, p, li')].map(part => part.textContent).filter(Boolean),
     plan: get('plan').answer,
     interviewQuestion: get('interview').question, interview: get('interview').answer,
     outline: get('interview').outline, individual: lesson.individualQuestion
@@ -67,7 +70,8 @@ def build(keep=None, check_only=False):
             site = read_site(browser)
             (work / "site.json").write_text(json.dumps(site, ensure_ascii=False), encoding="utf-8")
             if not check_only:
-                print("printing the essay, interview and appendix pages")
+                print("printing the front, essay, interview and appendix pages")
+                print_front(browser, [topic["title"] for topic in site["topics"]], PER_DAY, work)
                 print_pages(browser, INDEX, work)
                 print("printing the plan pages")
                 print_plans(browser, INDEX, work)
@@ -78,7 +82,7 @@ def build(keep=None, check_only=False):
             return
         new = work / "book.pdf"
         print("binding")
-        run_pdf_step(STEPS / "bind.py", work, STEPS / "front.pdf", new)
+        run_pdf_step(STEPS / "bind.py", work, new)
         run_pdf_step(STEPS / "check.py", new, work / "site.json")
         if BOOK.is_file():
             print(f"comparing with the existing {BOOK.name}")

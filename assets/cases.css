@@ -5,7 +5,8 @@
 .case-materials small { color: #576c80; display: block; margin-top: 9px; font-size: .84em; }
 .case-materials table { background: white; border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0 17px; font-size: .96em; }
 .case-materials :is(td,th) { padding: 8px 10px; border: 1px solid #d7e3ec; line-height: 1.55; text-align: center; vertical-align: middle; }
-.case-materials th:first-child { width: 60%; text-align: left; }
+.case-materials th:first-child { text-align: left; }
+.case-materials:not(.essay-materials) th:first-child { width: 60%; }
 .case-materials .case-compare th:first-child { width: 40%; }
 .case-materials thead th { background: #edf5fc; color: #275373; font-weight: 650; }
 .case-materials tbody th { font-weight: 500; }
@@ -18,6 +19,14 @@
 .case-conditions { counter-reset: condition; }
 .case-conditions li { counter-increment: condition; padding-left: 1.5em; text-indent: -1.5em; }
 .case-conditions li::before { content: counter(condition) "."; display: inline-block; width: 1.5em; text-indent: 0; color: #075e96; font-weight: 650; }
+.essay-materials { padding: 16px 18px; border: 1px solid #dce5ec; border-radius: 10px; background: #fcfdfe; }
+.essay-materials :is(table,p,ul) + strong { margin-top: 18px; }
+.essay-materials table { margin: 8px 0 10px; }
+.essay-materials .case-text { text-align: left; }
+.essay-materials td.case-text { font-weight: 400; }
+.essay-materials .case-voices li { padding-left: 0; text-indent: 0; }
+.essay-materials .case-voices b { display: inline; margin-right: 8px; }
+.essay-materials :is(table,p) + .case-voices, .essay-materials .case-voices + .case-voices { margin-top: 6px; }
 .case-analysis { margin-top: 14px; padding: 11px 15px; border: 1px solid #dce5ec; background: #fcfdfe; border-radius: 10px; }
 .case-analysis summary { font-size: .92em; font-weight: 650; color: #095785; cursor: pointer; }
 .case-analysis ul { margin: 12px 0; padding-left: 19px; }
@@ -27,15 +36,17 @@
 #wrReference .case-materials { margin-top: 18px; }
 #wrReference :is(.case-analysis,.case-materials) { font-size: .89rem; }
 #wrReference .case-materials :is(td,th) { padding: 6px 4px; font-size: .81rem; }
-#wrReference .case-materials th:first-child { width: 54%; }
+#wrReference .case-materials:not(.essay-materials) th:first-child { width: 54%; }
 #wrReference .case-materials .case-compare th:first-child { width: 38%; }
+#wrReference .essay-materials { padding: 14px 11px; }
 #wrReference .case-voices li { padding-left: 0; text-indent: 0; }
 #wrReference .case-voices b { display: block; width: auto; }
 @media(max-width: 580px) {
   .case-materials :is(td,th) { padding: 6px 4px; font-size: .82rem; }
-  .case-materials th:first-child { width: 54%; }
+  .case-materials:not(.essay-materials) th:first-child { width: 54%; }
   .case-materials .case-compare th:first-child { width: 38%; }
   .case-voices li { padding-left: 0; text-indent: 0; }
   .case-voices b { display: block; width: auto; }
   .case-materials, .case-analysis { font-size: .88rem; }
+  .essay-materials { padding: 14px 11px; }
 }

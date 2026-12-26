@@ -142,7 +142,7 @@ class StudyTests(BrowserCase):
         page.select_option("#studyTopic", "gw27-small:interview-extra")
         expect(page.locator("#interviewPassage")).to_contain_text("편도 50분")
         expect(page.locator("#studyQuestion")).to_contain_text("세 가지")
-        expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=213")
+        expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=248")
         expect(page.locator("#lessonMark")).to_be_hidden()
         expect(page.locator("#sourceText")).to_be_hidden()
         expect(page.locator("#competencyReview")).to_be_hidden()
@@ -188,15 +188,27 @@ class StudyTests(BrowserCase):
             const essay = lessonById.get(lesson.id + ':essay');
             const oral = lessonById.get(lesson.id + ':interview');
             return [lesson.id, essay.question, oral.question,
-                    essay.answer, oral.answer, essay.essayCases, oral.interviewCases];
+                    essay.answer, oral.answer, essay.essayCases, oral.interviewCases,
+                    essay.essayMaterials, essay.essayConditions, essay.essayOutline];
         })""")
         self.assertEqual(len(entries), 35)
         for column in range(5):
             self.assertEqual(len({entry[column] for entry in entries}), 35)
-        for topic, prompt, question, essay, oral, cases, spoken_cases in entries:
+        for (topic, prompt, question, essay, oral, cases, spoken_cases,
+             materials, conditions, outline) in entries:
             with self.subTest(topic=topic):
-                self.assertIn("예상되는 문제점 두 가지", prompt)
-                self.assertIn("극복 방안", prompt)
+                self.assertTrue(prompt.endswith("논하시오."))
+                self.assertEqual(len(materials), 2)
+                for material in materials:
+                    self.assertTrue(material["caption"])
+                    self.assertTrue(any(material.get(key) for key in ("rows", "text", "notes", "voices")))
+                    for row in material.get("rows", []):
+                        self.assertEqual(len(row), len(material["headers"]))
+                self.assertEqual(len(conditions), 3)
+                self.assertTrue(any("예상되는 어려움 두 가지와 대안" in c for c in conditions))
+                self.assertIn("1,700자", conditions[2])
+                self.assertEqual(len(outline), 5)
+                self.assertEqual(len(essay.split("\n\n")), 8)
                 self.assertEqual(len(cases), 2)
                 for case in cases:
                     self.assertIn(case["problem"] + " " + case["response"], essay.split("\n\n"))
@@ -251,25 +263,31 @@ class StudyTests(BrowserCase):
         expect(review).to_be_hidden()
         page.select_option("#studyTopic", "gw27-integrated")
         page.click('[data-format="essay"]')
-        expect(page.locator("#studyQuestion")).to_contain_text("추진 배경과 목적")
+        expect(page.locator("#studyQuestion")).to_contain_text("자료 1의 기록을 하나로 엮어")
+        sources = page.locator("#caseSources")
+        expect(sources.locator(".case-conditions li")).to_have_count(3)
+        expect(sources).to_contain_text("늦잠 잤어요")
+        self.assertTrue(sources.evaluate("el => el.scrollWidth <= el.clientWidth"))
         expect(review.locator("li").first).to_be_hidden()
         review.locator(":scope > summary").click()
         items = review.locator("li")
         expect(items).to_have_count(2)
-        expect(items.first).to_contain_text("지원 실적")
-        expect(items.last).to_contain_text("공백")
+        expect(items.first).to_contain_text("공백")
+        expect(items.last).to_contain_text("부끄러워하거나")
         expect(items.first.locator("p")).to_be_hidden()
         items.first.locator("summary").click()
-        expect(items.first.locator("p")).to_contain_text("지키고 싶은 활동")
+        expect(items.first.locator("p")).to_contain_text("첫 만남의 날짜")
         expect(items.last.locator("p")).to_be_hidden()
         self.assertTrue(review.evaluate("el => el.scrollWidth <= el.clientWidth"))
         page.select_option("#studyTopic", "gw27-ai")
         expect(items.first).to_be_hidden()
         review.locator(":scope > summary").click()
-        expect(items.first).to_contain_text("인공지능의 첫 답변")
+        expect(items.first).to_contain_text("긴 대화를 모두")
+        expect(sources).to_contain_text("이 과제의 평가 기준과 채점 결과")
         expect(items.first.locator("p")).to_be_hidden()
         page.click('[data-format="plan"]')
         expect(review).to_be_hidden()
+        expect(sources).to_be_hidden()
         page.click('[data-format="interview"]')
         expect(review).to_be_hidden()
 
@@ -280,7 +298,7 @@ class StudyTests(BrowserCase):
         prompt = page.locator("#studyQuestion").inner_text()
         source.fill("따로 정리한 핵심입니다.")
         page.click('[data-format="essay"]')
-        expect(page.locator("#studyQuestion")).to_contain_text("극복 방안")
+        expect(page.locator("#studyQuestion")).to_contain_text("기초학력 지원")
         expect(page.locator("#studyGoal")).to_contain_text("1,700자")
         essay = source.input_value()
         expect(page.locator("#charCountWithSpaces")).to_have_text(str(len(essay)) + "자")
@@ -358,7 +376,7 @@ class StudyTests(BrowserCase):
         page.click("#memorizeBtn")
         page.fill("#userInput", "논술 쓰는 중")
         page.select_option("#practiceTopicSelect", "gw27-small:essay")
-        expect(page.locator("#targetSentence")).to_contain_text("작은학교")
+        expect(page.locator("#targetSentence")).to_contain_text("텃밭도 한번 보여 주고")
         page.select_option("#practiceTopicSelect", "gw27-basic:essay")
         expect(page.locator("#userInput")).to_have_value("논술 쓰는 중")
         page.click("#topicManageButton")

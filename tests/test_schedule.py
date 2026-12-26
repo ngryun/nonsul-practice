@@ -16,17 +16,17 @@ class ScheduleTests(BrowserCase):
         links = p.locator("#scheduleRows a.course-pdf")
         targets = links.evaluate_all("links => links.map(a => [a.href, a.textContent, a.target])")
         self.assertEqual(targets, [
-            [f"{book.as_uri()}#page={start + 2}", f"PDF {start}~{start + 5}쪽", "_blank"]
-            for start in range(1, 211, 6)
+            [f"{book.as_uri()}#page={start + 2}", f"PDF {start}~{start + 6}쪽", "_blank"]
+            for start in range(1, 246, 7)
         ])
         p.select_option("#scheduleWeek", "5")
         row = p.locator("#scheduleRows tr:visible").last
         for checkbox in row.locator("input").all():
             checkbox.check()
         expect(row.locator("button small")).to_have_text("완료 · 복습")
-        expect(row.locator("a")).to_have_attribute("href", "study-2027.pdf#page=207")
+        expect(row.locator("a")).to_have_attribute("href", "study-2027.pdf#page=241")
         expect(row.locator("a")).to_have_accessible_name(
-            "35일차 작은학교와 강원온마을유학 · 통합 PDF 205~210쪽 (파일 207쪽부터, 새 탭)")
+            "35일차 작은학교와 강원온마을유학 · 통합 PDF 239~245쪽 (파일 241쪽부터, 새 탭)")
 
     def test_calendar_pdf_order_week_navigation_and_date_change(self):
         p = self.page
@@ -40,8 +40,8 @@ class ScheduleTests(BrowserCase):
         self.assertEqual(p.locator("#scheduleRows button span").all_text_contents(),
                          p.evaluate("lessons.map(l => l.title)"))
         expect(rows.first).to_have_attribute("aria-current", "date")
-        expect(rows.first).to_contain_text("1~6쪽")
-        expect(rows.last).to_contain_text("205~210쪽")
+        expect(rows.first).to_contain_text("1~7쪽")
+        expect(rows.last).to_contain_text("239~245쪽")
         p.check('input[value="gw27-basic:interview"]')
         p.fill("#scheduleStart", "2028-02-27")
         expect(rows.nth(2)).to_contain_text("2/29(화)")

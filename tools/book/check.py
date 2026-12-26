@@ -30,7 +30,7 @@ def check(book_path, site_path):
     with open(site_path, encoding="utf-8") as file:
         site = json.load(file)
     topics, extra = site["topics"], site["appendix"]
-    if len(book) != 2 + 6 * len(topics) + 2 or len(topics) != 35:
+    if len(book) != 2 + 7 * len(topics) + 2 or len(topics) != 35:
         print(f"{book_path}: {len(book)} pages for {len(topics)} topics")
         return 1
     texts = {}
@@ -47,7 +47,10 @@ def check(book_path, site_path):
             missing.append((page + 1, what, piece[:40]))
 
     for day, topic in enumerate(topics):
-        essay_page, interview_page = 2 + 6 * day, 2 + 6 * day + 5
+        sheet_page = 2 + 7 * day
+        essay_page, interview_page = sheet_page + 1, sheet_page + 6
+        for piece in (topic["title"], topic["essayQuestion"], *topic["essaySheet"]):
+            need("essay sheet", sheet_page, piece)
         for page, kind in ((essay_page, "essay"), (interview_page, "interview")):
             answer = book_name(topic[kind])
             need(f"{kind} title", page, topic["title"])

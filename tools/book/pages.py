@@ -1,9 +1,8 @@
 """Print the essay, interview and appendix pages of the book from the site's current text.
 
-The site has no view that looks like these pages, so they are laid out here: one A4 page for each essay and
-each interview answer, and two pages for the appendix (the extra interview question of day 35).
-The measurements were taken from the published book. With the text of that edition this prints the same
-line breaks on all 72 pages."""
+The site has no view that looks like these pages, so they are laid out here: two A4 pages for each essay (the
+question sheet with its materials, then the answer), one for each interview answer, and two pages for the
+appendix (the extra interview question of day 35)."""
 
 CSS = r"""
 @page { size: A4; margin: 0; }
@@ -40,6 +39,24 @@ h1 .num { margin-right: 14px; }
 .essay .body p { text-indent: 1em; }
 .essay .body p + p { margin-top: calc(var(--line) / 3); }
 .essay .body b { font-weight: 700; color: var(--accent); }
+
+/* Essay question: the two materials, the question with its conditions, and rows to plan the answer in. */
+.sheet .flow { top: 140px; height: 883px; display: flex; flex-direction: column; font-size: 10.4pt; line-height: 21px; color: #1b262e; }
+.sheet .ask { position: static; width: auto; margin-top: 14px; }
+.sheet .case-materials strong { display: block; margin: 0 0 6px; font-size: 10.6pt; line-height: 20px; color: var(--accent); }
+.sheet .case-materials :is(table, p, ul) + strong { margin-top: 15px; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 7px; }
+.sheet :is(th, td) { padding: 3.6px 9px; border: 1px solid #bccad5; font-size: 10pt; line-height: 19px; text-align: center; vertical-align: middle; }
+.sheet thead th { background: var(--tint); color: #274e70; font-weight: 700; }
+.sheet tbody th { font-weight: 500; text-align: left; }
+.sheet :is(th:first-child, .case-text) { text-align: left; }
+.sheet :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.sheet .case-voices li { margin-top: 2px; }
+.sheet .case-voices b { margin-right: 8px; font-weight: 700; color: #38546d; }
+.sheet .case-conditions { counter-reset: n; margin-top: 9px; padding: 0 13.6px; font-size: 10.6pt; line-height: 21.5px; }
+.sheet .case-conditions li:before { counter-increment: n; content: "조건 " counter(n); margin-right: 12px; font-weight: 700; color: var(--accent); }
+.sheet .memo { flex: 1; min-height: 0; margin-top: 15px; display: flex; flex-direction: column; border-top: 1px solid #a5b4c0; }
+.sheet .memo div { flex: 1; display: flex; border-bottom: 1px solid #d3dce3; padding-top: 6px; font-size: 9.4pt; line-height: 16px; color: #536673; }
 
 /* Interview: the answer above, the outline and the individual question anchored to the foot of the page. */
 .interview .label { top: 229px; display: flex; align-items: baseline; font-size: 11pt; line-height: 18px; font-weight: 700; color: var(--accent); }
@@ -186,6 +203,17 @@ BUILD = r"""data => {
   }
   for (const item of data.items) {
     if (data.kind === 'essay') {
+      const sheet = frame('sheet', '논술 문제', item, ['모의문항을 위해 만든 가상 수치와 사례입니다.']);
+      const flow = el('div', 'flow');
+      flow.innerHTML = item.materials;
+      // The site lists the conditions under the materials. Here they follow the question.
+      const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
+      conditions.previousElementSibling.remove();
+      flow.querySelector('small').remove();
+      memo.append(...['자료에서 읽은 문제와 원인', '나의 주장', '방안과 실행 주체', '예상되는 어려움과 대안', '맺음말'].map(text => el('div', '', text)));
+      flow.append(ask('논제', item.essayQuestion), conditions, memo);
+      sheet.append(flow);
+      document.body.append(sheet);
       const page = frame('essay', '논술 예시답안', item, [count(item.essay)]);
       const body = el('div', 'body');
       body.append(...item.essay.split('\n\n').map(text => paragraph(text, item.essayCases, ' ')));
@@ -201,7 +229,7 @@ BUILD = r"""data => {
       const spacing = Math.min(26, (1023 - start) / (rows + (body.children.length - 1) / 3));
       body.style.setProperty('--line', spacing + 'px');
       body.style.lineHeight = spacing + 'px';
-      report.push([item.no, rows, +spacing.toFixed(2)]);
+      report.push([item.no, rows, +spacing.toFixed(2), Math.round(memo.getBoundingClientRect().height / memo.children.length)]);
     } else {
       const page = frame('interview', '면접 예시답변', item, [el('i', '', '연습 기준'), ' 구상 5분 · 두 문항 답변 합계 5분']);
       const label = el('div', 'label');
@@ -240,6 +268,7 @@ DATA = r"""() => lessons.map((l, i) => {
   return {
     no: i + 1, title: l.title,
     policy: l.task ? l.task + ' ' + STUDY_POLICIES[+l.task[0]] : STUDY_POLICIES[0],
+    materials: essayMaterials(essay).outerHTML,
     essayQuestion: essay.question, essay: tidy(essay.answer), essayCases: l.essayCases,
     interviewQuestion: interview.question, interview: tidy(interview.answer), interviewCases: l.interviewCases,
     outline: interview.outline, individual: l.individualQuestion
@@ -255,7 +284,7 @@ APPENDIX = """() => {
 
 
 def print_pages(browser, index, out):
-    """Write essays.pdf (35 pages), interviews.pdf (35 pages) and appendix.pdf (2 pages) into the folder `out`."""
+    """Write essays.pdf (70 pages), interviews.pdf (35 pages) and appendix.pdf (2 pages) into the folder `out`."""
     page = browser.new_page(viewport={"width": 1150, "height": 860})
     page.route("https://**/*", lambda route: route.abort())
     page.goto(index.as_uri())
@@ -268,11 +297,15 @@ def print_pages(browser, index, out):
         sheet.goto("about:blank")
         report = sheet.evaluate(BUILD, {"css": CSS, "items": items, "kind": kind, "extra": extra})
         if kind == "essay":
-            # Each row is [day, lines of the answer, line height in px]. The lines are spread to fill the page.
+            # Each row is [day, lines of the answer, line height in px, height of a planning row on the question sheet].
+            # The lines of the answer are spread to fill the page.
             lines = [row[1] for row in report]
             print(f"  essays: {min(lines)}~{max(lines)} lines a page, tightest on day {lines.index(max(lines)) + 1}")
             cramped = [row[0] for row in report if row[2] < 19.5]
             assert not cramped, f"essays too long for one page (lines closer than 19.5px): days {cramped}"
+            print(f"  question sheets: planning rows {min(row[3] for row in report)}~{max(row[3] for row in report)}px high")
+            full = [row[0] for row in report if row[3] < 34]
+            assert not full, f"question sheets with no room left to plan the answer: days {full}"
         elif kind == "interview":
             # The last number of a row is the room left between the answer and the outline. Below zero they overlap.
             short = [i + 1 for i, row in enumerate(report) if row[-1] < 0]

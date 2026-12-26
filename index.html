@@ -1786,7 +1786,7 @@
         </div>
         <section id="caseSources" aria-label="자료 분석형 모의문항" hidden></section>
         <details class="case-review" id="essayReview" hidden>
-          <summary>예상 문제점과 극복 방안 연습</summary>
+          <summary>예상되는 어려움과 대안 연습</summary>
           <p>문제가 생기는 이유를 짚고, 누가 어떻게 해결할지 먼저 말해 보세요. 그런 다음 예시답안과 비교해 보세요.</p>
           <ol id="essayCases"></ol>
         </details>
@@ -3395,7 +3395,7 @@
         essay: {
           question: lesson.essayQuestion,
           answer: lesson.essay,
-          outline: [...lesson.outline, "정책을 실행할 때 예상되는 문제 두 가지를 짚고 각각의 원인에 맞는 극복 방안을 제시한다."]
+          outline: lesson.essayOutline || [...lesson.outline, "정책을 실행할 때 예상되는 문제 두 가지를 짚고 각각의 원인에 맞는 극복 방안을 제시한다."]
         },
         plan: planVariant(lesson),
         interview: { question: lesson.interviewQuestion, outline: lesson.interviewOutline, answer: lesson.interview }
@@ -3482,7 +3482,7 @@
     const SCHEDULE_KEY = "nonsul-practice/study-schedule-2027";
     const courseFormats = ["essay", "plan", "interview"];
     // The printed page numbers start after the schedule and weekly review sheets.
-    const courseBook = { file: "study-2027.pdf", frontPages: 2, pagesPerTopic: 6 };
+    const courseBook = { file: "study-2027.pdf", frontPages: 2, pagesPerTopic: 7 };
     const courseIds = lessons.map(lesson => courseFormats.map(format => studyId(lesson.id, format)));
     const scheduledAnswers = new Set(courseIds.flat());
     const dayMillis = 86400000;
@@ -3810,11 +3810,13 @@
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
       $("planDocumentButton").hidden = format !== "plan";
-      $("caseSources").hidden = $("caseBook").hidden = !lesson?.caseStudy;
+      const essaySheet = format === "essay" && !!lesson.essayMaterials;
+      $("caseBook").hidden = !lesson?.caseStudy;
+      $("caseSources").hidden = !lesson?.caseStudy && !essaySheet;
+      $("caseSources").setAttribute("aria-label", essaySheet ? "논술 자료와 조건" : "자료 분석형 모의문항");
       $("caseSources").replaceChildren();
-      if (lesson?.caseStudy) {
-        $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));
-      }
+      if (essaySheet) $("caseSources").append(essayMaterials(lesson));
+      else if (lesson?.caseStudy) $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));
       renderWriterEntry();
       renderCaseReview("essay", format === "essay" ? lesson.essayCases : null);
       renderCaseReview("interview", format === "interview" ? lesson.interviewCases : null);

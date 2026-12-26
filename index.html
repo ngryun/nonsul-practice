@@ -3363,7 +3363,7 @@
         "  다. " + (p.effect || ""),
         planSections[8],
         "  가. (학교) " + (p.admin?.[0] || ""),
-        "  나. (교육지원청) " + (p.admin?.[1] || "")
+        "  나. (" + (p.office || "교육지원청") + ") " + (p.admin?.[1] || "")
       ].join("\n");
     }
     function planVariant(lesson) {

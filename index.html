@@ -3259,6 +3259,8 @@
       briefing: ["학교별 추진 여건과 담당 부서 확인", "대상 선정 절차 및 학교별 운영 방법 협의", "학생과 가정의 참여 희망 및 지원 요구 확인"],
       pilot: "관내 희망교, 2027. 3.부터 12.까지",
       members: "공동 실천을 희망하는 동학년 또는 교과 교사",
+      practice: "수업 실천과 성찰",
+      observe: "동료 교사와 관찰 기록 작성",
       records: ["계획한 활동에 학생이 참여한 장면 기록", "참여가 어려웠던 장면과 교사의 지원 내용 기록"],
       sharing: "11월 권역별 나눔의 날에 실천 전후의 변화와 타교 적용 방안 협의",
       teachers: "공동 실천과 사례 나눔을 통한 교원의 수업 개선 역량 향상",
@@ -3345,9 +3347,9 @@
         label(2, 1),
         item(1, "구성", fill(w.members)),
         "    2) (운영 방법)",
-        "      가) 공동 설계 " + (s.design || ""),
-        "      나) 수업 실천과 성찰",
-        "        (1) 동료 교사와 관찰 기록 작성",
+        "      가) (공동 설계) " + (s.design || ""),
+        "      나) " + w.practice,
+        "        (1) " + w.observe,
         "          (가) " + fill(w.records[0]),
         "          (나) " + fill(w.records[1]),
         "        (2) " + (s.review || ""),
@@ -3430,6 +3432,11 @@
     }
     // Earlier editions ended three projects in every plan with a checking question.
     const dropPlanChecks = text => text.replace(/^    5\) \(점검 질문\) .*\n/gm, "");
+    const dropPlanPages = text => text.replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1");
+    // A plan saved from an earlier layout, with the pieces that have since changed brought up to date.
+    const currentPlanLayout = (text, lesson) => dropPlanChecks(dropPlanPages(text.replace(
+      "7. 예산 운용\n  가. 기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조",
+      costLines(lesson).join("\n"))));
     // Refresh only unchanged copies of the previous edition, including those restored from a backup.
     function refreshStoredLessons(library) {
       let changed = false;
@@ -3439,10 +3446,7 @@
         if (!lesson || topic.manualSourceSentences) continue;
         // Never change the row positions in a saved practice session or rewrite personal edits.
         if (lesson.format === "plan" && !topic.practiceSession && topic.sourceText.includes("7. 예산 운용\n")) {
-          const upgraded = dropPlanChecks(topic.sourceText.replace(
-            "7. 예산 운용\n  가. 기존 지원과 중복되는 지출을 조정하고 운영 후 집행 내역과 증빙 자료 대조",
-            costLines(lesson).join("\n")
-          ).replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1"));
+          const upgraded = currentPlanLayout(topic.sourceText, lesson);
           if (upgraded === lesson.answer) {
             topic.sourceText = upgraded;
             changed = true;
@@ -3450,7 +3454,7 @@
           }
         }
         if (lesson.format === "plan" && topic.sourceText !== lesson.answer &&
-            topic.sourceText.replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1") === lesson.answer) {
+            dropPlanPages(topic.sourceText) === lesson.answer) {
           const session = topic.practiceSession;
           if (session && session.sourceSignature === getSourceSentenceSignature(splitSourceTextIntoSentences(topic.sourceText))) {
             session.sourceSignature = getSourceSentenceSignature(splitSourceTextIntoSentences(lesson.answer));
@@ -3466,10 +3470,13 @@
           changed = true;
           continue;
         }
-        const version = hashText(topic.sourceText);
-        if (lesson.previous?.[lesson.format] !== version &&
-            lesson.previous?.[lesson.format + "Original"] !== version &&
-            !(lesson.format === "plan" && [lesson.previous?.planRoman, lesson.previous?.planEight].includes(version))) continue;
+        // previous names every earlier edition of an answer, one hash or a list for each format.
+        const earlier = lesson.previous || {};
+        const editions = [earlier[lesson.format], earlier[lesson.format + "Original"]]
+          .concat(lesson.format === "plan" ? [earlier.planRoman, earlier.planEight] : []).flat();
+        const copies = lesson.format === "plan"
+          ? [topic.sourceText, currentPlanLayout(topic.sourceText, lesson)] : [topic.sourceText];
+        if (!copies.some(text => editions.includes(hashText(text)))) continue;
         // Preserve existing practice on the old model until the learner chooses to restore it.
         if (["plan", "essay", "interview"].includes(lesson.format) &&
             (topic.practiceSession || Object.keys(topic.sentenceHighlights).length)) continue;

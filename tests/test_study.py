@@ -377,8 +377,17 @@ class StudyTests(BrowserCase):
                     self.assertRegex(line, r"^(\d+\.|  [가-하]\.|    \d+\)|      [가-하]\)|"
                                            r"        \(\d+\)|          \([가-하]\)) \S")
                 for label in ("교육과정 연계", "중점학교 운영", "교사 연수", "더배움공동체",
-                              "학교 컨설팅", "지역사회 연계", "(1) 동료 교사", "(가) 계획한 활동"):
+                              "학교 컨설팅", "지역사회 연계"):
                     self.assertIn(label, answer)
+                # A plan about something other than lessons words the learning community's lines itself.
+                own = plan.get("wording", {})
+                self.assertIn("      나) " + own.get("practice", "수업 실천과 성찰") + "\n"
+                              "        (1) " + own.get("observe", "동료 교사와 관찰 기록 작성") + "\n"
+                              "          (가) " + own.get("records", ["계획한 활동에 학생이 참여한 장면 기록"])[0] + "\n",
+                              answer)
+                for line in own.values():
+                    for text in [line] if isinstance(line, str) else line:
+                        self.assertIn(text, answer)
                 for example in plan["support"].values():
                     self.assertIn(example, answer)
                 for key in ("implication", "indicator", "share", "metric", "adjust", "effect", "followUp"):
@@ -566,7 +575,7 @@ class StudyTests(BrowserCase):
         self.assertEqual(re.findall(r"^\d+\. .+$", draft, re.M),
                          re.findall(r"^\d+\. .+$", p.input_value("#sourceText"), re.M))
         self.assertNotRegex(draft, r"[Ⅰ-ⅿ○●□■※|]")
-        self.assertIn("가) 공동 설계", draft)
+        self.assertIn("가) (공동 설계) \n      나) 수업 실천과 성찰\n        (1) 동료 교사와 관찰 기록 작성", draft)
         self.assertEqual(draft.count("추진과제 "), 8)
         expect(p.locator("#planPageCount")).to_contain_text("4 / 4쪽")
         expect(p.locator("#planNumberWarning")).to_be_hidden()
@@ -732,6 +741,24 @@ class StudyTests(BrowserCase):
                 topics[0].sourceText === lessonById.get(topics[0].id).answer &&
                 JSON.stringify(topics.slice(1)) === saved && !refreshStoredLessons(library);
         })"""))
+
+    def test_copies_of_every_earlier_edition_are_refreshed(self):
+        self.assertTrue(self.page.evaluate(r"""() => {
+            const essay = lessonById.get("gw27-basic:essay"), plan = lessonById.get("gw27-basic:plan");
+            const first = "첫 판의 논술입니다.", second = "둘째 판의 논술입니다.";
+            essay.previous.essay = [hashText(first), hashText(second)];
+            // An earlier wording of the plan, saved while projects still ended with a checking question.
+            const worded = plan.answer.replace("1. 배경\n  가. ", "1. 배경\n  가. 예전 문구 ");
+            const stored = worded.replace(/^(    4\) \(결과물\) .*\n)/gm, "$1    5) (점검 질문) 확인했는가?\n");
+            plan.previous.plan = ["none", hashText(worded)];
+            const topics = [first, second, stored, stored + "\n직접 보탠 줄"].map((sourceText, i) =>
+                createTopicRecord({id: i < 2 ? essay.id : plan.id, sourceText}));
+            const library = {topics, selectedTopicId: topics[0].id};
+            return stored.split("\n").length === plan.answer.split("\n").length + 3 &&
+                refreshStoredLessons(library) && !refreshStoredLessons(library) &&
+                topics[0].sourceText === essay.answer && topics[1].sourceText === essay.answer &&
+                topics[2].sourceText === plan.answer && topics[3].sourceText.endsWith("직접 보탠 줄");
+        }"""))
 
     def test_previous_default_is_upgraded_while_custom_work_stays_intact(self):
         page = self.page

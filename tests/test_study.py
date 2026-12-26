@@ -44,8 +44,10 @@ class StudyTests(BrowserCase):
 
     def test_study_header_and_controls_fit_long_topics(self):
         page = self.page
-        logo = page.get_by_alt_text("모두가 빛나는 강원교육")
-        self.assertTrue(logo.evaluate("img => img.complete && img.naturalWidth > 0"))
+        # The site is a personal study aid, so its header names itself in text and never shows the office's emblem.
+        expect(page.locator(".brand h1")).to_have_text("강원교육을 생각하다")
+        expect(page.locator(".brand p")).to_contain_text("교육청 공식 사이트 아님")
+        self.assertEqual(page.locator(".site-header img").count(), 0)
         expect(page.locator(".book-link")).to_have_attribute("href", "study-2027.pdf")
         page.evaluate("""() => {
             const longest = lessons.reduce((a,b) => a.title.length > b.title.length ? a : b);
@@ -58,7 +60,7 @@ class StudyTests(BrowserCase):
             with self.subTest(width=width):
                 page.set_viewport_size({"width": width, "height": 840})
                 self.assertEqual(page.evaluate("""() => {
-                    const controls = document.querySelectorAll('.brand img, .book-link, #studyModes button, ' +
+                    const controls = document.querySelectorAll('.brand h1, .brand p, .book-link, #studyModes button, ' +
                         '#courseToday, #courseTopic, #openSchedule, #studyTopic, #studyFormats button, #openWriter, #startButton');
                     return [...controls].filter(el => {
                         const r = el.getBoundingClientRect();

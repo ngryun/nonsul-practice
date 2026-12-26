@@ -1739,12 +1739,6 @@
             <button type="button" id="topicPrev"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>이전 주제</button>
             <button type="button" id="topicNext">다음 주제<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
           </div>
-          <nav id="caseNav" aria-label="자료 분석형 기획 추가 문제" hidden>
-            <div class="case-heading"><strong>자료 분석형 기획</strong>
-              <a href="output/pdf/education-planning-cases.pdf" id="caseBook" target="_blank" rel="noopener" aria-label="기획 모의문제 2개와 예시답안 PDF 열기">문제·답안 PDF</a>
-            </div>
-            <div id="caseLinks"></div>
-          </nav>
         </section>
       </aside>
 
@@ -1759,6 +1753,7 @@
         <div class="study-format-row">
           <span id="studyGoal"></span>
           <a id="extraInterviewPdf" class="course-pdf" target="_blank" rel="noopener" hidden>면접 부록 PDF</a>
+          <a id="caseBook" class="course-pdf" href="output/pdf/education-planning-cases.pdf" target="_blank" rel="noopener" aria-label="기획 모의문제 2개와 예시답안 PDF 열기 (새 탭)" hidden>문제·답안 PDF</a>
           <label class="course-mark" id="lessonMark" hidden>
             <input type="checkbox" id="lessonDone"><span></span>
           </label>
@@ -3213,7 +3208,8 @@
     const lessons = typeof STUDY_LESSONS === "undefined" ? [] : STUDY_LESSONS;
     // Keep supplementary cases outside the 35-day calendar and the printed book's page numbers.
     const dataCases = typeof STUDY_CASES === "undefined" ? [] : STUDY_CASES;
-    const studyTopics = [...lessons, ...dataCases];
+    // Each data case follows the daily topic it builds on.
+    const studyTopics = lessons.flatMap(lesson => [lesson, ...dataCases.filter(item => item.after === lesson.id)]);
     const competencyInterview = typeof STUDY_COMPETENCY_INTERVIEW === "undefined" ? null : STUDY_COMPETENCY_INTERVIEW;
     const PLAN_TIME = 80 * 60 * 1000;
     const planSections = ["1. 배경", "2. 근거", "3. 목적", "4. 방침", "5. 개요",
@@ -3699,10 +3695,10 @@
       const groups = new Map();
       for (const lesson of studyTopics) {
         if (policy && !lesson.task.startsWith(policy)) continue;
-        const groupId = lesson.caseStudy ? "case" : lesson.task.charAt(0);
+        const groupId = lesson.task.charAt(0);
         if (!groups.has(groupId)) {
           const group = document.createElement("optgroup");
-          group.label = lesson.caseStudy ? "자료 분석형 추가 문제" : STUDY_POLICIES[Number(groupId)];
+          group.label = STUDY_POLICIES[Number(groupId)];
           groups.set(groupId, group);
           select.appendChild(group);
         }
@@ -3814,13 +3810,10 @@
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
       $("planDocumentButton").hidden = format !== "plan";
-      $("caseSources").hidden = !lesson?.caseStudy;
+      $("caseSources").hidden = $("caseBook").hidden = !lesson?.caseStudy;
       $("caseSources").replaceChildren();
       if (lesson?.caseStudy) {
         $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));
-      }
-      for (const button of $("caseLinks").children) {
-        button.setAttribute("aria-pressed", String(button.dataset.topic === lesson?.baseId && format === "plan"));
       }
       renderWriterEntry();
       renderCaseReview("essay", format === "essay" ? lesson.essayCases : null);
@@ -9351,19 +9344,6 @@
       }
       $("studyModes").hidden = false;
       $("studyPolicy").add(new Option("전체 · 기본 " + lessons.length + "개 + 추가 " + (dataCases.length + (competencyInterview ? 1 : 0)) + "개", ""));
-      $("caseNav").hidden = !dataCases.length;
-      for (const lesson of dataCases) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.topic = lesson.id;
-        button.textContent = lesson.caseStudy.short;
-        button.onclick = () => {
-          selectTopic(studyId(lesson.id, "plan"), false);
-          $("studyFormats").querySelector('[data-format="plan"]').focus({preventScroll:true});
-          $("studyFormats").scrollIntoView({block:"start"});
-        };
-        $("caseLinks").append(button);
-      }
       STUDY_POLICIES.slice(1).forEach((name, i) => {
         $("studyPolicy").add(new Option((i + 1) + ". " + name, String(i + 1)));
       });

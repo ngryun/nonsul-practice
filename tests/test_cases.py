@@ -10,7 +10,11 @@ class CaseTests(BrowserCase):
     def test_practice_cases_stay_outside_daily_progress_and_keep_separate_drafts(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 800})
-        expect(page.locator("#caseLinks button")).to_have_count(2)
+        for policy, before, case in [("삶의 뿌리, 강한 학력", "gw27-ib", "gw27-concept"), ("모두를 품는 포용교육", "gw27-mind", "gw27-sel")]:
+            topics = page.locator(f'#studyTopic optgroup[label="{policy}"]').evaluate("g => Array.from(g.children, o => o.value)")
+            self.assertEqual(topics.index(case), topics.index(before) + 1)
+        expect(page.locator("#studyTopic optgroup")).to_have_count(6)
+        expect(page.locator("#caseBook")).to_be_hidden()
         page.click("#courseToday")
         page.check("#wrDone")
         page.click("#wrClose")
@@ -19,8 +23,11 @@ class CaseTests(BrowserCase):
             ("sel", 8, "4,000", "도움 요청 경로 확인"),
             ("concept", 6, "3,000", "전이 과제 설계"),
         ]:
-            page.click(f'#caseLinks [data-topic="gw27-{name}"]')
-            expect(page.locator("#studyFormats [data-format=plan]")).to_have_attribute("aria-pressed", "true")
+            page.select_option("#studyTopic", f"gw27-{name}")
+            for tab in ("core", "plan"):
+                page.click(f"#studyFormats [data-format={tab}]")
+                expect(page.locator("#caseBook")).to_be_visible()
+                expect(page.locator("#studyGoal")).to_contain_text("추가 모의문항")
             expect(page.locator("#lessonMark")).to_be_hidden()
             expect(page.locator("#caseSources tbody tr")).to_have_count(rows)
             expect(page.locator("#caseSources .case-analysis li").first).to_be_hidden()
@@ -58,12 +65,14 @@ class CaseTests(BrowserCase):
             expect(page.locator("#oralPassage table")).to_have_count(0)
             page.click("#oralClose")
         page.reload()
-        page.click('#caseLinks [data-topic="gw27-sel"]')
+        page.select_option("#studyTopic", "gw27-sel")
+        page.click("#studyFormats [data-format=plan]")
         page.click("#openWriter")
         expect(page.locator('#wrBody [data-field="2"]')).to_have_value("도움 요청 경로 확인")
         page.click("#wrClose")
         page.select_option("#studyTopic", "gw27-mind")
         expect(page.locator("#caseSources")).to_be_hidden()
+        expect(page.locator("#caseBook")).to_be_hidden()
         expect(page.locator("#planCaseA")).to_be_visible()
         expect(page.locator("#lessonMark")).to_be_visible()
         expect(page.locator("#courseTotal")).to_have_text("0 / 35일 완료 · 1 / 105개")

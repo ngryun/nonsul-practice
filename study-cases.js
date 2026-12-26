@@ -2,7 +2,7 @@
 // previous lists the last edition's answers, so unchanged saved copies are refreshed (see refreshStoredLessons).
 const STUDY_CASES = [
   {
-    id: "gw27-sel", task: "3-4", title: "사회정서학습(SEL)과 학생 마음건강",
+    id: "gw27-sel", after: "gw27-mind", task: "3-4", title: "사회정서학습(SEL)과 학생 마음건강",
     previous: {"core": ["kr9d9o", "cmcmtd"], "essay": ["180apfi", "5anud7"], "plan": ["1q3bzjw", "bg7vgl"], "interview": ["qyfs7", "18ipow3"]},
     caseStudy: {
       short: "사회정서학습(SEL)",
@@ -182,7 +182,7 @@ const STUDY_CASES = [
     ], "10월에는 같은 설문과 학생의 대화 장면을 함께 살펴, 학생이 어려울 때 말을 꺼낼 수 있는 교실이 되었는지 확인하겠습니다.")
   },
   {
-    id: "gw27-concept", task: "1-3", title: "개념 기반 교육과정과 전이 평가",
+    id: "gw27-concept", after: "gw27-ib", task: "1-3", title: "개념 기반 교육과정과 전이 평가",
     previous: {"plan": ["1lkzxyh", "xaavxc"], "essay": "s3242r", "interview": "1pz96xc"},
     caseStudy: {
       short: "개념 기반 교육과정",

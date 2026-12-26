@@ -151,7 +151,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
 #studyFormats button[aria-pressed=true]::before { inset-inline: 7%; }
 #studyFormats .line-icon { width: 21px; height: 21px; }
 #studyFormats .line-icon, #studyModes .line-icon { pointer-events: none; }
-#studyFormats:has([data-format="core"][aria-pressed=true]) + .study-format-row { display: none; }
+#studyFormats:has([data-format="core"][aria-pressed=true]) + .study-format-row:has(#caseBook[hidden]) { display: none; }
 .study-format-row { margin-bottom: 16px; }
 #interviewPassage {
   margin-bottom: 17px; border-left: 3px solid #78a4b7; padding: 14px 18px;
@@ -161,7 +161,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
 #passageText p + p { margin-top: .55em; }
 #competencyAlternative { padding: 12px 14px; background: #edf6ff; color: #284c68; }
 #studyPanel:has(#interviewPassage:not([hidden])) .study-meta { flex-wrap: wrap; }
-#extraInterviewPdf { margin-left: auto; }
+#extraInterviewPdf, #caseBook { margin-left: auto; }
 .prompt { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
 .prompt > span { color: var(--accent); font-size: 1.4rem; font-weight: 800; line-height: 1.3; }
 #studyQuestion { font-size: 1.22rem; font-weight: 700; line-height: 1.58; letter-spacing: -.033em; text-wrap: pretty; }

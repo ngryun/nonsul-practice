@@ -1,15 +1,3 @@
-#caseNav { grid-column: 1 / -1; margin-top: 17px; border-top: 1px solid var(--line); padding-top: 15px; }
-.case-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 5px; margin-bottom: 8px; }
-#caseNav strong { font-size: .85rem; color: #38546d; }
-#caseBook { font-size: .79rem; color: #075e96; text-underline-offset: 3px; }
-#caseLinks { display: grid; gap: 7px; }
-#caseLinks button {
-  background: #f5f9fd; color: #105a8b; border: 1px solid #d7e5ef; border-radius: 8px; padding: 10px 12px;
-  text-align: left; font-size: .87rem; font-weight: 600; line-height: 1.45; box-shadow: none;
-}
-#caseLinks button::after { content: "›"; float: right; font-size: 1rem; line-height: 1.1; }
-#caseLinks button:hover, #caseLinks button[aria-pressed=true] { border-color: #89bcdf; color: #005998; background: #e7f3fd; }
-#studyFormats { scroll-margin-top: 12px; }
 #caseSources { margin: 0 0 18px; }
 #caseSources[hidden], :is(.answer-covered,.writing-plan) .case-analysis { display: none; }
 .case-materials, .case-analysis { color: #253f58; font-size: .94rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
@@ -43,12 +31,6 @@
 #wrReference .case-materials .case-compare th:first-child { width: 38%; }
 #wrReference .case-voices li { padding-left: 0; text-indent: 0; }
 #wrReference .case-voices b { display: block; width: auto; }
-@media(max-width: 850px) {
-  #caseNav { margin: 2px 0 0; padding-top: 10px; }
-  #caseLinks { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #caseLinks button { font-size: .8rem; text-align: center; padding: 8px 2px; }
-  #caseLinks button::after { display: none; }
-}
 @media(max-width: 580px) {
   .case-materials :is(td,th) { padding: 6px 4px; font-size: .82rem; }
   .case-materials th:first-child { width: 54%; }

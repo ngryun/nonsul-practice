@@ -46,7 +46,7 @@ class StudyTests(BrowserCase):
         page = self.page
         # The site is a personal study aid, so its header names itself in text and never shows the office's emblem.
         expect(page.locator(".brand h1")).to_have_text("강원교육을 생각하다")
-        expect(page.locator(".brand p")).to_contain_text("교육청 공식 사이트 아님")
+        expect(page.locator(".brand p")).to_have_text("강원교육 정책을 이해하기 위해 만들었습니다")
         self.assertEqual(page.locator(".site-header img").count(), 0)
         expect(page.locator(".book-link")).to_have_attribute("href", "study-2027.pdf")
         page.evaluate("""() => {

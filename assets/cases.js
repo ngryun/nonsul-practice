@@ -144,6 +144,11 @@ function materialSheet(kind = "") {
   };
   return { box, add };
 }
+// Every day's planning task ends with these two conditions.
+const PLAN_CONDITIONS = [
+  "개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오.",
+  "예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오."
+];
 const MATERIALS_NOTE = "모의문항을 위해 만든 가상 수치와 사례입니다.";
 
 // One problem sheet for the study page, both practice windows and the printed book.
@@ -190,7 +195,8 @@ function fitColumns(table, { headers, rows }) {
   }
 }
 
-// The two linked materials of an essay and the conditions of its question. A material has a caption and any of
+// The two linked materials of an essay and the conditions of its question. The day's plan starts from the same
+// two materials with conditions of its own. A material has a caption and any of
 // a table (headers, rows) or its chart, sentences (text), written records (notes) and quotations (voices).
 function essayMaterials(lesson) {
   const { box, add } = materialSheet("essay-materials");
@@ -208,8 +214,9 @@ function essayMaterials(lesson) {
   });
   // A first material copied from the plan is real, so the note then names only the second.
   add("small", lesson.essayMaterials[0].fromPlan ? "자료 2는 모의문항용 가상 수치와 사례입니다." : MATERIALS_NOTE);
-  add("strong", "조건");
-  box.append(materialConditions(lesson.essayConditions));
+  const plan = lesson.format === "plan";
+  add("strong", plan ? "작성 조건" : "조건");
+  box.append(materialConditions(plan ? [...lesson.plan.conditions, ...PLAN_CONDITIONS] : lesson.essayConditions));
   return box;
 }
 

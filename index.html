@@ -211,12 +211,6 @@
       #scheduleDialog[open] { display: block; overflow: auto; }
       #scheduleList { overflow: visible; }
     }
-    .plan-materials {
-      margin: 12px 0; padding: 12px 16px; border-radius: var(--radius-md);
-      background: var(--soft); font-size: 0.91rem; line-height: 1.65;
-    }
-    .plan-materials p + p { margin-top: 6px; }
-    .plan-materials strong { color: #075f9e; margin-right: 8px; }
     #planCosts { margin: 8px 0 14px; }
     #planCosts summary { color: #075f9e; font-size: .9rem; font-weight: 600; cursor: pointer; }
     #planCosts > div { overflow: auto; margin-top: 8px; }
@@ -1612,7 +1606,6 @@
       #planViewport { padding: 6px; }
       #planViewer .plan-controls { padding: 8px; gap: 6px; }
       #planViewerTitle { flex: 1 0 100%; }
-      .plan-materials { padding: 10px 12px; }
       .plan-controls button { flex: 1 0 auto; padding: 6px 8px; }
       .interview-clock { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
       .interview-clock select { grid-column: span 2; }
@@ -1797,11 +1790,6 @@
           <ol id="essayCases"></ol>
         </details>
         <div id="planPanel" hidden>
-          <div class="plan-materials">
-            <p><strong>가상 자료 1</strong><span id="planCaseA"></span></p>
-            <p><strong>가상 자료 2</strong><span id="planCaseB"></span></p>
-            <p><strong>작성 조건</strong><span id="planCondition"></span></p>
-          </div>
           <details id="planCosts">
             <summary>예산 운영 계획 예시 보기</summary>
             <div tabindex="0" role="region" aria-label="주제별 예산 운영 계획">
@@ -3877,10 +3865,11 @@
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
       $("planDocumentButton").hidden = format !== "plan";
-      const essaySheet = format === "essay" && !!lesson.essayMaterials;
+      // The day's plan starts from the materials of its essay.
+      const essaySheet = !!lesson?.essayMaterials && ["essay", "plan"].includes(format);
       $("caseBook").hidden = !lesson?.caseStudy;
       $("caseSources").hidden = !lesson?.caseStudy && !essaySheet;
-      $("caseSources").setAttribute("aria-label", essaySheet ? "논술 자료와 조건" : "자료 분석형 모의문항");
+      $("caseSources").setAttribute("aria-label", essaySheet ? (format === "plan" ? "기획" : "논술") + " 자료와 조건" : "자료 분석형 모의문항");
       $("caseSources").replaceChildren();
       if (essaySheet) $("caseSources").append(essayMaterials(lesson));
       else if (lesson?.caseStudy) $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));
@@ -3917,13 +3906,7 @@
       if (lesson.caseStudy) {
         $("studyGoal").textContent = "추가 모의문항 · " + (format === "core" ? "자료 분석 연습" : studyFormats[format].goal);
       }
-      if (format === "plan") {
-        $("planCondition").closest(".plan-materials").hidden = !!lesson.caseStudy;
-        $("planCaseA").textContent = lesson.plan.materials[0];
-        $("planCaseB").textContent = lesson.plan.materials[1];
-        if (!lesson.caseStudy) $("planCondition").textContent = lesson.plan.condition + " 개요표에 추진과제 4개와 과제별 세부 사업 3개를 제시하고, 실행 방법과 평가 및 환류 방안을 포함하여 A4 4쪽 이내로 작성하시오. 예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오.";
-        renderPracticeCosts(lesson.baseId);
-      }
+      if (format === "plan") renderPracticeCosts(lesson.baseId);
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
       $("studyFocus").textContent = lesson.focus;

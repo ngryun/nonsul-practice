@@ -154,13 +154,8 @@
       for (const point of lesson.outline) flow.append(node("li", "", point));
       panel.append(node("h3", "", plan ? "기획안 구성" : "논술 전개 순서"), flow);
     } else {
-      // A case sheet already carries its materials and, for a plan, its conditions.
-      if (lesson.essayMaterials && !plan) panel.append(essayMaterials(lesson));
-      else if (lesson.caseStudy) panel.append(caseMaterials(lesson));
-      else if (plan) {
-        lesson.plan.materials.forEach((s, i) => section("가상 자료 " + (i + 1), s));
-        section("작성 조건", $("planCondition").textContent);
-      }
+      // Either sheet carries the materials and the conditions of its task.
+      panel.append(lesson.caseStudy ? caseMaterials(lesson) : essayMaterials(lesson));
       if (!plan) {
         section("분량", "공백과 줄바꿈을 포함해 1,700자 안팎으로 작성하세요.");
         section("퇴고할 때", "서론에서 관점과 논의 방향을 밝혔나요? 본론은 ‘첫째’부터 주장으로 시작하고 누가 무엇을 할지 이어지나요? 자료의 수치와 조건, 어려움마다의 대안도 확인해 보세요.");

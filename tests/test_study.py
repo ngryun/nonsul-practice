@@ -398,10 +398,13 @@ class StudyTests(BrowserCase):
         expect(items.first).to_contain_text("교사의 부담이 커질 수 있다")
         expect(sources).to_contain_text("혼자 풀 때는 포기하던 문제를")
         expect(items.first.locator("p")).to_be_hidden()
+        # The day's plan starts from the same materials with conditions of its own.
         page.click('[data-format="plan"]')
         expect(review).to_be_hidden()
-        expect(sources).to_be_hidden()
+        expect(sources).to_contain_text("혼자 풀 때는 포기하던 문제를")
+        expect(sources.locator(".case-conditions li")).to_have_count(5)
         page.click('[data-format="interview"]')
+        expect(sources).to_be_hidden()
         expect(review).to_be_hidden()
 
     def test_format_changes_preserve_edits_and_restore_only_one_answer(self):
@@ -519,8 +522,16 @@ class StudyTests(BrowserCase):
         for topic, question, answer, plan in entries:
             with self.subTest(topic=topic):
                 self.assertIn(plan["title"], question)
-                self.assertEqual(len(set(plan["materials"])), 2)
-                self.assertTrue(plan["condition"])
+                # The plan starts from the two materials of the day's essay and has conditions of its own.
+                self.assertNotIn("materials", plan)
+                self.assertEqual(len(set(plan["conditions"])), 3)
+                # Two targets, each with its present value or one note on when that value is settled.
+                targets = plan["indicator"].removesuffix("(기준값은 3월 조사로 확정)")
+                present = r".* \d.*에서 " if targets == plan["indicator"] else ".* "
+                targets = re.split(r"(?<=이[상하]), ", targets)
+                self.assertEqual(len(targets), 2)
+                for target in targets:
+                    self.assertRegex(target, present + r"\d+(?:%|%포인트|시간|일) 이[상하]$")
                 self.assertNotIn("undefined", answer)
                 sections = ["배경", "근거", "목적", "방침", "개요", "세부 추진 계획",
                             "예산 운영 계획", "기대 효과", "행정 사항"]
@@ -572,9 +583,10 @@ class StudyTests(BrowserCase):
         self.assertEqual(page.evaluate("state.topics.length"), 1)
         self.pick_topic("gw27-basic")
         page.click('[data-format="plan"]')
-        expect(page.locator("#planCaseA")).to_contain_text("낱말")
-        expect(page.locator("#planCaseB")).to_contain_text("방학")
-        expect(page.locator("#planCondition")).to_contain_text("진급")
+        sheet = page.locator("#caseSources")
+        expect(sheet.locator(".case-chart")).to_be_visible()
+        expect(sheet.locator(".case-conditions li")).to_have_count(5)
+        expect(sheet.locator(".case-conditions")).to_contain_text("A4 4쪽 이내")
         form = Path(__file__).resolve().parents[1] / "study-2027-plan-form.pdf"
         self.assertTrue(form.is_file())
         expect(page.locator("#planPanel a[target]")).to_have_attribute("href", form.name)
@@ -583,7 +595,7 @@ class StudyTests(BrowserCase):
         expect(page.locator("#planNumbering")).to_contain_text("1. 가. 1) 가) (1) (가)")
         page.click("#showOutline")
         expect(page.locator("#studyOutline li")).to_have_count(9)
-        expect(page.locator("#studyOutline")).to_contain_text("두드림학교")
+        expect(page.locator("#studyOutline")).to_contain_text("교실과 학교 안 다중지원")
 
     def test_plans_of_the_draft_with_page_references_are_replaced_unless_practice_is_under_way(self):
         self.assertTrue(self.page.evaluate(r"""() => lessons.every(l => {
@@ -664,11 +676,11 @@ class StudyTests(BrowserCase):
         page.click("#planPreviewButton")
         expect(page.locator("#planViewer")).to_be_visible()
         expect(page.locator("#planPrintSheets .plan-sheet")).to_have_count(4)
-        expect(page.locator("#planStage")).to_contain_text("기초학력 책임지도")
+        expect(page.locator("#planStage")).to_contain_text("기초학력 다중지원")
         expect(page.locator("#planStage .sheet-map")).to_have_count(4)
         self.assertTrue(page.evaluate('$("planViewport").scrollWidth <= $("planViewport").clientWidth + 1'))
         page.click("#planNext")
-        expect(page.locator("#planStage")).to_contain_text("학생별 단기 목표 설정")
+        expect(page.locator("#planStage")).to_contain_text("학생별 지원 계획과 담당 교원 결정")
         page.keyboard.press("ArrowRight")
         expect(page.locator("#planStage")).to_contain_text("두드림학교")
         expect(page.locator("#planStage")).not_to_contain_text("점검 질문")
@@ -869,12 +881,12 @@ class StudyTests(BrowserCase):
         p.click('[data-format="plan"]')
         p.click("#planCosts summary")
         expect(p.locator("#planCosts tbody tr")).to_have_count(5)
-        expect(p.locator("#planCosts")).to_contain_text("하천 탐구 동아리")
+        expect(p.locator("#planCosts")).to_contain_text("정책 연계 운영교")
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         self.pick_topic("gw27-basic")
         p.click("#planCosts summary")
-        expect(p.locator("#planCosts")).to_contain_text("두드림학교 맞춤 지도")
-        expect(p.locator("#planCosts")).not_to_contain_text("하천 탐구 동아리")
+        expect(p.locator("#planCosts")).to_contain_text("학습코칭 지원가 활동")
+        expect(p.locator("#planCosts")).not_to_contain_text("정책 연계 운영교")
         p.click("#planWrite")
         expect(p.locator("#planCosts")).to_be_hidden()
         p.click("#planTemplate")

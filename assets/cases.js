@@ -172,6 +172,11 @@ function caseMaterials(lesson) {
   return box;
 }
 
+// A case topic brings either a sheet of its own or the two linked materials of its essay.
+function problemSheet(lesson) {
+  return lesson.essayMaterials ? essayMaterials(lesson) : caseMaterials(lesson);
+}
+
 // Share the width by the longest cell of each column, so that a column of figures does not squeeze a column of
 // sentences. The square root keeps short columns readable, and a long word gets room on a narrow screen.
 // Sentences are read from the left.

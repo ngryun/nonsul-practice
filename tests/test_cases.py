@@ -20,29 +20,30 @@ class CaseTests(BrowserCase):
         page.click("#wrClose")
         # rows counts the chart and the table of the problem sheet
         lines = ":is(tbody tr, .case-chart [role=row]:has([role=cell]))"
-        for name, rows, amount, text in [
-            ("sel", 8, "4,000", "도움 요청 경로 확인"),
-            ("concept", 6, "3,000", "전이 과제 설계"),
+        # One topic has the two linked materials and conditions of the daily lessons, the other a sheet of its own.
+        for name, linked, rows, asked, total, text in [
+            ("sel", True, 9, 5, "99,800", "도움 요청 경로 확인"),
+            ("concept", False, 6, 6, "3,000", "전이 과제 설계"),
         ]:
             self.pick_topic(f"gw27-{name}")
             for tab in ("core", "plan"):
                 page.click(f"#studyFormats [data-format={tab}]")
                 expect(page.locator("#caseBook")).to_be_visible()
                 expect(page.locator("#studyGoal")).to_contain_text("추가 모의문항")
+                expect(page.locator("#caseSources")).to_be_visible(visible=tab == "plan" or not linked)
             expect(page.locator("#lessonMark")).to_be_hidden()
             expect(page.locator(f"#caseSources {lines}")).to_have_count(rows)
             expect(page.locator("#caseSources .case-analysis li").first).to_be_hidden()
             expect(page.locator("#caseSources .case-voices li")).to_have_count(3)
-            expect(page.locator("#caseSources .case-conditions li")).to_have_count(6)
-            expect(page.locator("#caseSources .case-conditions")).to_contain_text(amount)
-            expect(page.locator("#planCosts tfoot td").first).to_have_text(amount)
+            expect(page.locator("#caseSources .case-conditions li")).to_have_count(asked)
+            expect(page.locator("#planCosts tfoot td").first).to_have_text(total)
             expect(page.locator("#planPageCount")).to_contain_text("4 / 4쪽")
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
             page.click("#openWriter")
             expect(page.locator("#wrMark")).to_be_hidden()
             expect(page.locator(f"#wrReference {lines}")).to_have_count(rows)
             expect(page.locator("#wrReference .case-analysis")).to_have_count(0)
-            expect(page.locator("#wrReference .case-conditions li")).to_have_count(6)
+            expect(page.locator("#wrReference .case-conditions li")).to_have_count(asked)
             expect(page.locator("#wrReference h3")).to_have_count(1)
             self.assertTrue(page.evaluate("$('wrReference').scrollWidth <= $('wrReference').clientWidth"))
             page.fill('#wrBody [data-field="2"]', text)
@@ -50,19 +51,21 @@ class CaseTests(BrowserCase):
             expect(page.locator("#wrReference .case-analysis input")).to_have_count(4)
             page.click("#wrClose")
             page.click("[data-format=essay]")
-            expect(page.locator("#caseSources .case-conditions")).to_have_count(0)
+            expect(page.locator("#caseSources .case-conditions li")).to_have_count(3 if linked else 0)
             page.click("#openWriter")
             expect(page.locator(f"#wrReference {lines}")).to_have_count(rows)
-            expect(page.locator("#wrReference .case-conditions")).to_have_count(0)
+            expect(page.locator("#wrReference .case-conditions li")).to_have_count(3 if linked else 0)
             page.click("#wrClose")
             page.click("[data-format=interview]")
             page.click("#openOral")
             expect(page.locator("#oralMark")).to_be_hidden()
-            expect(page.locator(f"#oralPassage {lines}")).to_have_count(rows)
+            sheet = page.locator("#oralReference" if linked else "#oralPassage")
+            expect(sheet.locator(lines)).to_have_count(rows)
+            expect(page.locator("#oralLab .case-materials")).to_have_count(1)
             page.click("#oralTimer")
-            expect(page.locator(f"#oralPassage {lines}")).to_have_count(rows)
+            expect(sheet.locator(lines)).to_have_count(rows)
             page.click("#oralNext")
-            expect(page.locator("#oralPassage table")).to_have_count(0)
+            expect(page.locator("#oralLab table")).to_have_count(0)
             page.click("#oralClose")
         page.reload()
         self.pick_topic("gw27-sel")
@@ -87,7 +90,7 @@ class CaseTests(BrowserCase):
                 [c.previous[format], hashText(lessonById.get(studyId(c.id, format)).answer)])
         }))""")
         self.assertEqual([c["id"] for c in cases], ["gw27-sel", "gw27-concept"])
-        for c, budget in zip(cases, [4000, 3000]):
+        for c, budget in zip(cases, [99800, 3000]):
             answer = c["output"]
             self.assertNotRegex(answer, r"undefined|[Ⅰ-ⅿa-zA-Z○●□■※①-⑳㉠-㉻|]")
             self.assertEqual(len(re.findall(r"^\d+\. ", answer, re.M)), 9)
@@ -95,14 +98,12 @@ class CaseTests(BrowserCase):
             self.assertIn("총액  " + format(budget, ","), answer)
             self.assertTrue(1650 <= len(c["essay"]) <= 1750)
             self.assertTrue(550 <= len(c["interview"]) <= 650)
-            self.assertEqual(len(c["interviewCases"]), 2)
             self.assertEqual(len(c["essayCases"]), 2)
             self.assert_essay_frame(c["essay"], c["essayOutline"])
             for case in c["essayCases"]:
                 self.assertIn(case["problem"] + " " + case["response"], c["essay"])
-            # Each case writes its own lines where the daily topics share wording.
-            self.assertNotRegex(answer, "대상 선정 절차|관내 희망교|권역별 나눔의 날|차년도 반영|퍼센트")
-            self.assertIn("(미달 시 조치)", answer)
+            # No case falls back on the general wording of the plan form.
+            self.assertNotRegex(answer, "대상 선정 절차|관내 희망교|권역별 나눔의 날|퍼센트")
             for wording in c["plan"]["wording"].values():
                 for line in [wording] if isinstance(wording, str) else wording:
                     self.assertIn(line, answer)
@@ -110,15 +111,33 @@ class CaseTests(BrowserCase):
             self.assertTrue(c["editions"])
             for earlier, current in c["editions"]:
                 self.assertNotEqual(earlier, current)
-        for term in ["19%포인트", "비공개", "순회상담 2교", "48%", "첫 면담"]:
-            self.assertIn(term, cases[0]["output"])
-        awareness = dict((row[0], row[1:]) for row in cases[0]["caseStudy"]["rows"])["도움을 청할 어른과 방법을 알고 있다"]
-        by_school = cases[0]["caseStudy"]["second"]["rows"][1]
-        self.assertEqual(by_school[0], "도움을 청할 어른과 방법을 알고 있다")
-        self.assertEqual(sum(int(rate[:-1]) for rate in by_school[1:]) / 2, int(awareness[1][:-1]))
+        # The topic rewritten to the form of the daily lessons keeps to their rules.
+        sel, concept = cases
+        lines = [line for line in sel["answer"].split("\n") if line]
+        for line in lines:
+            self.assertRegex(line, r"^[가-힣 ]{2,7}: .+다\.$")
+        self.assertEqual(page.evaluate("splitSourceTextIntoSentences", sel["answer"]), lines)
+        self.assertTrue(all(meaning.endswith("다.") for _, meaning in sel["terms"]))
+        plan, survey = sel["essayMaterials"]
+        self.assertTrue(plan["fromPlan"])
+        self.assertEqual(sel["essayConditions"][1:], ["추진 과정에서 예상되는 어려움 두 가지와 대안을 포함할 것", "공백 포함 1,700자 안팎으로 쓸 것"])
+        self.assertIn("자료 1과 자료 2", sel["interviewQuestion"])
+        self.assertEqual(len(sel["interviewCases"]), 3)
+        # Every rate is a whole number of the pupils asked in its group: 20 schools and 10 schools of 20 pupils.
+        for _, *rates in survey["rows"]:
+            for rate, asked in zip(rates, [400, 200]):
+                self.assertEqual(int(rate[:-1]) * asked % 100, 0)
+        # The plan sets its targets from the figures of the survey.
+        figures = {row[0]: row[1] for row in survey["rows"]}
+        indicator = sel["plan"]["indicator"]
+        self.assertIn(figures["마음을 가라앉히는 방법을 실제로 써 보았다"] + "에서", indicator)
+        self.assertIn(figures["힘들 때 도움을 청할 어른이 학교에 있다"] + "에서", indicator)
+        self.assertEqual(len(concept["interviewCases"]), 2)
+        self.assertIn("(미달 시 조치)", concept["output"])
+        self.assertNotIn("차년도 반영", concept["output"])
         for term in ["63%포인트", "일반화 문장", "사실적 질문", "개념적 질문", "논쟁적 질문", "공동 채점"]:
-            self.assertIn(term, cases[1]["output"])
-        for _, reached in cases[1]["caseStudy"]["rows"]:
+            self.assertIn(term, concept["output"])
+        for _, reached in concept["caseStudy"]["rows"]:
             students, rate = map(int, re.findall(r"\d+", reached))
             self.assertEqual(students / 2, rate)
         book = Path(__file__).resolve().parents[1] / page.get_attribute("#caseBook", "href")

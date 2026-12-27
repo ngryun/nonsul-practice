@@ -191,7 +191,7 @@ class StudyTests(BrowserCase):
         expect(page.locator("#sourceLabel")).to_have_text("논술 예시답안")
         expect(page.locator("#answerNote")).to_be_visible()
         page.click('[data-format="core"]')
-        self.pick_topic("gw27-sel")
+        self.pick_topic("gw27-concept")
         expect(page.locator("#sourceLabel")).to_have_text("예시답안")
         expect(page.locator("#summaryNote")).to_be_hidden()
 
@@ -216,7 +216,7 @@ class StudyTests(BrowserCase):
         page.click('[data-format="essay"]')
         expect(page.locator("#policyTerms")).to_be_hidden()
         page.click('[data-format="core"]')
-        self.pick_topic("gw27-sel")
+        self.pick_topic("gw27-concept")
         expect(page.locator("#policyTerms")).to_be_hidden()
 
     def test_competency_interview_is_a_topic_of_gangwon_direction(self):
@@ -414,7 +414,7 @@ class StudyTests(BrowserCase):
     def test_charts_draw_the_figures_written_beside_them(self):
         page = self.page
         charts = page.evaluate("""() => [...lessons.flatMap(l => l.essayMaterials.map(m => [l.id, m])),
-            ...dataCases.map(c => [c.id, c.caseStudy])].filter(([, m]) => m.chart).map(([id, m]) => {
+            ...dataCases.flatMap(c => (c.essayMaterials || [c.caseStudy]).map(m => [c.id, m]))].filter(([, m]) => m.chart).map(([id, m]) => {
             const chart = materialChart(m);
             return [id, m, [...chart.querySelectorAll('[role=rowheader], [role=cell]')]
                 .map(part => part.getAttribute('aria-label') || part.textContent)];
@@ -637,7 +637,7 @@ class StudyTests(BrowserCase):
                         continue  # Overview and timetable cells
                     self.assertRegex(line, r"^(\d+\.|  [가-하]\.|    \d+\)|      [가-하]\)|"
                                            r"        \(\d+\)|          \([가-하]\)) \S")
-                for label in ("교육과정 연계", "중점학교 운영", "교사 연수", "더배움공동체",
+                for label in ("교육과정 연계", "중점학교 운영", "교사 연수", "전문적 학습공동체",
                               "학교 컨설팅", "지역사회 연계"):
                     self.assertIn(label, answer)
                 # A plan about something other than lessons words the learning community's lines itself.
@@ -1028,6 +1028,23 @@ class StudyTests(BrowserCase):
                 topics[0].sourceText === essay.answer && topics[1].sourceText === essay.answer &&
                 topics[2].sourceText === plan.answer && topics[3].sourceText.endsWith("직접 보탠 줄");
         }"""))
+
+    def test_saved_plans_take_the_new_name_of_the_teachers_community(self):
+        self.assertEqual(self.page.evaluate(r"""() => {
+            const renamed = [...lessons, ...dataCases].every(({id}) =>
+                lessonById.get(id + ":plan").answer.split("\n").filter(line => line === "  나. 전문적 학습공동체 운영").length === 2);
+            const plan = lessonById.get("gw27-basic:plan");
+            const stored = plan.answer.replaceAll("전문적 학습공동체 운영", "더배움공동체 운영");
+            // Marked sentences stay, because every row keeps its place. A plan of the learner's own is left alone.
+            const marks = {"  가. 정책 공유와 사전 협의": {0: true}};
+            const topics = [createTopicRecord({id: plan.id, sourceText: stored, sentenceHighlights: marks}),
+                createTopicRecord({id: plan.id, sourceText: stored + "\n직접 보탠 줄"})];
+            const kept = JSON.stringify(topics[0].sentenceHighlights);
+            const library = {topics, selectedTopicId: plan.id};
+            return [renamed, refreshStoredLessons(library), refreshStoredLessons(library),
+                topics[0].sourceText === plan.answer, JSON.stringify(topics[0].sentenceHighlights) === kept && kept !== "{}",
+                topics[1].sourceText === stored + "\n직접 보탠 줄"];
+        }"""), [True, True, False, True, True, True])
 
     def test_previous_default_is_upgraded_while_custom_work_stays_intact(self):
         page = self.page

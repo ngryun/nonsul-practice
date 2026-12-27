@@ -3286,7 +3286,7 @@
       return [
         [f?.foundation || "추진 기반 조성", "정책 공유와 사전 협의", tasks?.[0].name, f?.preparation],
         [f?.practice || "교육활동 내실화", "교육과정 연계", tasks?.[1].name, "중점학교 운영"],
-        ["교원 역량 강화", "실습형 교사 연수", "더배움공동체 운영", "실천 사례 나눔"],
+        ["교원 역량 강화", "실습형 교사 연수", "전문적 학습공동체 운영", "실천 사례 나눔"],
         [f?.partnership || "현장 지원 체계 구축", "현장지원단과 학교 컨설팅", tasks?.[2].name, "지역사회 연계와 평가 및 환류"]
       ];
     }
@@ -3438,6 +3438,8 @@
     }
     // Earlier editions ended three projects in every plan with a checking question.
     const dropPlanChecks = text => text.replace(/^    5\) \(점검 질문\) .*\n/gm, "");
+    // Plans called the teachers' learning community by its former name until 2026-12-28. The rows stay where they are.
+    const renamePlanCommunity = text => text.replace(/^(  나\. )더배움공동체 운영$/gm, "$1전문적 학습공동체 운영");
     // Editions before 2026-12-27 gave two lines of basis. The form shows their third line empty.
     const padPlanBasis = text => text.replace(/(\n2\. 근거\n  가\. .*\n  나\. .*\n)(?=3\. 목적\n)/, "$1  다. \n");
     // The first draft gave the pages of the annual plan after its name. Its copies are found without them.
@@ -3464,7 +3466,7 @@
         }
         // Dropping the checking questions moves the rows after them, so a practice session keeps the old text.
         if (lesson.format === "plan" && !topic.practiceSession && topic.sourceText !== lesson.answer &&
-            dropPlanChecks(topic.sourceText) === lesson.answer) {
+            dropPlanChecks(renamePlanCommunity(topic.sourceText)) === lesson.answer) {
           topic.sourceText = lesson.answer;
           changed = true;
           continue;
@@ -3889,7 +3891,7 @@
       const format = lesson?.format;
       renderCompetencyInterview(lesson);
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
-      const summary = format === "core" && !lesson.caseStudy;
+      const summary = format === "core" && !!lesson.terms;
       $("sourceLabel").textContent = summary ? "정책 요약" : studyFormats[format || "core"].label;
       elements.sourceText.classList.toggle("policy-summary", summary);
       $("answerNote").hidden = summary;
@@ -3900,11 +3902,14 @@
       // The day's plan and interview start from the materials of its essay.
       const essaySheet = !!lesson?.essayMaterials && (["essay", "plan"].includes(format) || interviewSheet(lesson));
       $("caseBook").hidden = !lesson?.caseStudy;
-      $("caseSources").hidden = !lesson?.caseStudy && !essaySheet;
+      // A case topic with its own policy summary shows its materials with the three questions about them.
+      const caseSheet = !!lesson?.caseStudy && !lesson.essayMaterials;
+      $("caseSources").hidden = !caseSheet && !essaySheet;
       $("caseSources").setAttribute("aria-label", essaySheet ? studyFormats[format].name + (format === "interview" ? " 자료" : " 자료와 조건") : "자료 분석형 모의문항");
       $("caseSources").replaceChildren();
       if (essaySheet) $("caseSources").append(essayMaterials(lesson));
-      else if (lesson?.caseStudy) $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));
+      if (caseSheet) $("caseSources").append(caseMaterials(lesson));
+      if (lesson?.caseStudy && !summary) $("caseSources").append(caseReviewNotes(lesson));
       renderWriterEntry();
       renderCaseReview("essay", format === "essay" ? lesson.essayCases : null);
       renderCaseReview("interview", format === "interview" ? lesson.interviewCases : null);
@@ -3913,7 +3918,7 @@
       $("studyRail").hidden = !lesson;
       if (!lesson) $("courseToday").hidden = true;
       $("studyPanel").hidden = !lesson;
-      $("studyNote").hidden = !lesson || !!lesson.isExtra || !!lesson.caseStudy;
+      $("studyNote").hidden = !lesson || !!lesson.isExtra || caseSheet;
       $("personalPanel").hidden = $("personalNote").hidden = !!lesson;
       if (lesson && !studySchedule && !scheduleError) {
         studySchedule = { start: localStudyDate(), completed: [] };
@@ -3936,14 +3941,14 @@
       $("interviewClock").hidden = format !== "interview";
       $("studyGoal").textContent = lesson.isExtra ? lesson.context : studyFormats[format].goal;
       if (lesson.caseStudy) {
-        $("studyGoal").textContent = "추가 모의문항 · " + (format === "core" ? "자료 분석 연습" : studyFormats[format].goal);
+        $("studyGoal").textContent = "추가 모의문항 · " + (caseSheet && format === "core" ? "자료 분석 연습" : studyFormats[format].goal);
       }
       if (format === "plan") renderPracticeCosts(lesson.baseId);
       $("individualQuestion").textContent = lesson.individualQuestion;
       $("studyQuestion").textContent = lesson.question;
       $("studyFocus").textContent = lesson.focus;
-      $("focusHeading").textContent = lesson.caseStudy ? "핵심 관점" : lesson.isExtra ? "답변 점검" : "2027 핵심";
-      $("studySource").textContent = lesson.caseStudy ? "창작 모의문항 · 연습용 가상 자료" : lesson.isExtra ? lesson.source : "강원교육 주요업무계획";
+      $("focusHeading").textContent = caseSheet ? "핵심 관점" : lesson.isExtra ? "답변 점검" : "2027 핵심";
+      $("studySource").textContent = caseSheet ? "창작 모의문항 · 연습용 가상 자료" : lesson.isExtra ? lesson.source : "강원교육 주요업무계획";
       $("studyOutline").setAttribute("aria-label", format === "interview" ? "면접 답변 개요" : format === "plan" ? "기획안 개요" : "답안 개요");
       $("studyOutline").replaceChildren(...lesson.outline.map(point => {
         const li = document.createElement("li");
@@ -4213,8 +4218,8 @@
     }
     async function showPlanDocument() {
       const request = ++planPaper.request;
-      // The form has no line for the checking questions of earlier editions.
-      const text = padPlanBasis(dropPlanChecks(planPaper.text));
+      // The form has no line for the checking questions of earlier editions, and names the community anew.
+      const text = padPlanBasis(dropPlanChecks(renamePlanCommunity(planPaper.text)));
       planViewerNote("한글 문서를 준비하고 있습니다.");
       let pictures;
       try {

@@ -23,6 +23,7 @@ body > section + section { break-before: page; }
 .case-topic { font-size: 19pt; font-weight: bold; letter-spacing: -.02em; margin: 3.5mm 0 2.5mm; }
 .case-task { padding: 3mm 4mm; background: #eef5fa; font-size: 11.5pt; font-weight: 600; }
 .case-page .case-materials { font-size: inherit; line-height: inherit; }
+.case-page .essay-materials { padding: 0; border: 0; background: none; }
 .case-page strong { color: #145884; font-size: 11pt; display: block; margin: 3.5mm 0 .8mm; }
 .case-page .case-materials :is(td,th) { padding: 1mm 3mm; }
 .case-page .case-materials table { margin: 1.5mm 0 2mm; }
@@ -53,7 +54,7 @@ BUILD = r"""() => {
       <div class="case-memo"><strong>구상 메모</strong><div class="case-lines"></div></div>
       <div class="case-foot"><span>연습 기준　80분 · A4 4쪽 이내</span>
         <a href="#answer-${i}">예시답안　${first}~${first + rows.length - 1}쪽</a><b>${i + 1}</b></div>`;
-    question.querySelector('.case-memo').before(caseMaterials(lesson));
+    question.querySelector('.case-memo').before(problemSheet(lesson));
     questions.push(question);
     rows.forEach((lines, n) => {
       const sheet = makePlanSheet(lines, first + n);

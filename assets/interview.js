@@ -35,7 +35,7 @@
     $("oralQuestion").textContent = second ? lesson.individualQuestion : lesson.question;
     const passage = $("oralPassage");
     passage.replaceChildren();
-    if (!second && lesson.caseStudy) passage.append(caseMaterials(lesson));
+    if (!second && lesson.caseStudy && !lesson.essayMaterials) passage.append(caseMaterials(lesson));
     if (!second && lesson.passage) {
       passage.append(node("h4", "제시문"), ...lesson.passage.map(line => node("p", line)));
     }

@@ -113,7 +113,8 @@ function essayMaterials(lesson) {
     if (source.notes) box.append(materialVoices(source.notes, false));
     if (source.voices) box.append(materialVoices(source.voices));
   });
-  add("small", MATERIALS_NOTE);
+  // A first material copied from the plan is real, so the note then names only the second.
+  add("small", lesson.essayMaterials[0].fromPlan ? "자료 2는 모의문항용 가상 수치와 사례입니다." : MATERIALS_NOTE);
   add("strong", "조건");
   box.append(materialConditions(lesson.essayConditions));
   return box;

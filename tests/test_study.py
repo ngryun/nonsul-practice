@@ -336,10 +336,10 @@ class StudyTests(BrowserCase):
         expect(review).to_be_hidden()
         self.pick_topic("gw27-integrated")
         page.click('[data-format="essay"]')
-        expect(page.locator("#studyQuestion")).to_contain_text("자료 1의 기록을 하나로 엮어")
+        expect(page.locator("#studyQuestion")).to_contain_text("사업마다 따로 이루어지던 지원과")
         sources = page.locator("#caseSources")
         expect(sources.locator(".case-conditions li")).to_have_count(3)
-        expect(sources).to_contain_text("늦잠 잤어요")
+        expect(sources).to_contain_text("집안 이야기를 세 번이나")
         self.assertTrue(sources.evaluate("el => el.scrollWidth <= el.clientWidth"))
         expect(review.locator("li").first).to_be_hidden()
         review.locator(":scope > summary").click()
@@ -355,8 +355,8 @@ class StudyTests(BrowserCase):
         self.pick_topic("gw27-ai")
         expect(items.first).to_be_hidden()
         review.locator(":scope > summary").click()
-        expect(items.first).to_contain_text("긴 대화를 모두")
-        expect(sources).to_contain_text("이 과제의 평가 기준과 채점 결과")
+        expect(items.first).to_contain_text("교사의 부담이 커질 수 있다")
+        expect(sources).to_contain_text("혼자 풀 때는 포기하던 문제를")
         expect(items.first.locator("p")).to_be_hidden()
         page.click('[data-format="plan"]')
         expect(review).to_be_hidden()
@@ -794,7 +794,11 @@ class StudyTests(BrowserCase):
         page = self.page
         expect(page.locator("#studyBudget, #budgetResults")).to_have_count(0)
         self.assertTrue(page.evaluate("typeof STUDY_BUDGETS === 'undefined'"))
-        self.assertNotRegex(page.evaluate("JSON.stringify(lessons)"), r"예산|교당|사업비|\d[억만천] ?원|projects")
+        self.assertNotRegex(page.evaluate("JSON.stringify(lessons)"), r"교당|사업비|\d[억만천] ?원|projects")
+        # An essay may discuss a budget as policy, such as 주민참여예산제; the other forms may not name one.
+        rest = page.evaluate("""() => JSON.stringify(lessons.map(lesson => Object.fromEntries(
+            Object.entries(lesson).filter(([key]) => !key.startsWith('essay')))))""")
+        self.assertNotIn("예산", rest)
 
     def test_plan_cost_tables_use_fictional_figures_and_correct_arithmetic(self):
         entries = self.page.evaluate("""() => lessons.map(l =>

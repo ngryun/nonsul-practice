@@ -204,13 +204,15 @@ BUILD = r"""data => {
   }
   for (const item of data.items) {
     if (data.kind === 'essay') {
-      const sheet = frame('sheet', '논술 문제', item, ['모의문항을 위해 만든 가상 수치와 사례입니다.']);
       const flow = el('div', 'flow');
       flow.innerHTML = item.materials;
+      // The note under the materials moves to the footer.
+      const note = flow.querySelector('small');
+      note.remove();
+      const sheet = frame('sheet', '논술 문제', item, [note.textContent]);
       // The site lists the conditions under the materials. Here they follow the question.
       const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
       conditions.previousElementSibling.remove();
-      flow.querySelector('small').remove();
       memo.append(...['서론 · 현실과 관점', '첫째', '둘째', '셋째', '넷째', '결론 · 핵심은 ~에 있다'].map(text => el('div', '', text)));
       flow.append(ask('논제', item.essayQuestion), conditions, memo);
       sheet.append(flow);

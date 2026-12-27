@@ -46,6 +46,7 @@ h1 .num { margin-right: 14px; }
 
 /* Essay question: the two materials, the question with its conditions, and rows to plan the answer in. */
 .sheet .flow { top: 140px; height: 883px; display: flex; flex-direction: column; font-size: 10.4pt; line-height: 21px; color: #1b262e; }
+.ask small { display: block; margin-top: 3px; font-size: 9.7pt; line-height: 18px; font-weight: 400; color: #485c61; }
 .sheet .ask { position: static; width: auto; margin-top: 14px; }
 .sheet .case-materials strong { display: block; margin: 0 0 6px; font-size: 10.6pt; line-height: 20px; color: var(--accent); }
 .sheet .case-materials :is(table, p, ul, .case-chart) + strong { margin-top: 15px; }
@@ -69,7 +70,7 @@ h1 .num { margin-right: 14px; }
 .interview .label span { margin-left: auto; position: relative; top: -1px; font-size: 9.5pt; font-weight: 400; color: #5b656d; }
 .interview .body { top: 258px; font-size: 12.85pt; line-height: 1.8; letter-spacing: -.012em; color: #16191e; }
 .interview .body p { text-wrap: pretty; }
-.interview .body p + p { margin-top: 20.7px; }
+.interview .body p + p { margin-top: var(--gap, 20.7px); }
 .interview .body b { font-weight: 700; color: var(--accent); }
 .interview .tail { bottom: 93.75px; }
 .tail > div { display: flex; }
@@ -146,7 +147,7 @@ BUILD = r"""data => {
     box.append(el('b', '', tag), el('p', '', text));
     return box;
   }
-  // A paragraph that opens with one of the two problems shows that sentence in the accent colour.
+  // A paragraph that opens with one of the problems or measures shows that sentence in the accent colour.
   function paragraph(text, cases, join) {
     const p = el('p');
     const found = cases.map(c => c.problem).find(problem => text.includes(problem));
@@ -260,17 +261,20 @@ BUILD = r"""data => {
       side.append(el('p', '', item.individual), rows);
       own.append(el('h2', '', '개별형 연습'), side);
       tail.append(outline, own);
-      page.append(ask('구상형 질문', item.interviewQuestion), label, body, tail);
+      const question = ask('구상형 질문', item.interviewQuestion);
+      if (item.interviewSheet) question.lastChild.append(el('small', '', '자료 1·2는 이날 논술 문제지에 있습니다.'));
+      page.append(question, label, body, tail);
       document.body.append(page);
       const box = page.querySelector('.ask').getBoundingClientRect(), top = page.getBoundingClientRect().top;
       const shift = box.bottom - top - 207;
       label.style.top = (229 + shift) + 'px';
       body.style.top = (258 + shift) + 'px';
-      // A long answer takes the tighter practice rows, then closer lines.
+      // A long answer takes the tighter practice rows, then closer lines, then closer paragraphs.
       const room = () => tail.getBoundingClientRect().top - body.getBoundingClientRect().bottom;
-      let spacing = 30.84;
+      let spacing = 30.84, gap = 20.7;
       if (room() < 35) tail.classList.add('tight');
       while (room() < 30 && spacing > 27) body.style.lineHeight = (spacing -= .5) + 'px';
+      while (room() < 24 && gap > 12) body.style.setProperty('--gap', (gap -= .5) + 'px');
       report.push([item.no, spacing, tail.classList.contains('tight'), Math.round(room())]);
     }
   }
@@ -286,6 +290,7 @@ DATA = r"""() => lessons.map((l, i) => {
     materials: essayMaterials(essay).outerHTML,
     essayQuestion: essay.question, essay: tidy(essay.answer),
     interviewQuestion: interview.question, interview: tidy(interview.answer), interviewCases: l.interviewCases,
+    interviewSheet: interviewSheet(interview),
     outline: interview.outline, individual: l.individualQuestion
   };
 })"""

@@ -40,8 +40,8 @@ class InterviewTests(BrowserCase):
         p.click('[data-write=interview]')
         expect(p.locator("#oralQuestion")).to_have_text(p.inner_text("#studyQuestion"))
         p.click("#oralOutline")
-        expect(p.locator("#oralReference li")).to_have_text(p.locator("#studyOutline li").all_text_contents())
-        expect(p.locator("#oralReference details")).to_have_count(2)
+        expect(p.locator("#oralReference ol li")).to_have_text(p.locator("#studyOutline li").all_text_contents())
+        expect(p.locator("#oralReference details")).to_have_count(4)  # the materials and three measures
         p.click("#oralExample")
         expect(p.locator(".oral-example")).to_have_text(p.input_value("#sourceText"))
         p.click("#oralPrepare")
@@ -158,6 +158,30 @@ class InterviewTests(BrowserCase):
         expect(p.locator("#oralPhase")).to_have_text("답변 중")
         p.click("#oralStop")
         expect(p.locator("#oralPlayer")).to_be_hidden()
+
+    def test_the_materials_stay_at_hand_until_the_second_question(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 760})
+        self.pick_topic("gw27-safety")
+        p.click('[data-format=interview]')
+        p.click("#openOral")
+        sheet = p.locator("#oralReference .essay-materials")
+        expect(sheet).to_contain_text("148명")
+        expect(sheet).not_to_contain_text("조건")
+        p.click("#oralOutline")
+        expect(sheet).to_be_hidden()
+        expect(p.locator("#oralReference")).to_contain_text("말할 순서")
+        p.locator("#oralReference summary").first.click()
+        expect(sheet).to_be_visible()
+        p.click("#oralPrepare")
+        expect(sheet).to_be_visible()
+        self.assertTrue(p.evaluate("""[...document.querySelectorAll(
+            '#oralLab,.oral-reading,#oralReference'
+        )].every(el=>el.scrollWidth<=el.clientWidth)"""))
+        p.click("#oralPrepare")
+        p.click("#oralTimer")
+        p.click("#oralNext")
+        expect(sheet).to_have_count(0)
 
     def test_extra_question_and_mobile(self):
         p = self.page

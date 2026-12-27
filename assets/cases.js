@@ -195,6 +195,11 @@ function fitColumns(table, { headers, rows }) {
   }
 }
 
+// The spoken question of a day asks about the two materials of its essay.
+function interviewSheet(lesson) {
+  return lesson?.format === "interview" && !!lesson.essayMaterials;
+}
+
 // The two linked materials of an essay and the conditions of its question. The day's plan starts from the same
 // two materials with conditions of its own. A material has a caption and any of
 // a table (headers, rows) or its chart, sentences (text), written records (notes) and quotations (voices).
@@ -214,6 +219,8 @@ function essayMaterials(lesson) {
   });
   // A first material copied from the plan is real, so the note then names only the second.
   add("small", lesson.essayMaterials[0].fromPlan ? "자료 2는 모의문항용 가상 수치와 사례입니다." : MATERIALS_NOTE);
+  // The interview question says all it asks.
+  if (lesson.format === "interview") return box;
   const plan = lesson.format === "plan";
   add("strong", plan ? "작성 조건" : "조건");
   box.append(materialConditions(plan ? [...lesson.plan.conditions, ...PLAN_CONDITIONS] : lesson.essayConditions));

@@ -56,6 +56,8 @@ body:has(#oralLab[open]) { overflow: hidden; }
 }
 #oralPassage p + p, #oralReference details p { margin-top: 10px; }
 #oralReference summary { cursor: pointer; font-weight: 600; }
+#oralReference > .essay-materials { margin-top: 20px; }
+#oralReference details .essay-materials { margin-top: 12px; padding: 0; border: 0; background: none; }
 #oralReference .oral-example { white-space: pre-wrap; }
 #oralReference ol { padding-left: 1.4em; }
 #oralReference li + li { margin-top: 8px; }

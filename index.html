@@ -3727,17 +3727,25 @@
       const review = $(format + "Review");
       review.hidden = !cases;
       review.open = false;
+      // A question about expected problems practises them one by one, any other question the support measures.
+      const measures = format === "interview" && !lessonById.get(state.selectedTopicId)?.question.includes("문제점");
+      if (format === "interview") {
+        review.querySelector("summary").textContent = measures ? "지원 방안 말하기" : "예상 문제점과 극복 방안 말하기";
+        review.querySelector("p").textContent = measures
+          ? "방안을 하나씩 읽고, 교육지원청이 학교를 어떻게 도울지 구체적으로 소리 내어 말해 보세요. 그런 다음 펼쳐서 비교해 보세요."
+          : "문제를 하나씩 읽고, 누구에게 먼저 무엇을 묻고 어떻게 도울지 소리 내어 답해 보세요. 그런 다음 극복 방안을 펼쳐 비교해 보세요.";
+      }
       $(format + "Cases").replaceChildren(...(cases || []).map(({ problem, response }, index) => {
         const item = document.createElement("li");
         const label = document.createElement("strong");
-        label.textContent = "문제 " + (index + 1);
+        label.textContent = (measures ? "방안 " : "문제 ") + (index + 1);
         const details = document.createElement("details");
         const summary = document.createElement("summary");
-        summary.textContent = "극복 방안 " + (index + 1);
+        summary.textContent = (measures ? "구체적인 지원 " : "극복 방안 ") + (index + 1);
         const answer = document.createElement("p");
         answer.textContent = response;
         details.append(summary, answer);
-        const prompt = format === "interview" ? problem.replace(/^(첫째|둘째), /, "") : problem;
+        const prompt = format === "interview" ? problem.replace(/^(첫째|둘째|셋째), /, "") : problem;
         item.append(label, prompt, details);
         return item;
       }));
@@ -3865,11 +3873,11 @@
       $("sourceLabel").textContent = studyFormats[format || "core"].label;
       $("planPanel").hidden = format !== "plan";
       $("planDocumentButton").hidden = format !== "plan";
-      // The day's plan starts from the materials of its essay.
-      const essaySheet = !!lesson?.essayMaterials && ["essay", "plan"].includes(format);
+      // The day's plan and interview start from the materials of its essay.
+      const essaySheet = !!lesson?.essayMaterials && (["essay", "plan"].includes(format) || interviewSheet(lesson));
       $("caseBook").hidden = !lesson?.caseStudy;
       $("caseSources").hidden = !lesson?.caseStudy && !essaySheet;
-      $("caseSources").setAttribute("aria-label", essaySheet ? (format === "plan" ? "기획" : "논술") + " 자료와 조건" : "자료 분석형 모의문항");
+      $("caseSources").setAttribute("aria-label", essaySheet ? studyFormats[format].name + (format === "interview" ? " 자료" : " 자료와 조건") : "자료 분석형 모의문항");
       $("caseSources").replaceChildren();
       if (essaySheet) $("caseSources").append(essayMaterials(lesson));
       else if (lesson?.caseStudy) $("caseSources").append(caseMaterials(lesson), caseReviewNotes(lesson));

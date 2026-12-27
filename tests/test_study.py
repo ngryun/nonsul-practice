@@ -263,13 +263,13 @@ class StudyTests(BrowserCase):
             const oral = lessonById.get(lesson.id + ':interview');
             return [lesson.id, essay.question, oral.question,
                     essay.answer, oral.answer, essay.essayCases, oral.interviewCases,
-                    essay.essayMaterials, essay.essayConditions, essay.essayOutline];
+                    essay.essayMaterials, essay.essayConditions, essay.essayOutline, oral.interviewOutline];
         })""")
         self.assertEqual(len(entries), 35)
         for column in range(5):
             self.assertEqual(len({entry[column] for entry in entries}), 35)
         for (topic, prompt, question, essay, oral, cases, spoken_cases,
-             materials, conditions, outline) in entries:
+             materials, conditions, outline, spoken_outline) in entries:
             with self.subTest(topic=topic):
                 self.assertTrue(prompt.endswith("논하시오."))
                 self.assertEqual(len(materials), 2)
@@ -285,9 +285,16 @@ class StudyTests(BrowserCase):
                 self.assertEqual(len(cases), 2)
                 for case in cases:
                     self.assertIn(case["problem"] + " " + case["response"], essay)
-                self.assertTrue(question.endswith("?"))
-                self.assertIn("문제점 두 가지", question)
-                self.assertEqual(len(spoken_cases), 2)
+                self.assertIn("자료 1과 자료 2", question)
+                self.assertTrue(question.endswith("말씀해 주십시오."))
+                # The question decides the frame of the answer: two expected problems, a stance and two measures,
+                # or a reading of the materials and three measures.
+                frame = next((f for f in ("문제점 두 가지", "입장") if f in question), "")
+                self.assertEqual(len(spoken_cases), 2 if frame else 3)
+                self.assertEqual([line.split(":")[0] for line in spoken_outline], {
+                    "문제점 두 가지": ["핵심", "문제 1", "문제 2"], "입장": ["입장", "근거", "지원"],
+                }.get(frame, ["핵심", "분석" if "분석한 뒤" in question else "진단", "지원"]))
+                self.assertRegex(oral, r"\d")
                 for case in spoken_cases:
                     self.assertIn(case["problem"] + "\n" + case["response"], oral.split("\n\n"))
                 self.assertTrue(1650 <= len(essay) <= 1750)
@@ -295,8 +302,37 @@ class StudyTests(BrowserCase):
                 self.assertNotIn("@", essay + oral)
         self.assertEqual(page.evaluate("state.topics.length"), 1)
         for column in (5, 6):
-            self.assertEqual(len({c["problem"] for entry in entries for c in entry[column]}), 70)
-            self.assertEqual(len({c["response"] for entry in entries for c in entry[column]}), 70)
+            total = sum(len(entry[column]) for entry in entries)
+            self.assertEqual(len({c["problem"] for entry in entries for c in entry[column]}), total)
+            self.assertEqual(len({c["response"] for entry in entries for c in entry[column]}), total)
+
+    def test_the_interview_shows_the_materials_without_essay_conditions(self):
+        page = self.page
+        sheet, review = page.locator("#caseSources"), page.locator("#interviewReview")
+        self.pick_topic("gw27-safety")
+        page.click('[data-format="interview"]')
+        expect(sheet).to_be_visible()
+        expect(sheet).to_have_attribute("aria-label", "면접 자료")
+        expect(sheet).to_contain_text("148명")
+        expect(sheet).not_to_contain_text("조건")
+        expect(review.locator(":scope > summary")).to_have_text("지원 방안 말하기")
+        expect(review.locator("li")).to_have_count(3)
+        review.locator(":scope > summary").click()
+        expect(review.locator("li").last).to_contain_text("방안 3")
+        expect(review.locator("li").last).not_to_contain_text("셋째,")
+        # The materials stay on the page while the answer is covered.
+        page.click("#interviewPlan")
+        expect(sheet).to_be_visible()
+        expect(review).to_be_hidden()
+        page.click("#interviewReset")
+        for width in (320, 1280):
+            page.set_viewport_size({"width": width, "height": 780})
+            self.assertTrue(sheet.evaluate("el => el.scrollWidth <= el.clientWidth"))
+        # A question about expected problems practises the two problems.
+        self.pick_topic("gw27-relations")
+        expect(sheet).to_be_visible()
+        expect(review.locator(":scope > summary")).to_have_text("예상 문제점과 극복 방안 말하기")
+        expect(review.locator("li")).to_have_count(2)
 
     def test_spoken_cases_are_hidden_during_planning_and_timed_answers(self):
         page = self.page
@@ -305,7 +341,7 @@ class StudyTests(BrowserCase):
         expect(review).to_be_hidden()
         self.pick_topic("gw27-ai")
         page.click('[data-format="interview"]')
-        expect(page.locator("#sourceText")).to_have_value(re.compile("인공지능 튜터"))
+        expect(page.locator("#sourceText")).to_have_value(re.compile("강원아이로"))
         items = review.locator("li")
         expect(items).to_have_count(2)
         expect(items.first).not_to_contain_text("첫째,")
@@ -324,7 +360,7 @@ class StudyTests(BrowserCase):
             expect(items.first).to_be_hidden()
         self.pick_topic("gw27-coaching")
         review.locator(":scope > summary").click()
-        expect(items.first).to_contain_text("장학을 평가로")
+        expect(items.first).to_contain_text("힘든 시기 앞으로")
         expect(items.first.locator("p")).to_be_hidden()
         page.click('[data-format="essay"]')
         expect(review).to_be_hidden()
@@ -403,7 +439,7 @@ class StudyTests(BrowserCase):
         expect(review).to_be_hidden()
         expect(sources).to_contain_text("혼자 풀 때는 포기하던 문제를")
         expect(sources.locator(".case-conditions li")).to_have_count(5)
-        page.click('[data-format="interview"]')
+        page.click('[data-format="core"]')
         expect(sources).to_be_hidden()
         expect(review).to_be_hidden()
 
@@ -422,7 +458,7 @@ class StudyTests(BrowserCase):
         page.click('[data-format="interview"]')
         expect(page.locator("#studyQuestion")).not_to_have_text(prompt)
         page.click("#showOutline")
-        expect(page.locator("#studyOutline")).to_contain_text("다음 담임에게 잇기")
+        expect(page.locator("#studyOutline")).to_contain_text("학년이 바뀌어도 잇는 지도")
         expect(page.locator("#studyOutline li")).to_have_count(3)
         expect(page.locator("#studyTopic")).to_have_value("gw27-basic")
         interview = source.input_value()
@@ -990,7 +1026,7 @@ class StudyTests(BrowserCase):
         page.click("#interviewToggle")
         page.clock.fast_forward(150000)
         page.click("#interviewNext")
-        expect(page.locator("#individualPrompt")).to_contain_text("보호자")
+        expect(page.locator("#individualPrompt")).to_contain_text("배움이 더딘 학생")
         self.assertIn(timer.inner_text(), ("02:29", "02:30"))
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         page.clock.fast_forward(151000)

@@ -275,9 +275,10 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   background: transparent; line-height: 1.88; color: #223952; border-radius: 10px;
 }
 #sourceText { position: relative; margin: 0; }
+/* The ink takes its width from the text box after each resize. Until then a width from a wider window must not widen the page. */
 #sourceEditor #sourceHighlights {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none;
-  border: 1px solid transparent; min-height: 0; color: transparent;
+  border: 1px solid transparent; min-height: 0; max-width: 100%; color: transparent;
 }
 #sourceHighlights[hidden] { display: none; }
 #sourceHighlights mark, mark.study-keyword {

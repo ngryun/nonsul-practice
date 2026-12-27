@@ -329,6 +329,46 @@ class StudyTests(BrowserCase):
         page.click('[data-format="essay"]')
         expect(review).to_be_hidden()
 
+    def test_charts_draw_the_figures_written_beside_them(self):
+        page = self.page
+        charts = page.evaluate("""() => [...lessons.flatMap(l => l.essayMaterials.map(m => [l.id, m])),
+            ...dataCases.map(c => [c.id, c.caseStudy])].filter(([, m]) => m.chart).map(([id, m]) => {
+            const chart = materialChart(m);
+            return [id, m, [...chart.querySelectorAll('[role=rowheader], [role=cell]')]
+                .map(part => part.getAttribute('aria-label') || part.textContent)];
+        })""")
+        self.assertEqual(len(charts), 34)
+        for topic, material, texts in charts:
+            with self.subTest(topic=topic):
+                rows, chart = material["rows"], material["chart"]
+                self.assertEqual(texts, [text for row in rows for text in row])
+                if isinstance(chart, str):
+                    self.assertIn(chart, ("stack", "months"))
+                    continue
+                self.assertEqual(len(chart), len(rows))
+                for row, bars in zip(rows, chart):
+                    if bars is None:
+                        continue
+                    bars = bars if isinstance(bars[0], list) else [bars]
+                    for text, (amount, asked, *whole) in zip(row[-len(bars):], bars):
+                        self.assertTrue(0 < amount <= asked <= (whole or [asked])[0])
+                        numbers = [int(number) for number in re.findall(r"\d+", text)]
+                        self.assertIn(amount, numbers)
+                        for share in re.findall(r"(\d+)%", text):
+                            self.assertEqual(int(share), int(100 * amount / asked + .5))
+                        if " 중 " in text:
+                            self.assertIn(asked, numbers)
+        # Wide, on a phone and in the narrow panel of the writing desk, no chart runs over its sheet.
+        for width in (1280, 390):
+            page.set_viewport_size({"width": width, "height": 900})
+            for topic in ("gw27-benefits", "gw27-coaching", "gw27-democracy", "gw27-ai"):
+                self.pick_topic(topic)
+                page.click('[data-format="essay"]')
+                expect(page.locator("#caseSources .case-chart")).to_be_visible()
+                self.assertTrue(page.evaluate("""() => [...document.querySelectorAll('#caseSources .case-chart *')]
+                    .every(part => part.scrollWidth <= part.clientWidth + 1 || !part.clientWidth)"""))
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_essay_reveals_each_response_separately_and_resets_on_topic_change(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 780})

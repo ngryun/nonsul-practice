@@ -1,0 +1,61 @@
+/* The charts of the problem sheets. The site and the printed book share this file. */
+.case-chart {
+  container-type: inline-size; margin: 8px 0 11px; color: #22384c; font-weight: 500; line-height: 1.4;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  --one: #1d70b8; --one-rest: #d6e5f2; --two: #d9772b; --two-rest: #f7e2d2; --three: #8a5fc0;
+}
+.case-chart [role=row] {
+  /* The names give way before a bar gets shorter than a quarter of the chart. */
+  display: grid; grid-template-columns: minmax(0, min(var(--names), 52%, 74% - var(--value) - 22px)) minmax(0, 1fr);
+  gap: 2px 14px; align-items: center; padding: 5px 0; border-bottom: 1px solid #e3eaf0; break-inside: avoid;
+}
+.case-chart [role=row]:first-child { padding-top: 0; }
+.chart-names { display: flex; gap: 8px; }
+.chart-names > :not(:only-child):first-child { flex: none; width: var(--tag); color: #4c6377; }
+.chart-bars { display: grid; gap: 3px; }
+.chart-bar { display: grid; grid-template-columns: minmax(0, 1fr) var(--value); gap: 8px; align-items: center; }
+.case-chart i, .chart-stack > span, .chart-key > span::before, .plain::before { forced-color-adjust: none; }
+.chart-bar i { display: block; height: 11px; border-radius: 0 3px 3px 0; }
+.chart-bar > i > i { background: var(--one-rest); }
+.chart-bar > i > i > i { background: var(--one); }
+.chart-bar.two > i > i { background: var(--two-rest); }
+.chart-bar.two > i > i > i { background: var(--two); }
+.chart-bar b, .chart-months b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* A figure with no whole to compare it with has no bar. */
+.chart-bar.plain b { grid-column: 2; }
+.chart-bar.plain::before { content: ""; justify-self: end; width: 10px; height: 10px; border-radius: 2px; }
+.chart-bar.plain.one:not(:only-child)::before { background: var(--one); }
+.chart-bar.plain.two::before { background: var(--two); }
+.chart-key { display: flex; flex-wrap: wrap; gap: 1px 16px; justify-content: flex-end; font-size: .92em; color: #4c6377; }
+.chart-key > span { position: relative; padding-left: 15px; font-weight: 500; }
+.chart-key > span::before {
+  content: ""; position: absolute; left: 0; top: .3em; width: 10px; height: 10px; border-radius: 2px; background: var(--one);
+}
+.chart-key > .two::before { background: var(--two); }
+.chart-key > .three::before { background: var(--three); }
+.chart-key > .rest::before { background: var(--one-rest); }
+/* One bar divided into its parts. */
+.chart-stack { display: flex; height: 21px; }
+.chart-stack > span {
+  padding-right: 2px; background: var(--one) content-box; color: #fff; text-align: center; font-weight: 700; line-height: 21px;
+}
+.chart-stack > .two { background-color: var(--two); color: #1b2a36; }
+.chart-stack > .three { background-color: var(--three); }
+/* A calendar: one lane for each kind of month, on a grid of the year. */
+.chart-months { display: grid; grid-template-columns: repeat(var(--months), minmax(0, 1fr)); align-items: center; line-height: 17px;
+  background: linear-gradient(90deg, #dbe4ec 1px, #0000 1px) 0 0 / calc(100% / var(--months)) 100%; }
+.chart-months i { grid-row: 1; height: 11px; margin: 0 2px 0 3px; border-radius: 3px; background: var(--one); }
+.chart-months.two i { background: var(--two); }
+.chart-months b { grid-row: 1; padding-left: 3px; }
+.chart-axis > span { font-size: .88em; font-weight: 500; color: #4c6377; text-align: center; }
+/* On a printed sheet the two bars of a pair stand closer, to leave room to write. */
+:is(.sheet, .case-page) .case-chart [role=row]:has(.chart-bar.two) { padding: 3px 0; line-height: 14px; }
+:is(.sheet, .case-page) .chart-bars:has(.two) { gap: 1px; }
+:is(.sheet, .case-page) .chart-bars:has(.two) .chart-bar { font-size: .96em; }
+:is(.sheet, .case-page) .chart-bars:has(.two) .chart-bar i { height: 9px; }
+/* On a phone and in the narrow panel of the writing desk the bars go under their names. */
+@container (max-width: 470px) {
+  .case-chart [role=row] { grid-template-columns: minmax(0, 1fr); }
+  .case-chart .chart-names:empty { display: none; }
+  .chart-key { justify-content: flex-start; }
+}

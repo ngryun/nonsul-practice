@@ -18,7 +18,8 @@ class CaseTests(BrowserCase):
         page.click("#courseToday")
         page.check("#wrDone")
         page.click("#wrClose")
-        # rows counts both tables of the problem sheet
+        # rows counts the chart and the table of the problem sheet
+        lines = ":is(tbody tr, .case-chart [role=row]:has([role=cell]))"
         for name, rows, amount, text in [
             ("sel", 8, "4,000", "도움 요청 경로 확인"),
             ("concept", 6, "3,000", "전이 과제 설계"),
@@ -29,7 +30,7 @@ class CaseTests(BrowserCase):
                 expect(page.locator("#caseBook")).to_be_visible()
                 expect(page.locator("#studyGoal")).to_contain_text("추가 모의문항")
             expect(page.locator("#lessonMark")).to_be_hidden()
-            expect(page.locator("#caseSources tbody tr")).to_have_count(rows)
+            expect(page.locator(f"#caseSources {lines}")).to_have_count(rows)
             expect(page.locator("#caseSources .case-analysis li").first).to_be_hidden()
             expect(page.locator("#caseSources .case-voices li")).to_have_count(3)
             expect(page.locator("#caseSources .case-conditions li")).to_have_count(6)
@@ -40,7 +41,7 @@ class CaseTests(BrowserCase):
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
             page.click("#openWriter")
             expect(page.locator("#wrMark")).to_be_hidden()
-            expect(page.locator("#wrReference tbody tr")).to_have_count(rows)
+            expect(page.locator(f"#wrReference {lines}")).to_have_count(rows)
             expect(page.locator("#wrReference .case-analysis")).to_have_count(0)
             expect(page.locator("#wrReference .case-conditions li")).to_have_count(6)
             expect(page.locator("#wrReference h3")).to_have_count(1)
@@ -52,15 +53,15 @@ class CaseTests(BrowserCase):
             page.click("[data-format=essay]")
             expect(page.locator("#caseSources .case-conditions")).to_have_count(0)
             page.click("#openWriter")
-            expect(page.locator("#wrReference tbody tr")).to_have_count(rows)
+            expect(page.locator(f"#wrReference {lines}")).to_have_count(rows)
             expect(page.locator("#wrReference .case-conditions")).to_have_count(0)
             page.click("#wrClose")
             page.click("[data-format=interview]")
             page.click("#openOral")
             expect(page.locator("#oralMark")).to_be_hidden()
-            expect(page.locator("#oralPassage tbody tr")).to_have_count(rows)
+            expect(page.locator(f"#oralPassage {lines}")).to_have_count(rows)
             page.click("#oralTimer")
-            expect(page.locator("#oralPassage tbody tr")).to_have_count(rows)
+            expect(page.locator(f"#oralPassage {lines}")).to_have_count(rows)
             page.click("#oralNext")
             expect(page.locator("#oralPassage table")).to_have_count(0)
             page.click("#oralClose")
@@ -118,7 +119,8 @@ class CaseTests(BrowserCase):
         self.assertEqual(sum(int(rate[:-1]) for rate in by_school[1:]) / 2, int(awareness[1][:-1]))
         for term in ["63%포인트", "일반화 문장", "사실적 질문", "개념적 질문", "논쟁적 질문", "공동 채점"]:
             self.assertIn(term, cases[1]["output"])
-        for _, students, rate in cases[1]["caseStudy"]["rows"]:
-            self.assertEqual(int(students[:-1]) / 2, int(rate[:-1]))
+        for _, reached in cases[1]["caseStudy"]["rows"]:
+            students, rate = map(int, re.findall(r"\d+", reached))
+            self.assertEqual(students / 2, rate)
         book = Path(__file__).resolve().parents[1] / page.get_attribute("#caseBook", "href")
         self.assertTrue(book.is_file())

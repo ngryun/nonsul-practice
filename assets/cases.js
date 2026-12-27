@@ -20,6 +20,98 @@ function materialTable({ caption, headers, rows }) {
   }
   return table;
 }
+// Figures that can be compared at a glance are drawn instead of listed. Every value stays written beside its mark,
+// so the chart reads the same on paper and by a screen reader. A material names its chart in `chart`:
+//   a list with one bar for each row, [count, asked] or [count, asked, whole]. The light part of a bar is everyone
+//     asked, and `whole` is the length they are drawn against when a row asks only some of the people of another row.
+//     A row with two groups lists two bars. A row that counts something else has null and keeps its figure only;
+//   "stack" for the parts of a count in the last three columns;
+//   "months" for two columns of months.
+function materialChart({ caption, headers, rows, chart }) {
+  const part = (name, role = "", text = "") => {
+    const item = document.createElement(["table", "row", ""].includes(role) ? "div" : "span");
+    if (name) item.className = name;
+    if (role) item.setAttribute("role", role);
+    item.textContent = text;
+    return item;
+  };
+  // Half-width letters and figures take about .6em, Korean letters almost a full em.
+  const width = text => [...text].reduce((sum, letter) => sum + (letter > "\u2000" ? .96 : letter === " " ? .28 : letter === "%" ? .95 : .62), 0);
+  const longest = texts => Math.max(...texts.map(width)).toFixed(1) + "em";
+  const bars = Array.isArray(chart) ? chart.map(row => row && (Array.isArray(row[0]) ? row : [row])) : null;
+  const series = bars ? bars.find(Boolean).length : chart === "stack" ? 3 : 2;
+  const names = headers.length - series, kinds = ["one", "two", "three"];
+  const box = part("case-chart", "table");
+  box.setAttribute("aria-label", caption);
+  box.style.setProperty("--tag", longest(rows.map(row => row[0])));
+  // The names take the room of the longest one, and with a short first column that of both.
+  const second = Math.max(...rows.map(row => width(row.slice(1, names).join(""))));
+  box.style.setProperty("--names", (Math.max(...rows.map(row => width(row[0]))) + (second && second + .7)).toFixed(1) + "em");
+  box.style.setProperty("--value", bars ? longest(rows.flatMap(row => row.slice(names))) : "0em");
+  const line = (cells, marks) => {
+    const row = part("", "row"), head = part("chart-names");
+    head.append(...cells);
+    row.append(head, marks);
+    box.append(row);
+  };
+
+  const key = part("chart-key");
+  if (series > 1) key.append(...kinds.slice(0, series).map((kind, i) => part(kind, "columnheader", headers[names + i])));
+  else {
+    for (const [kind, text] of [["one", "해당"], ["rest", "전체"]]) key.append(part(kind, "presentation", text));
+    key.setAttribute("aria-hidden", "true");
+  }
+  line([], key);
+
+  const months = text => [...text.matchAll(/(\d+)(?:~(\d+))?월/g)].map(([, from, to]) => [+from, +(to || from)]);
+  const dates = chart === "months" ? rows.flatMap(row => row.slice(names).flatMap(months).flat()) : [];
+  const start = Math.min(...dates), count = Math.max(...dates) - start + 1;
+  if (chart === "months") {
+    box.style.setProperty("--months", count);
+    const axis = part("chart-months chart-axis");
+    axis.setAttribute("aria-hidden", "true");
+    for (let month = start; month < start + count; month += 1) axis.append(part("", "presentation", month + "월"));
+    line([], axis);
+  }
+  const most = chart === "stack" ? Math.max(...rows.map(row => row.slice(names).reduce((sum, text) => sum + parseInt(text), 0))) : 0;
+
+  rows.forEach((row, i) => {
+    const marks = part(chart === "stack" ? "chart-stack" : "chart-bars");
+    row.slice(names).forEach((text, j) => {
+      const cell = part("", "cell");
+      const mark = (parent, style) => Object.assign(parent.appendChild(document.createElement("i")).style, style);
+      if (chart === "stack") {
+        const amount = parseInt(text);
+        cell.className = kinds[j];
+        cell.style.width = 100 * amount / most + "%";
+        cell.setAttribute("aria-label", text);
+        if (amount) cell.textContent = amount;
+        else cell.hidden = true;
+      } else if (chart === "months") {
+        cell.className = "chart-months " + kinds[j];
+        const spans = months(text);
+        for (const [from, to] of spans) mark(cell, { gridColumn: from - start + 1 + " / " + (to - start + 2) });
+        const label = cell.appendChild(document.createElement("b"));
+        label.textContent = text;
+        label.style.gridColumn = spans[0][1] - start + 2 + " / -1";
+      } else {
+        const figures = bars[i]?.[j];
+        cell.className = "chart-bar " + kinds[j] + (figures ? "" : " plain");
+        if (figures) {
+          const [amount, asked, whole = asked] = figures;
+          const track = cell.appendChild(document.createElement("i"));
+          mark(track, { width: 100 * asked / whole + "%" });
+          mark(track.firstChild, { width: 100 * amount / asked + "%" });
+          track.title = Math.round(100 * amount / asked) + "%";
+        }
+        cell.appendChild(document.createElement("b")).textContent = text;
+      }
+      marks.append(cell);
+    });
+    line(row.slice(0, names).map((text, j) => part("", j ? "cell" : "rowheader", text)), marks);
+  });
+  return box;
+}
 function materialVoices(voices, quoted = true) {
   const list = document.createElement("ul");
   list.className = "case-voices";
@@ -61,8 +153,8 @@ function caseMaterials(lesson) {
   [data, data.second].forEach((source, i) => {
     add("strong", "자료 " + (i + 1) + " · " + source.caption);
     add("p", lesson.plan.materials[i]);
-    const table = materialTable(source);
-    if (i) table.className = "case-compare";
+    const table = source.chart ? materialChart(source) : materialTable(source);
+    if (i) table.classList.add("case-compare");
     box.append(table);
   });
   box.append(materialVoices(data.second.voices));
@@ -99,12 +191,13 @@ function fitColumns(table, { headers, rows }) {
 }
 
 // The two linked materials of an essay and the conditions of its question. A material has a caption and any of
-// a table (headers, rows), sentences (text), written records (notes) and quotations (voices).
+// a table (headers, rows) or its chart, sentences (text), written records (notes) and quotations (voices).
 function essayMaterials(lesson) {
   const { box, add } = materialSheet("essay-materials");
   lesson.essayMaterials.forEach((source, i) => {
     add("strong", "자료 " + (i + 1) + " · " + source.caption);
-    if (source.rows) {
+    if (source.chart) box.append(materialChart(source));
+    else if (source.rows) {
       const table = materialTable(source);
       fitColumns(table, source);
       box.append(table);

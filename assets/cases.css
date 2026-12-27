@@ -20,13 +20,13 @@
 .case-conditions li { counter-increment: condition; padding-left: 1.5em; text-indent: -1.5em; }
 .case-conditions li::before { content: counter(condition) "."; display: inline-block; width: 1.5em; text-indent: 0; color: #075e96; font-weight: 650; }
 .essay-materials { padding: 16px 18px; border: 1px solid #dce5ec; border-radius: 10px; background: #fcfdfe; }
-.essay-materials :is(table,p,ul) + strong { margin-top: 18px; }
+.essay-materials :is(table,p,ul,.case-chart) + strong { margin-top: 18px; }
 .essay-materials table { margin: 8px 0 10px; }
 .essay-materials .case-text { text-align: left; }
 .essay-materials td.case-text { font-weight: 400; }
 .essay-materials .case-voices li { padding-left: 0; text-indent: 0; }
 .essay-materials .case-voices b { display: inline; margin-right: 8px; }
-.essay-materials :is(table,p) + .case-voices, .essay-materials .case-voices + .case-voices { margin-top: 6px; }
+.essay-materials :is(table,p,.case-chart) + .case-voices, .essay-materials .case-voices + .case-voices { margin-top: 6px; }
 .case-analysis { margin-top: 14px; padding: 11px 15px; border: 1px solid #dce5ec; background: #fcfdfe; border-radius: 10px; }
 .case-analysis summary { font-size: .92em; font-weight: 650; color: #095785; cursor: pointer; }
 .case-analysis ul { margin: 12px 0; padding-left: 19px; }

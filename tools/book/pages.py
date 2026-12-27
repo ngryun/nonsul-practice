@@ -4,6 +4,10 @@ The site has no view that looks like these pages, so they are laid out here: two
 question sheet with its materials, then the answer), one for each interview answer, and two pages for the
 appendix (the extra interview question of day 35)."""
 
+from pathlib import Path
+
+CHARTS = Path(__file__).resolve().parents[2] / "assets/charts.css"
+
 CSS = r"""
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
@@ -44,13 +48,15 @@ h1 .num { margin-right: 14px; }
 .sheet .flow { top: 140px; height: 883px; display: flex; flex-direction: column; font-size: 10.4pt; line-height: 21px; color: #1b262e; }
 .sheet .ask { position: static; width: auto; margin-top: 14px; }
 .sheet .case-materials strong { display: block; margin: 0 0 6px; font-size: 10.6pt; line-height: 20px; color: var(--accent); }
-.sheet .case-materials :is(table, p, ul) + strong { margin-top: 15px; }
+.sheet .case-materials :is(table, p, ul, .case-chart) + strong { margin-top: 15px; }
 .sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 7px; }
 .sheet :is(th, td) { padding: 3.6px 9px; border: 1px solid #bccad5; font-size: 10pt; line-height: 19px; text-align: center; vertical-align: middle; }
 .sheet thead th { background: var(--tint); color: #274e70; font-weight: 700; }
 .sheet tbody th { font-weight: 500; text-align: left; }
 .sheet :is(th:first-child, .case-text) { text-align: left; }
 .sheet :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.sheet .case-chart { margin: 0 0 7px; font-size: 10pt; }
+.sheet .case-chart.raised { margin-top: -25px; }
 .sheet .case-voices li { margin-top: 2px; }
 .sheet .case-voices b { margin-right: 8px; font-weight: 700; color: #38546d; }
 .sheet .case-conditions { counter-reset: n; margin-top: 9px; padding: 0 13.6px; font-size: 10.6pt; line-height: 21.5px; }
@@ -217,6 +223,12 @@ BUILD = r"""data => {
       flow.append(ask('논제', item.essayQuestion), conditions, memo);
       sheet.append(flow);
       document.body.append(sheet);
+      // The key of a chart stands beside the caption when the line has room for both.
+      for (const chart of flow.querySelectorAll('.case-chart')) {
+        const caption = document.createRange(), key = chart.querySelector('.chart-key').children;
+        caption.selectNodeContents(chart.previousElementSibling);
+        chart.classList.toggle('raised', caption.getClientRects().length === 1 && caption.getBoundingClientRect().right + 20 < key[0].getBoundingClientRect().left);
+      }
       const page = frame('essay', '논술 예시답안', item, [count(item.essay)]);
       const body = el('div', 'body');
       body.append(...item.essay.split('\n\n').map(claim));
@@ -298,7 +310,7 @@ def print_pages(browser, index, out):
     for kind, name in (("essay", "essays"), ("interview", "interviews"), ("extra", "appendix")):
         sheet = browser.new_page(viewport={"width": 1150, "height": 860})
         sheet.goto("about:blank")
-        report = sheet.evaluate(BUILD, {"css": CSS, "items": items, "kind": kind, "extra": extra})
+        report = sheet.evaluate(BUILD, {"css": CHARTS.read_text(encoding="utf-8") + CSS, "items": items, "kind": kind, "extra": extra})
         if kind == "essay":
             # Each row is [day, lines of the answer, line height in px, height of a planning row on the question sheet].
             # The lines of the answer are spread to fill the page.

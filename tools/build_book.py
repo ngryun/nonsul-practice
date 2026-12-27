@@ -41,7 +41,7 @@ TOPICS = r"""() => lessons.map((lesson, i) => {
     no: i + 1, id: lesson.id, title: lesson.title,
     essayQuestion: get('essay').question, essay: get('essay').answer,
     // Everything the question sheet must show besides the question, piece by piece.
-    essaySheet: [...essayMaterials(get('essay')).querySelectorAll('strong, th, td, p, li')].map(part => part.textContent).filter(Boolean),
+    essaySheet: [...essayMaterials(get('essay')).querySelectorAll('strong, th, td, p, li, [role=rowheader], [role=cell], [role=columnheader]')].map(part => part.textContent).filter(Boolean),
     plan: get('plan').answer,
     interviewQuestion: get('interview').question, interview: get('interview').answer,
     outline: get('interview').outline, individual: lesson.individualQuestion

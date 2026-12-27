@@ -26,6 +26,7 @@ body > section + section { break-before: page; }
 .case-page strong { color: #145884; font-size: 11pt; display: block; margin: 3.5mm 0 .8mm; }
 .case-page .case-materials :is(td,th) { padding: 1mm 3mm; }
 .case-page .case-materials table { margin: 1.5mm 0 2mm; }
+.case-page .case-chart { margin: 1mm 0 2mm; }
 .case-page .case-materials small { font-size: 8.5pt; margin-top: .8mm; }
 .case-page .case-materials small + strong { margin-top: 3.5mm; }
 .case-page :is(.case-voices,.case-conditions) li + li { margin-top: .5mm; }

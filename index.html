@@ -624,9 +624,20 @@
     textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
     textarea::placeholder { color: var(--muted); opacity: 0.5; }
     #sourceText { min-height: 180px; padding: 14px 16px; }
-    #sourceText.long-answer { min-height: clamp(260px, 44vh, 480px); }
+    #sourceText.long-answer, #sourceText.policy-summary { min-height: clamp(260px, 44vh, 480px); }
+    /* A summary is read at a glance, so its box grows to show all of it. */
+    #sourceText.policy-summary { field-sizing: content; }
     #userInput { min-height: 92px; padding: 12px 14px; font-size: 0.98rem; background: #fff; }
     .inline-note { margin-top: 8px; color: var(--muted); font-size: 0.83rem; }
+    /* The plan explains its terms in the margin, in this brown. */
+    .policy-terms { margin-top: 24px; }
+    .policy-terms > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .policy-terms h3 { font-size: 1rem; }
+    #coverTerms { min-height: 40px; padding: 6px 12px; background: #fff; font-size: 0.84rem; }
+    #policyTermList { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 28px; align-items: start; }
+    #policyTermList details { border-top: 1px solid #d9c9c0; }
+    #policyTermList summary { padding: 10px 0; color: #7d5a4b; font-weight: 700; cursor: pointer; }
+    #policyTermList p { padding-bottom: 14px; font-size: 0.93rem; line-height: 1.65; }
     .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     button {
       border: 1px solid var(--line); border-radius: var(--radius-sm);
@@ -1911,8 +1922,16 @@
         <div id="sourceHighlights" aria-hidden="true"></div>
         <textarea id="sourceText" placeholder="여기에 예시답안을 붙여넣으세요.&#10;&#10;예) 국가는 개인의 자유를 보장해야 한다.&#10;그러나 자유는 공동체의 책임과 분리될 수 없다."></textarea>
       </div>
-      <p class="inline-note" id="studyNote" hidden>2027 계획안을 바탕으로 만든 연습용 답안입니다. 분량과 시간은 강원 기출 복기와 응시 후기를 참고한 연습 기준입니다. 실제 시험은 해당 연도 공고와 수험생 안내를 따르세요. 수정 내용과 진도는 답안별로 이 브라우저에 저장됩니다.</p>
+      <p class="inline-note" id="studyNote" hidden><span id="answerNote">2027 계획안을 바탕으로 만든 연습용 답안입니다. 분량과 시간은 강원 기출 복기와 응시 후기를 참고한 연습 기준입니다. 실제 시험은 해당 연도 공고와 수험생 안내를 따르세요.</span><span id="summaryNote" hidden>2027 강원교육 주요업무계획(안)을 간추린 요약입니다. 사업 규모와 일정은 확정된 계획에서 달라질 수 있습니다.</span> 수정 내용과 진도는 답안별로 이 브라우저에 저장됩니다.</p>
       <p class="inline-note" id="personalNote">마침표, 물음표, 느낌표와 줄바꿈을 기준으로 문장을 나눕니다. 짧은 문장은 함께 제시하고, 채점할 때는 구두점을 제외합니다.</p>
+      <section class="policy-terms" id="policyTerms" aria-labelledby="policyTermsTitle" hidden>
+        <div>
+          <h3 id="policyTermsTitle">정책 용어</h3>
+          <button id="coverTerms" class="button-secondary" type="button" aria-controls="policyTermList" aria-expanded="true">풀이 가리기</button>
+        </div>
+        <div id="policyTermList"></div>
+        <p class="inline-note">계획안의 용어 설명과 본문, 관련 법령을 바탕으로 쉽게 풀어 썼습니다. 풀이를 가리고 뜻을 말해 본 뒤 용어를 눌러 확인하세요.</p>
+      </section>
       <div class="source-actions">
         <button id="saveTopicButton" class="button-secondary" type="button">저장하기</button>
         <button id="playTopicRecordingsButton" class="button-secondary" type="button">주제 녹음 이어듣기</button>
@@ -3870,7 +3889,12 @@
       const format = lesson?.format;
       renderCompetencyInterview(lesson);
       elements.sourceText.classList.toggle("long-answer", !!format && format !== "core");
-      $("sourceLabel").textContent = studyFormats[format || "core"].label;
+      const summary = format === "core" && !lesson.caseStudy;
+      $("sourceLabel").textContent = summary ? "정책 요약" : studyFormats[format || "core"].label;
+      elements.sourceText.classList.toggle("policy-summary", summary);
+      $("answerNote").hidden = summary;
+      $("summaryNote").hidden = !summary;
+      renderPolicyTerms(summary ? lesson.terms : null);
       $("planPanel").hidden = format !== "plan";
       $("planDocumentButton").hidden = format !== "plan";
       // The day's plan and interview start from the materials of its essay.
@@ -3926,6 +3950,24 @@
         li.textContent = point;
         return li;
       }));
+    }
+    function renderPolicyTerms(terms) {
+      $("policyTerms").hidden = !terms;
+      $("policyTermList").replaceChildren(...(terms || []).map(([term, meaning]) => {
+        const item = document.createElement("details");
+        const name = document.createElement("summary");
+        const text = document.createElement("p");
+        name.textContent = term;
+        text.textContent = meaning;
+        item.append(name, text);
+        return item;
+      }));
+      showTermMeanings(true);
+    }
+    function showTermMeanings(show) {
+      for (const item of $("policyTermList").children) item.open = show;
+      $("coverTerms").setAttribute("aria-expanded", String(show));
+      $("coverTerms").textContent = show ? "풀이 가리기" : "풀이 모두 보기";
     }
     function restoreStudyAnswer() {
       const lesson = lessonById.get(state.selectedTopicId);
@@ -9512,6 +9554,9 @@
       $("studyOutline").hidden = !show;
       this.setAttribute("aria-expanded", String(show));
       this.textContent = show ? "개요 접기" : "개요 보기";
+    });
+    $("coverTerms").addEventListener("click", function() {
+      showTermMeanings(this.getAttribute("aria-expanded") !== "true");
     });
     $("restoreStudyAnswer").addEventListener("click", restoreStudyAnswer);
     elements.topicSelect.addEventListener("change",function(){selectTopic(elements.topicSelect.value, true);});

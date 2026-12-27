@@ -47,25 +47,25 @@ class StudyHighlightsTests(BrowserCase):
         page = self.page
         page.click("#startButton")
         words = page.locator("#targetSentence .sentence-token")
-        expect(words.nth(4).locator("mark")).to_have_text("가능성")
-        self.assertIn(4, page.evaluate("""() =>
+        expect(words.nth(2).locator("mark")).to_have_text("빛나는")
+        self.assertIn(2, page.evaluate("""() =>
             buildClozeData(state.sourceSentences[0].text, 'assist').blanks"""))
-        words.nth(4).click()
-        words.first.click()
-        expect(words.nth(4).locator("mark")).to_have_count(0)
+        words.nth(2).click()
+        words.nth(5).click()
+        expect(words.nth(2).locator("mark")).to_have_count(0)
         page.click("#topicManageButton")
         page.reload()
         expect(page.locator("#sourceHighlights .manual-keyword")).to_have_text("학생이")
         exported = page.evaluate("""() =>
             collectTopicDocumentExportData(getSelectedTopic()).sentences[0].html""")
         self.assertIn('class="export-highlight">학생이', exported)
-        self.assertNotIn('class="export-highlight">가능성', exported)
+        self.assertNotIn('class="export-highlight">빛나는', exported)
         page.click("#startButton")
-        expect(words.nth(4).locator("mark")).to_have_count(0)
-        expect(words.first).to_have_class("sentence-token user-highlight")
-        words.nth(4).click()
-        expect(words.nth(4).locator("mark")).to_have_text("가능성")
-        self.assertEqual(page.evaluate("() => Object.values(getSelectedTopic().sentenceHighlights)"), [[0]])
+        expect(words.nth(2).locator("mark")).to_have_count(0)
+        expect(words.nth(5)).to_have_class("sentence-token user-highlight")
+        words.nth(2).click()
+        expect(words.nth(2).locator("mark")).to_have_text("빛나는")
+        self.assertEqual(page.evaluate("() => Object.values(getSelectedTopic().sentenceHighlights)"), [[5]])
 
     def test_extra_prompt_hides_all_six_competencies_until_reveal(self):
         page = self.page

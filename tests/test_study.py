@@ -168,10 +168,56 @@ class StudyTests(BrowserCase):
         expect(page.locator("#studyFocus")).to_contain_text("5교")
         expect(page.locator("#studySource")).not_to_contain_text("쪽")
         page.click("#showOutline")
-        expect(page.locator("#studyOutline")).to_contain_text("관심학교·후보학교·인증학교")
+        expect(page.locator("#studyOutline")).to_contain_text("관심·후보·인증학교")
         self.pick_topic("gw27-teacher")
         expect(page.locator("#studyOutline")).to_contain_text("학교민원대응지원팀")
         expect(page.locator("#studyOutline")).not_to_contain_text("관심학교")
+
+    def test_a_policy_summary_is_labelled_as_one_and_practised_line_by_line(self):
+        page = self.page
+        self.pick_topic("gw27-safety")
+        expect(page.locator("#sourceLabel")).to_have_text("정책 요약")
+        expect(page.locator("#summaryNote")).to_be_visible()
+        # The whole summary shows without scrolling inside its box.
+        self.assertTrue(page.eval_on_selector("#sourceText", "el => el.scrollHeight <= el.clientHeight + 1"))
+        expect(page.locator("#answerNote")).to_be_hidden()
+        # Every line names its subject before a colon and is one unit of practice.
+        self.assertEqual(page.evaluate("""() => STUDY_LESSONS.filter(({answer}) => {
+            const lines = answer.split("\\n").filter(Boolean);
+            return lines.some(line => !/^[가-힣 ]{2,7}: .+다\\.$/.test(line)) ||
+                JSON.stringify(splitSourceTextIntoSentences(answer)) !== JSON.stringify(lines);
+        }).map(lesson => lesson.id)"""), [])
+        page.click('[data-format="essay"]')
+        expect(page.locator("#sourceLabel")).to_have_text("논술 예시답안")
+        expect(page.locator("#answerNote")).to_be_visible()
+        page.click('[data-format="core"]')
+        self.pick_topic("gw27-sel")
+        expect(page.locator("#sourceLabel")).to_have_text("예시답안")
+        expect(page.locator("#summaryNote")).to_be_hidden()
+
+    def test_policy_terms_are_explained_and_can_be_covered_for_recall(self):
+        page = self.page
+        self.assertEqual(page.evaluate("""() => STUDY_LESSONS.filter(({terms}) =>
+            terms.length < 4 || new Set(terms.map(([term]) => term)).size !== terms.length ||
+            terms.some(([term, meaning]) => !term || !meaning.endsWith("다."))).map(lesson => lesson.id)"""), [])
+        self.pick_topic("gw27-basic")
+        term = page.locator("#policyTermList details", has_text="강원기초학력지원센터")
+        meaning = term.locator("p")
+        expect(meaning).to_be_visible()
+        page.click("#coverTerms")
+        expect(page.locator("#policyTermList details[open]")).to_have_count(0)
+        expect(meaning).to_be_hidden()
+        term.locator("summary").click()
+        expect(meaning).to_contain_text("기초학력 시행계획")
+        expect(page.locator("#policyTermList details[open]")).to_have_count(1)
+        page.click("#coverTerms")
+        expect(page.locator("#policyTermList details:not([open])")).to_have_count(0)
+        # Terms belong to the summary, not to the other answers or the case studies.
+        page.click('[data-format="essay"]')
+        expect(page.locator("#policyTerms")).to_be_hidden()
+        page.click('[data-format="core"]')
+        self.pick_topic("gw27-sel")
+        expect(page.locator("#policyTerms")).to_be_hidden()
 
     def test_competency_interview_is_a_topic_of_gangwon_direction(self):
         page = self.page

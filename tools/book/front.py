@@ -122,7 +122,7 @@ def print_front(browser, titles, per_day, out):
     sheet = browser.new_page(viewport={"width": 1150, "height": 860})
     sheet.goto("about:blank")
     rows = sheet.evaluate(BUILD, {"css": CSS, "titles": titles, "perDay": per_day,
-                                  "format": "논술 2쪽   ·   기획 4쪽   ·   면접 1쪽"})
+                                  "format": "논술 2쪽   ·   기획 5쪽   ·   면접 1쪽"})
     sheet.pdf(path=str(out / "front.pdf"), prefer_css_page_size=True, print_background=True)
     sheet.close()
     (out / "front.json").write_text(json.dumps(rows), encoding="utf-8")

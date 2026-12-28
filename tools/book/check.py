@@ -11,6 +11,7 @@ import sys
 
 import pypdfium2 as pdfium
 
+PER_DAY = 8  # essay question, essay answer, plan question, four plan pages, interview
 DRAFT_NAMES = ("2027 강원교육 주요업무계획안", "2027 강원교육 주요업무계획(안)")
 
 
@@ -30,7 +31,7 @@ def check(book_path, site_path):
     with open(site_path, encoding="utf-8") as file:
         site = json.load(file)
     topics, extra = site["topics"], site["appendix"]
-    if len(book) != 2 + 7 * len(topics) + 2 or len(topics) != 35:
+    if len(book) != 2 + PER_DAY * len(topics) + 2 or len(topics) != 35:
         print(f"{book_path}: {len(book)} pages for {len(topics)} topics")
         return 1
     texts = {}
@@ -47,10 +48,11 @@ def check(book_path, site_path):
             missing.append((page + 1, what, piece[:40]))
 
     for day, topic in enumerate(topics):
-        sheet_page = 2 + 7 * day
-        essay_page, interview_page = sheet_page + 1, sheet_page + 6
-        for piece in (topic["title"], topic["essayQuestion"], *topic["essaySheet"]):
-            need("essay sheet", sheet_page, piece)
+        sheet_page = 2 + PER_DAY * day
+        essay_page, task_page, interview_page = sheet_page + 1, sheet_page + 2, sheet_page + 7
+        for page, kind in ((sheet_page, "essay"), (task_page, "plan")):
+            for piece in (topic["title"], topic[kind + "Question"], *topic[kind + "Sheet"]):
+                need(f"{kind} sheet", page, piece)
         for page, kind in ((essay_page, "essay"), (interview_page, "interview")):
             answer = book_name(topic[kind])
             need(f"{kind} title", page, topic["title"])
@@ -59,15 +61,17 @@ def check(book_path, site_path):
                 need(kind, page, paragraph)
             need(f"{kind} character count", page, f"공백·줄바꿈 포함 {len(answer):,}자")
         need("day of 35", essay_page, f"{day + 1:02d} / 35")
+        for piece in topic["interviewPrompt"]:
+            need("interview scene", interview_page, piece)
         for line in topic["outline"]:
             need("interview outline", interview_page, line)
         need("individual question", interview_page, topic["individual"])
-        plan = "".join(text(page) for page in range(essay_page + 1, essay_page + 5))
+        plan = "".join(text(page) for page in range(task_page + 1, task_page + 5))
         # The plan pages only drop the "(안)" form of the name, which is the one the plans use.
         lines = [line for line in book_name(topic["plan"], DRAFT_NAMES[1:]).split("\n") if line.strip()]
         lost = [line.strip() for line in lines if squeeze(line) not in plan]
         if lost:
-            missing.append((essay_page + 2, f"plan, {len(lost)} lines", lost[0][:40]))
+            missing.append((task_page + 2, f"plan, {len(lost)} lines", lost[0][:40]))
 
     first, second = len(book) - 2, len(book) - 1
     for piece in [extra["title"], extra["context"], *extra["passage"], extra["question"]]:

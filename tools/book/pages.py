@@ -1,8 +1,8 @@
-"""Print the essay, interview and appendix pages of the book from the site's current text.
+"""Print the essay, plan question, interview and appendix pages of the book from the site's current text.
 
 The site has no view that looks like these pages, so they are laid out here: two A4 pages for each essay (the
-question sheet with its materials, then the answer), one for each interview answer, and two pages for the
-appendix (the extra interview question of day 35)."""
+question sheet with its materials, then the answer), one question sheet for each plan, one page for each interview
+answer, and two pages for the appendix (the extra interview question of day 35)."""
 
 from pathlib import Path
 
@@ -44,9 +44,13 @@ h1 .num { margin-right: 14px; }
 .essay .body p + p { margin-top: calc(var(--line) / 3); }
 .essay .body b { font-weight: 700; color: var(--accent); }
 
-/* Essay question: the two materials, the question with its conditions, and rows to plan the answer in. */
+/* Essay and plan questions: the two materials, the question with its conditions, and rows to plan the answer in. */
 .sheet .flow { top: 140px; height: 883px; display: flex; flex-direction: column; font-size: 10.4pt; line-height: 21px; color: #1b262e; }
 .ask small { display: block; margin-top: 3px; font-size: 9.7pt; line-height: 18px; font-weight: 400; color: #485c61; }
+/* An interview scene stands above its question in the same box. */
+.ask.with-scene { display: grid; grid-template-columns: auto 1fr; row-gap: 7px; }
+.ask .scene { font-size: 10.6pt; line-height: 20.5px; font-weight: 400; }
+.with-scene ~ .body { font-size: 12.3pt; }
 .sheet .ask { position: static; width: auto; margin-top: 14px; }
 .sheet .case-materials strong { display: block; margin: 0 0 6px; font-size: 10.6pt; line-height: 20px; color: var(--accent); }
 .sheet .case-materials :is(table, p, ul, .case-chart) + strong { margin-top: 15px; }
@@ -86,6 +90,7 @@ h1 .num { margin-right: 14px; }
 .tail .rows div:after { content: ""; flex: 1; margin: 0 0 1px 11.2px; border-bottom: 1px dotted #8b9a9a; }
 .tail.tight .rows { margin-top: .3px; }
 .tail.tight .rows div { height: 38.5px; }
+.with-scene ~ .tail .rows div { height: 33px; }
 
 /* Appendix: the extra interview prompt of the last day, as a worksheet and its answer. */
 .extra { color: #1b2d38; }
@@ -209,29 +214,37 @@ BUILD = r"""data => {
     // Both pages must end above the footer.
     return [...document.querySelectorAll('.flow')].map(flow => Math.round(1050 - flow.getBoundingClientRect().bottom + flow.parentNode.getBoundingClientRect().top));
   }
+  // A question sheet with its materials. Returns the height of one planning row.
+  function sheet(item, name, materials, tag, question, rows) {
+    const flow = el('div', 'flow');
+    flow.innerHTML = materials;
+    // The note under the materials moves to the footer.
+    const note = flow.querySelector('small');
+    note.remove();
+    const page = frame('sheet', name, item, [note.textContent]);
+    // The site lists the conditions under the materials. Here they follow the question.
+    const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
+    conditions.previousElementSibling.remove();
+    memo.append(...rows.map(text => el('div', '', text)));
+    flow.append(ask(tag, question), conditions, memo);
+    page.append(flow);
+    document.body.append(page);
+    // The key of a chart stands beside the caption when the line has room for both.
+    for (const chart of flow.querySelectorAll('.case-chart')) {
+      const caption = document.createRange(), key = chart.querySelector('.chart-key').children;
+      caption.selectNodeContents(chart.previousElementSibling);
+      chart.classList.toggle('raised', caption.getClientRects().length === 1 && caption.getBoundingClientRect().right + 20 < key[0].getBoundingClientRect().left);
+    }
+    return Math.round(memo.getBoundingClientRect().height / memo.children.length);
+  }
   for (const item of data.items) {
-    if (data.kind === 'essay') {
-      const flow = el('div', 'flow');
-      flow.innerHTML = item.materials;
-      // The note under the materials moves to the footer.
-      const note = flow.querySelector('small');
-      note.remove();
-      const sheet = frame('sheet', '논술 문제', item, [note.textContent]);
-      // The site lists the conditions under the materials. Here they follow the question.
-      const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
-      conditions.previousElementSibling.remove();
+    if (data.kind === 'task') {
+      report.push([item.no, sheet(item, '기획 문제', item.planMaterials, '과제', item.planQuestion,
+        ['필요성 · 목적', '추진과제 1', '추진과제 2', '추진과제 3', '추진과제 4', '예산 · 기대 효과'])]);
+    } else if (data.kind === 'essay') {
       // One slot for each main point of the model essay: three on some days, four on others.
       const points = item.essay.split('\n\n').map(text => text.match(/^(첫째|둘째|셋째|넷째), /)).filter(Boolean).map(found => found[1]);
-      memo.append(...['서론 · 현실과 관점', ...points, '결론 · 핵심은 ~에 있다'].map(text => el('div', '', text)));
-      flow.append(ask('논제', item.essayQuestion), conditions, memo);
-      sheet.append(flow);
-      document.body.append(sheet);
-      // The key of a chart stands beside the caption when the line has room for both.
-      for (const chart of flow.querySelectorAll('.case-chart')) {
-        const caption = document.createRange(), key = chart.querySelector('.chart-key').children;
-        caption.selectNodeContents(chart.previousElementSibling);
-        chart.classList.toggle('raised', caption.getClientRects().length === 1 && caption.getBoundingClientRect().right + 20 < key[0].getBoundingClientRect().left);
-      }
+      const row = sheet(item, '논술 문제', item.materials, '논제', item.essayQuestion, ['서론 · 현실과 관점', ...points, '결론 · 핵심은 ~에 있다']);
       const page = frame('essay', '논술 예시답안', item, [count(item.essay)]);
       const body = el('div', 'body');
       body.append(...item.essay.split('\n\n').map(claim));
@@ -247,7 +260,7 @@ BUILD = r"""data => {
       const spacing = Math.min(26, (1023 - start) / (rows + (body.children.length - 1) / 3));
       body.style.setProperty('--line', spacing + 'px');
       body.style.lineHeight = spacing + 'px';
-      report.push([item.no, rows, +spacing.toFixed(2), Math.round(memo.getBoundingClientRect().height / memo.children.length)]);
+      report.push([item.no, rows, +spacing.toFixed(2), row]);
     } else {
       const page = frame('interview', '면접 예시답변', item, [el('i', '', '연습 기준'), ' 구상 5분 · 두 문항 답변 합계 5분']);
       const label = el('div', 'label');
@@ -264,7 +277,12 @@ BUILD = r"""data => {
       own.append(el('h2', '', '개별형 연습'), side);
       tail.append(outline, own);
       const question = ask('구상형 질문', item.interviewQuestion);
-      if (item.interviewSheet) question.lastChild.append(el('small', '', '자료 1·2는 이날 논술 문제지에 있습니다.'));
+      // A scene of the interview's own stands above its question. The materials it shares are on the essay's sheet.
+      if (item.prompt) {
+        question.classList.add('with-scene');
+        question.prepend(el('b', '', '제시문'), el('p', 'scene', item.prompt.join(' ')));
+      }
+      else if (item.interviewSheet) question.lastChild.append(el('small', '', '자료 1·2는 이날 논술 문제지에 있습니다.'));
       page.append(question, label, body, tail);
       document.body.append(page);
       const box = page.querySelector('.ask').getBoundingClientRect(), top = page.getBoundingClientRect().top;
@@ -275,7 +293,7 @@ BUILD = r"""data => {
       const room = () => tail.getBoundingClientRect().top - body.getBoundingClientRect().bottom;
       let spacing = 30.84, gap = 20.7;
       if (room() < 35) tail.classList.add('tight');
-      while (room() < 30 && spacing > 27) body.style.lineHeight = (spacing -= .5) + 'px';
+      while (room() < 30 && spacing > (item.prompt ? 25 : 27)) body.style.lineHeight = (spacing -= .5) + 'px';
       while (room() < 24 && gap > 12) body.style.setProperty('--gap', (gap -= .5) + 'px');
       report.push([item.no, spacing, tail.classList.contains('tight'), Math.round(room())]);
     }
@@ -284,15 +302,16 @@ BUILD = r"""data => {
 }"""
 
 DATA = r"""() => lessons.map((l, i) => {
-  const essay = lessonById.get(l.id + ':essay'), interview = lessonById.get(l.id + ':interview');
+  const [essay, plan, interview] = ['essay', 'plan', 'interview'].map(format => lessonById.get(l.id + ':' + format));
   const tidy = text => text.replaceAll('2027 강원교육 주요업무계획안', '강원교육 주요업무계획').replaceAll('2027 강원교육 주요업무계획(안)', '강원교육 주요업무계획');
   return {
     no: i + 1, title: l.title,
     policy: l.task ? l.task + ' ' + STUDY_POLICIES[+l.task[0]] : STUDY_POLICIES[0],
     materials: essayMaterials(essay).outerHTML,
     essayQuestion: essay.question, essay: tidy(essay.answer),
+    planMaterials: essayMaterials(plan).outerHTML, planQuestion: plan.question,
     interviewQuestion: interview.question, interview: tidy(interview.answer), interviewCases: l.interviewCases,
-    interviewSheet: interviewSheet(interview),
+    interviewSheet: interviewSheet(interview), prompt: l.interviewMaterials?.flatMap(source => source.text),
     outline: interview.outline, individual: l.individualQuestion
   };
 })"""
@@ -306,7 +325,7 @@ APPENDIX = """() => {
 
 
 def print_pages(browser, index, out):
-    """Write essays.pdf (70 pages), interviews.pdf (35 pages) and appendix.pdf (2 pages) into the folder `out`."""
+    """Write essays.pdf (70 pages), tasks.pdf and interviews.pdf (35 pages each) and appendix.pdf (2 pages) into `out`."""
     page = browser.new_page(viewport={"width": 1150, "height": 860})
     page.route("https://**/*", lambda route: route.abort())
     page.goto(index.as_uri())
@@ -314,7 +333,7 @@ def print_pages(browser, index, out):
     extra = page.evaluate(APPENDIX)
     page.close()
     assert len(items) == 35
-    for kind, name in (("essay", "essays"), ("interview", "interviews"), ("extra", "appendix")):
+    for kind, name in (("essay", "essays"), ("task", "tasks"), ("interview", "interviews"), ("extra", "appendix")):
         sheet = browser.new_page(viewport={"width": 1150, "height": 860})
         sheet.goto("about:blank")
         report = sheet.evaluate(BUILD, {"css": CHARTS.read_text(encoding="utf-8") + CSS, "items": items, "kind": kind, "extra": extra})
@@ -328,6 +347,11 @@ def print_pages(browser, index, out):
             print(f"  question sheets: planning rows {min(row[3] for row in report)}~{max(row[3] for row in report)}px high")
             full = [row[0] for row in report if row[3] < 34]
             assert not full, f"question sheets with no room left to plan the answer: days {full}"
+        elif kind == "task":
+            # Each row is [day, height of a planning row].
+            print(f"  plan question sheets: planning rows {min(row[1] for row in report)}~{max(row[1] for row in report)}px high")
+            full = [row[0] for row in report if row[1] < 26]
+            assert not full, f"plan question sheets with no room left for an outline: days {full}"
         elif kind == "interview":
             # The last number of a row is the room left between the answer and the outline. Below zero they overlap.
             short = [i + 1 for i, row in enumerate(report) if row[-1] < 0]

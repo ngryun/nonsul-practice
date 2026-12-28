@@ -3497,7 +3497,7 @@
     const SCHEDULE_KEY = "nonsul-practice/study-schedule-2027";
     const courseFormats = ["essay", "plan", "interview"];
     // The printed page numbers start after the schedule and weekly review sheets.
-    const courseBook = { file: "study-2027.pdf", frontPages: 2, pagesPerTopic: 7 };
+    const courseBook = { file: "study-2027.pdf", frontPages: 2, pagesPerTopic: 8 };
     const courseIds = lessons.map(lesson => courseFormats.map(format => studyId(lesson.id, format)));
     const scheduledAnswers = new Set(courseIds.flat());
     const dayMillis = 86400000;
@@ -3899,7 +3899,7 @@
       renderPolicyTerms(summary ? lesson.terms : null);
       $("planPanel").hidden = format !== "plan";
       $("planDocumentButton").hidden = format !== "plan";
-      // The day's plan and interview start from the materials of its essay.
+      // The day's plan and interview start from materials of their own, or from those of its essay.
       const essaySheet = !!lesson?.essayMaterials && (["essay", "plan"].includes(format) || interviewSheet(lesson));
       $("caseBook").hidden = !lesson?.caseStudy;
       // A case topic with its own policy summary shows its materials with the three questions about them.

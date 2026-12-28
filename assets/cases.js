@@ -102,7 +102,8 @@ function materialChart({ caption, headers, rows, chart }) {
           const track = cell.appendChild(document.createElement("i"));
           mark(track, { width: 100 * asked / whole + "%" });
           mark(track.firstChild, { width: 100 * amount / asked + "%" });
-          track.title = Math.round(100 * amount / asked) + "%";
+          // A published rate keeps its decimal place.
+          track.title = +(100 * amount / asked).toFixed(Number.isInteger(amount) ? 0 : 1) + "%";
         }
         cell.appendChild(document.createElement("b")).textContent = text;
       }
@@ -150,6 +151,7 @@ const PLAN_CONDITIONS = [
   "예산은 가상의 단가와 수량, 횟수를 정해 사업별 산출내역과 총액을 천원 단위로 제시하시오."
 ];
 const MATERIALS_NOTE = "모의문항을 위해 만든 가상 수치와 사례입니다.";
+const PROMPT_NOTE = "모의문항을 위해 만든 가상 사례입니다.";
 
 // One problem sheet for the study page, both practice windows and the printed book.
 function caseMaterials(lesson) {
@@ -200,18 +202,24 @@ function fitColumns(table, { headers, rows }) {
   }
 }
 
-// The spoken question of a day asks about the two materials of its essay.
+// The materials a practice starts from. As in the exam, a day may give its plan (`planMaterials`: the conditions and
+// a survey of one district) and its interview (`interviewMaterials`: one short scene) something of their own.
+// A day without them works from the two materials of its essay in all three.
+function taskMaterials(lesson) {
+  return lesson[lesson.format + "Materials"] || lesson.essayMaterials;
+}
 function interviewSheet(lesson) {
-  return lesson?.format === "interview" && !!lesson.essayMaterials;
+  return lesson?.format === "interview" && !!taskMaterials(lesson);
 }
 
-// The two linked materials of an essay and the conditions of its question. The day's plan starts from the same
-// two materials with conditions of its own. A material has a caption and any of
+// The materials of a practice and the conditions of its question. A material has a caption and any of
 // a table (headers, rows) or its chart, sentences (text), written records (notes) and quotations (voices).
+// Published figures name their `source`.
 function essayMaterials(lesson) {
   const { box, add } = materialSheet("essay-materials");
-  lesson.essayMaterials.forEach((source, i) => {
-    add("strong", "자료 " + (i + 1) + " · " + source.caption);
+  const materials = taskMaterials(lesson), prompt = materials.length === 1;
+  materials.forEach((source, i) => {
+    add("strong", (prompt ? "제시문" : "자료 " + (i + 1)) + " · " + source.caption);
     if (source.chart) box.append(materialChart(source));
     else if (source.rows) {
       const table = materialTable(source);
@@ -223,7 +231,8 @@ function essayMaterials(lesson) {
     if (source.voices) box.append(materialVoices(source.voices));
   });
   // A first material copied from the plan is real, so the note then names only the second.
-  add("small", lesson.essayMaterials[0].fromPlan ? "자료 2는 모의문항용 가상 수치와 사례입니다." : MATERIALS_NOTE);
+  add("small", prompt ? PROMPT_NOTE : materials[0].source ? "자료 1 출처: " + materials[0].source :
+    materials[0].fromPlan ? "자료 2는 모의문항용 가상 수치와 사례입니다." : MATERIALS_NOTE);
   // The interview question says all it asks.
   if (lesson.format === "interview") return box;
   const plan = lesson.format === "plan";

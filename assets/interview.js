@@ -44,7 +44,7 @@
     // The materials follow the question, and fold away beside the outline and the example.
     if (!second && interviewSheet(lesson)) {
       const sheet = essayMaterials(lesson), more = node("details");
-      more.append(node("summary", "자료 1·2 다시 보기"), sheet);
+      more.append(node("summary", lesson.interviewMaterials ? "제시문 다시 보기" : "자료 1·2 다시 보기"), sheet);
       body.append(tab === tabs[0] ? sheet : more);
     }
     $("oralNotes").hidden = tab !== tabs[0] || second;

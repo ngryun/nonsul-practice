@@ -1,15 +1,16 @@
-"""Rebuild study-2027.pdf, the 249-page book, from the site's current text.
+"""Rebuild study-2027.pdf, the 284-page book, from the site's current text.
 
     python3 tools/build_book.py              print, bind and check the book, then replace study-2027.pdf
     python3 tools/build_book.py --check      only check that the existing study-2027.pdf carries the site's text
     python3 tools/build_book.py --keep DIR   also keep the printed parts and the new book in DIR
 
-Run it after changing a question or an answer in study-2027.js. The book is the two front pages, seven
-pages a day for 35 days (essay question, essay answer, four plan pages, interview) and a two-page appendix.
+Run it after changing a question or an answer in study-2027.js. The book is the two front pages, eight
+pages a day for 35 days (essay question, essay answer, plan question, four plan pages, interview) and a two-page
+appendix.
 The steps are in tools/book:
 
     front.py     the 35-day schedule and the weekly record   Playwright
-    pages.py     essay, interview and appendix pages         Playwright
+    pages.py     essay, plan question, interview, appendix   Playwright
     plans.py     plan pages, with the site's own pagination  Playwright
     bind.py      page numbers, labels, bookmarks and links   pypdf
     check.py     every page against the site's text          pypdfium2
@@ -33,16 +34,19 @@ from pdfenv import INDEX, ROOT, pdf_python, run_pdf_step
 
 BOOK = ROOT / "study-2027.pdf"
 STEPS = Path(__file__).resolve().parent / "book"
-PER_DAY = 7  # pages a day, as bind.py puts them together
+PER_DAY = 8  # pages a day, as bind.py puts them together
 
 TOPICS = r"""() => lessons.map((lesson, i) => {
   const get = format => lessonById.get(lesson.id + ':' + format);
+  // Everything a question sheet must show besides the question, piece by piece.
+  const pieces = format => [...essayMaterials(get(format)).querySelectorAll('strong, th, td, p, li, [role=rowheader], [role=cell], [role=columnheader]')]
+    .map(part => part.textContent).filter(text => text && text !== '작성 조건'); // the sheet numbers the conditions instead
   return {
     no: i + 1, id: lesson.id, title: lesson.title,
     essayQuestion: get('essay').question, essay: get('essay').answer,
-    // Everything the question sheet must show besides the question, piece by piece.
-    essaySheet: [...essayMaterials(get('essay')).querySelectorAll('strong, th, td, p, li, [role=rowheader], [role=cell], [role=columnheader]')].map(part => part.textContent).filter(Boolean),
-    plan: get('plan').answer,
+    essaySheet: pieces('essay'),
+    planQuestion: get('plan').question, planSheet: pieces('plan'), plan: get('plan').answer,
+    interviewPrompt: lesson.interviewMaterials?.flatMap(source => source.text) || [],
     interviewQuestion: get('interview').question, interview: get('interview').answer,
     outline: get('interview').outline, individual: lesson.individualQuestion
   };
@@ -70,7 +74,7 @@ def build(keep=None, check_only=False):
             site = read_site(browser)
             (work / "site.json").write_text(json.dumps(site, ensure_ascii=False), encoding="utf-8")
             if not check_only:
-                print("printing the front, essay, interview and appendix pages")
+                print("printing the front, question, essay, interview and appendix pages")
                 print_front(browser, [topic["title"] for topic in site["topics"]], PER_DAY, work)
                 print_pages(browser, INDEX, work)
                 print("printing the plan pages")

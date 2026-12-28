@@ -2,9 +2,9 @@
 
 usage: bind.py <folder> <book.pdf>
 
-The folder holds front.pdf, front.json, essays.pdf, plans.pdf, interviews.pdf, appendix.pdf and site.json, as
-build_book.py leaves them. The book is the two front pages, seven pages for each of the 35 days (essay question,
-essay answer, four plan pages, interview) and the two appendix pages. This adds the page number at the foot of
+The folder holds front.pdf, front.json, essays.pdf, tasks.pdf, plans.pdf, interviews.pdf, appendix.pdf and site.json,
+as build_book.py leaves them. The book is the two front pages, eight pages for each of the 35 days (essay question,
+essay answer, plan question, four plan pages, interview) and the two appendix pages. This adds the page number at the foot of
 each day's pages, the page labels, the bookmarks and the links from the 35-day schedule, then reads the book
 back and checks all of that."""
 import json
@@ -21,7 +21,7 @@ TITLE = "강원교육을 생각하다"
 SUBJECT = "35일 학습 계획표와 논술·기획·면접 예시답안 35제, 작은학교 핵심역량 구상형 연습 부록"
 SOURCE = "강원교육 주요업무계획"
 DAYS = 35
-PER_DAY = 7  # essay question, essay answer, four plan pages, interview
+PER_DAY = 8  # essay question, essay answer, plan question, four plan pages, interview
 APPENDIX = 2 + PER_DAY * DAYS  # index of the first appendix page
 
 
@@ -37,11 +37,11 @@ def first_page(day):
 def bind(work, dest):
     site = json.loads((work / "site.json").read_text(encoding="utf-8"))
     topics, extra = site["topics"], site["appendix"]
-    front, essays, plans, interviews, appendix = (
-        PdfReader(path, strict=True) for path in
-        (work / "front.pdf", work / "essays.pdf", work / "plans.pdf", work / "interviews.pdf", work / "appendix.pdf"))
-    counts = [len(pdf.pages) for pdf in (front, essays, plans, interviews, appendix)]
-    assert counts == [2, 2 * DAYS, 4 * DAYS, DAYS, 2] and len(topics) == DAYS, counts
+    front, essays, tasks, plans, interviews, appendix = (
+        PdfReader(work / (name + ".pdf"), strict=True)
+        for name in ("front", "essays", "tasks", "plans", "interviews", "appendix"))
+    counts = [len(pdf.pages) for pdf in (front, essays, tasks, plans, interviews, appendix)]
+    assert counts == [2, 2 * DAYS, DAYS, 4 * DAYS, DAYS, 2] and len(topics) == DAYS, counts
     rows = json.loads((work / "front.json").read_text(encoding="utf-8"))  # left, top, right, bottom from the top left corner
 
     # The schedule must name every topic with the pages it really takes.
@@ -71,13 +71,13 @@ def bind(work, dest):
 
     save = stream("q\n")
     for day in range(DAYS):
-        printed_pages = [*essays.pages[2 * day:2 * day + 2], *plans.pages[4 * day:4 * day + 4], interviews.pages[day]]
+        printed_pages = [*essays.pages[2 * day:2 * day + 2], tasks.pages[day], *plans.pages[4 * day:4 * day + 4], interviews.pages[day]]
         for k, printed in enumerate(printed_pages):
             page = book.add_page(printed)
             number = PER_DAY * day + k + 1
             page["/Resources"]["/Font"][NameObject("/StudyFolio")] = font
             x = float(page.mediabox.width) / 2 - (1.778 + .556 * len(str(number))) * 9.25 / 2
-            y = 22.5 if 2 <= k < 6 else 35.2  # the foot of a plan page sits lower
+            y = 22.5 if 3 <= k < 7 else 35.2  # the foot of a plan page sits lower
             folio = stream("\nQ\nq\n0.23 0.32 0.39 rg\n"
                            f"BT /StudyFolio 9.25 Tf 1 0 0 1 {x:.2f} {y:.1f} Tm (-  {number}  -) Tj ET\nQ\n")
             drawn = page.raw_get("/Contents")
@@ -95,8 +95,8 @@ def bind(work, dest):
         start, number = first_page(day), PER_DAY * day + 1
         parent = book.add_outline_item(f"{day + 1:02d}   {topic['title']}", start, is_open=False, fit=Fit.fit())
         for name, target in ((f"논술   {number}~{number + 1}쪽", start),
-                             (f"기획   {number + 2}~{number + 5}쪽", start + 2),
-                             (f"면접   {number + 6}쪽", start + 6)):
+                             (f"기획   {number + 2}~{number + 6}쪽", start + 2),
+                             (f"면접   {number + 7}쪽", start + 7)):
             book.add_outline_item(name, target, parent=parent, fit=Fit.fit())
         left, top, right, bottom = rows[day]
         height = float(front.pages[0].mediabox.height)
@@ -126,7 +126,7 @@ def check(dest):
     for day in range(DAYS):
         start = first_page(day)
         assert book.get_destination_page_number(marks[2 + 2 * day]) == start
-        assert [book.get_destination_page_number(mark) for mark in marks[3 + 2 * day]] == [start, start + 2, start + 6]
+        assert [book.get_destination_page_number(mark) for mark in marks[3 + 2 * day]] == [start, start + 2, start + 7]
     assert [book.get_destination_page_number(mark) for mark in marks[-2:]] == [APPENDIX, APPENDIX + 1]
     print(f"  bound {len(pages)} pages with {2 + 4 * DAYS + 2} bookmarks and {len(links)} links")
 

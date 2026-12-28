@@ -166,7 +166,7 @@ class InterviewTests(BrowserCase):
         p.click('[data-format=interview]')
         p.click("#openOral")
         sheet = p.locator("#oralReference .essay-materials")
-        expect(sheet).to_contain_text("148명")
+        expect(sheet).to_contain_text("예고한 3교시에 모두 교실에서")
         expect(sheet).not_to_contain_text("조건")
         p.click("#oralOutline")
         expect(sheet).to_be_hidden()

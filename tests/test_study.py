@@ -262,7 +262,7 @@ class StudyTests(BrowserCase):
         self.pick_topic("gw27-small:interview-extra")
         expect(page.locator("#interviewPassage")).to_contain_text("편도 50분")
         expect(page.locator("#studyQuestion")).to_contain_text("세 가지")
-        expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=248")
+        expect(page.locator("#extraInterviewPdf")).to_have_attribute("href", "study-2027.pdf#page=283")
         expect(page.locator("#lessonMark")).to_be_hidden()
         expect(page.locator("#sourceText")).to_be_hidden()
         expect(page.locator("#competencyReview")).to_be_hidden()
@@ -309,13 +309,14 @@ class StudyTests(BrowserCase):
             const oral = lessonById.get(lesson.id + ':interview');
             return [lesson.id, essay.question, oral.question,
                     essay.answer, oral.answer, essay.essayCases, oral.interviewCases,
-                    essay.essayMaterials, essay.essayConditions, essay.essayOutline, oral.interviewOutline];
+                    essay.essayMaterials, essay.essayConditions, essay.essayOutline, oral.interviewOutline,
+                    oral.interviewMaterials || null];
         })""")
         self.assertEqual(len(entries), 35)
         for column in range(5):
             self.assertEqual(len({entry[column] for entry in entries}), 35)
         for (topic, prompt, question, essay, oral, cases, spoken_cases,
-             materials, conditions, outline, spoken_outline) in entries:
+             materials, conditions, outline, spoken_outline, scene) in entries:
             with self.subTest(topic=topic):
                 self.assertTrue(prompt.endswith("논하시오."))
                 self.assertEqual(len(materials), 2)
@@ -331,7 +332,12 @@ class StudyTests(BrowserCase):
                 self.assertEqual(len(cases), 2)
                 for case in cases:
                     self.assertIn(case["problem"] + " " + case["response"], essay)
-                self.assertIn("자료 1과 자료 2", question)
+                # A day with a scene of its own asks about it. The others ask about the essay's two materials.
+                if scene:
+                    self.assertEqual(len(scene), 1)
+                    self.assertTrue(scene[0]["caption"])
+                    self.assertTrue(200 <= len("".join(scene[0]["text"])) <= 330)
+                self.assertIn("제시문에서" if scene else "자료 1과 자료 2", question)
                 self.assertTrue(question.endswith("말씀해 주십시오."))
                 # The question decides the frame of the answer: two expected problems, a stance and two measures,
                 # or a reading of the materials and three measures.
@@ -359,7 +365,7 @@ class StudyTests(BrowserCase):
         page.click('[data-format="interview"]')
         expect(sheet).to_be_visible()
         expect(sheet).to_have_attribute("aria-label", "면접 자료")
-        expect(sheet).to_contain_text("148명")
+        expect(sheet).to_contain_text("예고한 3교시에 모두 교실에서")
         expect(sheet).not_to_contain_text("조건")
         expect(review.locator(":scope > summary")).to_have_text("지원 방안 말하기")
         expect(review.locator("li")).to_have_count(3)
@@ -380,6 +386,41 @@ class StudyTests(BrowserCase):
         expect(review.locator(":scope > summary")).to_have_text("예상 문제점과 극복 방안 말하기")
         expect(review.locator("li")).to_have_count(2)
 
+    def test_a_day_can_give_each_practice_its_own_materials(self):
+        page = self.page
+        sheet = page.locator("#caseSources")
+        self.pick_topic("gw27-literacy")
+        # The essay starts from published figures and the policy, and says where the figures come from.
+        page.click('[data-format="essay"]')
+        expect(sheet).to_contain_text("17.8%")
+        expect(sheet).to_contain_text("헤아림 교실")
+        expect(sheet.locator("small")).to_contain_text("자료 1 출처: 교육부")
+        expect(sheet).not_to_contain_text("16교")
+        # The plan starts from one district, with its own conditions.
+        page.click('[data-format="plan"]')
+        expect(sheet).to_have_attribute("aria-label", "기획 자료와 조건")
+        expect(sheet).to_contain_text("작은학교 10교")
+        expect(sheet).not_to_contain_text("17.8%")
+        expect(sheet.locator("small")).to_contain_text("가상 수치")
+        expect(sheet.locator(".case-conditions li")).to_have_count(5)
+        # The interview starts from one short scene.
+        page.click('[data-format="interview"]')
+        expect(sheet).to_have_attribute("aria-label", "면접 자료")
+        expect(sheet.locator("strong")).to_have_count(1)
+        expect(sheet.locator("strong")).to_contain_text("제시문")
+        expect(sheet).to_contain_text("김 교사")
+        expect(sheet).not_to_contain_text("16교")
+        for width in (320, 1280):
+            page.set_viewport_size({"width": width, "height": 780})
+            for tab in ("essay", "plan", "interview"):
+                page.click(f'[data-format="{tab}"]')
+                self.assertTrue(sheet.evaluate("el => el.scrollWidth <= el.clientWidth"))
+        # Both practice windows show the materials of their own task.
+        page.click("#openOral")
+        expect(page.locator("#oralReference .essay-materials")).to_contain_text("김 교사")
+        page.click("#oralOutline")
+        expect(page.locator("#oralReference summary").first).to_have_text("제시문 다시 보기")
+
     def test_spoken_cases_are_hidden_during_planning_and_timed_answers(self):
         page = self.page
         page.set_viewport_size({"width": 320, "height": 780})
@@ -396,7 +437,7 @@ class StudyTests(BrowserCase):
             review.locator(":scope > summary").click()
             expect(items.first.locator("p")).to_be_hidden()
             items.first.locator("summary").click()
-            expect(items.first.locator("p")).to_contain_text("교과서나 통계")
+            expect(items.first.locator("p")).to_contain_text("혼자 생각할 단계")
             expect(items.last.locator("p")).to_be_hidden()
             self.assertTrue(review.evaluate("el => el.scrollWidth <= el.clientWidth"))
             page.click(button)
@@ -413,13 +454,13 @@ class StudyTests(BrowserCase):
 
     def test_charts_draw_the_figures_written_beside_them(self):
         page = self.page
-        charts = page.evaluate("""() => [...lessons.flatMap(l => l.essayMaterials.map(m => [l.id, m])),
+        charts = page.evaluate("""() => [...lessons.flatMap(l => [...l.essayMaterials, ...(l.planMaterials || [])].map(m => [l.id, m])),
             ...dataCases.flatMap(c => (c.essayMaterials || [c.caseStudy]).map(m => [c.id, m]))].filter(([, m]) => m.chart).map(([id, m]) => {
             const chart = materialChart(m);
             return [id, m, [...chart.querySelectorAll('[role=rowheader], [role=cell]')]
                 .map(part => part.getAttribute('aria-label') || part.textContent)];
         })""")
-        self.assertEqual(len(charts), 34)
+        self.assertEqual(len(charts), 50)
         for topic, material, texts in charts:
             with self.subTest(topic=topic):
                 rows, chart = material["rows"], material["chart"]
@@ -434,18 +475,20 @@ class StudyTests(BrowserCase):
                     bars = bars if isinstance(bars[0], list) else [bars]
                     for text, (amount, asked, *whole) in zip(row[-len(bars):], bars):
                         self.assertTrue(0 < amount <= asked <= (whole or [asked])[0])
-                        numbers = [int(number) for number in re.findall(r"\d+", text)]
+                        numbers = [float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)]
                         self.assertIn(amount, numbers)
-                        for share in re.findall(r"(\d+)%", text):
-                            self.assertEqual(int(share), int(100 * amount / asked + .5))
+                        for share in re.findall(r"(\d+(?:\.\d+)?)%", text):
+                            digits = len(share.partition(".")[2])
+                            self.assertAlmostEqual(float(share), 100 * amount / asked, delta=.5 * 10 ** -digits + 1e-9)
                         if " 중 " in text:
                             self.assertIn(asked, numbers)
         # Wide, on a phone and in the narrow panel of the writing desk, no chart runs over its sheet.
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 900})
-            for topic in ("gw27-benefits", "gw27-coaching", "gw27-democracy", "gw27-ai"):
+            for topic, practice in (("gw27-benefits", "essay"), ("gw27-evaluation", "essay"),
+                                    ("gw27-coaching", "plan"), ("gw27-democracy", "plan"), ("gw27-ai", "plan")):
                 self.pick_topic(topic)
-                page.click('[data-format="essay"]')
+                page.click(f'[data-format="{practice}"]')
                 expect(page.locator("#caseSources .case-chart")).to_be_visible()
                 self.assertTrue(page.evaluate("""() => [...document.querySelectorAll('#caseSources .case-chart *')]
                     .every(part => part.scrollWidth <= part.clientWidth + 1 || !part.clientWidth)"""))
@@ -458,10 +501,10 @@ class StudyTests(BrowserCase):
         expect(review).to_be_hidden()
         self.pick_topic("gw27-integrated")
         page.click('[data-format="essay"]')
-        expect(page.locator("#studyQuestion")).to_contain_text("사업마다 따로 이루어지던 지원과")
+        expect(page.locator("#studyQuestion")).to_contain_text("종전의 지원과 견주어")
         sources = page.locator("#caseSources")
         expect(sources.locator(".case-conditions li")).to_have_count(3)
-        expect(sources).to_contain_text("집안 이야기를 세 번이나")
+        expect(sources).to_contain_text("또 하나의 사업과 공문")
         self.assertTrue(sources.evaluate("el => el.scrollWidth <= el.clientWidth"))
         expect(review.locator("li").first).to_be_hidden()
         review.locator(":scope > summary").click()
@@ -478,9 +521,9 @@ class StudyTests(BrowserCase):
         expect(items.first).to_be_hidden()
         review.locator(":scope > summary").click()
         expect(items.first).to_contain_text("교사의 부담이 커질 수 있다")
-        expect(sources).to_contain_text("혼자 풀 때는 포기하던 문제를")
+        expect(sources).to_contain_text("답이 사실인지 확인하는 능력")
         expect(items.first.locator("p")).to_be_hidden()
-        # The day's plan starts from the same materials with conditions of its own.
+        # The day's plan starts from the voices of one district, with its own conditions.
         page.click('[data-format="plan"]')
         expect(review).to_be_hidden()
         expect(sources).to_contain_text("혼자 풀 때는 포기하던 문제를")
@@ -496,7 +539,7 @@ class StudyTests(BrowserCase):
         prompt = page.locator("#studyQuestion").inner_text()
         source.fill("따로 정리한 핵심입니다.")
         page.click('[data-format="essay"]')
-        expect(page.locator("#studyQuestion")).to_contain_text("기초학력 지원")
+        expect(page.locator("#studyQuestion")).to_contain_text("다중지원이 학생의 성장으로")
         expect(page.locator("#studyGoal")).to_contain_text("1,700자")
         essay = source.input_value()
         expect(page.locator("#charCountWithSpaces")).to_have_text(str(len(essay)) + "자")
@@ -604,7 +647,7 @@ class StudyTests(BrowserCase):
         for topic, question, answer, plan in entries:
             with self.subTest(topic=topic):
                 self.assertIn(plan["title"], question)
-                # The plan starts from the two materials of the day's essay and has conditions of its own.
+                # The materials belong to the lesson, not to the plan, which has conditions of its own.
                 self.assertNotIn("materials", plan)
                 self.assertEqual(len(set(plan["conditions"])), 3)
                 # Two targets, each with its present value or one note on when that value is settled.
@@ -928,10 +971,20 @@ class StudyTests(BrowserCase):
         page = self.page
         expect(page.locator("#studyBudget, #budgetResults")).to_have_count(0)
         self.assertTrue(page.evaluate("typeof STUDY_BUDGETS === 'undefined'"))
-        self.assertNotRegex(page.evaluate("JSON.stringify(lessons)"), r"교당|사업비|\d[억만천] ?원|projects")
+        # Only the district of a plan may name the budget at hand, and the model plan keeps within it.
+        # The first material of an essay is a published figure, which may be an amount.
+        self.assertNotRegex(
+            page.evaluate("JSON.stringify(lessons.map(({planMaterials, essayMaterials, ...rest}) => rest))"),
+            r"교당|사업비|\d[억만천] ?원|projects")
+        limits = page.evaluate("""() => lessons.filter(l => l.planMaterials).map(l => [
+            JSON.stringify(l.planMaterials).match(/([\d,]+)천원 이내/)[1],
+            lessonById.get(l.id + ':plan').answer.match(/^총액  ([\d,]+)$/m)[1]])""")
+        self.assertTrue(limits)
+        for limit, total in limits:
+            self.assertLessEqual(int(total.replace(",", "")), int(limit.replace(",", "")))
         # An essay may discuss a budget as policy, such as 주민참여예산제; the other forms may not name one.
         rest = page.evaluate("""() => JSON.stringify(lessons.map(lesson => Object.fromEntries(
-            Object.entries(lesson).filter(([key]) => !key.startsWith('essay')))))""")
+            Object.entries(lesson).filter(([key]) => !key.startsWith('essay') && key !== 'planMaterials'))))""")
         self.assertNotIn("예산", rest)
 
     def test_plan_cost_tables_use_fictional_figures_and_correct_arithmetic(self):

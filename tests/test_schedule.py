@@ -137,6 +137,58 @@ class ScheduleTests(BrowserCase):
         expect(p.locator("#studyPolicy")).to_have_value("")
         expect(p.locator("#studyTopic")).to_have_value("gw27-overview")
 
+    def test_restart_from_today_asks_before_clearing_the_checks(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 740})
+        today = p.evaluate("localStudyDate()")
+        p.click("#openSchedule")
+        ask, restart, rows = p.locator("#restartAsk"), p.locator("#scheduleRestart"), p.locator("#scheduleRows tr")
+        expect(restart).to_be_disabled()
+
+        # Without checks one press is enough.
+        p.fill("#scheduleStart", "2020-01-01")
+        p.select_option("#scheduleWeek", "5")
+        restart.click()
+        expect(ask).to_be_hidden()
+        expect(p.locator("#scheduleStart")).to_have_value(today)
+        expect(rows.first).to_have_attribute("aria-current", "date")
+        expect(rows.first.locator("button")).to_be_focused()
+        expect(restart).to_be_disabled()
+
+        p.check('input[value="gw27-basic:interview"]')
+        p.fill("#scheduleStart", "2020-01-01")
+        restart.click()
+        expect(ask).to_contain_text("완료 체크 1개는 어떻게 할까요?")
+        self.assertTrue(p.evaluate("$('scheduleDialog').scrollWidth <= $('scheduleDialog').clientWidth + 1"))
+        p.click("#restartCancel")
+        expect(ask).to_be_hidden()
+        expect(p.locator("#scheduleStart")).to_have_value("2020-01-01")
+        restart.click()
+        p.click("#closeSchedule")
+        p.click("#openSchedule")
+        expect(ask).to_be_hidden()
+        restart.click()
+        p.click("#restartKeep")
+        expect(p.locator("#scheduleStart")).to_have_value(today)
+        expect(p.locator("#scheduleRows input:checked")).to_have_count(1)
+
+        restart.click()
+        p.click("#restartClear")
+        expect(ask).to_be_hidden()
+        expect(p.locator("#scheduleRows input:checked")).to_have_count(0)
+        p.reload()
+        expect(p.locator("#courseWhen")).to_have_text("오늘 · 1일차")
+        expect(p.locator("#courseTotal")).to_have_text("0 / 35일 완료 · 0 / 105개")
+
+        # A failed save keeps the checks and says so.
+        p.click("#openSchedule")
+        p.check('input[value="gw27-basic:interview"]')
+        p.evaluate("() => { Storage.prototype.setItem = () => { throw new Error('storage full'); }; }")
+        restart.click()
+        p.click("#restartClear")
+        expect(p.locator("#scheduleWarning")).to_be_visible()
+        expect(p.locator('input[value="gw27-basic:interview"]')).to_be_checked()
+
     def test_completion_and_storage_failure(self):
         p = self.page
         p.click("#openSchedule")

@@ -220,7 +220,9 @@ BUILD = r"""data => {
       // The site lists the conditions under the materials. Here they follow the question.
       const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
       conditions.previousElementSibling.remove();
-      memo.append(...['서론 · 현실과 관점', '첫째', '둘째', '셋째', '넷째', '결론 · 핵심은 ~에 있다'].map(text => el('div', '', text)));
+      // One slot for each main point of the model essay: three on some days, four on others.
+      const points = item.essay.split('\n\n').map(text => text.match(/^(첫째|둘째|셋째|넷째), /)).filter(Boolean).map(found => found[1]);
+      memo.append(...['서론 · 현실과 관점', ...points, '결론 · 핵심은 ~에 있다'].map(text => el('div', '', text)));
       flow.append(ask('논제', item.essayQuestion), conditions, memo);
       sheet.append(flow);
       document.body.append(sheet);

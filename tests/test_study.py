@@ -406,7 +406,7 @@ class StudyTests(BrowserCase):
             expect(items.first).to_be_hidden()
         self.pick_topic("gw27-coaching")
         review.locator(":scope > summary").click()
-        expect(items.first).to_contain_text("힘든 시기 앞으로")
+        expect(items.first).to_contain_text("만나는 때를 힘든 시기에")
         expect(items.first.locator("p")).to_be_hidden()
         page.click('[data-format="essay"]')
         expect(review).to_be_hidden()

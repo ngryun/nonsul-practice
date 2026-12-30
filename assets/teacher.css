@@ -65,6 +65,7 @@
 .teacher-sheet { padding: 21px 30px 24px; }
 .teacher-sheet > .teacher-line:first-child { font-size: .9rem; color: var(--brand); margin-bottom: 6px; }
 .teacher-note { color: #52677b; font-size: .82rem; }
+#teacherPlan { margin-top: 5px; color: var(--brand); font-weight: 600; }
 .teacher-heading { margin: 19px 0 12px; padding-top: 17px; border-top: 1px solid var(--line); }
 .teacher-heading label, #teacherChecks label { display: flex; align-items: center; }
 #teacherPreview { color: var(--brand); width: 100%; margin-bottom: 16px; }

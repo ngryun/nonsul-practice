@@ -5,13 +5,16 @@ window.teacherCourses = (() => {
   if (typeof ELEMENTARY_INTERVIEWS === "undefined" || typeof SECONDARY_INTERVIEWS === "undefined") return null;
   const key = "nonsul-practice/teacher-interviews-2027";
   const courses = {
-    elementary: { name:"초등", days:ELEMENTARY_INTERVIEWS, prepCount:1, notice:58607 },
-    secondary: { name:"중등", days:SECONDARY_INTERVIEWS, prepCount:3, notice:59019 }
+    elementary: { name:"초등", days:ELEMENTARY_INTERVIEWS, prepCount:1, notice:58607, exam:"1월 6일(수)" },
+    secondary: { name:"중등", days:SECONDARY_INTERVIEWS, prepCount:3, notice:59019, exam:"1월 21일(목)" }
   };
   const stages = [
     [1, "교직관과 교사의 역할"], [5, "수업과 평가"], [9, "생활지도와 상담"],
-    [13, "보호자와 동료 협력"], [17, "강원 지역과 작은학교"], [19, "실전 모의면접"]
+    [13, "학교폭력·교권·안전"], [16, "보호자와 동료 협력"], [20, "강원 지역과 작은학교"],
+    [22, "실전 모의면접"]
   ];
+  // From this day on, the questions stay hidden until the mock interview starts.
+  const mockDay = stages.at(-1)[0];
   const section = $("teacherSection");
   const tools = $("backupTools").parentElement;
   const book = document.querySelector(".book-link");
@@ -182,14 +185,14 @@ window.teacherCourses = (() => {
       if (Number(btn.dataset.day) === day) btn.setAttribute("aria-current", "true");
       else btn.removeAttribute("aria-current");
     }
-    const stage = day >= 19 ? course.name + " 임용 면접" : stages.filter(([start]) => start <= day).pop()[1];
+    const stage = day >= mockDay ? course.name + " 임용 면접" : stages.filter(([start]) => start <= day).pop()[1];
     $("teacherStage").textContent = day + "일차 · " + stage;
     $("teacherTitle").textContent = current().title;
     $("teacherDoneLabel").textContent = day + "일차 완료";
     $("teacherPrev").disabled = day === 1;
     $("teacherNext").disabled = day === course.days.length;
-    $("teacherPreview").hidden = day < 19;
-    $("teacherItems").hidden = day >= 19;
+    $("teacherPreview").hidden = day < mockDay;
+    $("teacherItems").hidden = day >= mockDay;
     $("teacherQuestions").replaceChildren(...current().questions.map((q,i) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -245,6 +248,8 @@ window.teacherCourses = (() => {
     $("teacherFormat").textContent = "구상형 " + course.prepCount + "문항 · 즉답형 " + (course.days[0].questions.length - course.prepCount) + "문항";
     $("teacherDisclaimer").textContent = "2027학년도 강원 공립 교사 임용시험 대비 창작 문항입니다." +
       (id === "secondary" ? " 중등 문항 수는 공고에 명시되지 않아 연습용으로 정했습니다." : "");
+    $("teacherPlan").textContent = "심층면접은 2027년 " + course.exam +
+      "입니다. 시간이 부족하면 학교폭력·교권·안전(13~15일차)과 실전 모의면접(22~23일차)을 먼저 해 보세요.";
     buildList();
     load();
     choose(progress[id].day, false);
@@ -278,7 +283,7 @@ window.teacherCourses = (() => {
     window.openTeacherInterview({
       ...current(), id:"teacher-" + level + "-" + String(day).padStart(2, "0"),
       title:course.name + " 임용 · " + day + "일차 · " + current().title,
-      prepCount:course.prepCount, mock:day >= 19, isChecked:checked, setChecked
+      prepCount:course.prepCount, mock:day >= mockDay, isChecked:checked, setChecked
     });
   };
   $("teacherPractice").onclick = () => {

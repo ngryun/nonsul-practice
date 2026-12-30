@@ -1700,7 +1700,7 @@
         <p>강원교육 정책을 이해하기 위해 만들었습니다</p>
       </div>
       <div role="group" aria-label="공부 모드" id="studyModes" hidden>
-        <button type="button" id="studyMode" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>전문직</button>
+        <button type="button" id="studyMode" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>교육전문직</button>
         <button type="button" id="elementaryMode" aria-label="초등 임용 면접" aria-pressed="false" aria-controls="teacherSection" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6M12 4V1h5v3h-5"/><circle cx="12" cy="10" r="1.6"/></svg><span>초등 임용<span class="mode-suffix"> 면접</span></span></button>
         <button type="button" id="secondaryMode" aria-label="중등 임용 면접" aria-pressed="false" aria-controls="teacherSection" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg><span>중등 임용<span class="mode-suffix"> 면접</span></span></button>
         <button type="button" id="personalMode" aria-pressed="true"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h1Zm0 3h18"/></svg>내 주제</button>
@@ -9573,7 +9573,7 @@
         else openStudyTopic(lessons.find(entry => entry.task.startsWith(policy)).id);
       });
     } else {
-      setFeedback("전문직 자료를 불러오지 못했습니다.", "index.html과 study-2027.js를 같은 폴더에 두고 다시 여세요.", "bad");
+      setFeedback("교육전문직 자료를 불러오지 못했습니다.", "index.html과 study-2027.js를 같은 폴더에 두고 다시 여세요.", "bad");
     }
     $("studyMode").addEventListener("click", () => changeStudyMode(true));
     $("personalMode").addEventListener("click", () => changeStudyMode(false));

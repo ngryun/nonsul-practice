@@ -1686,6 +1686,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/study.css">
+  <link rel="stylesheet" href="assets/teacher.css">
   <link rel="stylesheet" href="assets/writing.css">
   <link rel="stylesheet" href="assets/interview.css">
   <link rel="stylesheet" href="assets/cases.css">
@@ -1700,14 +1701,78 @@
       </div>
       <div role="group" aria-label="공부 모드" id="studyModes" hidden>
         <button type="button" id="studyMode" aria-pressed="false"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>기본 공부</button>
+        <button type="button" id="elementaryMode" aria-label="초등 임용 면접" aria-pressed="false" aria-controls="teacherSection" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6M12 4V1h5v3h-5"/><circle cx="12" cy="10" r="1.6"/></svg><span>초등 임용<span class="mode-suffix"> 면접</span></span></button>
+        <button type="button" id="secondaryMode" aria-label="중등 임용 면접" aria-pressed="false" aria-controls="teacherSection" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg><span>중등 임용<span class="mode-suffix"> 면접</span></span></button>
         <button type="button" id="personalMode" aria-pressed="true"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h1Zm0 3h18"/></svg>내 주제</button>
       </div>
       <a class="book-link" href="study-2027.pdf" target="_blank" rel="noopener" aria-label="35일 학습 계획표와 통합 PDF 열기 (새 탭)"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm-1 1v5h5m-7 3v7m-3-3 3 3 3-3"/></svg>통합 PDF</a>
+      <a id="teacherNotice" target="_blank" rel="noopener" hidden>시험 공고<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </header>
 
   <main class="page">
     <p id="storageWarning" class="storage-warning" role="alert" hidden></p>
+
+    <section id="teacherSection" aria-labelledby="teacherName" hidden>
+      <aside class="teacher-rail">
+        <div class="teacher-progress">
+          <div class="teacher-line">
+            <h2 id="teacherName"></h2>
+            <span id="teacherTotal" role="status"></span>
+          </div>
+          <progress id="teacherMeter" aria-label="임용 면접 학습 진도" value="0" max="20"></progress>
+          <div class="teacher-line">
+            <select class="topic-select" id="teacherDay" aria-label="면접 연습 일차"></select>
+            <button type="button" id="teacherRemaining">남은 학습 찾기</button>
+          </div>
+        </div>
+        <nav id="teacherDays" aria-label="20일 면접 학습 주제"></nav>
+      </aside>
+      <div class="teacher-main">
+        <div class="teacher-banner">
+          <p id="teacherStage"></p>
+          <h2 id="teacherTitle"></h2>
+          <button type="button" id="teacherStart" aria-haspopup="dialog" aria-controls="oralLab">
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></svg>
+            실전 면접 열기
+          </button>
+        </div>
+        <div class="teacher-sheet">
+          <div class="teacher-line">
+            <strong id="teacherFormat"></strong>
+            <span>구상 10분 · 답변 총 10분</span>
+          </div>
+          <p class="teacher-note">실전 면접에서는 구상형을 먼저 준비하고 즉답형은 답변 차례에 처음 봅니다. 녹음하거나 시간만 잴 수 있습니다.</p>
+          <p class="teacher-note" id="teacherDisclaimer"></p>
+          <p class="course-warning" id="teacherWarning" role="alert" hidden></p>
+          <div class="teacher-line teacher-heading">
+            <h3>문항별 연습</h3>
+            <label class="course-mark"><input type="checkbox" id="teacherDone"><span id="teacherDoneLabel"></span></label>
+          </div>
+          <button id="teacherPreview" type="button" aria-controls="teacherItems" hidden>모의면접 문항 미리 보기</button>
+          <div id="teacherItems">
+            <div id="teacherQuestions" role="group" aria-label="연습 문항 선택"></div>
+            <div id="teacherPrompt" aria-live="polite">
+              <p id="teacherScene"></p>
+              <h4 id="teacherQuestion"></h4>
+            </div>
+            <details id="teacherReview">
+              <summary>예시답안과 자기 점검</summary>
+              <p id="teacherAnswer"></p>
+              <button type="button" id="teacherPractice"></button>
+              <h4>내 답변 점검</h4>
+              <div id="teacherChecks"></div>
+              <div class="teacher-tip"><strong>오늘의 면접 조언</strong><p id="teacherTip"></p></div>
+            </details>
+          </div>
+          <div class="teacher-line teacher-pager">
+            <button id="teacherPrev" type="button">← 이전 일차</button>
+            <button id="teacherNext" type="button">다음 일차 →</button>
+          </div>
+          <div id="teacherBackup"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- 연습 전: 예시답안 입력 영역 -->
     <section class="source-section" id="sourceSection">
@@ -1954,7 +2019,7 @@
           <button id="exportTopicPdfButton" class="button-secondary" type="button">PDF 인쇄</button>
           <button id="exportTopicWordButton" class="button-secondary" type="button">Word 저장</button>
         </fieldset>
-        <fieldset>
+        <fieldset id="backupTools">
           <legend>전체 백업</legend>
           <button id="exportBackupButton" class="button-secondary" type="button" aria-label="백업 내보내기">내보내기</button>
           <button id="importBackupButton" class="button-secondary" type="button" aria-label="백업 불러오기">불러오기</button>
@@ -3722,6 +3787,7 @@
       if ($("scheduleDialog").open) renderScheduleTable(today, done, totalDays, counts);
     }
     function changeStudyMode(useLessons) {
+      if (!$("teacherSection").hidden) teacherCourses.leave();
       if (lessonById.has(state.selectedTopicId) === useLessons) return;
       const recent = state.topics.filter(topic => lessonById.has(topic.id) === useLessons)
         .sort((a, b) => b.updatedAt - a.updatedAt)[0];
@@ -5687,7 +5753,7 @@
         sentenceText: typeof entry.sentenceText === "string" ? entry.sentenceText : "",
         mimeType: typeof entry.mimeType === "string" ? entry.mimeType : "",
         durationMs: Number.isFinite(entry.durationMs) ? entry.durationMs : 0,
-        ...(entry.storageKey.startsWith("oral|") && [120,150,300].includes(entry.oral?.seconds) ? {
+        ...(entry.storageKey.startsWith("oral|") && [120,150,300,600].includes(entry.oral?.seconds) ? {
           oral: { seconds: entry.oral.seconds,
             split: Number.isFinite(entry.oral.split) && entry.oral.split >= 0 &&
               entry.oral.split <= entry.durationMs ? entry.oral.split : null }
@@ -5726,6 +5792,7 @@
         topics: topics,
         selectedTopicId: selectedTopicId,
         studySchedule: payload.studySchedule === undefined ? null : normalizeSchedule(payload.studySchedule),
+        teacherProgress: payload.teacherProgress === undefined ? null : teacherCourses.normalize(payload.teacherProgress),
         heatmap: normalizeImportedHeatmap(payload.heatmap),
         readSpeed: hasSpeed ? speed : null,
         recordings: recordings
@@ -5821,6 +5888,7 @@
     async function storeImportedBackup(imported) {
       var changes = [[TOPIC_LIBRARY_KEY, serializeTopicLibrary(imported)]];
       if (imported.studySchedule) changes.push([SCHEDULE_KEY, JSON.stringify(imported.studySchedule)]);
+      if (imported.teacherProgress) changes.push([teacherCourses.key, JSON.stringify(imported.teacherProgress)]);
       if (imported.heatmap !== null) changes.push([HEATMAP_KEY, JSON.stringify(imported.heatmap)]);
       if (imported.readSpeed !== null) changes.push([READ_SPEED_KEY, String(imported.readSpeed)]);
       var previous = [];
@@ -6034,7 +6102,7 @@
       );
     }
     function exportStudyBackup() {
-      saveSourceDraft();
+      if ($("teacherSection").hidden) saveSourceDraft();
       if (state.active) saveSelectedTopicPracticeSession(false);
       setBackupButtonsBusy(true);
       setFeedback("백업 파일을 준비하는 중입니다.", "주제와 진행 상황, 가능하면 녹음까지 함께 내보냅니다.", "", "note");
@@ -6048,15 +6116,18 @@
           topics: state.topics,
           selectedTopicId: state.selectedTopicId,
           studySchedule: studySchedule || undefined,
+          teacherProgress: window.teacherCourses?.snapshot(),
           heatmap: loadHeatmap(),
           readSpeed: speechState.rate,
           recordings: recordings || undefined
         };
         var filename = createBackupFileName();
         if (!recordings) filename = filename.replace(".json", "-without-audio.json");
+        if (!payload.teacherProgress) filename = filename.replace(".json", "-without-teacher-progress.json");
         downloadBackupJson(filename, JSON.stringify(payload, null, 2));
-        if (!recordings) {
-          setFeedback("녹음이 빠진 백업입니다.", "녹음 저장소를 읽을 수 없어 주제와 연습 기록만 내보냈습니다.", "bad", "warning");
+        if (!recordings || !payload.teacherProgress) {
+          const missing = !recordings && !payload.teacherProgress ? "녹음과 임용 면접 진도가" : !recordings ? "녹음이" : "임용 면접 진도가";
+          setFeedback(missing + " 빠진 백업입니다.", "저장소에서 읽을 수 있는 항목만 내보냈습니다.", "bad", "warning");
           return;
         }
         setFeedback("백업을 내보냈습니다.", "주제 " + payload.topics.length + "개와 녹음 " + recordings.length + "개가 포함되어 있습니다.", "", "success");
@@ -6082,6 +6153,7 @@
       applySelectedTopicToSource();
       resetRecordingCaches();
       resetPracticeStateToIdle();
+      window.teacherCourses?.restore();
       rebuildKeywordStats();
       renderHeatmapPanel();
       refreshSourceMeta();
@@ -6099,12 +6171,14 @@
       var imported;
       setBackupButtonsBusy(true);
       elements.sourceSection.inert = true;
+      $("teacherSection").inert = true;
       elements.heatmapPanel.inert = true;
       try {
         setFeedback("백업 확인 중", "주제와 녹음 파일을 확인하고 있습니다.", "", "note");
         imported = await prepareImportedBackup(file);
         var summary = "주제 " + imported.topics.length + "개";
         if (imported.studySchedule) summary += ", 35일 학습 계획표";
+        if (imported.teacherProgress) summary += ", 초등·중등 임용 면접 진도";
         if (imported.recordings) summary += ", 녹음 " + imported.recordings.length + "개";
         var warning = imported.recordings
           ? "기존 녹음은 모두 교체됩니다."
@@ -6124,6 +6198,7 @@
       } finally {
         input.value = "";
         elements.sourceSection.inert = false;
+        $("teacherSection").inert = false;
         elements.heatmapPanel.inert = false;
         setBackupButtonsBusy(false);
       }
@@ -9820,5 +9895,8 @@
   </script>
   <script src="assets/writing.js"></script>
   <script src="assets/interview.js"></script>
+  <script src="study-elementary.js"></script>
+  <script src="study-secondary.js"></script>
+  <script src="assets/teacher.js"></script>
 </body>
 </html>

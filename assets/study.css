@@ -14,7 +14,7 @@
 .site-bar button, .source-section button { transition-property: color, background-color, border-color, box-shadow, transform; }
 .site-header { background: white; border-bottom: 1px solid var(--line); }
 .site-bar, .page { width: var(--frame); margin-inline: auto; }
-.site-bar, .brand, #studyModes:not([hidden]), .book-link, #studyModes button {
+.site-bar, .brand, #studyModes:not([hidden]), :is(.book-link, #teacherNotice), #studyModes button {
   display: flex; align-items: center;
 }
 .site-bar { min-height: 78px; gap: 34px; }
@@ -35,12 +35,13 @@
   content: ""; position: absolute; inset: auto 0 -1px; height: 3px;
   background: var(--accent); border-radius: 3px 3px 0 0;
 }
-body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
-.book-link {
+body:has(#sourceSection[hidden]):has(#teacherSection[hidden]) #studyModes,
+body:has(#sourceSection[inert]) #studyModes, :is(.book-link, #teacherNotice)[hidden], #studyModes button[hidden] { display: none; }
+:is(.book-link, #teacherNotice) {
   color: #344c65; text-decoration: none; gap: 7px; padding: 8px 14px; font-size: .86rem;
   font-weight: 600; border-radius: 9px; border: 1px solid #d2deea; white-space: nowrap;
 }
-.book-link:hover, .topic-pager button:hover:not(:disabled) { background: #f1f8ff; color: var(--accent); border-color: #9dcdec; }
+:is(.book-link, #teacherNotice):hover, .topic-pager button:hover:not(:disabled) { background: #f1f8ff; color: var(--accent); border-color: #9dcdec; }
 .page { margin-block: 24px 40px; }
 #sourceSection {
   display: grid; grid-template-columns: 302px minmax(0, 1fr);
@@ -365,7 +366,7 @@ body:has(#sourceSection:is([hidden],[inert])) #studyModes { display: none; }
   .brand p { font-size: .74rem; }
   #studyModes { grid-row: 2; grid-column: 1 / -1; gap: 0; }
   #studyModes button { flex: 1; justify-content: center; min-height: 43px; padding-bottom: 5px; font-size: .94rem; }
-  .book-link { justify-self: end; padding: 6px 9px; font-size: .78rem; gap: 5px; }
+  :is(.book-link, #teacherNotice) { justify-self: end; padding: 6px 9px; font-size: .78rem; gap: 5px; }
   .page { margin-top: 12px; }
   #courseToday { padding: 16px 18px; border-radius: 15px; }
   #courseToday::before {

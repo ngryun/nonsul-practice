@@ -1,0 +1,118 @@
+/* The two interview courses share the main navigation with the study desk. */
+#studyModes button { white-space: nowrap; }
+@media (max-width: 1010px) {
+  #studyModes { gap: 12px; }
+  #studyModes button { font-size: .9rem; }
+  #studyModes .mode-suffix { display: none; }
+}
+@media (max-width: 850px) {
+  #studyModes .line-icon { display: none; }
+}
+@media (max-width: 730px) {
+  .site-bar { display: grid; grid-template-columns: 1fr auto; gap: 0; }
+  .brand { margin-block: 11px 5px; }
+  #studyModes { grid-row: 2; grid-column: 1 / -1; gap: 0; }
+  #studyModes button { justify-content: center; min-height: 44px; flex: 1; padding: 2px 0; }
+  :is(.book-link, #teacherNotice) { justify-self: end; }
+}
+@media (max-width: 360px) {
+  #studyModes button { font-size: .82rem; }
+  #teacherNotice { padding: 6px; gap: 2px; }
+}
+
+#teacherSection:not([hidden]) {
+  display: grid; grid-template-columns: minmax(270px, 27%) minmax(0,1fr);
+  gap: var(--gutter); align-items: start; word-break: keep-all; overflow-wrap: anywhere;
+}
+.teacher-rail, .teacher-main {
+  background: var(--panel); border: 1px solid #e0e8f1; border-radius: 17px;
+  box-shadow: var(--card-shadow); min-width: 0;
+}
+.teacher-rail { position: sticky; top: 14px; display: flex; flex-direction: column; max-height: calc(100dvh - 30px); }
+.teacher-progress { padding: 20px; border-bottom: 1px solid var(--line); }
+.teacher-line { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 5px 10px; }
+#teacherName, .teacher-heading h3 { font-size: 1.08rem; letter-spacing: -.035em; }
+#teacherTotal { font-weight: 600; font-size: .82rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+#teacherMeter { appearance: none; width: 100%; display: block; border: 0; margin: 13px 0; height: 7px; border-radius: 6px; overflow: hidden; background: #e8eff6; }
+#teacherMeter::-webkit-progress-bar { background: #e8eff6; }
+#teacherMeter::-webkit-progress-value { background: var(--accent); }
+#teacherMeter::-moz-progress-bar { background: var(--accent); }
+#teacherDay { display: none; }
+#teacherRemaining { width: 100%; padding: 7px; color: #095f9e; background: #edf6ff; border: none; font-size: .84rem; }
+#teacherDays { overflow-y: auto; overscroll-behavior: contain; padding: 4px 11px 16px; scrollbar-width: thin; }
+#teacherDays h3 { font-size: .8rem; color: #526e89; padding: 14px 8px 5px; }
+#teacherDays button {
+  display: flex; align-items: center; width: 100%; text-align: left; border: none; background: none;
+  gap: 9px; padding: 9px; font-size: .89rem; font-weight: 500; line-height: 1.5; color: #29405a;
+}
+#teacherDays button:hover { transform: none; box-shadow: none; background: var(--soft); }
+#teacherDays button[aria-current] { background: #e6f2fd; font-weight: 700; color: #075a99; }
+#teacherDays button span { font-size: .78rem; color: #586f88; font-variant-numeric: tabular-nums; }
+#teacherDays [data-complete]::after { content: "✓"; margin-left: auto; font-weight: 700; color: #15714f; }
+.teacher-banner {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 16px 16px 0 0;
+  background: #edf2f7; padding: 25px 30px; color: #173b55; letter-spacing: -.035em;
+}
+.teacher-banner::before {
+  content:""; position: absolute; inset: 0 0 0 34%; z-index: -1;
+  background: url(gangwon-window.webp) no-repeat right 78% / cover;
+  mask-image: linear-gradient(90deg, transparent, #0002 16%, #000 60%);
+}
+#teacherStage { font-size: .87rem; color: var(--brand); font-weight: 650; }
+#teacherTitle { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.38; margin: 6px 0 17px; width: 61%; text-wrap: balance; }
+#teacherStart { background: #235779; color: white; border: none; display: flex; gap: 8px; align-items: center; padding: 10px 17px; }
+#teacherStart:hover { background: var(--brand); }
+.teacher-sheet { padding: 21px 30px 24px; }
+.teacher-sheet > .teacher-line:first-child { font-size: .9rem; color: var(--brand); margin-bottom: 6px; }
+.teacher-note { color: #52677b; font-size: .82rem; }
+.teacher-heading { margin: 19px 0 12px; padding-top: 17px; border-top: 1px solid var(--line); }
+.teacher-heading label, #teacherChecks label { display: flex; align-items: center; }
+#teacherPreview { color: var(--brand); width: 100%; margin-bottom: 16px; }
+#teacherQuestions { display: flex; gap: 7px; }
+#teacherQuestions button { color: #455e76; padding: 8px 16px; font-size: .88rem; }
+#teacherQuestions button[aria-pressed=true] { color: #035a9f; background: #ebf6ff; border-color: #78b9e9; font-weight: 700; }
+#teacherScene, .teacher-tip { background: #f3f7fb; padding: 15px 18px; margin: 14px 0; border-radius: 10px; line-height: 1.8; }
+#teacherQuestion { display: flex; gap: 10px; line-height: 1.7; font-size: 1.07rem; letter-spacing: -.02em; }
+#teacherQuestion::before { content:"Q."; flex: none; white-space: nowrap; font-weight: 750; color: var(--accent); }
+#teacherReview { margin: 18px 0; border: 1px solid var(--line); border-radius: 11px; padding-inline: 17px; }
+#teacherReview summary { padding-block: 12px; color: #075f9e; font-size: .93rem; font-weight: 650; cursor: pointer; }
+#teacherAnswer { white-space: pre-line; line-height: 1.85; }
+#teacherPractice { padding: 8px 12px; color: var(--accent); margin: 14px 0 18px; }
+#teacherChecks label { min-height: 40px; margin: 3px 0; cursor: pointer; font-weight: 500; gap: 9px; }
+#teacherChecks input { flex: none; width: 18px; height: 18px; accent-color: #187456; }
+.teacher-tip { font-size: .91rem; color: #294760; }
+.teacher-tip strong { color: var(--brand); }
+.teacher-pager button { padding: 8px 14px; color: #245477; }
+#teacherBackup { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+#teacherBackup fieldset { border: 0; display: flex; align-items: center; gap: 6px; }
+#teacherBackup legend { float: left; margin-right: auto; font-size: .82rem; color: var(--muted); font-weight: 600; }
+#teacherBackup button { background: white; font-size: .8rem; padding: 7px 11px; }
+@media (max-width: 850px), (max-height: 420px) {
+  #teacherSection:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  .teacher-rail { position: static; max-height: none; }
+  .teacher-progress { border-bottom: 0; padding: 14px 18px; }
+  #teacherMeter { margin: 9px 0 12px; }
+  #teacherDays { display: none; }
+  #teacherDay { display: block; flex: 1; min-width: 0; font-size: .88rem; }
+  #teacherRemaining { width: auto; padding-inline: 11px; min-height: 44px; }
+  .teacher-sheet, .teacher-banner { padding: 18px 21px; }
+}
+@media (max-width: 550px) {
+  #teacherName { font-size: 1rem; }
+  .teacher-progress { padding: 12px 14px; }
+  #teacherDay { font-size: .83rem; padding-left: 8px; }
+  #teacherRemaining { padding-inline: 7px; font-size: .75rem; }
+  .teacher-sheet, .teacher-banner { padding: 15px; }
+  .teacher-banner::before { left: 13%; mask-image: linear-gradient(90deg, transparent, #0001 27%, #000 97%); }
+  #teacherTitle { font-size: 1.2rem; width: 72%; margin-bottom: 12px; }
+  #teacherStage, .teacher-note { font-size: .77rem; }
+  #teacherStart { font-size: .82rem; padding: 10px 12px; min-height: 44px; }
+  .teacher-heading { padding-top: 12px; margin-top: 12px; }
+  #teacherQuestions { gap: 5px; }
+  #teacherQuestions button { flex: 1; padding: 7px 0; font-size: .8rem; min-height: 44px; }
+  #teacherScene { padding: 12px; font-size: .94rem; }
+  #teacherQuestion { font-size: .99rem; gap: 6px; }
+  #teacherReview { padding-inline: 11px; }
+  #teacherChecks label, #teacherBackup button, .teacher-pager button { min-height: 44px; }
+  #teacherBackup button { padding-inline: 7px; }
+}

@@ -49,9 +49,9 @@ body:has(#oralLab[open]) { overflow: hidden; }
 .oral-reading .oral-label, .oral-reading h4, #oralNotes label {
   display: block; font-size: .91rem; font-weight: 700; color: var(--oral-blue); margin-bottom: 7px;
 }
-#oralQuestion { font-size: clamp(1.18rem,1.6vw,1.38rem); line-height: 1.65; letter-spacing: -.034em; text-wrap: pretty; }
+#oralQuestion, .oral-item h3 { font-size: clamp(1.18rem,1.6vw,1.38rem); line-height: 1.65; letter-spacing: -.034em; text-wrap: pretty; }
 #oralReference :is(h4,details), #oralNotes { margin-top: 25px; }
-#oralPassage:not(:empty), #oralReference details {
+#oralPassage:not(:empty), .oral-scene, #oralReference details {
   background: #f3f7fb; border-radius: 10px; padding: 16px 19px; margin-bottom: 20px; font-size: .96rem;
 }
 #oralPassage p + p, #oralReference details p { margin-top: 10px; }
@@ -62,6 +62,13 @@ body:has(#oralLab[open]) { overflow: hidden; }
 #oralReference ol { padding-left: 1.4em; }
 #oralReference li + li { margin-top: 8px; }
 #oralReference li::marker { color: var(--oral-blue); font-weight: 700; }
+/* The 35-day schedule may refresh independently while this dialog is open. */
+#oralLab[data-teacher] :is(#oralMark, #oralScheduleWarning) { display: none; }
+#oralLab[data-teacher] :is(#oralPassage, .oral-scene, .oral-reading h3) { white-space: pre-line; }
+.oral-item { border-top: 1px solid var(--oral-rule); margin-top: 26px; padding-top: 26px; }
+.oral-check { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; cursor: pointer; line-height: 1.6; }
+.oral-check input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--oral-blue); }
+.oral-check:has(:checked) { color: #126b53; }
 #oralNotes { border-top: 1px solid var(--oral-rule); padding-top: 21px; }
 #oralMemo {
   min-height: 116px; resize: vertical; margin: 0; display: block; padding: 13px 16px; border-radius: 10px;
@@ -121,7 +128,7 @@ body:has(#oralLab[open]) { overflow: hidden; }
   .oral-paper { position: static; min-height: 0; max-height: max(225px,46dvh); }
   .oral-tabs { gap: 16px; padding-inline: 15px; }
   #oralLab .oral-tabs button { padding: 11px 0 9px; font-size: .84rem; }
-  #oralQuestion { font-size: 1.04rem; }
+  #oralQuestion, .oral-item h3 { font-size: 1.04rem; }
   .oral-reading { font-size: .94rem; padding: 15px 17px; }
   .oral-controls, .oral-history { padding: 15px 16px; }
   .oral-time-label { margin-top: 6px; font-size: .74rem; }

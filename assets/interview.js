@@ -1,4 +1,4 @@
-// One oral attempt has a preparation clock and one deadline for both answers.
+// Each attempt has a preparation clock and a single deadline for all answers.
 (() => {
   "use strict";
   const lab = $("oralLab");
@@ -7,6 +7,7 @@
   const tabs = [$("oralPrompt"), $("oralOutline"), $("oralExample")];
   const prepMs = 300000;
   const pairedMs = 300000;
+  const teacherMs = 600000;
   const roundTime = ms => Math.round(ms / 1000) * 1000;
   const temporary = new Map();
   let active = null;
@@ -22,6 +23,62 @@
     $("oralNotice").hidden = !text;
     $("oralNotice").textContent = text;
   }
+  function teacherReference(s, tab) {
+    const {questions, prepCount, tip} = s.lesson;
+    const review = s.phase === "review";
+    const answering = s.phase === "answer" || s.phase === "saving";
+    const first = answering ? s.index : 0;
+    // Build only what the candidate may read at this stage, including during a retry.
+    const end = answering ? first + 1 : review ? questions.length : prepCount;
+    const body = $("oralReference");
+    body.replaceChildren();
+    $("oralPassage").replaceChildren();
+    if (s.lesson.mock && (s.phase === "ready" || (s.phase === "request" && s.previous === "ready"))) {
+      $("oralNotes").hidden = true;
+      $("oralKind").textContent = "실전 모의면접";
+      $("oralQuestion").textContent = "구상 시작을 누르면 구상형 문항이 공개됩니다. 구상을 건너뛰면 첫 답변부터 시작합니다.";
+      return;
+    }
+    $("oralNotes").hidden = first >= prepCount || (review && (tab !== tabs[0] || !$("oralMemo").value));
+    for (let i = first; i < end; i++) {
+      const q = questions[i];
+      const planned = i < prepCount;
+      const label = (planned ? "구상형 " + (i + 1) : "즉답형 " + (i - prepCount + 1))
+        + " · " + (i + 1) + " / " + questions.length;
+      if (i === first) {
+        if (q.scene) $("oralPassage").append(node("p", q.scene));
+        $("oralKind").textContent = label;
+        $("oralQuestion").textContent = q.question;
+      } else {
+        const section = node("section", "", "oral-item");
+        if (i === prepCount) section.id = "oralSecondPrompt";
+        section.append(node("p", label, "oral-label"));
+        if (q.scene) section.append(node("p", q.scene, "oral-scene"));
+        section.append(node("h3", q.question));
+        body.append(section);
+      }
+      if (!review || tab === tabs[0]) continue;
+      if (tab === $("oralExample")) {
+        body.append(node("h4", "예시답안"), node("p", q.answer, "oral-example"));
+      }
+      body.append(node("h4", "내 답변 점검"));
+      q.checks.forEach((text, j) => {
+        const check = node("input");
+        check.type = "checkbox";
+        check.checked = s.lesson.isChecked(i, j);
+        check.onchange = () => {
+          if (!s.lesson.setChecked(i, j, check.checked)) {
+            check.checked = !check.checked;
+            notice("점검 항목을 저장하지 못했습니다. 브라우저 저장 공간과 설정을 확인하세요.");
+          } else notice();
+        };
+        const row = node("label", "", "oral-check");
+        row.append(check, node("span", text));
+        body.append(row);
+      });
+    }
+    if (review && tab !== tabs[0] && tip) body.append(node("h4", "다음 연습에서"), node("p", tip));
+  }
   function reference(tab = tabs[0]) {
     const s = active;
     const {lesson} = s;
@@ -29,6 +86,11 @@
     if (s.tab) s.positions.set(s.tab, reading.scrollTop);
     s.tab = tab;
     tabs.forEach(t => t.setAttribute("aria-pressed", String(tab === t)));
+    if (s.teacher) {
+      teacherReference(s, tab);
+      reading.scrollTop = s.positions.get(tab) || 0;
+      return;
+    }
     const second = s.phase === "answer" && s.split !== null;
     const paired = s.limit === pairedMs;
     $("oralKind").textContent = second ? "개별형 · 2 / 2" : paired ? "구상형 · 1 / 2" : "구상형";
@@ -89,7 +151,7 @@
     const label = formatElapsed(remaining);
     if ($("oralTime").textContent !== label) $("oralTime").textContent = label;
     $("oralTime").classList.toggle("ending", s.remaining <= 30000);
-    $("oralProgress").max = s.phase === "plan" ? prepMs : s.limit;
+    $("oralProgress").max = s.phase === "plan" ? s.prep : s.limit;
     $("oralProgress").value = s.remaining;
   }
   function render(s) {
@@ -115,18 +177,30 @@
       review:(s.remaining ? "답변을 마쳤습니다." : "제한 시간이 끝났습니다.") + " 사용 시간 " +
         formatElapsed(roundTime(s.limit - s.remaining)) + (paired && s.split === null ? " · 개별형 미진행" : "")
     };
+    if (s.teacher) {
+      const {questions, prepCount} = s.lesson;
+      const total = questions.length;
+      guides.ready = "구상 10분 · 답변 총 10분. 구상형 " + prepCount + "문항을 먼저 읽고, 즉답형 "
+        + (total - prepCount) + "문항은 답변 차례에 확인하세요.";
+      guides.plan = "구상형 " + prepCount + "문항의 답변을 준비하세요. 마지막 문항 아래에 메모할 수 있습니다.";
+      guides.prepared = "녹음 또는 시간 재기를 시작하면 " + total + "문항에 답할 10분이 시작됩니다.";
+      guides.answer = s.index === total - 1 ? "마지막 문항입니다. 남은 시간 안에 답변을 마치세요."
+        : "답변을 마치면 다음 문항을 여세요. 문항을 넘겨도 시간은 계속 흐릅니다.";
+      if (s.index + 1 < total) guides.review += " · 미진행 " + (total - s.index - 1) + "문항";
+    }
     $("oralPhase").textContent = phase[s.phase];
     lab.toggleAttribute("data-recording", recording);
     $("oralGuide").textContent = guides[s.phase];
-    duration.disabled = plan || answer || request || saving;
-    for (const tab of tabs.slice(1)) tab.disabled = locked;
+    duration.disabled = s.teacher || plan || answer || request || saving;
+    for (const tab of tabs.slice(1)) tab.disabled = s.teacher ? s.phase !== "review" : locked;
     $("oralPrepare").hidden = request || answer || saving;
     $("oralPrepare").textContent = plan ? "구상 마침" : s.phase === "prepared" ? "다시 구상" : "구상 시작";
     $("oralRecord").hidden = request || answer || saving;
     $("oralRecord").textContent = s.phase === "review" ? "다시 녹음" : "녹음 시작";
     $("oralRecord").disabled = !recordingState.supported;
     $("oralTimer").hidden = plan || answer || request || saving;
-    $("oralNext").hidden = !answer || !paired || s.split !== null;
+    $("oralNext").hidden = !answer || (s.teacher ? s.index + 1 >= s.lesson.questions.length : !paired || s.split !== null);
+    if (s.teacher) $("oralNext").textContent = s.index + 1 === s.lesson.prepCount ? "즉답형으로 이동" : "다음 문항";
     $("oralStop").hidden = !answer && !request;
     $("oralStop").textContent = request ? "연결 취소" : recording ? "녹음 마치기" : "답변 종료";
     $("oralHistory").hidden = locked;
@@ -140,7 +214,7 @@
     s.positions.clear();
     s.tab = null;
     render(s);
-    reference();
+    reference(s.teacher && phase === "review" ? $("oralExample") : tabs[0]);
   }
   function prepare(s) {
     clearInterval(s.interval);
@@ -156,7 +230,7 @@
     } else if (s === active) paintTime(s);
   }
   function start(s, phase) {
-    s.remaining = phase === "plan" ? prepMs : s.limit;
+    s.remaining = phase === "plan" ? s.prep : s.limit;
     s.deadline = Date.now() + s.remaining;
     s.interval = setInterval(() => tick(s), 150);
     setPhase(s, phase);
@@ -164,6 +238,7 @@
   function beginAttempt(s) {
     clearInterval(s.interval);
     notice();
+    s.index = 0;
     s.split = null;
     s.reviewSecond = false;
     s.remaining = s.limit;
@@ -185,10 +260,11 @@
   };
   $("oralNext").onclick = () => {
     const s = active;
-    if (s.phase !== "answer" || s.split !== null || s.limit !== pairedMs) return;
+    if (s.phase !== "answer" || $("oralNext").hidden) return;
     tick(s);
     if (s.phase !== "answer") return;
-    s.split = s.limit - s.remaining;
+    if (s.teacher) s.index++;
+    if (!s.teacher || s.index === s.lesson.prepCount) s.split = s.limit - s.remaining;
     setPhase(s, "answer");
     lab.scrollTop = 0;
     $("oralQuestion").focus({preventScroll:true});
@@ -234,10 +310,11 @@
       $("oralDelete").disabled = $("oralDownload").disabled = false;
       const split = record.oral?.split;
       const total = roundTime(record.durationMs);
+      const second = s.teacher ? "즉답형" : "개별형";
       $("oralSegments").hidden = split == null;
       $("oralDetail").textContent = "총 " + formatElapsed(total) +
-        (split != null ? " · 구상형 " + formatElapsed(roundTime(split)) + " · 개별형 " + formatElapsed(total - roundTime(split))
-          : record.oral?.seconds === 300 ? " · 개별형 미진행" : " · 구상형");
+        (split != null ? " · 구상형 " + formatElapsed(roundTime(split)) + " · " + second + " " + formatElapsed(total - roundTime(split))
+          : s.teacher || record.oral?.seconds === 300 ? " · " + second + " 미진행" : " · 구상형");
       $("oralStorage").textContent = temporary.has(key)
         ? "저장 공간이 부족하거나 사용할 수 없습니다. 새로고침 전에 녹음 파일을 저장하세요." : "";
     } catch {
@@ -272,7 +349,7 @@
       audio.onseeked = null;
       if (audio.paused) audio.currentTime = 0;
     };
-    audio.currentTime = pairedMs / 1000 + 1;
+    audio.currentTime = (active?.teacher ? teacherMs : pairedMs) / 1000 + 1;
   };
   function playFrom(second) {
     const s = active;
@@ -280,7 +357,7 @@
     if (!s?.record || !Number.isFinite(ms)) return;
     s.reviewSecond = second;
     reference(s.tab);
-    if (second) $("oralSecondPrompt").scrollIntoView({block:"nearest"});
+    if (second) $("oralSecondPrompt")?.scrollIntoView({block:"nearest"});
     else $("oralReading").scrollTop = 0;
     audio.onseeked = null;
     audio.currentTime = ms / 1000;
@@ -357,7 +434,7 @@
     const stamp = Date.now();
     const key = s.prefix + stamp + "|" + Math.random().toString(36).slice(2);
     const record = {
-      storageKey:key, sentenceText:s.lesson.question, updatedAt:stamp, mimeType:type, blob,
+      storageKey:key, sentenceText:s.teacher ? s.lesson.title : s.lesson.question, updatedAt:stamp, mimeType:type, blob,
       durationMs:s.limit - s.remaining, oral:{seconds:s.limit / 1000, split:s.split}
     };
     if (blob.size) {
@@ -414,21 +491,29 @@
     else finish(active);
   };
 
-  $("openOral").onclick = () => {
-    const topic = getSelectedTopic();
-    const lesson = lessonById.get(topic?.id);
-    if (lesson?.format !== "interview" || lab.open) return;
+  function openLab(lesson, topic) {
+    if (lab.open) return;
+    const teacher = !topic;
     if (interview.interval !== null) toggleInterviewClock();
     stopTopicRecordingPlayback();
     stopSentencePlayback();
     stopSpeaking();
     duration.value = $("interviewDuration").value;
-    const limit = Number(duration.value) * 1000;
+    duration.hidden = teacher;
+    lab.toggleAttribute("data-teacher", teacher);
+    // Keep the question number visible above a long scenario on small screens.
+    if (teacher) $("oralPassage").before($("oralKind"));
+    else $("oralPassage").after($("oralKind"));
+    $("oralOutline").textContent = teacher ? "자기 점검" : "전체 흐름";
+    $("oralNext").textContent = teacher ? "다음 문항" : "개별형으로 이동";
+    $("oralSecond").textContent = teacher ? "즉답형부터 듣기" : "개별형부터 듣기";
+    const limit = teacher ? teacherMs : Number(duration.value) * 1000;
     active = {
       topic, lesson, prefix:"oral|" + lesson.id + "|", phase:"ready", positions:new Map(),
+      teacher, prep:teacher ? teacherMs : prepMs, index:0,
       limit, remaining:limit, split:null, lookup:0, request:0
     };
-    $("oralTitle").textContent = lessonById.get(lesson.baseId).title;
+    $("oralTitle").textContent = teacher ? lesson.title : lessonById.get(lesson.baseId).title;
     $("oralMemo").value = "";
     $("oralStorage").textContent = "";
     $("oralCount").textContent = "";
@@ -439,6 +524,12 @@
     lab.showModal();
     lab.scrollTop = 0;
     history(active);
+  }
+  window.openTeacherInterview = lesson => openLab(lesson, null);
+  $("openOral").onclick = () => {
+    const topic = getSelectedTopic();
+    const lesson = lessonById.get(topic?.id);
+    if (lesson?.format === "interview") openLab(lesson, topic);
   };
   function leave() {
     if (!active) return;
@@ -450,6 +541,8 @@
     releaseMic(s);
     releasePlayer(s);
     $("oralMemo").value = "";
+    lab.removeAttribute("data-teacher");
+    duration.hidden = false;
   }
   $("oralClose").onclick = () => lab.close();
   lab.addEventListener("close", leave);

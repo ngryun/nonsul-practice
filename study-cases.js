@@ -3,7 +3,7 @@
 const STUDY_CASES = [
   {
     id: "gw27-sel", after: "gw27-mind", task: "3-4", title: "사회정서학습(SEL)과 학생 마음건강",
-    previous: {"core": ["kr9d9o", "cmcmtd", "4pxtbx"], "essay": ["180apfi", "5anud7", "16opgiq", "1mur4on"], "plan": ["1q3bzjw", "bg7vgl", "17hgtiu", "17bgwus"], "interview": ["qyfs7", "18ipow3", "5ggp6n"]},
+    previous: {"core": ["kr9d9o", "cmcmtd", "4pxtbx"], "essay": ["180apfi", "5anud7", "16opgiq", "1mur4on"], "plan": ["1q3bzjw", "bg7vgl", "17hgtiu", "17bgwus", "egooj3"], "interview": ["qyfs7", "18ipow3", "5ggp6n"]},
     caseStudy: {
       short: "사회정서학습(SEL)",
       analysis: [
@@ -229,7 +229,7 @@ const STUDY_CASES = [
   },
   {
     id: "gw27-concept", after: "gw27-ib", task: "1-3", title: "개념 기반 교육과정과 전이 평가",
-    previous: {"plan": ["1lkzxyh", "xaavxc", "l8t071", "1qky0sv"], "essay": ["s3242r", "gzz44j", "wn3z1t", "x37ijh"], "interview": "1pz96xc"},
+    previous: {"plan": ["1lkzxyh", "xaavxc", "l8t071", "1qky0sv", "bxtnsj"], "essay": ["s3242r", "gzz44j", "wn3z1t", "x37ijh"], "interview": "1pz96xc"},
     caseStudy: {
       short: "개념 기반 교육과정",
       caption: "지역 탐구 단원 · 과제별 평가 기준 도달 현황",

@@ -61,7 +61,7 @@ def form():
                            ["".join(p.itertext()) for p in cell.findall(".//{*}p")]]
                           for cell in row.findall("{*}tc")] for row in table.findall("{*}tr")])
     assert len(rows) == 88 and [i for i, row in enumerate(rows) if isinstance(row, list)] == [
-        17, 19, 21, 35, 50, 52, 64, 80]
+        17, 19, 21, 33, 47, 49, 61, 80]
     data = {"rows": rows, "document": b64(source.read_bytes())}
     (DEST / "plan-form.js").write_text(
         "// Generated from study-2027-plan-form.hwpx by tools/bundle_rhwp.py\n"

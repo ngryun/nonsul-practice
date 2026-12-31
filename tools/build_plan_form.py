@@ -23,7 +23,7 @@ TIPS = [
     "산출내역을 계산해 각 사업의 금액과 총액을 확인하세요.",
 ]
 # Rows of each page that get a second writing line, counted from 0 in the site's pagination of the empty plan.
-DOUBLE = [[2, 3], [11, 12, 13, 17, 18, 19, 23], [4, 5, 6, 27], [7, 8, 9, 13, 14, 28, 29]]
+DOUBLE = [[2, 3], [17, 25, 26, 27], [2, 12, 17, 19, 22, 23, 24], [4, 5, 6, 10, 11, 12]]
 
 CSS = """
 .plan-identification {font-size:10.5pt; color:#29465b; border-bottom:1.3px solid #677d8f}

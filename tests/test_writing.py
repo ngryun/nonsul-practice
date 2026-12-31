@@ -168,7 +168,7 @@ class WritingTests(BrowserCase):
         }""")
         page.click("#openWriter")
         expect(page.locator('[data-field="87"]')).to_have_value("협조")
-        expect(page.locator('[data-field="75"]')).to_have_value("평가")
+        expect(page.locator('[data-field="74"]')).to_have_value("평가")
         expect(page.locator("#wrTotal")).to_have_text("1,000")
         page.click("#wrNav button:nth-child(2)")
         expect(page.locator('[data-field="29"]')).to_have_value("안내도")
@@ -186,16 +186,25 @@ class WritingTests(BrowserCase):
         expect(page.locator("#writerAction")).to_have_text("이어 쓰기")
         draft = page.evaluate("getSelectedTopic().paperDraft")
         self.assertEqual(draft["fields"], {
-            "29": "안내도", "30": "셋째 사업명", "47": "중점학교", "52:5:0": "2시간",
-            "75": "평가", "80:8:0": "1,000", "87": "협조"
+            "29": "안내도", "30": "셋째 사업명", "44": "중점학교", "49:5:0": "2시간",
+            "74": "평가", "80:8:0": "1,000", "87": "협조"
         })
         self.assertEqual(page.evaluate("normalizePaperDraft(getSelectedTopic().paperDraft)"), draft)
         # The second form had two lines of basis. Its fields after them move down one paragraph.
         self.assertEqual(page.evaluate("""normalizePaperDraft({form: 2, sheet: 1, elapsed: 5, fields: {
             essay: "글", "0": "제목", "6": "상위 계획", "8": "목적", "16:6:0": "사업", "79:8:0": "1,000", "86": "협조"
-        }})"""), {"form": 3, "sheet": 1, "elapsed": 5, "fields": {
+        }})"""), {"form": 4, "sheet": 1, "elapsed": 5, "fields": {
             "essay": "글", "0": "제목", "6": "상위 계획", "9": "목적", "17:6:0": "사업", "80:8:0": "1,000", "87": "협조"
         }})
+        # The third form checked and adjusted under task 1 and evaluated under the curriculum. Those three
+        # lines now follow the visiting team and the indicators, and the lines between them close up.
+        self.assertEqual(page.evaluate("""normalizePaperDraft({form: 3, sheet: 2, elapsed: 0, fields: {
+            "32": "방법", "33": "확인", "34": "조정", "36": "연계", "37": "활동", "38": "평가", "39": "둘째 사업",
+            "47": "중점학교", "52:5:0": "2시간", "66": "지원", "67": "셋째 사업", "77": "지표", "78": "반영"
+        }})""")["fields"], {
+            "32": "방법", "64": "확인", "65": "조정", "34": "연계", "35": "활동", "77": "평가", "36": "둘째 사업",
+            "44": "중점학교", "49:5:0": "2시간", "63": "지원", "66": "셋째 사업", "76": "지표", "78": "반영"
+        })
 
     def test_every_example_plan_becomes_a_four_page_hangul_document_with_the_same_text(self):
         page = self.page

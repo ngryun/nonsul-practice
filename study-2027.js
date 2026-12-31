@@ -28,7 +28,7 @@ const STUDY_LESSONS = [
     id: "gw27-overview", task: "", title: "5대 정책과 학교 지원",
     plan: {
       title: "학생을 중심으로 5대 정책을 잇는 학교 종합 지원",
-      target: "관내 유·초·중·고·특수학교 학생과 교직원",
+      target: "교육지원청 각 부서와 관내 초·중·고등학교",
       conditions: [
         "강원교육의 5대 정책을 모두 반영하여 관내 모든 학교를 지원하는 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 사례를 연결하여 지원이 학생의 하루와 어긋나는 까닭을 진단하고, 교육지원청 각 부서와 학교, 지자체가 나누어 맡을 역할을 밝히시오.",
@@ -103,7 +103,7 @@ const STUDY_LESSONS = [
       admin: ["학교별 정책 수요 진단표를 3월 말까지, 운영 결과를 12월 초까지 제출", "부서별 사업을 묶은 통합 안내서와 연간 일정을 2월 말까지 배부"],
       effect: "부서의 경계를 넘는 지원으로 학교의 부담이 줄고 강원교육에 대한 신뢰 제고"
     },
-    previous: {"interviewOriginal": "e2rwm2", "essayOriginal": "j8pv6q", "planEight": "16uh2b1", "planRoman": "1y2a6tv", "core": ["1ckzb2p", "1bmt78j", "1n86994", "lc32xo"], "essay": ["12c83ig", "b4lgpx", "h1w9ce", "n7csm8", "1sfzo38", "mk22sf", "162dpvp", "1cf928n"], "interview": ["1mmfexj", "16g8psc", "1xpgtzv", "ldl4ey", "1hsla30", "fbvc9e", "acldqb", "kufwf3"], "plan": ["bcl13a", "1uyjvuy", "1gwo2f0", "1r6qr60", "yfhqk1", "19nurx", "16xhh1y", "12afbaf", "1fvv1jp", "94lomm"]},
+    previous: {"interviewOriginal": "e2rwm2", "essayOriginal": "j8pv6q", "planEight": "16uh2b1", "planRoman": "1y2a6tv", "core": ["1ckzb2p", "1bmt78j", "1n86994", "lc32xo"], "essay": ["12c83ig", "b4lgpx", "h1w9ce", "n7csm8", "1sfzo38", "mk22sf", "162dpvp", "1cf928n"], "interview": ["1mmfexj", "16g8psc", "1xpgtzv", "ldl4ey", "1hsla30", "fbvc9e", "acldqb", "kufwf3"], "plan": ["bcl13a", "1uyjvuy", "1gwo2f0", "1r6qr60", "yfhqk1", "19nurx", "16xhh1y", "12afbaf", "1fvv1jp", "94lomm", "11z2h7j"]},
     question: "2027 강원교육의 비전과 지표, 5대 정책의 뜻과 교육지원청의 역할을 설명하시오.",
     focus: "비전은 ‘모두가 빛나는 강원교육’, 지표는 ‘모두의 학교, 특별한 교육’이다. 5대 정책은 강한 학력, 빛나는 진로, 포용교육, 미래교육, 교육공동체를 다룬다.",
     outline: [
@@ -322,7 +322,7 @@ const STUDY_LESSONS = [
       admin: ["3월 역량평가 참여 신청과 7월 결과 활용 계획, 12월 운영 결과 제출", "시행 일정과 결과 활용 자료, 튜터링 신청 방법을 별도 공문으로 안내"],
       effect: "평가를 성장의 자료로 쓰는 문화가 자리 잡고 학교 사이의 학력 격차 완화"
     },
-    previous: {"interviewOriginal": "owthue", "essayOriginal": "ji59n9", "planEight": "a5d3ld", "planRoman": "1wjq6qk", "core": ["bay5ru", "15emd"], "essay": ["7qsyfr", "qjg6oa", "kbnzkj", "n5osx8", "16m41q6", "6j97g3", "97s80z"], "plan": ["14cvia7", "1lmkzzu", "7tgxek", "u4q1e6", "1vy1r09", "4gmt0f", "1q3395h", "5l5ezn"], "interview": ["1o4u0ck", "xhgxnp", "o65dij", "156vw4a"]},
+    previous: {"interviewOriginal": "owthue", "essayOriginal": "ji59n9", "planEight": "a5d3ld", "planRoman": "1wjq6qk", "core": ["bay5ru", "15emd"], "essay": ["7qsyfr", "qjg6oa", "kbnzkj", "n5osx8", "16m41q6", "6j97g3", "97s80z"], "plan": ["14cvia7", "1lmkzzu", "7tgxek", "u4q1e6", "1vy1r09", "4gmt0f", "1q3395h", "5l5ezn", "1hum9bi"], "interview": ["1o4u0ck", "xhgxnp", "o65dij", "156vw4a"]},
     question: "2027년 문해력·수리력 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "강원학생성장진단평가를 끝내고 강원학생역량평가를 전면 시행할 계획이다. 평가는 6월에 하며 초4~중3의 문해·수리·외국어와 중학생의 탐구 영역을 살핀다.",
     outline: [
@@ -471,7 +471,7 @@ const STUDY_LESSONS = [
     id: "gw27-books", task: "1-1", title: "독서·인문교육과 질문하는 교실",
     plan: {
       title: "읽고·쓰고·질문하는 독서·인문교육 활성화",
-      target: "관내 초·중·고·특수학교 학생과 교직원",
+      target: "관내 초·중·고등학교와 교육문화관, 작은도서관",
       conditions: [
         "독자 성장과 수업, 교원 지원, 지역 연계를 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 과제를 진단하고, 담임·교과교사와 사서교사, 교육문화관이 협력할 방안을 밝히시오.",
@@ -546,7 +546,7 @@ const STUDY_LESSONS = [
       admin: ["학교도서관·독서인문교육 운영 계획을 학교 교육과정에 포함하여 3월에 제출", "한 권 읽기 운영과 학교도서관 지원 일정, 교부 계획을 공문으로 안내"],
       effect: "학교와 지역이 함께 책을 읽는 문화가 자리 잡고 학교 사이의 독서 격차 완화"
     },
-    previous: {"interviewOriginal": "1wbm8ia", "essayOriginal": "adwjc8", "planEight": "1xb70os", "planRoman": "ltxdam", "core": ["il3ers", "ar5fvo"], "essay": ["sjwa7u", "1fevh41", "gqxm3u", "1aslhoc", "n3t8j3", "ua5xf5", "1atjr96", "3vnbsp"], "plan": ["1fri42x", "15lwewj", "182t8bu", "gh6e24", "os7542", "rfj41u", "13lnnkz", "1ks2w9f", "8xzyyp", "11ttoji"], "interview": ["1xhu0wl", "i9ymox", "ez066y", "1qo931q"]},
+    previous: {"interviewOriginal": "1wbm8ia", "essayOriginal": "adwjc8", "planEight": "1xb70os", "planRoman": "ltxdam", "core": ["il3ers", "ar5fvo"], "essay": ["sjwa7u", "1fevh41", "gqxm3u", "1aslhoc", "n3t8j3", "ua5xf5", "1atjr96", "3vnbsp"], "plan": ["1fri42x", "15lwewj", "182t8bu", "gh6e24", "os7542", "rfj41u", "13lnnkz", "1ks2w9f", "8xzyyp", "11ttoji", "1fghf3q"], "interview": ["1xhu0wl", "i9ymox", "ez066y", "1qo931q"]},
     question: "2027년 독서·인문교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "한 학기 한 권 읽기를 초3~고2에 지원하고 1교 1독서 프로그램을 운영할 계획이다. 청소년 전용 공간을 교육문화관 두 곳에 만든다.",
     outline: [
@@ -758,7 +758,7 @@ const STUDY_LESSONS = [
         modelSchool: "두드림 중점학교에서 원인 진단과 학년 연계 지도를 함께 운영하고 결과를 실천학교에 확산",
         training: "학습 결손의 원인과 진단 도구의 이해",
         design: "학생별 다중지원 계획과 협력 수업 설계",
-        review: "지도 기록을 바탕으로 한 사례 협의",
+        review: "지도 기록을 바탕으로 한 지원 방법 협의",
         consulting: "기초학력 지원단이 두드림학교의 진단 결과와 지원 계획을 살펴 맞춤형 자문 제공",
         community: "지역아동센터·정신건강복지센터·지역 대학과 학습 멘토링과 심리 지원 연계",
       },
@@ -770,7 +770,7 @@ const STUDY_LESSONS = [
       admin: ["진단검사 결과와 지원 계획은 4월, 학년 연계 기록은 다음 해 2월까지 정리", "두드림학교 운영과 학습코칭 신청 일정, 인계 서식을 공문으로 안내"],
       effect: "학습 결손을 학교 혼자 감당하지 않는 지역 책임 체계 정착과 교육 격차 완화"
     },
-    previous: {"interviewOriginal": "jbwmy9", "essayOriginal": "gvhq6w", "planEight": "1nqb5v0", "planRoman": "1ndrs06", "core": ["c94dim"], "essay": ["lgqiyi", "bmkc3o", "y9mi2k", "1bhfxam", "1rizlvj"], "plan": ["15oy54h", "z6w9h8", "1nrrt9u", "pclsrl", "1sqmkm9", "14y9uhx", "1rgnelt", "18v5fpb", "jn0ddu"], "interview": ["13b4xys", "184fjyq", "j17zag", "13jxgys"]},
+    previous: {"interviewOriginal": "jbwmy9", "essayOriginal": "gvhq6w", "planEight": "1nqb5v0", "planRoman": "1ndrs06", "core": ["c94dim"], "essay": ["lgqiyi", "bmkc3o", "y9mi2k", "1bhfxam", "1rizlvj"], "plan": ["15oy54h", "z6w9h8", "1nrrt9u", "pclsrl", "1sqmkm9", "14y9uhx", "1rgnelt", "18v5fpb", "jn0ddu", "lxjmnt"], "interview": ["13b4xys", "184fjyq", "j17zag", "13jxgys"]},
     question: "2027년 기초학력 보장 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "초등 기초학력 전담교사를 36명으로 늘리고 ‘강원 채움 ON’ 기초학력지원센터를 새로 운영할 계획이다. 진단검사는 3~4월에, 향상도 검사는 6월·9월·12월에 한다.",
     outline: [
@@ -989,7 +989,7 @@ const STUDY_LESSONS = [
       admin: ["평가계획은 학기 초, 교과별 수업·평가 자료는 12월 초까지 공유", "교육과정-수업-평가 연계 연수 일정과 코칭 신청 방법을 공문으로 안내"],
       effect: "평가에 대한 신뢰를 바탕으로 수업 혁신이 지속되는 학교문화 정착"
     },
-    previous: {"interviewOriginal": "1quk4k4", "essayOriginal": "uf720w", "planEight": "1gfdcz7", "planRoman": "1tvgarn", "core": ["1x5bn4j", "18x5xpv", "d85k94"], "essay": ["1suphx6", "15a8lrt", "1eb0gzu", "10q2416", "1bmm1ot", "gyitoc", "1ui5xcj", "5omxl8", "kgdlpn"], "plan": ["360oyf", "yegt01", "jw1z64", "rj7pi0", "1mrsom8", "mok3oq", "xfhc5r", "16l7w1p"], "interview": ["1bpa2qo", "1hgpijg", "1vo7296", "11nfwhb", "o0yqo8"]},
+    previous: {"interviewOriginal": "1quk4k4", "essayOriginal": "uf720w", "planEight": "1gfdcz7", "planRoman": "1tvgarn", "core": ["1x5bn4j", "18x5xpv", "d85k94"], "essay": ["1suphx6", "15a8lrt", "1eb0gzu", "10q2416", "1bmm1ot", "gyitoc", "1ui5xcj", "5omxl8", "kgdlpn"], "plan": ["360oyf", "yegt01", "jw1z64", "rj7pi0", "1mrsom8", "mok3oq", "xfhc5r", "16l7w1p", "9knwsz"], "interview": ["1bpa2qo", "1hgpijg", "1vo7296", "11nfwhb", "o0yqo8"]},
     question: "2027년 교육과정과 수업·평가 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "2022 개정 교육과정이 2027년에 중·고등학교 모든 학년에 적용된다. 배움샘 수업지원단을 운영하고 동학년·동교과 전문적 학습공동체를 지원할 계획이다.",
     outline: [
@@ -1219,7 +1219,7 @@ const STUDY_LESSONS = [
       admin: ["희망 과목 조사 결과는 5월과 10월, 이수 현황은 학기 말에 제출", "공동교육과정 개설 목록과 교통비, 강사 신청 방법을 공문으로 안내"],
       effect: "학교 사이의 과목 격차가 줄고 지역에서 진로를 준비하는 고교 교육 정착"
     },
-    previous: {"interviewOriginal": "yu56oz", "essayOriginal": "s3a63i", "planEight": "1du9n0s", "planRoman": "1p2itxx", "core": ["2jqxlq", "143bjib", "4yc4og", "xxuim7"], "essay": ["tp5s0u", "a4vpil", "6idr6i", "1t38g13", "1nk8lzd", "7xe18k", "1t6kkil"], "plan": ["lvotdq", "xfl2wd", "1l6n374", "85ynp0", "7fqvof", "11r4dtx", "15qeppd", "1t37xyn", "19we7f1", "1827i9l"], "interview": ["15jmym0", "1oghini", "z5i9jv", "2slqzr", "1tgbeco", "1jvuuyw"]},
+    previous: {"interviewOriginal": "yu56oz", "essayOriginal": "s3a63i", "planEight": "1du9n0s", "planRoman": "1p2itxx", "core": ["2jqxlq", "143bjib", "4yc4og", "xxuim7"], "essay": ["tp5s0u", "a4vpil", "6idr6i", "1t38g13", "1nk8lzd", "7xe18k", "1t6kkil"], "plan": ["lvotdq", "xfl2wd", "1l6n374", "85ynp0", "7fqvof", "11r4dtx", "15qeppd", "1t37xyn", "19we7f1", "1827i9l", "5n3rwt"], "interview": ["15jmym0", "1oghini", "z5i9jv", "2slqzr", "1tgbeco", "1jvuuyw"]},
     question: "2027년 고교학점제 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "2022 개정 교육과정이 2027년에 고등학교 모든 학년에 적용된다. 학생 설계 교육과정 ‘내일-온(ON) 빛나는 1학점’은 10교에서 시범 운영할 계획이다.",
     outline: [
@@ -1364,7 +1364,7 @@ const STUDY_LESSONS = [
     id: "gw27-ib", task: "1-3", title: "IB교육과 개념 기반 탐구",
     plan: {
       title: "국제 바칼로레아 시범 도입과 개념 기반 탐구 수업 확산",
-      target: "관내 유·초·중·고 교원과 학생, 학부모",
+      target: "관내 초·중·고등학교 교원",
       conditions: [
         "국제 바칼로레아 관심학교 준비와 일반 학교의 탐구 수업 지원을 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 학교 사이의 수업 여건 차이를 진단하고, 교사의 부담을 줄이며 함께 연구할 방안을 밝히시오.",
@@ -1439,7 +1439,7 @@ const STUDY_LESSONS = [
       admin: ["교원 연구회와 관심학교 희망 여부는 4월, 수업 자료는 12월까지 제출", "도교육청 공모 일정과 연수, 공동 연구일 운영 방법을 공문으로 안내"],
       effect: "시범학교의 경험이 지역의 공동 자산이 되고 학교 사이의 수업 격차 완화"
     },
-    previous: {"interviewOriginal": "rthfih", "essayOriginal": "op9itp", "planEight": "lu5yjo", "planRoman": "mm31sz", "core": ["1mjc1bt", "nx7qbk"], "essay": ["zr1c8o", "1ije8vv", "1c9716o", "14gdn3c", "12nd15z", "1831dkn", "1k3pkxz"], "plan": ["t0uob4", "4gm011", "1exho1e", "1ymtjdd", "1bhb4aq", "19ey1jq", "1qnsoro", "1hae9eu", "ln2cms"], "interview": ["17ra99n", "1f0ky5t", "1hlw0a2", "1stfnjm", "jyzqbq", "kss5gx"]},
+    previous: {"interviewOriginal": "rthfih", "essayOriginal": "op9itp", "planEight": "lu5yjo", "planRoman": "mm31sz", "core": ["1mjc1bt", "nx7qbk"], "essay": ["zr1c8o", "1ije8vv", "1c9716o", "14gdn3c", "12nd15z", "1831dkn", "1k3pkxz"], "plan": ["t0uob4", "4gm011", "1exho1e", "1ymtjdd", "1bhb4aq", "19ey1jq", "1qnsoro", "1hae9eu", "ln2cms", "ozqa9"], "interview": ["17ra99n", "1f0ky5t", "1hlw0a2", "1stfnjm", "jyzqbq", "kss5gx"]},
     question: "2027년 국제 바칼로레아(IB) 시범 도입의 핵심 내용과 추진 일정, 교육지원청의 역할을 설명하시오.",
     focus: "2027년에 기반을 만들고 2028년에 도입해 2029~2030년에 운영할 계획이다. 관심학교의 수는 계획안의 본문에 10교, 부록에 5교로 달라 최종 공고를 확인해야 한다.",
     outline: [
@@ -1586,7 +1586,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-field", task: "1-3", title: "현장체험학습의 교육적 설계",
     plan: {
       title: "안전하고 교육적인 현장체험학습 운영 지원",
-      target: "관내 유·초·중·고·특수학교 학생과 교직원",
+      target: "관내 초·중·고등학교와 소방·경찰, 체험처",
       conditions: [
         "학교 지원과 안전, 체험처 연계, 학교 운영을 관내 모든 학교를 위한 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 현장체험학습이 줄어드는 까닭을 진단하고, 학교와 교육지원청, 체험처가 나누어 맡을 역할을 밝히시오.",
@@ -1661,7 +1661,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["연간 운영 계획은 3월, 학교별 안전 점검표는 출발 2주 전까지 제출", "체험처 점검 결과와 계약 지원, 보조인력 신청 방법을 공문으로 안내"],
       effect: "학교가 홀로 지던 부담을 지역이 나누어 현장체험학습에 대한 신뢰 회복"
     },
-    previous: {"interviewOriginal": "lveki9", "essayOriginal": "kp4r9x", "planEight": "ctzgs2", "planRoman": "1fepuph", "core": ["31mc8i"], "essay": ["c30eq0", "1y5kmrb", "71474i", "1u4qt2l", "1l2l1dn", "1jr61c8", "14q876q", "1du8qud", "1bbwsgs"], "plan": ["a10itj", "1l4fv2l", "1iopgfz", "a2di0w", "1xh7hw6", "1p55oql", "14flm4f", "1ahtu8d", "r33ied"], "interview": ["1xo9jf0", "1fizimd", "2k2u3", "1pk5fhq"]},
+    previous: {"interviewOriginal": "lveki9", "essayOriginal": "kp4r9x", "planEight": "ctzgs2", "planRoman": "1fepuph", "core": ["31mc8i"], "essay": ["c30eq0", "1y5kmrb", "71474i", "1u4qt2l", "1l2l1dn", "1jr61c8", "14q876q", "1du8qud", "1bbwsgs"], "plan": ["a10itj", "1l4fv2l", "1iopgfz", "a2di0w", "1xh7hw6", "1p55oql", "14flm4f", "1ahtu8d", "r33ied", "eepn39"], "interview": ["1xo9jf0", "1fizimd", "2k2u3", "1pk5fhq"]},
     question: "2027년 현장체험학습 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "도교육청이 현장체험학습 지원센터를 운영하고 교육지원청은 테마학습여행지원단을 꾸릴 계획이다. 직속기관 11곳과 연계한 1일형·숙박형 프로그램도 지원한다.",
     outline: [
@@ -1879,7 +1879,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 상담 일정은 3월, 운영 결과와 개선 의견은 12월까지 제출", "권역 상담과 연수 일정, 대입지원단 신청 방법을 별도 공문으로 안내"],
       effect: "사교육에 기대지 않고 학교에서 준비하는 진학 문화와 지역 간 정보 격차 완화"
     },
-    previous: {"interviewOriginal": "wax49r", "essayOriginal": "vhjwd7", "planEight": "137a2fg", "planRoman": "48ryzu", "core": ["evmvvk", "etc78s"], "essay": ["1opxow0", "vakmga", "zws9u4", "a2wpk6", "1ongqfq", "tom8tu", "bf3gq1", "1l9hpdn"], "plan": ["4cpot0", "922fcv", "1ayn5b7", "29qmfp", "1dz22xf", "v7x9v8", "13g5yi3", "1in1e7z", "2ai65p", "1hwft9y"], "interview": ["1ihav7n", "fyfwet", "8x9w55", "1sfhghu"]},
+    previous: {"interviewOriginal": "wax49r", "essayOriginal": "vhjwd7", "planEight": "137a2fg", "planRoman": "48ryzu", "core": ["evmvvk", "etc78s"], "essay": ["1opxow0", "vakmga", "zws9u4", "a2wpk6", "1ongqfq", "tom8tu", "bf3gq1", "1l9hpdn"], "plan": ["4cpot0", "922fcv", "1ayn5b7", "29qmfp", "1dz22xf", "v7x9v8", "13g5yi3", "1in1e7z", "2ai65p", "1hwft9y", "fpzj3b"], "interview": ["1ihav7n", "fyfwet", "8x9w55", "1sfhghu"]},
     question: "2027년 대입 진학 지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "권역별 진학지원센터와 대입지원관 9명을 운영하고 대입전문교사를 30교에 둘 계획이다. 앞으로 학교마다 한 명씩 두도록 단계적으로 넓힌다.",
     outline: [
@@ -2104,7 +2104,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학생 제안과 참여 희망은 4월, 활동 결과는 12월까지 정리하여 제출", "프로그램 목록과 차량, 강사 신청 방법을 하나로 묶어 공문으로 안내"],
       effect: "지역이 학생의 성장을 함께 책임지고 배움이 지역에 머무는 선순환 형성"
     },
-    previous: {"interviewOriginal": "z9mk46", "essayOriginal": "12eq5na", "planEight": "ljdy6", "planRoman": "1fvvi9y", "core": ["oif74z", "t0qz9j"], "essay": ["19q118h", "1hz5od1", "1pajhtg", "1cn7y03", "qrtehb", "zlwuh2", "1xhpp4g", "p9mj8h", "88ehqv"], "plan": ["iescx", "qz8ilp", "1nupzvg", "s0illw", "10mgkby", "w9kwpz", "1esdir1", "1vq8ggr", "1u7ngqe", "1rjhmex"], "interview": ["16025f8", "5q5kgf", "1qowzeq", "1a8hc6j", "dygdsh"]},
+    previous: {"interviewOriginal": "z9mk46", "essayOriginal": "12eq5na", "planEight": "ljdy6", "planRoman": "1fvvi9y", "core": ["oif74z", "t0qz9j"], "essay": ["19q118h", "1hz5od1", "1pajhtg", "1cn7y03", "qrtehb", "zlwuh2", "1xhpp4g", "p9mj8h", "88ehqv"], "plan": ["iescx", "qz8ilp", "1nupzvg", "s0illw", "10mgkby", "w9kwpz", "1esdir1", "1vq8ggr", "1u7ngqe", "1rjhmex", "1m3faj8"], "interview": ["16025f8", "5q5kgf", "1qowzeq", "1a8hc6j", "dygdsh"]},
     question: "2027년 지역 연계 인재 성장 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "교육발전특구의 새 이름은 교육혁신선도지역이며 8개 시·군에서 운영한다. 별도 사업인 미래성장 진로특구는 5개 시·군 이내에서 시범 운영하고 2028년에 본격 추진할 예정이다.",
     outline: [
@@ -2256,7 +2256,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-career", task: "2-2", title: "진로교육과 학생 맞춤형 진로 설계",
     plan: {
       title: "초·중·고를 잇는 학생 맞춤형 진로교육 내실화",
-      target: "관내 초·중·고·특수학교 학생과 교원",
+      target: "관내 초·중·고등학교와 지역 진로체험처",
       conditions: [
         "진로교육과 진로체험, 창업체험, 기록 관리를 초·중·고를 잇는 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 체험이 진로 설계로 이어지지 못하는 단계를 진단하고, 학교와 진로체험지원센터, 지역의 역할을 밝히시오.",
@@ -2331,7 +2331,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교 진로교육계획은 3월, 체험 운영과 상담 결과는 12월까지 제출", "체험처 목록과 신청 기간, 이동 지원 방법을 학기마다 공문으로 안내"],
       effect: "학교급과 지역이 함께 학생의 성장을 이어 가는 진로교육 체계 정착"
     },
-    previous: {"interviewOriginal": "1a8x8gz", "essayOriginal": "16qtlzq", "planEight": "1r9xd9i", "planRoman": "1d0xjoe", "core": ["1wesnuw", "ll55pg"], "essay": ["1s5tkz2", "9nszsu", "yq28mh", "xh74sb", "z8gca", "65mj2x", "pfmk2z", "tx9706", "1pacfdx"], "plan": ["18j94wu", "gs0ph0", "nsq9mt", "14q2rgd", "1lrxxco", "m5qnfs", "1fnhgi3", "kzd122", "11lnix4"], "interview": ["49vbd7", "1tgicjr", "1318zua", "igz0nv"]},
+    previous: {"interviewOriginal": "1a8x8gz", "essayOriginal": "16qtlzq", "planEight": "1r9xd9i", "planRoman": "1d0xjoe", "core": ["1wesnuw", "ll55pg"], "essay": ["1s5tkz2", "9nszsu", "yq28mh", "xh74sb", "z8gca", "65mj2x", "pfmk2z", "tx9706", "1pacfdx"], "plan": ["18j94wu", "gs0ph0", "nsq9mt", "14q2rgd", "1lrxxco", "m5qnfs", "1fnhgi3", "kzd122", "11lnix4", "1oowopb"], "interview": ["49vbd7", "1tgicjr", "1318zua", "igz0nv"]},
     question: "2027년 진로교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "지역 진로체험지원센터 18곳을 운영하고 진로활동 이력 관리 플랫폼을 구축할 계획이다. 인공지능, 실용예술, 동계해양체육 분야 고등학교의 설립 기반도 마련한다.",
     outline: [
@@ -2551,7 +2551,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학과별 교육과정과 실습 안전 계획은 3월, 취업과 적응 현황은 11월까지 제출", "학과 개편과 공동실습소, 직무연수 신청 일정을 별도 공문으로 안내"],
       effect: "직업교육에 대한 신뢰가 높아지고 지역 인재가 정착하는 기반 형성"
     },
-    previous: {"interviewOriginal": "bd1dsu", "essayOriginal": "1n2muac", "planEight": "13mne09", "planRoman": "1a7zzwr", "core": ["in9prx", "fi17ht", "1cp0vyt"], "essay": ["1pwl2xk", "1chpis1", "aziusx", "1rcl2ak", "rp5916", "o8oq10", "dgor3f", "kbjkmq"], "plan": ["w2bejx", "gcyi0a", "1gtjtgy", "194qafw", "106dpt6", "a8edke", "18i7ian", "yc3iqd", "941phf", "1y049qf"], "interview": ["9gljed", "1vyyj6t", "1mn5axt", "13nbdds", "fsgj5q"]},
+    previous: {"interviewOriginal": "bd1dsu", "essayOriginal": "1n2muac", "planEight": "13mne09", "planRoman": "1a7zzwr", "core": ["in9prx", "fi17ht", "1cp0vyt"], "essay": ["1pwl2xk", "1chpis1", "aziusx", "1rcl2ak", "rp5916", "o8oq10", "dgor3f", "kbjkmq"], "plan": ["w2bejx", "gcyi0a", "1gtjtgy", "194qafw", "106dpt6", "a8edke", "18i7ian", "yc3iqd", "941phf", "1y049qf", "eo7zg1"], "interview": ["9gljed", "1vyyj6t", "1mn5axt", "13nbdds", "fsgj5q"]},
     question: "2027년 직업교육 정책의 핵심 사업과 달라지는 점, 교육청의 역할을 설명하시오.",
     focus: "직업계고 3교에 6개 학과의 신설을 추진하고 지역특화 특성화고 1교를 새로 발굴할 계획이다. 협약형 특성화고 사업은 교육부 공모와 교육청 자체 사업을 연계해 추진한다.",
     outline: [
@@ -2772,7 +2772,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["과학실 안전점검 결과는 4월, 탐구 수업과 추천 결과는 12월까지 제출", "찾아가는 발명교실과 영재교육 선발, 교구 대여 일정을 공문으로 안내"],
       effect: "사는 곳에 따라 달라지던 과학·영재교육의 기회 차이 완화"
     },
-    previous: {"interviewOriginal": "1f1ijoq", "essayOriginal": "6t4cec", "planEight": "xqd2j2", "planRoman": "13n6akd", "core": ["pei42c", "1tg5i49"], "essay": ["393nfj", "h7k8wv", "pv9ecx", "32ifad", "g09c9d", "5ao0cy", "9zvvmf", "1hqoegv"], "plan": ["10q3ogd", "nqohkv", "z3je3g", "p6km4l", "axbs0k", "1jx6fcy", "vgdmn6", "170b4pc", "yhu6pb"], "interview": ["1d9kq9x", "vs9e5d", "1ubq4w8", "chtx0c", "11m6w8v"]},
+    previous: {"interviewOriginal": "1f1ijoq", "essayOriginal": "6t4cec", "planEight": "xqd2j2", "planRoman": "13n6akd", "core": ["pei42c", "1tg5i49"], "essay": ["393nfj", "h7k8wv", "pv9ecx", "32ifad", "g09c9d", "5ao0cy", "9zvvmf", "1hqoegv"], "plan": ["10q3ogd", "nqohkv", "z3je3g", "p6km4l", "axbs0k", "1jx6fcy", "vgdmn6", "170b4pc", "yhu6pb", "1tnd6j9"], "interview": ["1d9kq9x", "vs9e5d", "1ubq4w8", "chtx0c", "11m6w8v"]},
     question: "2027년 과학·융합·영재교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "미래형 융합교육(STEAM) 선도학교를 새로 운영하고 지능형 과학실+를 30교에 구축할 계획이다. 영재교육은 소외계층을 20% 우선 선발하고 학교 밖 청소년에게도 기회를 넓힌다.",
     outline: [
@@ -2919,7 +2919,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-arts", task: "2-5", title: "학교예술교육과 학교체육",
     plan: {
       title: "모두가 참여하고 재능을 키우는 학교예술·체육교육 활성화",
-      target: "관내 초·중·고·특수학교 학생과 교원",
+      target: "관내 초·중·고등학교 학생과 교원",
       conditions: [
         "예술과 체육의 참여, 재능 성장, 지역 협력을 관내 모든 학교를 위한 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 시간과 인력이 일부 학생에게 몰리는 까닭을 진단하고, 모든 학생의 참여와 재능 성장을 함께 살리는 방안을 밝히시오.",
@@ -2994,7 +2994,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 예술·체육 운영 계획은 3월, 참여 현황은 학기 말마다 제출", "강사와 악기, 지역 시설 이용 신청 방법을 묶어 별도 공문으로 안내"],
       effect: "소수의 성과를 넘어 모두가 누리는 예술·체육 문화가 학교와 지역에 정착"
     },
-    previous: {"interviewOriginal": "1hun5wm", "essayOriginal": "1kht84s", "planEight": "1ktorzx", "planRoman": "8qctaj", "core": ["ej53ls", "1jj1xar"], "essay": ["1soq6g8", "mnyq4p", "z47hat", "d2ydmn", "17xux9p", "dpxp6s", "m4jdlj", "pluzeb", "1v78tjz"], "interview": ["ts3ozl", "w3rwwu", "ad59or", "xycs1u", "urniit"], "plan": ["l3mepd", "17zza61", "1km5pwx", "1e76mxi", "aw8ix5", "1j3a5ss", "4o9uy0", "1uxieyu", "j6k1h0"]},
+    previous: {"interviewOriginal": "1hun5wm", "essayOriginal": "1kht84s", "planEight": "1ktorzx", "planRoman": "8qctaj", "core": ["ej53ls", "1jj1xar"], "essay": ["1soq6g8", "mnyq4p", "z47hat", "d2ydmn", "17xux9p", "dpxp6s", "m4jdlj", "pluzeb", "1v78tjz"], "interview": ["ts3ozl", "w3rwwu", "ad59or", "xycs1u", "urniit"], "plan": ["l3mepd", "17zza61", "1km5pwx", "1e76mxi", "aw8ix5", "1j3a5ss", "4o9uy0", "1uxieyu", "j6k1h0", "ksbbsg"]},
     question: "2027년 학교 예술·체육교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "1학생 1예술활동을 넓히고 강릉권에 문화예술교육센터를 먼저 세울 계획이다. 저체력 학생의 건강체력교실과 학교스포츠클럽은 모든 학교가 반드시 운영한다.",
     outline: [
@@ -3214,7 +3214,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["원격수업과 교류 희망 신청은 3월, 운영 결과와 학생 결과물은 12월까지 제출", "국제교육원의 원격수업과 교류 프로그램 일정을 묶어 공문으로 안내"],
       effect: "방문 교류의 기회가 적은 학교에서도 세계와 만나는 교육 여건 조성"
     },
-    previous: {"interviewOriginal": "59yf49", "essayOriginal": "nwyatu", "planEight": "1prj465", "planRoman": "gsoocy", "core": ["15ftcxc", "1l8xolw"], "essay": ["1wwjfj5", "dodaqk", "22skio", "13311b9", "p0clry", "buws49", "d5vg6c"], "plan": ["u61xtk", "100rejw", "y8ntnq", "1vsoffb", "z6s3t7", "myi3kn", "xfroy1", "1pg7teg", "ifv5ba"], "interview": ["15y2sq8", "kftgjc", "mzliqa", "1ewqxhp", "zauv1k"]},
+    previous: {"interviewOriginal": "59yf49", "essayOriginal": "nwyatu", "planEight": "1prj465", "planRoman": "gsoocy", "core": ["15ftcxc", "1l8xolw"], "essay": ["1wwjfj5", "dodaqk", "22skio", "13311b9", "p0clry", "buws49", "d5vg6c"], "plan": ["u61xtk", "100rejw", "y8ntnq", "1vsoffb", "z6s3t7", "myi3kn", "xfroy1", "1pg7teg", "ifv5ba", "rd0hhc"], "interview": ["15y2sq8", "kftgjc", "mzliqa", "1ewqxhp", "zauv1k"]},
     question: "2027년 외국어교육과 국제교류 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "영어캠프와 영어놀이터를 초등학교 100교에, 원격화상영어수업을 40교에 지원할 계획이다. 외국어교육특구에서는 ‘외국어 3천 시간 프로젝트’를 운영한다. 인도네시아 디지털교육 지원 사업은 끝난다.",
     outline: [
@@ -3436,7 +3436,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["돌봄 수요 조사 결과는 2월과 9월, 이용 현황은 매월 정리하여 제출", "기관별 운영 시간과 신청 방법, 차량 노선을 하나로 묶어 공문으로 안내"],
       effect: "가정의 돌봄 부담이 줄고 지역이 함께 아이를 키우는 문화 확산"
     },
-    previous: {"interviewOriginal": "mnwk2c", "essayOriginal": "a9u13i", "planEight": "fqghs8", "planRoman": "1o469s4", "core": ["11zty1z", "10ug7bg", "17yleog"], "essay": ["szw6ad", "ny6voi", "1dihhst", "1qyonyk", "gcfwbe", "ujmhi1"], "plan": ["1ygqcns", "a33cgu", "x1tq4i", "nngtt2", "47msz5", "1xadzh7", "1opt2su", "tkhugs", "18cv9kh", "1jj69ro"], "interview": ["1ezil86", "1iz0w9k", "l05im9", "j7m0rx"]},
+    previous: {"interviewOriginal": "mnwk2c", "essayOriginal": "a9u13i", "planEight": "fqghs8", "planRoman": "1o469s4", "core": ["11zty1z", "10ug7bg", "17yleog"], "essay": ["szw6ad", "ny6voi", "1dihhst", "1qyonyk", "gcfwbe", "ujmhi1"], "plan": ["1ygqcns", "a33cgu", "x1tq4i", "nngtt2", "47msz5", "1xadzh7", "1opt2su", "tkhugs", "18cv9kh", "1jj69ro", "1d93mqi"], "interview": ["1ezil86", "1iz0w9k", "l05im9", "j7m0rx"]},
     question: "2027년 유보통합과 돌봄·방과후 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "‘늘봄·방과후학교’의 이름이 ‘돌봄·방과후’로 바뀐다. 통합 돌봄시스템을 초등학교 90교에서 운영하고, 영유아를 위한 거점 특화형·연계형 돌봄을 새로 시작할 계획이다.",
     outline: [
@@ -3590,7 +3590,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-special", task: "3-2", title: "특수교육과 통합교육",
     plan: {
       title: "모든 학생이 함께 배우는 통합교육 내실화",
-      target: "관내 유·초·중·고 통합학급 학생과 교직원",
+      target: "관내 초·중·고 통합학급 담임·교과교사와 특수교사",
       conditions: [
         "통합교육의 계획과 수업, 현장 지원, 여건 개선을 관내 모든 통합학급을 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 함께 있으나 함께 배우지 못하는 까닭을 진단하고, 담임·교과교사와 특수교사, 통합교육지원단의 역할을 밝히시오.",
@@ -3665,7 +3665,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["통합교육계획은 3월, 협력 수업 운영 결과는 12월까지 제출", "지원단 방문과 행동중재, 보조공학기기 신청 방법을 공문으로 안내"],
       effect: "배려의 대상으로 구분하지 않고 서로 존중하는 통합교육 문화 정착"
     },
-    previous: {"interviewOriginal": "j4yvda", "essayOriginal": "i8nqid", "planEight": "1ijetpz", "planRoman": "43mejz", "core": ["y2gp1s"], "essay": ["w9k5ym", "4duk6a", "pg9iw9", "oyxidb", "5l4joa", "xqvyjs", "11tjbbx"], "plan": ["7i0ww0", "emvd7n", "16z8eo2", "jyfs9p", "3vsx37", "klexu5", "1ntxc3q", "1gtxv84", "sa1j58"], "interview": ["1nn7zt6", "1edwdrf", "fc1k8x", "wlkgxm"]},
+    previous: {"interviewOriginal": "j4yvda", "essayOriginal": "i8nqid", "planEight": "1ijetpz", "planRoman": "43mejz", "core": ["y2gp1s"], "essay": ["w9k5ym", "4duk6a", "pg9iw9", "oyxidb", "5l4joa", "xqvyjs", "11tjbbx"], "plan": ["7i0ww0", "emvd7n", "16z8eo2", "jyfs9p", "3vsx37", "klexu5", "1ntxc3q", "1gtxv84", "sa1j58", "1auayk8"], "interview": ["1nn7zt6", "1edwdrf", "fc1k8x", "wlkgxm"]},
     question: "2027년 특수교육과 통합교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "2022 개정 특수교육 교육과정을 중3과 고3까지 전면 적용한다. 행동중재 지원체계를 새로 구축하고 일반학교의 특수학급 16개를 새로 만들거나 늘릴 계획이다.",
     outline: [
@@ -3887,7 +3887,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학업중단숙려제 운영 현황은 분기마다, 예방 계획은 3월에 제출", "위탁교육기관 목록과 신청 서식, 정보연계 절차를 별도 공문으로 안내"],
       effect: "학교와 지역이 청소년의 배움을 끝까지 함께 책임지는 문화 정착"
     },
-    previous: {"interviewOriginal": "wrxjay", "essayOriginal": "1hdcfcv", "planEight": "z4zgww", "planRoman": "lhuwxp", "core": ["1c2vib2", "136ajv"], "essay": ["9ks5ik", "f3h1kz", "uy0my8", "1jbnghr", "vv5dhf", "1rru3tv", "1bq9bu", "27bt8h"], "plan": ["1ys52oy", "vwi04i", "1hoykc4", "111yql2", "vfnwi3", "1xmmbnr", "xi9ocb", "scnko7", "1ct94id", "1okg94k", "pco1mf"], "interview": ["7p4b08", "132nm6w", "9ibzne", "mon5rs", "1d2e4c5"]},
+    previous: {"interviewOriginal": "wrxjay", "essayOriginal": "1hdcfcv", "planEight": "z4zgww", "planRoman": "lhuwxp", "core": ["1c2vib2", "136ajv"], "essay": ["9ks5ik", "f3h1kz", "uy0my8", "1jbnghr", "vv5dhf", "1rru3tv", "1bq9bu", "27bt8h"], "plan": ["1ys52oy", "vwi04i", "1hoykc4", "111yql2", "vfnwi3", "1xmmbnr", "xi9ocb", "scnko7", "1ct94id", "1okg94k", "pco1mf", "1m4n0vd"], "interview": ["7p4b08", "132nm6w", "9ibzne", "mon5rs", "1d2e4c5"]},
     question: "2027년 학업중단 예방과 학교 밖 청소년 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "학업중단숙려제를 2~7주 동안 운영하고, 등록 대안교육기관 11곳의 프로그램을 지원할 계획이다. 청소년 전용공간 ‘친구랑’은 춘천·원주·강릉·속초에 있다.",
     outline: [
@@ -4034,7 +4034,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-migration", task: "3-3", title: "이주배경학생의 언어와 학교 적응",
     plan: {
       title: "교과 학습과 이중언어를 함께 키우는 이주배경학생 교육지원",
-      target: "관내 유·초·중·고 이주배경학생과 학부모, 교직원",
+      target: "관내 초·중·고 이주배경학생과 학부모, 교직원",
       conditions: [
         "초기 적응과 한국어 교육, 이중언어, 상호 이해를 단계별로 이어지는 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 일상 대화와 교과 학습의 차이를 진단하고, 담임·교과교사와 한국어 강사, 교육지원청, 지역 기관의 역할을 밝히시오.",
@@ -4109,7 +4109,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학생 언어 진단 결과는 4월, 단계별 지원 결과는 12월까지 정리하여 제출", "통번역과 한국어 강사, 멘토링 신청 방법을 여러 언어로 묶어 안내"],
       effect: "다름을 존중하는 학교문화가 자리 잡고 다문화교육에 대한 지역의 신뢰 제고"
     },
-    previous: {"interviewOriginal": "1pti0s6", "essayOriginal": "fczgbh", "planEight": "rr3hr1", "planRoman": "1y3edru", "core": ["1uni1m9", "zfn4bu"], "essay": ["p91gv2", "ghjf2v", "1pjjds6", "prrqkx", "yeoml6", "9s6vij", "15ypidd", "1w4ju2v"], "plan": ["ubq0x", "1p1xn0o", "en3ki1", "13dps1n", "1uobiyy", "18q0pk0", "fdl2xo", "1o1ss16", "f75bj4"], "interview": ["eji3ll", "u0eex9", "3btvzs", "4019la"]},
+    previous: {"interviewOriginal": "1pti0s6", "essayOriginal": "fczgbh", "planEight": "rr3hr1", "planRoman": "1y3edru", "core": ["1uni1m9", "zfn4bu"], "essay": ["p91gv2", "ghjf2v", "1pjjds6", "prrqkx", "yeoml6", "9s6vij", "15ypidd", "1w4ju2v"], "plan": ["ubq0x", "1p1xn0o", "en3ki1", "13dps1n", "1uobiyy", "18q0pk0", "fdl2xo", "1o1ss16", "f75bj4", "homa80"], "interview": ["eji3ll", "u0eex9", "3btvzs", "4019la"]},
     question: "2027년 이주배경학생 교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "다문화교육 선도학교와 한국어학급을 40교 안팎에서 운영하고 가정통신문을 125개 이상의 언어로 번역할 계획이다. AI 동시통역 교실은 1교에서 운영한다.",
     outline: [
@@ -4255,7 +4255,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-mind", task: "3-4", title: "사회정서교육과 위기학생의 학교 복귀",
     plan: {
       title: "예방부터 복귀까지 이어지는 학생 마음건강 지원",
-      target: "관내 초·중·고·특수학교 학생과 교직원, 학부모",
+      target: "관내 초·중·고 학생과 교직원, 학부모",
       conditions: [
         "사회정서교육과 위기학생 상담, 치료 뒤의 학교 복귀를 이어지는 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 돌아온 학생이 다시 결석하는 시기와 까닭을 진단하고, 학교와 위센터, 의료기관의 역할을 밝히시오.",
@@ -4288,7 +4288,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
           product: "학교별 마음건강 지원 계획과 상담 연락망"
         },
         {
-          name: "교육과정 속 사회정서교육",
+          name: "학급에서 실천하는 사회정서교육",
           audience: "관내 모든 학급",
           lead: "학교",
           period: "4~12월",
@@ -4330,7 +4330,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["사회정서교육 계획은 3월에 제출하고 위기 사안은 발생 즉시 위센터와 협의", "상담과 치료비, 복귀 지원 신청 절차를 비밀 보호 원칙과 함께 안내"],
       effect: "마음의 어려움을 숨기지 않아도 되는 학교문화와 지역 안전망 형성"
     },
-    previous: {"interviewOriginal": "y3psep", "essayOriginal": "tdan6p", "planEight": "1nd43zm", "planRoman": "ezzcs", "core": ["7qhjja", "335blq"], "essay": ["xvky5h", "1ihh304", "12rzh50", "8v2d8z", "10s8o8j", "q6cohh"], "plan": ["lbbp2y", "irl4nd", "199maw7", "1p45mq7", "1yqm0qk", "41b5ei", "1a39l70", "qkdgek", "1psnj16", "it4e73"], "interview": ["1ssgqlz", "1j557d6", "176rrcm", "5jfp0n", "1a9zv79"]},
+    previous: {"interviewOriginal": "y3psep", "essayOriginal": "tdan6p", "planEight": "1nd43zm", "planRoman": "ezzcs", "core": ["7qhjja", "335blq"], "essay": ["xvky5h", "1ihh304", "12rzh50", "8v2d8z", "10s8o8j", "q6cohh"], "plan": ["lbbp2y", "irl4nd", "199maw7", "1p45mq7", "1yqm0qk", "41b5ei", "1a39l70", "qkdgek", "1psnj16", "it4e73", "19rvqx5"], "interview": ["1ssgqlz", "1j557d6", "176rrcm", "5jfp0n", "1a9zv79"]},
     question: "2027년 사회정서교육과 위기학생 지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "긴급상담·안전지킴 전화를 9곳에서 시범 운영하고 가정형Wee센터의 신설 기반을 만들 계획이다. Wee 클래스는 455교, Wee 센터는 18곳에서 운영한다.",
     outline: [
@@ -4538,7 +4538,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         modelSchool: "공통 서식과 정기 사례회의, 학생 의견 확인을 함께 적용하고 관내에 확산",
         training: "학생맞춤통합지원법과 사례회의의 이해",
         design: "학생별 통합지원 계획 설계",
-        review: "학생의 변화를 중심으로 한 사례 협의",
+        review: "학생의 변화를 중심으로 한 지원 계획 협의",
         consulting: "지역학생맞춤통합지원센터가 학교의 위원회 운영과 어려운 사례를 살펴 함께 해결 방안 마련",
         community: "시·군 복지 부서와 아동보호·의료·상담기관이 참여하는 지역위원회를 학기마다 운영",
       },
@@ -4550,7 +4550,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 위원회 구성과 운영 계획은 3월, 운영 결과는 12월까지 제출", "공통 신청 서식과 동의 절차, 센터 의뢰 방법을 별도 공문으로 안내"],
       effect: "지원의 칸막이가 낮아져 교직원의 부담이 줄고 지역의 책임 체계 정착"
     },
-    previous: {"interviewOriginal": "w2h3mg", "essayOriginal": "1nrv55f", "planEight": "ttq8np", "planRoman": "1shk6t1", "core": ["220id3", "k1ffj9", "dbmo9x"], "essay": ["19tuq7k", "ld4sn7", "1rlx03m", "1da1rfc", "1fsrvt", "zww5nf", "hc15ow"], "plan": ["k2pf51", "1424rdm", "kxd3j", "9nyufn", "3ua9kf", "1ao7z0e", "1atvmr4", "g3ft9b", "al5udp", "kzqrw"], "interview": ["1pvg90n", "1mjr6w0", "4hi04g", "1mzvvyi", "6kyh7i"]},
+    previous: {"interviewOriginal": "w2h3mg", "essayOriginal": "1nrv55f", "planEight": "ttq8np", "planRoman": "1shk6t1", "core": ["220id3", "k1ffj9", "dbmo9x"], "essay": ["19tuq7k", "ld4sn7", "1rlx03m", "1da1rfc", "1fsrvt", "zww5nf", "hc15ow"], "plan": ["k2pf51", "1424rdm", "kxd3j", "9nyufn", "3ua9kf", "1ao7z0e", "1atvmr4", "g3ft9b", "al5udp", "kzqrw", "1u03kq9"], "interview": ["1pvg90n", "1mjr6w0", "4hi04g", "1mzvvyi", "6kyh7i"]},
     question: "2027년 학생맞춤통합지원과 교육복지 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "교육감 직속 위기학생지원단을 새로 꾸리고 위기학생 지원 표준 매뉴얼을 만들 계획이다. 학생맞춤통합지원의 운영비는 모든 학교로 넓힌다.",
     outline: [
@@ -4699,7 +4699,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-safety", task: "3-5", title: "학생 안전과 재난 대응",
     plan: {
       title: "스스로 대처하는 힘을 기르는 학교 안전교육 내실화",
-      target: "관내 유·초·중·고·특수학교 학생과 교직원",
+      target: "관내 유·초·중·고 학생과 교직원",
       conditions: [
         "안전교육과 재난 대응, 교육시설, 지역 협력을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 안전교육이 실제 대처 능력으로 이어지지 못하는 까닭을 진단하고, 학교와 교육지원청, 유관기관의 역할을 밝히시오.",
@@ -4774,7 +4774,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교안전사고예방계획은 2월, 훈련 개선 결과는 훈련 뒤 한 달 안에 제출", "체험차량과 합동 훈련, 시설 보수 신청 방법을 별도 공문으로 안내"],
       effect: "사고가 난 뒤의 대응보다 미리 살피고 고치는 안전문화가 지역에 정착"
     },
-    previous: {"interviewOriginal": "1goamfb", "essayOriginal": "1794eoe", "planEight": "1i7qkg1", "planRoman": "q1jh6b", "core": ["1eei5zn", "16yly2s", "1ku27cw"], "essay": ["1n0vkjx", "1717yro", "lv3pux", "155j4jv", "1xtqjki", "1lymt2o", "1k6vosi", "ltgm73", "1ugoaek"], "plan": ["1sf5b94", "1ccum8h", "l421v2", "1xwr2f", "1a5p2pv", "s7j6qb", "1clkbyr", "12lhvhd"], "interview": ["3gm9da", "28noa6", "ydesow", "cqo5zk"]},
+    previous: {"interviewOriginal": "1goamfb", "essayOriginal": "1794eoe", "planEight": "1i7qkg1", "planRoman": "q1jh6b", "core": ["1eei5zn", "16yly2s", "1ku27cw"], "essay": ["1n0vkjx", "1717yro", "lv3pux", "155j4jv", "1xtqjki", "1lymt2o", "1k6vosi", "ltgm73", "1ugoaek"], "plan": ["1sf5b94", "1ccum8h", "l421v2", "1xwr2f", "1a5p2pv", "s7j6qb", "1clkbyr", "12lhvhd", "n5ssgl"], "interview": ["3gm9da", "28noa6", "ydesow", "cqo5zk"]},
     question: "2027년 학교 안전 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "안전교육 51차시 이상, 교육지원청마다 1교 이상의 학생 주도 재난안전훈련, 정기안전점검 연 3회를 추진한다. 학교보안관은 확대하고 배움터지킴이는 조정할 예정이다.",
     outline: [
@@ -4921,7 +4921,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-relations", task: "3-5", title: "학교폭력 예방과 회복적 생활교육",
     plan: {
       title: "피해학생을 보호하고 관계를 회복하는 평화로운 학교 조성",
-      target: "관내 초·중·고·특수학교 학생과 교직원, 학부모",
+      target: "관내 초·중·고등학교 학교폭력 책임교사",
       conditions: [
         "예방과 관계 회복, 사안 처리, 여건 개선을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 절차가 끝난 뒤에도 불안이 남는 까닭을 진단하고, 학교와 학교폭력제로센터, 지역 기관의 역할을 밝히시오.",
@@ -4996,7 +4996,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["예방교육 계획은 3월에 제출하고 사안은 절차와 기한에 맞추어 즉시 보고", "전담조사관과 갈등전환지원단, 치료 지원 신청 방법을 공문으로 안내"],
       effect: "사안 처리에 대한 신뢰가 높아지고 존중과 책임의 학교문화 정착"
     },
-    previous: {"interviewOriginal": "boydo3", "essayOriginal": "1lvvv9a", "planEight": "195b8jw", "planRoman": "wnk18c", "core": ["1bska2g"], "essay": ["1yerhqv", "qmu2eq", "1dkf1x5", "13ms8ow", "vtfipx", "sug0t0", "1etph1", "yg1jy6", "omfn4b"], "plan": ["cyatj9", "1afoaaf", "1vjtdfb", "1dif8im", "qlhe53", "1d9564n", "9qteez", "8d462b", "1mmo20x"], "interview": ["w9vhge", "17s2il3", "ttcyns", "xa94j2"]},
+    previous: {"interviewOriginal": "boydo3", "essayOriginal": "1lvvv9a", "planEight": "195b8jw", "planRoman": "wnk18c", "core": ["1bska2g"], "essay": ["1yerhqv", "qmu2eq", "1dkf1x5", "13ms8ow", "vtfipx", "sug0t0", "1etph1", "yg1jy6", "omfn4b"], "plan": ["cyatj9", "1afoaaf", "1vjtdfb", "1dif8im", "qlhe53", "1d9564n", "9qteez", "8d462b", "1mmo20x", "hx9oti"], "interview": ["w9vhge", "17s2il3", "ttcyns", "xa94j2"]},
     question: "2027년 학교폭력 예방과 생활교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "초1~4학년의 관계회복 숙려제를 운영하고 학교폭력 실태조사를 한 해에 두 번 할 계획이다. 학교폭력 사안처리 온라인 시스템도 구축한다.",
     outline: [
@@ -5140,7 +5140,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-ecology", task: "4-1", title: "생태전환교육과 탄소중립",
     plan: {
       title: "배움과 공간을 잇는 생태전환교육과 탄소중립 학교 조성",
-      target: "관내 유·초·중·고·특수학교 학생과 교직원",
+      target: "관내 초·중·고등학교 학생과 교직원",
       conditions: [
         "교육과정과 학교 운영, 학교 공간, 지역 연계를 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 앎이 실천으로 이어지지 못하고 시설이 수업에 쓰이지 못하는 까닭을 진단하고, 교사와 행정실, 지역의 역할을 밝히시오.",
@@ -5173,7 +5173,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
           product: "학교별 환경교육 진단표와 공간 활용 계획"
         },
         {
-          name: "교육과정 연계 생태전환 수업",
+          name: "탐구하고 실천하는 생태전환 수업",
           audience: "관내 초·중·고 학급",
           lead: "학교",
           period: "4~12월",
@@ -5215,7 +5215,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교 환경교육 계획은 3월, 공간 활용과 실천 결과는 12월까지 제출", "녹색학교와 햇빛이음학교, 체험 프로그램 신청 일정을 공문으로 안내"],
       effect: "학교가 배움으로 탄소중립을 이끌고 지역의 지속가능성에 기여"
     },
-    previous: {"interviewOriginal": "8fd0x2", "essayOriginal": "1s3xps8", "planEight": "10woze", "planRoman": "myjr2w", "core": ["a48xif", "1oiexof"], "essay": ["12n8b0r", "k1eki3", "aj4hmi", "1ypz43i", "yih6lf", "1eb2l55", "l2r7cw", "4iwrh3"], "plan": ["1pdc1bt", "1b2tqvf", "9zhhrh", "xd9wfd", "fxc10e", "v7bdp4", "15mmizd", "bnasn"], "interview": ["soc4yx", "7oz56l", "87ab5f", "1x7g1pt"]},
+    previous: {"interviewOriginal": "8fd0x2", "essayOriginal": "1s3xps8", "planEight": "10woze", "planRoman": "myjr2w", "core": ["a48xif", "1oiexof"], "essay": ["12n8b0r", "k1eki3", "aj4hmi", "1ypz43i", "yih6lf", "1eb2l55", "l2r7cw", "4iwrh3"], "plan": ["1pdc1bt", "1b2tqvf", "9zhhrh", "xd9wfd", "fxc10e", "v7bdp4", "15mmizd", "bnasn", "1wsrv7k"], "interview": ["soc4yx", "7oz56l", "87ab5f", "1x7g1pt"]},
     question: "2027년 생태전환교육과 탄소중립 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "생태환경교육 실천학교와 DMZ 생태학교를 40교에서 운영하고 햇빛이음학교를 15교에서 추진할 계획이다. ‘학교온도 3도 낮추기’는 사업의 이름이며 측정한 결과가 아니다.",
     outline: [
@@ -5362,7 +5362,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-democracy", task: "4-2", title: "민주시민교육과 학생자치",
     plan: {
       title: "참여가 결정으로 이어지는 민주시민교육과 학생자치 활성화",
-      target: "관내 초·중·고·특수학교 학생과 교직원",
+      target: "관내 초·중·고등학교 학생과 교직원",
       conditions: [
         "민주시민교육과 학생자치활동, 지역사회 참여를 관내 모든 학교를 위한 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 학생의 건의가 답변 없이 끝나는 까닭을 진단하고, 학교와 교육지원청, 지자체가 나누어 답할 일을 밝히시오.",
@@ -5437,7 +5437,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학생자치 운영 계획은 3월, 건의 처리 결과는 학기 말마다 공개하고 제출", "정책토론회와 자치배움터, 미디어 문해교육 신청 방법을 공문으로 안내"],
       effect: "학생을 교육의 주체로 존중하는 민주적인 학교문화와 지역의 참여 문화 정착"
     },
-    previous: {"interviewOriginal": "1omc0e0", "essayOriginal": "sul0i5", "planEight": "fwk19q", "planRoman": "10nz49c", "core": ["146cqbv", "18japec", "b4trtl"], "essay": ["1f56c2i", "18oo861", "1i8pnet", "1l3f9n9", "kt2pu4", "1psdf3l"], "interview": ["edgp2", "1sloqhb", "wuflqi", "1u27jk", "kza719"], "plan": ["1pf1wyd", "1az8xfe", "93kaey", "154ux1e", "nrls4k", "18dwmfm", "gtjol3", "7l2ix1"]},
+    previous: {"interviewOriginal": "1omc0e0", "essayOriginal": "sul0i5", "planEight": "fwk19q", "planRoman": "10nz49c", "core": ["146cqbv", "18japec", "b4trtl"], "essay": ["1f56c2i", "18oo861", "1i8pnet", "1l3f9n9", "kt2pu4", "1psdf3l"], "interview": ["edgp2", "1sloqhb", "wuflqi", "1u27jk", "kza719"], "plan": ["1pf1wyd", "1az8xfe", "93kaey", "154ux1e", "nrls4k", "18dwmfm", "gtjol3", "7l2ix1", "12w1qdg"]},
     question: "2027년 민주시민교육과 학생자치 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "민주시민교육 선도학교를 30교로 넓히고 민주시민 캡스톤 프로젝트를 중·고 5교에서 시범 운영할 계획이다. 지역문제 해결형 민주시민교육센터의 기반도 만든다.",
     outline: [
@@ -5586,7 +5586,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-character", task: "4-2", title: "인성교육과 관계 중심 학교문화",
     plan: {
       title: "존중과 책임을 함께 배우는 인성교육과 학교문화 조성",
-      target: "관내 유·초·중·고·특수학교 학생과 교직원, 학부모",
+      target: "관내 유·초·중·고 학생과 교직원, 학부모",
       conditions: [
         "인성교육과 스마트폰 원칙, 가정과의 협력, 회복 지원을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 두 방식의 장점과 한계를 함께 진단하고, 학생·학부모·교직원과 교육지원청의 역할을 밝히시오.",
@@ -5619,7 +5619,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
           product: "학교문화 진단 결과와 개선 과제"
         },
         {
-          name: "교육과정 연계 인성교육 운영",
+          name: "실천 중심 인성교육 운영",
           audience: "관내 학생",
           lead: "학교",
           period: "3~12월",
@@ -5661,7 +5661,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 인성교육 계획과 스마트폰 원칙은 4월, 실천 결과는 12월까지 제출", "실천학교와 시범학교, 찾아가는 교육의 신청 일정을 공문으로 안내"],
       effect: "학교와 가정이 같은 방향으로 학생을 돕고 서로 신뢰하는 교육공동체 형성"
     },
-    previous: {"interviewOriginal": "2fiux2", "essayOriginal": "gtpkg4", "planEight": "lr3cg5", "planRoman": "1qenvb3", "core": ["vr098v", "8hynvx", "g2fqdn"], "essay": ["1vwz74u", "jk1i59", "k6drnb", "eu14fa", "1ctck7d", "xgdmyv", "1xrho3q", "jhmpr5", "ta70mt"], "plan": ["usd6b3", "dax7eu", "1otut8t", "b71c1d", "ls72pl", "17yywyg", "nd4b7q", "gbm6sl", "imt377", "1fa6d6q"], "interview": ["1g5jgwg", "ntx5oj", "1qdkoiz", "1bo5apl", "1kgmg9p"]},
+    previous: {"interviewOriginal": "2fiux2", "essayOriginal": "gtpkg4", "planEight": "lr3cg5", "planRoman": "1qenvb3", "core": ["vr098v", "8hynvx", "g2fqdn"], "essay": ["1vwz74u", "jk1i59", "k6drnb", "eu14fa", "1ctck7d", "xgdmyv", "1xrho3q", "jhmpr5", "ta70mt"], "plan": ["usd6b3", "dax7eu", "1otut8t", "b71c1d", "ls72pl", "17yywyg", "nd4b7q", "gbm6sl", "imt377", "1fa6d6q", "1euqb5a"], "interview": ["1g5jgwg", "ntx5oj", "1qdkoiz", "1bo5apl", "1kgmg9p"]},
     question: "2027년 인성교육과 학교문화 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "스마트폰 청정 시범학교를 초·중·고 34교, 협약 유치원을 10개원 운영할 계획이다. 학교별 사용 원칙은 학생과 학부모, 교직원이 함께 정한다.",
     outline: [
@@ -5809,7 +5809,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-ai", task: "4-3", title: "AI·디지털 교육과 수업 혁신",
     plan: {
       title: "사람 중심의 인공지능·디지털 기반 수업 혁신",
-      target: "관내 초·중·고·특수학교 학생과 교원",
+      target: "관내 초·중·고등학교 학생과 교원",
       conditions: [
         "플랫폼과 교육과정, 교원 역량, 윤리와 건강을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 인공지능 활용의 기회와 위험을 함께 진단하고, 수업과 평가에서 학교와 교육지원청이 맡을 역할을 밝히시오.",
@@ -5884,7 +5884,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 사용 원칙은 4월, 수업과 평가 사례는 12월까지 정리하여 제출", "플랫폼과 기기 대여, 찾아가는 교실의 신청 방법을 별도 공문으로 안내"],
       effect: "기술의 변화에 흔들리지 않는 수업문화와 학교 사이의 디지털 격차 완화"
     },
-    previous: {"interviewOriginal": "1eeze5g", "essayOriginal": "1m9t646", "planEight": "18pgjpx", "planRoman": "125g1qb", "core": ["b90ay6", "13sovxf"], "essay": ["1o3v1i4", "1gpn0yj", "lm65c1", "avfj5a", "uxckkb", "18pmnb0", "mf2uz", "f9fojq", "1knu7us", "1bzjouo"], "plan": ["goh29f", "v75wg9", "1too1sx", "1u20az9", "ushf5t", "1dlf55h", "1fu180a", "srpju2", "1cyw26w", "vz1kh2"], "interview": ["app04s", "cxyn1p", "13kp6kf", "slk2i5"]},
+    previous: {"interviewOriginal": "1eeze5g", "essayOriginal": "1m9t646", "planEight": "18pgjpx", "planRoman": "125g1qb", "core": ["b90ay6", "13sovxf"], "essay": ["1o3v1i4", "1gpn0yj", "lm65c1", "avfj5a", "uxckkb", "18pmnb0", "mf2uz", "f9fojq", "1knu7us", "1bzjouo"], "plan": ["goh29f", "v75wg9", "1too1sx", "1u20az9", "ushf5t", "1dlf55h", "1fu180a", "srpju2", "1cyw26w", "vz1kh2", "9bvgxu"], "interview": ["app04s", "cxyn1p", "13kp6kf", "slk2i5"]},
     question: "2027년 인공지능·디지털 교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "강원아이로(AI-ro) 2.0을 바탕으로 통합 교육서비스를 넓힐 계획이다. AI 문제해결 챌린지의 인원은 계획안 안에서도 100명, 120명, 150명으로 달라 최종 공고를 확인해야 한다.",
     outline: [
@@ -6029,7 +6029,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-health", task: "4-4", title: "학생 건강과 학교급식",
     plan: {
       title: "스스로 건강을 돌보는 식생활교육과 안전한 학교급식",
-      target: "관내 유·초·중·고·특수학교 학생과 교직원",
+      target: "관내 초·중·고등학교 영양·보건·담임교사",
       conditions: [
         "식생활교육과 건강 지원, 저탄소 급식, 급식 여건을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 급식이 건강한 식생활로 이어지지 못하는 까닭을 진단하고, 영양·보건·담임교사와 가정, 지역의 역할을 밝히시오.",
@@ -6104,7 +6104,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["식생활교육 계획은 3월, 운영 결과와 급식 안전 점검 결과는 학기 말마다 제출", "공동 식단과 영양상담, 학생건강증진 거점센터 이용 방법을 별도 공문으로 안내"],
       effect: "급식에 대한 신뢰가 높아지고 지역 먹거리와 환경을 함께 살리는 문화 확산"
     },
-    previous: {"interviewOriginal": "1s9a4dt", "essayOriginal": "kupcri", "planEight": "1xraqji", "planRoman": "691vqm", "core": ["hhqyqh"], "essay": ["1wi4wxl", "1bryjpi", "1r5cy8e", "8weafc", "1l7i43m", "1bs758p", "11gjm7m", "ci12fl"], "plan": ["vxfd6h", "ltl6ov", "1oo1g57", "wqf7j5", "1hr28tr", "1gcrx8q", "1muuymt", "94zzs3", "vuxuu3"], "interview": ["m56xpn", "14i0qx7", "nt5zpf", "4g3h2s", "m52cbs"]},
+    previous: {"interviewOriginal": "1s9a4dt", "essayOriginal": "kupcri", "planEight": "1xraqji", "planRoman": "691vqm", "core": ["hhqyqh"], "essay": ["1wi4wxl", "1bryjpi", "1r5cy8e", "8weafc", "1l7i43m", "1bs758p", "11gjm7m", "ci12fl"], "plan": ["vxfd6h", "ltl6ov", "1oo1g57", "wqf7j5", "1hr28tr", "1gcrx8q", "1muuymt", "94zzs3", "vuxuu3", "rpav01"], "interview": ["m56xpn", "14i0qx7", "nt5zpf", "4g3h2s", "m52cbs"]},
     question: "2027년 학생 건강과 학교급식 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "비만예방 건강증진학교를 80교에서 운영하고 급식실 환기시설을 84교에서 개선할 계획이다. 소규모학교 공동급식센터의 설립 기반도 만든다.",
     outline: [
@@ -6253,7 +6253,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-benefits", task: "5-1", title: "통학 여건과 교육비 부담 경감",
     plan: {
       title: "고른 교육 기회를 보장하는 통학·교육비 지원",
-      target: "관내 유·초·중·고·특수학교 학생과 학부모",
+      target: "관내 중·고등학생과 학부모",
       conditions: [
         "통학 지원과 교육비 지원을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 지역의 교육 기회 격차를 진단하고, 교육지원청·학교·지자체가 나누어 맡을 역할을 밝히시오.",
@@ -6328,7 +6328,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["통학 수요조사와 교육비 신청·정산을 일정에 맞추어 추진하고 결과 제출", "사업별 지원 일정과 신청 서식, 교부 계획을 별도 공문으로 안내"],
       effect: "지역이 함께 책임지는 지원 체계 구축으로 공교육에 대한 신뢰 제고"
     },
-    previous: {"interviewOriginal": "kw601a", "essayOriginal": "11xc0my", "planEight": "fc3erk", "planRoman": "1xpnzaa", "core": ["1swd775", "1pih8j1"], "essay": ["jcqd83", "10hva93", "rq035e", "1er5cyr", "uxenw6", "e1nuui", "14yys3e"], "plan": ["hje0x7", "142e0me", "llv0dw", "jxfz0v", "jadn4", "2rt1ib", "gg82tg", "1esz05u", "lt9lnh"], "interview": ["zxwftl", "1rwb92q", "ssvnro", "15w3ksh", "fth1ow"]},
+    previous: {"interviewOriginal": "kw601a", "essayOriginal": "11xc0my", "planEight": "fc3erk", "planRoman": "1xpnzaa", "core": ["1swd775", "1pih8j1"], "essay": ["jcqd83", "10hva93", "rq035e", "1er5cyr", "uxenw6", "e1nuui", "14yys3e"], "plan": ["hje0x7", "142e0me", "llv0dw", "jxfz0v", "jadn4", "2rt1ib", "gg82tg", "1esz05u", "lt9lnh", "1nbxpin"], "interview": ["zxwftl", "1rwb92q", "ssvnro", "15w3ksh", "fth1ow"]},
     question: "2027년 통학과 교육비 지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "원주 고등학생을 대상으로 무상통학 ‘바로30버스’를 시범 운영하고 강원에듀버스 297대의 노선을 다시 짤 계획이다. 생활교복으로의 전환도 추진한다.",
     outline: [
@@ -6485,7 +6485,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-teacher", task: "5-2", title: "교권과 교육활동 보호",
     plan: {
       title: "기관이 책임지는 교육활동 보호와 신뢰받는 민원 대응",
-      target: "관내 유·초·중·고·특수학교 교직원과 학생, 학부모",
+      target: "관내 초·중·고등학교 교육활동보호책임관과 민원대응팀",
       conditions: [
         "현장 대응과 피해 교원 지원, 민원 대응, 소통과 예방을 관내 모든 학교를 위한 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 제도가 있어도 교사가 혼자 감당하는 까닭을 진단하고, 학교와 교육지원청의 역할을 구분하여 밝히시오.",
@@ -6560,7 +6560,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교 민원 처리 계획은 3월, 운영 결과는 학기 말마다 개인정보를 지우고 제출", "지원팀 연락처와 법률·심리 지원 신청 방법을 교직원과 학부모에게 함께 안내"],
       effect: "민원을 개인의 문제로 돌리지 않는 학교문화와 보호자와의 신뢰 형성"
     },
-    previous: {"interviewOriginal": "39yy0l", "essayOriginal": "19lofwr", "planEight": "tq54pq", "planRoman": "7rak7v", "core": ["dt06sw", "1ggp67t"], "essay": ["nb7gg3", "8k4u8w", "eljmt4", "1o1ee45", "159s148", "m287bw", "rmbja4", "10bhalq", "187kl4k", "1qbd6je"], "plan": ["1ldj508", "1ws9x49", "xs5r2z", "1wj8ehh", "w97nhv", "98zl0l", "xkcabh", "1kzrlle", "ricmio"], "interview": ["4k24sy", "1b9dkuq", "j0au8u", "16orj7a", "14drzmc"]},
+    previous: {"interviewOriginal": "39yy0l", "essayOriginal": "19lofwr", "planEight": "tq54pq", "planRoman": "7rak7v", "core": ["dt06sw", "1ggp67t"], "essay": ["nb7gg3", "8k4u8w", "eljmt4", "1o1ee45", "159s148", "m287bw", "rmbja4", "10bhalq", "187kl4k", "1qbd6je"], "plan": ["1ldj508", "1ws9x49", "xs5r2z", "1wj8ehh", "w97nhv", "98zl0l", "xkcabh", "1kzrlle", "ricmio", "1pn93cq"], "interview": ["4k24sy", "1b9dkuq", "j0au8u", "16orj7a", "14drzmc"]},
     question: "2027년 교육활동 보호 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "교육감 직속 교권보호지원단을 확대하고 교육활동보호책임관의 초기 대응을 강화할 계획이다. 교육(지원)청의 통합민원팀은 학교민원대응지원팀으로 이름이 바뀐다.",
     outline: [
@@ -6701,7 +6701,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-coaching", task: "5-3", title: "신규교사 성장과 현장 장학",
     plan: {
       title: "첫걸음부터 함께하는 신규교사 성장 책임 지원",
-      target: "관내 유·초·중·고·특수학교 신규·저경력 교사와 지원 교원",
+      target: "신규교사가 근무하는 관내 21교의 신규교사와 선배교사",
       conditions: [
         "신규교사의 한 해에 맞춘 연수와 장학, 상담을 관내 모든 학교를 위한 하나의 계획으로 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 지원의 시기와 방식이 신규교사의 필요와 어긋난 까닭을 진단하고, 학교와 선배교사, 교육지원청의 역할을 밝히시오.",
@@ -6776,7 +6776,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 신규교사 지원 계획은 3월, 운영 결과는 12월까지 정리하여 제출", "연수와 장학, 상담 신청 방법을 한 장의 월별 안내문으로 만들어 배부"],
       effect: "도움을 청하는 일이 자연스러운 학교문화와 안정적인 교직 정착 기반 형성"
     },
-    previous: {"interviewOriginal": "1hwt8ox", "essayOriginal": "itz7he", "planEight": "1c021ig", "planRoman": "p7e8tj", "core": ["ystbub", "1cpumaz", "11g5kw2"], "essay": ["7b1nbg", "1uft30u", "1ufxpyp", "lkr5bi", "13ffomf", "1drbsjm"], "plan": ["1imuav0", "1o7o4pk", "6wtc2t", "688m5t", "pku8v3", "yup7jv", "3wtuk", "1q06i6i", "88f752", "11rbq36"], "interview": ["u7p2xp", "c3bdml", "6oxcun", "51sdn0", "1wok6tm"]},
+    previous: {"interviewOriginal": "1hwt8ox", "essayOriginal": "itz7he", "planEight": "1c021ig", "planRoman": "p7e8tj", "core": ["ystbub", "1cpumaz", "11g5kw2"], "essay": ["7b1nbg", "1uft30u", "1ufxpyp", "lkr5bi", "13ffomf", "1drbsjm"], "plan": ["1imuav0", "1o7o4pk", "6wtc2t", "688m5t", "pku8v3", "yup7jv", "3wtuk", "1q06i6i", "88f752", "11rbq36", "1d4q1f9"], "interview": ["u7p2xp", "c3bdml", "6oxcun", "51sdn0", "1wok6tm"]},
     question: "2027년 교원 성장지원과 장학 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "신규교사 책임지원제로 단계별 연수와 경력교사의 1:1 상담을 지원할 계획이다. 학습연구년 특별연수는 25명, 대학원 특별연수는 26명을 지원한다.",
     outline: [
@@ -6916,7 +6916,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-work", task: "5-4", title: "학교업무 경감과 학교지원센터",
     plan: {
       title: "교육활동 중심 학교를 위한 업무 경감과 학교지원 강화",
-      target: "관내 유·초·중·고·특수학교 교직원과 학교지원센터",
+      target: "교육지원청 각 부서와 관내 초·중·고등학교",
       conditions: [
         "행정업무와 업무 개선, 학교 지원, 점검을 관내 모든 학교를 위한 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 지원 실적이 늘어도 교직원의 부담이 줄지 않은 까닭을 진단하고, 학교와 학교지원센터가 맡을 역할을 밝히시오.",
@@ -6991,7 +6991,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["업무 진단 결과는 4월, 학교별 개선 결과는 12월까지 간단한 서식으로 제출", "센터가 맡는 업무와 이용 방법, 처리 기한을 매뉴얼로 묶어 안내"],
       effect: "직종 사이의 신뢰와 협력이 깊어지고 교육활동을 먼저 생각하는 행정문화 정착"
     },
-    previous: {"interviewOriginal": "hdm1f1", "essayOriginal": "x8ttcl", "planEight": "pj0l2", "planRoman": "et9mq3", "core": ["e1cu4a", "5b3862"], "essay": ["3pdh2f", "1e2yimg", "18mvo9o", "101723o", "1axo6wx", "sq0iob", "1msi49h", "clm1xy", "1b4gj6z"], "plan": ["xmd99w", "btpvrf", "14zesbr", "x623np", "113dm0r", "1rjc16i", "1gwb8ak", "1ptpimi", "1tgqxu5"], "interview": ["ctxgju", "1nhjp16", "ho6csq", "1xvgr4w"]},
+    previous: {"interviewOriginal": "hdm1f1", "essayOriginal": "x8ttcl", "planEight": "pj0l2", "planRoman": "et9mq3", "core": ["e1cu4a", "5b3862"], "essay": ["3pdh2f", "1e2yimg", "18mvo9o", "101723o", "1axo6wx", "sq0iob", "1msi49h", "clm1xy", "1b4gj6z"], "plan": ["xmd99w", "btpvrf", "14zesbr", "x623np", "113dm0r", "1rjc16i", "1gwb8ak", "1ptpimi", "1tgqxu5", "3ko0a5"], "interview": ["ctxgju", "1nhjp16", "ho6csq", "1xvgr4w"]},
     question: "2027년 학교업무 경감과 학교지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "전체 교직원에게 AI 행정도우미를 제공하고 18개 지역의 학교지원센터(팀)를 활성화할 계획이다. 학교의 성고충심의위원회는 2027년 1월 1일부터 교육지원청이 맡는다.",
     outline: [
@@ -7135,7 +7135,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
     id: "gw27-evaluation", task: "5-5", title: "학교평가와 책임 있는 교육행정",
     plan: {
       title: "학생의 성장과 학교의 변화를 이끄는 학교평가 내실화",
-      target: "관내 유·초·중·고·특수학교 학생과 학부모, 교직원",
+      target: "관내 유·초·중·고 학생과 학부모, 교직원",
       conditions: [
         "학교평가와 교육청 평가, 감사, 참여를 학교의 성장을 돕는 하나의 계획으로 묶어 제시하시오.",
         "자료 1의 여건과 자료 2의 조사 결과를 연결하여 평가 결과가 교육과정의 변화로 이어지지 못한 까닭을 진단하고, 학교와 교육지원청의 역할을 밝히시오.",
@@ -7210,7 +7210,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["중간 점검 결과는 7월, 자체평가 보고서는 다음 해 1월까지 제출하고 공시", "평가 문항 예시와 컨설팅, 부서별 지원 신청 방법을 묶어 안내"],
       effect: "솔직한 성찰을 존중하는 학교문화가 자리 잡고 교육행정에 대한 신뢰 제고"
     },
-    previous: {"interviewOriginal": "1i3g108", "essayOriginal": "fb4uwb", "planEight": "1uht1ah", "planRoman": "1vyem9w", "core": ["moktvi", "159pynb"], "essay": ["s371ra", "qayrog", "vp4sge", "1dpu5i6", "biqzzm", "8vbeyi", "5mmvyo"], "interview": ["s7xbw7", "gw8k6f", "1m6ub4n", "ej7ye5", "wkmkpi"], "plan": ["18jbkwb", "8vz0lf", "bc1jhz", "bepdwx", "ez04k2", "j0aogr", "10bgqcd", "6q9e4v", "148dqvx"]},
+    previous: {"interviewOriginal": "1i3g108", "essayOriginal": "fb4uwb", "planEight": "1uht1ah", "planRoman": "1vyem9w", "core": ["moktvi", "159pynb"], "essay": ["s371ra", "qayrog", "vp4sge", "1dpu5i6", "biqzzm", "8vbeyi", "5mmvyo"], "interview": ["s7xbw7", "gw8k6f", "1m6ub4n", "ej7ye5", "wkmkpi"], "plan": ["18jbkwb", "8vz0lf", "bc1jhz", "bepdwx", "ez04k2", "j0aogr", "10bgqcd", "6q9e4v", "148dqvx", "1mxwca8"]},
     question: "2027년 학교평가와 책임 있는 교육행정 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "학교평가는 12월에, 도교육청의 정책사업 평가는 한 해에 두 번, 직속기관과 교육지원청의 자체평가는 한 해에 한 번 할 계획이다. 정책사업은 6월에 정비한다.",
     outline: [
@@ -7427,7 +7427,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 지역교육과정 계획은 3월, 운영 결과는 다음 해 1월까지 제출", "온마을학교와 마을강사, 차량 신청 일정을 지자체와 함께 안내"],
       effect: "학교와 마을의 신뢰가 깊어지고 지역에 남고 돌아오고 싶은 교육 기반 형성"
     },
-    previous: {"interviewOriginal": "xu91l3", "essayOriginal": "10heqra", "planEight": "1q54u8j", "planRoman": "138pwr0", "core": ["1kflju3", "bchkb8"], "essay": ["j422ja", "18dlc6p", "1gmycsq", "18jf7cy", "1irsecf", "wxvwrp", "1iwmmr6", "1exqfai"], "plan": ["1g9epkk", "158sg31", "adtoid", "nk9l9x", "188wxzt", "1828dto", "g977k7", "1c7dulc", "1e1ywfi", "k58bpq"], "interview": ["dc8giy", "cxfyzd", "lqscpe", "33xde1", "rp19mu"]},
+    previous: {"interviewOriginal": "xu91l3", "essayOriginal": "10heqra", "planEight": "1q54u8j", "planRoman": "138pwr0", "core": ["1kflju3", "bchkb8"], "essay": ["j422ja", "18dlc6p", "1gmycsq", "18jf7cy", "1irsecf", "wxvwrp", "1iwmmr6", "1exqfai"], "plan": ["1g9epkk", "158sg31", "adtoid", "nk9l9x", "188wxzt", "1828dto", "g977k7", "1c7dulc", "1e1ywfi", "k58bpq", "pdfnoz"], "interview": ["dc8giy", "cxfyzd", "lqscpe", "33xde1", "rp19mu"]},
     question: "2027년 지역협력과 학부모 참여 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "‘더나은교육지구’는 ‘교육협력지구’로 이름을 바꾸어 18개 시·군에서 운영한다. 시·군 상생협의회는 춘천·원주·강릉·속초양양에서 시범 운영할 계획이다.",
     outline: [
@@ -7653,7 +7653,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 ‘함께오래’ 계획은 3월, 권역별 운영 결과는 다음 해 1월까지 제출", "협동교육과정과 유학 운영학교, 통학차량 신청 일정을 함께 안내"],
       effect: "작은학교에 대한 믿음이 높아지고 학교를 중심으로 지역의 활력 회복"
     },
-    previous: {"interviewOriginal": "1vxc6jo", "essayOriginal": "fjn601", "planEight": "16xhtpp", "planRoman": "jr4uep", "core": ["181ulof", "19dnp2v", "qqi978", "azn3zu"], "essay": ["1mbef85", "8pfatk", "yuruiq", "125astf", "1xyoh1w", "10s9gp6", "w7emk", "10sc5eb", "11vy49u", "e2kng5"], "plan": ["1hm1z86", "ggt7wd", "6vgvgy", "126y8ir", "1dsy9tp", "1y9xnj8", "5gcqw7", "1ufgq5x", "u8x61x"], "interview": ["1ku4rok", "18udy4", "13actj7", "ty9anv", "atonlr"]},
+    previous: {"interviewOriginal": "1vxc6jo", "essayOriginal": "fjn601", "planEight": "16xhtpp", "planRoman": "jr4uep", "core": ["181ulof", "19dnp2v", "qqi978", "azn3zu"], "essay": ["1mbef85", "8pfatk", "yuruiq", "125astf", "1xyoh1w", "10s9gp6", "w7emk", "10sc5eb", "11vy49u", "e2kng5"], "plan": ["1hm1z86", "ggt7wd", "6vgvgy", "126y8ir", "1dsy9tp", "1y9xnj8", "5gcqw7", "1ufgq5x", "u8x61x", "142n1nc"], "interview": ["1ku4rok", "18udy4", "13actj7", "ty9anv", "atonlr"]},
     question: "2027년 작은학교와 강원온마을유학 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "작은학교 ‘함께오래’를 초등학교 200교와 중학교 30교에서 지원할 계획이다. ‘강원농어촌유학’은 ‘강원온마을유학’으로 이름이 바뀌고 운영학교는 한 해에 한 번, 1학기에 공모한다.",
     outline: [

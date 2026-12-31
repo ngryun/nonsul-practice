@@ -787,7 +787,7 @@ class StudyTests(BrowserCase):
                 self.assertTrue(intact)
                 self.assertEqual(len(layout), 4)
                 self.assertEqual([s[3] for s in layout], [6, 4, 4, 7])
-                for (title, ratio, overflow, _), start in zip(layout, ("2027", "6. 세부", "  나.", "추진과제 4")):
+                for (title, ratio, overflow, _), start in zip(layout, ("2027", "6. 세부", "  다. 중점학교", "  나.")):
                     self.assertTrue(title.startswith(start), title)
                     self.assertLessEqual(overflow, 1)
                     self.assertTrue(.60 < ratio <= 1.001, ratio)

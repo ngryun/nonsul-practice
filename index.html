@@ -1892,7 +1892,7 @@
             <span id="planDraftStatus" role="status"></span>
             <span id="planPageCount" role="status"></span>
           </div>
-          <p class="plan-format-hint">기획 연습용 A4 4쪽(양면 2장) · 본문 13pt, 줄 간격 160%(마지막 쪽 142%), 좌우 10mm. 첫 쪽에는 개요를, 마지막 쪽에는 예산 표와 기대 효과, 행정 사항을 적으세요. 실제 시험 서식에 따라 분량은 달라질 수 있습니다.</p>
+          <p class="plan-format-hint">기획 연습용 A4 4쪽(양면 2장) · 본문 13pt, 줄 간격 160%(둘째 쪽과 마지막 쪽 142%), 좌우 10mm. 첫 쪽에는 개요를, 마지막 쪽에는 예산 표와 기대 효과, 행정 사항을 적으세요. 실제 시험 서식에 따라 분량은 달라질 수 있습니다.</p>
           <p class="plan-format-hint" id="planNumbering"><strong>항목 번호 순서</strong>　1.　가.　1)　가)　(1)　(가)<br>목적에는 이루려는 목표를, 기대 효과에는 목표가 실현됐을 때의 변화를 적으세요.</p>
           <p class="course-warning" id="planNumberWarning" role="status" hidden></p>
           <div id="planWorkspace" hidden>
@@ -3183,11 +3183,15 @@
     }
     // A plan field is named after its paragraph in the practice form. Drafts without a form number
     // were written when paragraphs 29, 47 and 76 asked a checking question, and drafts of form 2
-    // before the basis had a third line, which is paragraph 7 now.
-    const PAPER_FORM = 3;
+    // before the basis had a third line, which is paragraph 7 now. Form 3 checked and adjusted the
+    // support under the third project of task 1 (33, 34) and evaluated under the curriculum (38):
+    // those lines now follow the visiting team (64, 65) and the indicators (77).
+    const PAPER_FORM = 4;
     function normalizePaperDraft(draft) {
       if (!draft?.fields || typeof draft.fields !== "object") return null;
       const dropped = [29, 47, 76];
+      const moved = row => row === 33 || row === 34 ? row + 31 : row === 38 ? 77
+        : row >= 35 && row <= 37 ? row - 2 : row >= 39 && row <= 66 ? row - 3 : row >= 67 && row <= 77 ? row - 1 : row;
       const fields = {};
       for (const [key, value] of Object.entries(draft.fields)) {
         if (!/^(essay|\d{1,2}(:\d{1,2}:\d{1,2})?)$/.test(key) || typeof value !== "string") continue;
@@ -3196,11 +3200,12 @@
           fields[key] = value;
           continue;
         }
-        if (draft.form !== 2) {
+        if (draft.form !== 2 && draft.form !== 3) {
           if (dropped.includes(row)) continue;
           row -= dropped.filter(n => n < row).length;
         }
-        fields[key.replace(/^\d+/, row >= 7 ? row + 1 : row)] = value;
+        if (draft.form !== 3 && row >= 7) row++;
+        fields[key.replace(/^\d+/, moved(row))] = value;
       }
       return {
         fields,
@@ -3354,6 +3359,9 @@
       practice: "수업 실천과 성찰",
       observe: "동료 교사와 관찰 기록 작성",
       records: ["계획한 활동에 학생이 참여한 장면 기록", "참여가 어려웠던 장면과 교사의 지원 내용 기록"],
+      // What the community does with the training before it and with its own records: the timetable above keeps the topic's words.
+      codesign: "적용 실습 내용을 학교 여건에 맞게 고쳐 공동 실천 계획 수립",
+      discuss: "기록을 함께 살펴 고칠 점을 찾고 다음 실천에 반영",
       sharing: "11월 권역별 나눔의 날에 실천 전후의 변화와 타교 적용 방안 협의",
       teachers: "공동 실천과 사례 나눔을 통한 교원의 수업 개선 역량 향상",
       feedback: "차년도 반영"
@@ -3421,11 +3429,8 @@
         label(0, 2),
         item(1, "대상", p.target),
         item(2, "방법", f.action),
-        item(3, "추가 확인", p.followUp),
-        item(4, "지원 조정", p.adjust),
         group(1), label(1, 0),
         item(1, "활동", s.curriculum),
-        item(2, "평가 방법", p.metric),
 
         ...project(1),
         label(1, 2),
@@ -3439,22 +3444,27 @@
         label(2, 1),
         item(1, "구성", fill(w.members)),
         "    2) (운영 방법)",
-        "      가) (공동 설계) " + (s.design || ""),
+        "      가) (공동 설계) " + fill(w.codesign),
         "      나) " + w.practice,
         "        (1) " + w.observe,
         "          (가) " + fill(w.records[0]),
         "          (나) " + fill(w.records[1]),
-        "        (2) " + (s.review || ""),
+        "        (2) " + fill(w.discuss),
         label(2, 2),
         item(1, "방법", fill(w.sharing)),
 
         group(3), label(3, 0),
         item(1, "지원 내용", s.consulting),
+        // Whom the plan may miss and how its support changes during the year: the work of those who visit schools.
+        item(2, "추가 확인", p.followUp),
+        item(3, "지원 조정", p.adjust),
         ...project(2),
         label(3, 2),
         item(1, "지역 협력", s.community),
         item(2, "성과 지표", p.indicator),
-        item(3, w.feedback, p.share),
+        // How the whole plan is measured belongs with its indicators, not under one project.
+        item(3, "평가 방법", p.metric),
+        item(4, w.feedback, p.share),
         ...costLines(lesson),
         planSections[7],
         "  가. " + (f.change || ""),
@@ -3554,8 +3564,10 @@
         const earlier = lesson.previous || {};
         const editions = [earlier[lesson.format], earlier[lesson.format + "Original"]]
           .concat(lesson.format === "plan" ? [earlier.planRoman, earlier.planEight] : []).flat();
+        // A copy from before the learning community was renamed is an earlier edition under its new name.
         const copies = lesson.format === "plan"
-          ? [topic.sourceText, currentPlanLayout(topic.sourceText, lesson)] : [topic.sourceText];
+          ? [topic.sourceText, currentPlanLayout(topic.sourceText, lesson), dropPlanChecks(renamePlanCommunity(topic.sourceText))]
+          : [topic.sourceText];
         if (!copies.some(text => editions.includes(hashText(text)))) continue;
         // Preserve existing practice on the old model until the learner chooses to restore it.
         if (["plan", "essay", "interview"].includes(lesson.format) &&
@@ -4148,11 +4160,13 @@
           i += 3;
         } else if (section === "6.세부추진계획" && groupMatch) {
           group = Number(groupMatch[1]);
-          makeRow("sheet-project" + (group === 4 ? " sheet-break" : ""), "추진과제 " + group, groupMatch[2]);
+          makeRow("sheet-project", "추진과제 " + group, groupMatch[2]);
         } else if (!i && line.length <= 72) makeRow("sheet-title", line);
         else if (line.endsWith("교육지원청 교육과")) makeRow("sheet-agency", line);
         else if (/^[56]\.세부추진계획$/.test(section) && /^\s*[가-하]\.\s/.test(line)) {
-          makeRow("sheet-subhead" + (group === 2 && /^\s*나\./.test(line) ? " sheet-break" : ""), line);
+          // The third and fourth sheets of a full example start inside a task, at its pilot schools and at its third project.
+          const start = (group === 2 && /^\s*다\./.test(line)) || (group === 4 && /^\s*나\./.test(line));
+          makeRow("sheet-subhead" + (start ? " sheet-break" : ""), line);
         } else if (/^\s*(?:[가-하]\.|\d+\)|[가-하]\)|\(\d+\)|\([가-하]\))\s/.test(line)) {
           const row = makeRow("sheet-item", line);
           row.style.setProperty("--indent", (2 + line.search(/\S/) * .5) + "em");

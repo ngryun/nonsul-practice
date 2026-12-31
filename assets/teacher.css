@@ -83,6 +83,8 @@
 #teacherChecks input { flex: none; width: 18px; height: 18px; accent-color: #187456; }
 .teacher-tip { font-size: .91rem; color: #294760; }
 .teacher-tip strong { color: var(--brand); }
+.teacher-policy { background: #f4f8f1; }
+.teacher-policy b { display: block; }
 .teacher-pager button { padding: 8px 14px; color: #245477; }
 #teacherBackup { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
 #teacherBackup fieldset { border: 0; display: flex; align-items: center; gap: 6px; }

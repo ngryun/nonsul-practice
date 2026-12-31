@@ -11,10 +11,16 @@ window.teacherCourses = (() => {
   const stages = [
     [1, "교직관과 교사의 역할"], [5, "수업과 평가"], [9, "생활지도와 상담"],
     [13, "학교폭력·교권·안전"], [16, "보호자와 동료 협력"], [20, "강원 지역과 작은학교"],
-    [22, "실전 모의면접"]
+    [22, "학생 맞춤 지원과 진로"], [25, "실전 모의면접"]
   ];
   // From this day on, the questions stay hidden until the mock interview starts.
   const mockDay = stages.at(-1)[0];
+  // A day is saved under the number it first had, so earlier progress and
+  // recordings stay with their day. Days 24 to 26 were written after the two
+  // mock interviews (22 and 23) and are studied before them.
+  const savedNumbers = Array.from({length:21}, (_, i) => i + 1).concat(24, 25, 26, 22, 23);
+  const savedDay = shown => savedNumbers[shown - 1];
+  const shownDay = number => savedNumbers.indexOf(number) + 1;
   const section = $("teacherSection");
   const tools = $("backupTools").parentElement;
   const book = document.querySelector(".book-link");
@@ -29,7 +35,7 @@ window.teacherCourses = (() => {
       const validCheck = value => {
         if (typeof value !== "string" || !/^[1-9]\d?-\d-\d$/.test(value)) return false;
         const [d, i, j] = value.split("-").map(Number);
-        return !!course.days[d - 1]?.questions[i]?.checks[j];
+        return !!course.days[shownDay(d) - 1]?.questions[i]?.checks[j];
       };
       if (!validDay(entry?.day) || !Array.isArray(entry.completed) || !entry.completed.every(validDay)
           || !Array.isArray(entry.checks) || !entry.checks.every(validCheck)) {
@@ -86,8 +92,8 @@ window.teacherCourses = (() => {
     return saved;
   }
   const current = () => courses[level].days[day - 1];
-  const checked = (i, j) => progress[level].checks.includes(day + "-" + i + "-" + j);
-  const setChecked = (i, j, value) => mark("checks", day + "-" + i + "-" + j, value);
+  const checked = (i, j) => progress[level].checks.includes(savedDay(day) + "-" + i + "-" + j);
+  const setChecked = (i, j, value) => mark("checks", savedDay(day) + "-" + i + "-" + j, value);
   function label(i) {
     const n = courses[level].prepCount;
     return i < n ? "구상형 " + (i + 1) : "즉답형 " + (i - n + 1);
@@ -109,6 +115,8 @@ window.teacherCourses = (() => {
     $("teacherQuestion").textContent = q.question;
     $("teacherAnswer").textContent = q.answer;
     $("teacherTip").textContent = current().tip;
+    $("teacherPolicyArea").textContent = current().policy.area;
+    $("teacherPolicy").textContent = current().policy.line;
     $("teacherPractice").textContent = practiceCopy() ? "내 주제에서 문장별 연습" : "내 주제에 담아 문장별 연습";
     $("teacherChecks").replaceChildren(...q.checks.map((text, j) => {
       const row = document.createElement("label");
@@ -154,12 +162,12 @@ window.teacherCourses = (() => {
     const count = completed.length;
     $("teacherTotal").textContent = count + " / " + days.length + "일 완료";
     $("teacherMeter").value = count;
-    $("teacherDone").checked = completed.includes(day);
+    $("teacherDone").checked = completed.includes(savedDay(day));
     $("teacherRemaining").disabled = count === days.length;
     $("teacherRemaining").textContent = count === days.length ? "전체 완료" : "남은 학습 찾기";
     for (const btn of $("teacherDays").querySelectorAll("button")) {
       const n = Number(btn.dataset.day);
-      const done = completed.includes(n);
+      const done = completed.includes(savedDay(n));
       btn.toggleAttribute("data-complete", done);
       const name = n + "일차 · " + days[n-1].title + (done ? " · 완료" : "");
       btn.setAttribute("aria-label", name);
@@ -179,7 +187,7 @@ window.teacherCourses = (() => {
   function choose(d, remember = true) {
     const course = courses[level];
     day = d;
-    if (remember) save(entry => entry.day = day);
+    if (remember) save(entry => entry.day = savedDay(day));
     $("teacherDay").value = String(day);
     for (const btn of $("teacherDays").querySelectorAll("button")) {
       if (Number(btn.dataset.day) === day) btn.setAttribute("aria-current", "true");
@@ -249,10 +257,10 @@ window.teacherCourses = (() => {
     $("teacherDisclaimer").textContent = "2027학년도 강원 공립 교사 임용시험 대비 창작 문항입니다." +
       (id === "secondary" ? " 중등 문항 수는 공고에 명시되지 않아 연습용으로 정했습니다." : "");
     $("teacherPlan").textContent = "심층면접은 2027년 " + course.exam +
-      "입니다. 시간이 부족하면 학교폭력·교권·안전(13~15일차)과 실전 모의면접(22~23일차)을 먼저 해 보세요.";
+      "입니다. 시간이 부족하면 학교폭력·교권·안전(13~15일차)과 실전 모의면접(25~26일차)을 먼저 해 보세요.";
     buildList();
     load();
-    choose(progress[id].day, false);
+    choose(shownDay(progress[id].day), false);
     history.replaceState(null, "", "#" + id);
   }
   function leave() {
@@ -266,13 +274,13 @@ window.teacherCourses = (() => {
     if (section.hidden) return;
     load();
     switchPanel(true);
-    choose(progress[level].day, false);
+    choose(shownDay(progress[level].day), false);
   }
   $("teacherDay").onchange = e => choose(Number(e.target.value));
   $("teacherPrev").onclick = () => choose(day - 1);
   $("teacherNext").onclick = () => choose(day + 1);
-  $("teacherRemaining").onclick = () => choose(courses[level].days.findIndex((_,i) => !progress[level].completed.includes(i+1)) + 1);
-  $("teacherDone").onchange = e => mark("completed", day, e.target.checked);
+  $("teacherRemaining").onclick = () => choose(courses[level].days.findIndex((_,i) => !progress[level].completed.includes(savedDay(i+1))) + 1);
+  $("teacherDone").onchange = e => mark("completed", savedDay(day), e.target.checked);
   $("teacherPreview").onclick = () => {
     $("teacherPreview").hidden = true;
     $("teacherItems").hidden = false;
@@ -281,7 +289,7 @@ window.teacherCourses = (() => {
   $("teacherStart").onclick = () => {
     const course = courses[level];
     window.openTeacherInterview({
-      ...current(), id:"teacher-" + level + "-" + String(day).padStart(2, "0"),
+      ...current(), id:"teacher-" + level + "-" + String(savedDay(day)).padStart(2, "0"),
       title:course.name + " 임용 · " + day + "일차 · " + current().title,
       prepCount:course.prepCount, mock:day >= mockDay, isChecked:checked, setChecked
     });

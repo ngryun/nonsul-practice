@@ -11,17 +11,19 @@ class TeacherCourseTests(BrowserCase):
         for grade, planned, immediate, exam in [("elementary", 1, 2, "1월 6일(수)"), ("secondary", 3, 1, "1월 21일(목)")]:
             p.click(f"#{grade}Mode")
             days = p.evaluate(f"{grade.upper()}_INTERVIEWS")
-            self.assertEqual(len(days), 23)
-            self.assertEqual(len({d["title"] for d in days}), 23)
-            expect(p.locator("#teacherDays button")).to_have_count(23)
-            expect(p.locator("#teacherDay option")).to_have_count(23)
-            expect(p.locator("#teacherMeter")).to_have_js_property("max", 23)
+            # Each day names one of the province's five policies, or its overall direction.
+            policies = p.evaluate("STUDY_POLICIES")
+            self.assertEqual(len(days), 26)
+            self.assertEqual(len({d["title"] for d in days}), 26)
+            expect(p.locator("#teacherDays button")).to_have_count(26)
+            expect(p.locator("#teacherDay option")).to_have_count(26)
+            expect(p.locator("#teacherMeter")).to_have_js_property("max", 26)
             # Only the last two days are mock interviews with hidden questions.
             self.assertEqual(p.evaluate("""() => [...$('teacherDays').querySelectorAll('button')].filter(b => {
                 b.click();
                 return $('teacherItems').hidden && !$('teacherPreview').hidden;
-            }).map(b => b.dataset.day)"""), ["22", "23"])
-            self.assertTrue(all(("모의면접" in d["title"]) == (i >= 21) for i, d in enumerate(days)))
+            }).map(b => b.dataset.day)"""), ["25", "26"])
+            self.assertTrue(all(("모의면접" in d["title"]) == (i >= 24) for i, d in enumerate(days)))
             p.click('#teacherDays [data-day="1"]')
             expect(p.locator("#teacherPrev")).to_be_disabled()
             expect(p.locator("#teacherDisclaimer")).to_contain_text("창작")
@@ -33,17 +35,20 @@ class TeacherCourseTests(BrowserCase):
                 expect(p.locator("#teacherPlan")).to_contain_text(next(g for g in groups if g.startswith(name)))
             for day in days:
                 self.assertTrue(day["tip"].strip())
+                self.assertIn(day["policy"]["area"], policies)
+                self.assertTrue(day["policy"]["line"].strip())
                 self.assertEqual(len(day["questions"]), planned + immediate)
                 for q in day["questions"]:
                     self.assertTrue(all(q[k].strip() for k in ("scene", "question", "answer")))
                     self.assertEqual(len(q["checks"]), 2)
                     self.assertTrue(all(c.strip() for c in q["checks"]))
-            # Visit all 161 items with the same buttons used by a learner.
+            # Visit all 182 items with the same buttons used by a learner.
             self.assertEqual(p.evaluate("""() => [...$('teacherDays').querySelectorAll('button')].map(b => {
                 b.click();
                 if (!$('teacherPreview').hidden) $('teacherPreview').click();
                 return {
                     title: $('teacherTitle').textContent, tip: $('teacherTip').textContent,
+                    policy: {area: $('teacherPolicyArea').textContent, line: $('teacherPolicy').textContent},
                     questions: [...$('teacherQuestions').children].map(btn => {
                         btn.click();
                         if ($('teacherReview').open) throw Error('Example revealed on question change');
@@ -55,7 +60,7 @@ class TeacherCourseTests(BrowserCase):
                 };
             })"""), days)
             expect(p.locator("#teacherNext")).to_be_disabled()
-            expect(p.locator("#teacherTotal")).to_have_text("0 / 23일 완료")
+            expect(p.locator("#teacherTotal")).to_have_text("0 / 26일 완료")
             expect(p.locator("#teacherQuestions button")).to_have_text(
                 [f"구상형 {i+1}" for i in range(planned)] + [f"즉답형 {i+1}" for i in range(immediate)])
         self.assertEqual(p.evaluate("state.topics.length"), 1)
@@ -75,7 +80,7 @@ class TeacherCourseTests(BrowserCase):
         p.click("#teacherReview summary")
         p.locator("#teacherChecks input").first.check()
         p.click("#secondaryMode")
-        expect(p.locator("#teacherTotal")).to_have_text("0 / 23일 완료")
+        expect(p.locator("#teacherTotal")).to_have_text("0 / 26일 완료")
         expect(p.locator("#teacherDay")).to_have_value("1")
         p.click('#teacherDays [data-day="22"]')
         p.check("#teacherDone")
@@ -148,9 +153,9 @@ class TeacherCourseTests(BrowserCase):
 
         restore(backup)
         expect(p.locator("#teacherDay")).to_have_value("2")
-        expect(p.locator("#teacherTotal")).to_have_text("0 / 23일 완료")
+        expect(p.locator("#teacherTotal")).to_have_text("0 / 26일 완료")
         restore({"topics": backup["topics"]})
-        backup["teacherProgress"]["secondary"]["day"] = 24
+        backup["teacherProgress"]["secondary"]["day"] = 27
         restore(backup, False)
         p.reload()
         expect(p.locator("#teacherDay")).to_have_value("2")
@@ -158,6 +163,39 @@ class TeacherCourseTests(BrowserCase):
         expect(p.locator("#teacherChecks input").last).to_be_checked()
         p.click("#elementaryMode")
         expect(p.locator("#teacherDone")).to_be_checked()
+
+    def test_progress_and_recordings_saved_before_three_days_were_added_keep_their_days(self):
+        p = self.page
+        # The 23-day course ended with its mock interviews on days 22 and 23.
+        p.evaluate("""() => localStorage.setItem(teacherCourses.key, JSON.stringify({
+            elementary: {day: 23, completed: [21, 22, 23], checks: ["22-0-1"]},
+            secondary: {day: 1, completed: [], checks: []}
+        }))""")
+        p.click("#elementaryMode")
+        expect(p.locator("#teacherDay")).to_have_value("26")
+        expect(p.locator("#teacherTitle")).to_contain_text("실전 모의면접 2")
+        expect(p.locator("#teacherTotal")).to_have_text("3 / 26일 완료")
+        self.assertEqual(p.evaluate(
+            "[...$('teacherDays').querySelectorAll('[data-complete]')].map(b => b.dataset.day)"), ["21", "25", "26"])
+        p.evaluate("() => { window.openTeacherInterview = lesson => { window.openedInterview = lesson.id; }; }")
+        p.click("#teacherPrev")
+        p.click("#teacherStart")
+        self.assertEqual(p.evaluate("openedInterview"), "teacher-elementary-22")
+        p.click("#teacherPreview")
+        p.click("#teacherReview summary")
+        expect(p.locator("#teacherChecks input").last).to_be_checked()
+        expect(p.locator("#teacherChecks input").first).not_to_be_checked()
+        # A day added later is saved under a number of its own.
+        p.click('#teacherDays [data-day="22"]')
+        expect(p.locator("#teacherDone")).not_to_be_checked()
+        p.check("#teacherDone")
+        p.click("#teacherStart")
+        self.assertEqual(p.evaluate("openedInterview"), "teacher-elementary-24")
+        saved = p.evaluate("JSON.parse(localStorage.getItem(teacherCourses.key)).elementary")
+        self.assertEqual(saved["day"], 24)
+        self.assertEqual(sorted(saved["completed"]), [21, 22, 23, 24])
+        p.click("#teacherRemaining")
+        expect(p.locator("#teacherDay")).to_have_value("1")
 
     def test_last_day_and_failed_save(self):
         p = self.page
@@ -168,14 +206,14 @@ class TeacherCourseTests(BrowserCase):
                 $('teacherDone').click();
             }
         }""")
-        expect(p.locator("#teacherTotal")).to_have_text("23 / 23일 완료")
+        expect(p.locator("#teacherTotal")).to_have_text("26 / 26일 완료")
         expect(p.locator("#teacherRemaining")).to_be_disabled()
         p.evaluate("() => {Storage.prototype.setItem = () => {throw new Error('Full')};}")
         p.click("#teacherDone")
         expect(p.locator("#teacherWarning")).to_be_visible()
         expect(p.locator("#teacherDone")).to_be_checked()
         p.reload()
-        expect(p.locator("#teacherTotal")).to_have_text("23 / 23일 완료")
+        expect(p.locator("#teacherTotal")).to_have_text("26 / 26일 완료")
 
     def test_unreadable_progress_is_not_overwritten_or_silently_omitted(self):
         p = self.page
@@ -210,7 +248,7 @@ class TeacherCourseTests(BrowserCase):
         p = self.page
         p.set_viewport_size({"width": 320, "height": 740})
         p.click("#secondaryMode")
-        p.select_option("#teacherDay", "23")
+        p.select_option("#teacherDay", "26")
         expect(p.locator("#teacherScene")).to_be_hidden()
         p.click("#teacherStart")
         expect(p.locator("#oralKind")).to_have_text("실전 모의면접")
@@ -226,4 +264,4 @@ class TeacherCourseTests(BrowserCase):
             self.assertTrue(p.evaluate("""() => [...document.querySelectorAll(
                 '.site-bar,#teacherSection,.teacher-sheet,#teacherQuestions,#teacherReview,#teacherDays'
             )].every(el => el.scrollWidth <= el.clientWidth + 1)"""), width)
-        expect(p.locator("#teacherDays [aria-current]")).to_have_attribute("data-day", "23")
+        expect(p.locator("#teacherDays [aria-current]")).to_have_attribute("data-day", "26")

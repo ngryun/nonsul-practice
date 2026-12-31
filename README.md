@@ -25,12 +25,12 @@
 
 ## 초등·중등 교사 임용 면접
 
-두 과정은 각각 23일입니다. 교직관과 교사의 역할, 수업과 평가, 생활지도와 상담, 학교폭력·교권·안전, 보호자·동료 협력, 강원의 작은학교와 지역 연계를 다룹니다. 22~23일차에는 **실전 면접 열기**에서 구상을 시작할 때까지 문제가 가려집니다.
+두 과정은 각각 26일입니다. 교직관과 교사의 역할, 수업과 평가, 생활지도와 상담, 학교폭력·교권·안전, 보호자·동료 협력, 강원의 작은학교와 지역 연계, 학생 맞춤 지원과 진로를 다룹니다. 25~26일차에는 **실전 면접 열기**에서 구상을 시작할 때까지 문제가 가려집니다.
 
 | 과정 | 하루 연습 구성 | 2027학년도 강원 공립 2차 공고 |
 | --- | --- | --- |
-| [초등 임용 면접](https://ngryun.github.io/nonsul-practice/#elementary) | 구상형 1문항과 즉답형 2문항, 총 69문항 | [초등 시행계획](https://www.gwe.go.kr/main/bbs/view.do?bbsSn=58607&key=m2307210582250) |
-| [중등 임용 면접](https://ngryun.github.io/nonsul-practice/#secondary) | 구상형 3문항과 즉답형 1문항, 총 92문항 | [중등 시행계획](https://www.gwe.go.kr/main/bbs/view.do?bbsSn=59019&key=m2307210582250) |
+| [초등 임용 면접](https://ngryun.github.io/nonsul-practice/#elementary) | 구상형 1문항과 즉답형 2문항, 총 78문항 | [초등 시행계획](https://www.gwe.go.kr/main/bbs/view.do?bbsSn=58607&key=m2307210582250) |
+| [중등 임용 면접](https://ngryun.github.io/nonsul-practice/#secondary) | 구상형 3문항과 즉답형 1문항, 총 104문항 | [중등 시행계획](https://www.gwe.go.kr/main/bbs/view.do?bbsSn=59019&key=m2307210582250) |
 
 문항과 답변 예시, 자기 점검 질문은 연습용으로 만들었습니다. 중등은 교과교사와 담임의 상황을 중심으로 구성했고, 공고에 문항 수가 명시되지 않아 하루 4문항으로 정했습니다.
 
@@ -65,7 +65,7 @@
 | --- | --- |
 | `index.html`, `assets/` | 화면과 연습 기능 |
 | `study-2027.js` | 35일 주제의 문제와 예시답안 |
-| `study-elementary.js`, `study-secondary.js` | 초등·중등 교사 임용 면접 과정별 23일 문항과 답변 예시 |
+| `study-elementary.js`, `study-secondary.js` | 초등·중등 교사 임용 면접 과정별 26일 문항과 답변 예시 |
 | `study-cases.js` | 자료 분석형 주제 |
 | `tools/` | PDF를 만드는 프로그램 |
 | `tests/` | 자동 검사 |

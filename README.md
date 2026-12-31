@@ -67,7 +67,7 @@
 | `study-2027.js` | 35일 주제의 문제와 예시답안 |
 | `study-elementary.js`, `study-secondary.js` | 초등·중등 교사 임용 면접 과정별 26일 문항과 답변 예시 |
 | `study-cases.js` | 자료 분석형 주제 |
-| `tools/` | PDF를 만드는 프로그램 |
+| `tools/` | PDF와 링크 미리보기 그림을 만드는 프로그램 |
 | `tests/` | 자동 검사 |
 
 검사와 PDF 만들기에는 Python과 Playwright가 필요합니다. PDF를 만들 때는 pypdf, pypdfium2, lxml도 필요합니다.

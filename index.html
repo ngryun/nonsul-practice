@@ -4,10 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>강원교육을 생각하다 | 2027 강원교육</title>
+  <meta name="description" content="강원교육 정책을 공부하며 교육전문직 논술·기획·면접과 초등·중등 교사 임용 면접을 연습하는 사이트입니다.">
   <meta name="theme-color" content="#00517e">
+  <!-- What a messenger shows for the address. It needs whole addresses, so they change if the site moves.
+       tools/build_share.py draws the picture and the icon's PNG copies from assets/icon.svg. -->
+  <link rel="canonical" href="https://ngryun.github.io/nonsul-practice/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="강원교육을 생각하다">
+  <meta property="og:title" content="강원교육을 생각하다 | 2027 강원교육">
+  <meta property="og:description" content="강원교육 정책을 공부하며 교육전문직 논술·기획·면접과 초등·중등 교사 임용 면접을 연습하는 사이트입니다.">
+  <meta property="og:url" content="https://ngryun.github.io/nonsul-practice/">
+  <meta property="og:image" content="https://ngryun.github.io/nonsul-practice/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="창가 책상에 공책과 연필이 놓인 그림 옆에 ‘강원교육을 생각하다’라고 적혀 있습니다.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f7fb;
@@ -202,22 +221,22 @@
       .course-counts div { font-size: .78rem; padding: 7px; justify-content: center; }
       .course-date-col { width: 65px; }
       .course-check-col { width: 40px; }
-      #scheduleHelp, .course-note { font-size: .74rem; line-height: 1.45; }
+      #scheduleHelp, .course-note { font-size: .78rem; line-height: 1.45; }
       .course-note { padding: 8px 12px; }
       #scheduleRows button, #scheduleRows th { font-size: .8rem; }
-      #scheduleRows th small, #scheduleRows button small { font-size: .71rem; }
+      #scheduleRows th small, #scheduleRows button small { font-size: .75rem; }
     }
     @media (max-width: 540px) {
       .course-material { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 3px 7px 0; }
       #scheduleRows button { padding: 7px 0 4px; }
-      .course-pdf { justify-self: start; min-width: 0; min-height: 32px; padding: 3px 6px; font-size: .74rem; gap: 3px; }
+      .course-pdf { justify-self: start; min-width: 0; min-height: 32px; padding: 3px 6px; font-size: .78rem; gap: 3px; }
     }
     @media (max-height: 570px) {
       #scheduleDialog[open] { display: block; overflow: auto; }
       #scheduleList { overflow: visible; }
     }
     #planCosts { margin: 8px 0 14px; }
-    #planCosts summary { color: #075f9e; font-size: .9rem; font-weight: 600; cursor: pointer; }
+    #planCosts summary { color: #075f9e; font-size: .9rem; font-weight: 600; cursor: pointer; padding-block: 6px; }
     #planCosts > div { overflow: auto; margin-top: 8px; }
     #planCosts table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .86rem; }
     #planCosts caption { text-align: right; color: var(--muted); margin-bottom: 5px; }
@@ -716,7 +735,7 @@
     }
     .previous-sentence-label {
       flex: 0 0 auto;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       letter-spacing: 0.04em;
       color: rgba(124,92,106,0.85);
       text-transform: none;
@@ -892,7 +911,7 @@
       min-height: 26px;
       padding: 0 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       border: 1px solid rgba(110,132,154,0.18);
@@ -975,7 +994,7 @@
     .practice-topic-label {
       flex-shrink: 0;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -989,6 +1008,7 @@
       font: inherit;
       font-size: 0.84rem;
       font-weight: 700;
+      min-height: 32px;
       padding: 0 18px 0 0;
       appearance: none;
       -webkit-appearance: none;
@@ -1301,11 +1321,11 @@
     }
     .heatmap-badge.empty { background: var(--soft); color: var(--muted); }
     .heatmap-body { padding: 4px 18px 18px; border-top: 1px solid var(--line); }
-    .heatmap-hint { margin: 10px 0 12px; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .heatmap-hint { margin: 10px 0 12px; color: var(--muted); font-size: 0.85rem; line-height: 1.6; word-break: keep-all; }
     .heatmap-hint strong { color: var(--accent); }
     .heatmap-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .heatmap-list:empty::after {
-      content: "아직 기록된 오답 어절이 없습니다.";
+      content: "아직 기록된 틀린 낱말이 없습니다.";
       color: var(--muted); font-size: 0.85rem;
     }
     .heatmap-chip {
@@ -1343,9 +1363,9 @@
     }
     .sentence-card-head .section-label { margin-bottom: 0; }
     .sentence-edit-button {
-      width: 28px;
-      min-width: 28px;
-      height: 28px;
+      width: 32px;
+      min-width: 32px;
+      height: 32px;
       padding: 0;
       border: 1px solid rgba(0,105,176,0.14);
       border-radius: 999px;
@@ -1376,7 +1396,7 @@
     .stage-badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 10px; border-radius: 100px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
       background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent);
     }
     .stage-badge[hidden] { display: none; }
@@ -1705,7 +1725,7 @@
         <button type="button" id="secondaryMode" aria-label="중등 임용 면접" aria-pressed="false" aria-controls="teacherSection" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg><span>중등 임용<span class="mode-suffix"> 면접</span></span></button>
         <button type="button" id="personalMode" aria-pressed="true"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7h1Zm0 3h18"/></svg>내 주제</button>
       </div>
-      <a class="book-link" href="study-2027.pdf" target="_blank" rel="noopener" aria-label="35일 학습 계획표와 통합 PDF 열기 (새 탭)"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm-1 1v5h5m-7 3v7m-3-3 3 3 3-3"/></svg>통합 PDF</a>
+      <a class="book-link" href="study-2027.pdf" target="_blank" rel="noopener" aria-label="35일 학습 계획표와 통합 PDF 열기 (12MB, 새 탭)"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm-1 1v5h5m-7 3v7m-3-3 3 3 3-3"/></svg><span>통합 PDF<small>12MB</small></span></a>
       <a id="teacherNotice" target="_blank" rel="noopener" hidden>시험 공고<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </header>
@@ -2031,18 +2051,18 @@
       </div>
     </section>
 
-    <!-- 오류 히트맵 패널 (영구 누적) -->
+    <!-- 틀린 표현 기록 패널 (영구 누적) -->
     <details id="heatmapPanel" class="heatmap-panel">
       <summary>
         <span class="heatmap-summary-title"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.1M9 6h11M4 12h.1M9 12h11M4 18h.1M9 18h11"/></svg>자주 틀리는 표현</span>
         <span id="heatmapBadge" class="heatmap-badge">0</span>
       </summary>
       <div class="heatmap-body">
-        <p class="heatmap-hint">이전 세션까지 누적된 오답 어절입니다. 칩을 눌러 등장 문장을 확인하세요. 실패 2회 이상인 문장은 다음 연습에서 <strong>빈칸 모드</strong>로 먼저 제시됩니다.</p>
+        <p class="heatmap-hint">지난 연습까지 쌓인 틀린 낱말입니다. 낱말을 누르면 그 낱말이 나온 문장을 볼 수 있습니다. 두 번 이상 틀린 문장은 다음 연습에서 <strong>빈칸 모드</strong>로 먼저 나옵니다.</p>
         <div id="heatmapList" class="heatmap-list"></div>
         <div id="heatmapPreview" class="heatmap-preview" hidden></div>
         <div class="button-row" style="margin-top:10px">
-          <button id="heatmapClearBtn" class="button-secondary" type="button">오류 히트맵 초기화</button>
+          <button id="heatmapClearBtn" class="button-secondary" type="button">틀린 표현 기록 지우기</button>
         </div>
       </div>
     </details>
@@ -2232,7 +2252,7 @@
       </div>
       <p class="source-modal-note">녹음이 있는 주제와 문장만 순서대로 모아 하나의 WAV 파일로 저장합니다.</p>
       <div class="recording-export-form">
-        <label for="allTopicRecordingGapInput">문장 간 딜레이(초)</label>
+        <label for="allTopicRecordingGapInput">문장 사이 쉬는 시간(초)</label>
         <input id="allTopicRecordingGapInput" type="number" min="0" max="10" step="0.1" value="0.35" inputmode="decimal">
       </div>
       <div class="source-modal-footer">
@@ -2282,7 +2302,7 @@
         <button type="button" id="scheduleToday">오늘로 이동</button>
         <button type="button" id="scheduleNext">남은 학습 찾기</button>
       </div>
-      <p id="scheduleHelp">주제명을 누르면 남은 학습을 이어갑니다. PDF 쪽수를 누르면 해당 주제의 첫 쪽이 새 탭에서 열립니다.</p>
+      <p id="scheduleHelp">주제명을 누르면 남은 학습을 이어갑니다. PDF 쪽수를 누르면 통합 PDF(12MB)에서 그 주제의 첫 쪽이 새 탭으로 열립니다.</p>
       <p class="course-warning" id="scheduleWarning" role="alert" hidden></p>
     </div>
     <div id="scheduleList" tabindex="0" aria-label="일차별 학습 기록">
@@ -9789,7 +9809,7 @@
       chip.classList.add("selected");showHeatmapPreview(tok);
     });
     elements.heatmapClearBtn.addEventListener("click",function(){
-      if(confirm("누적된 오답 기록을 모두 삭제할까요?"))clearHeatmap();
+      if(confirm("쌓인 틀린 표현 기록을 모두 지울까요?"))clearHeatmap();
     });
     elements.skipSentenceButton.addEventListener("click",skipCurrentSentence);
     elements.clozeAnswerToggleButton.addEventListener("click",toggleAnswerReveal);

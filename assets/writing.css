@@ -100,7 +100,7 @@ body:has(#paperLab[open]) { overflow: hidden; }
 #wrPages img + img { margin-top: 20px; }
 #wrSheet { min-height: 100%; padding: 32px clamp(24px, 4vw, 62px) 52px; }
 .wr-running {
-  color: #688098; font-size: .78rem; display: flex; justify-content: space-between;
+  color: #586b81; font-size: .78rem; display: flex; justify-content: space-between;
   align-items: center; border-bottom: 1px solid #bacbdb; padding-bottom: 12px; margin-bottom: 24px;
 }
 .wr-running span:first-child { font-weight: 700; color: #295d85; }
@@ -154,8 +154,8 @@ body:has(#paperLab[open]) { overflow: hidden; }
   .wr-clock { padding: 6px 10px; gap: 4px; }
   .wr-tabs { justify-content: flex-end; gap: 12px; padding-inline: 12px; }
   #wrTime { font-size: 1.16rem; }
-  #wrClockLabel { font-size: .68rem; }
-  #paperLab #wrCollapse { display: inline-flex; font-size: .74rem; margin-left: auto; }
+  #wrClockLabel { font-size: .75rem; }
+  #paperLab #wrCollapse { display: inline-flex; font-size: .75rem; margin-left: auto; }
   #wrReference { display: none; grid-column: 1 / -1; max-height: 32dvh; padding-block: 10px; border-bottom: 1px solid var(--rule); }
   #paperLab.reference-open #wrReference { display: block; }
   #wrReference .wr-question { font-size: .95rem; }
@@ -185,20 +185,20 @@ body:has(#paperLab[open]) { overflow: hidden; }
   .writer-intro .line-icon { width: 20px; height: 20px; }
   #writerContext { font-size: .8rem; }
   .wr-head { padding: 9px; flex-wrap: wrap; }
-  #wrKind { font-size: .7rem; padding: 3px 5px; }
+  #wrKind { font-size: .75rem; padding: 3px 5px; }
   .wr-heading { flex: 1; gap: 5px; }
   #paperLab button, #paperLab select { font-size: .76rem; padding: 5px 7px; min-height: 32px; }
   #paperLab :is(#wrReset,#wrClose) { padding: 4px; }
   .wr-side { display: flex; }
-  .wr-tabs { justify-content: flex-start; gap: 14px; }
-  #paperLab .wr-tabs button { padding: 6px 0; }
+  .wr-tabs { justify-content: flex-start; gap: 4px; }
+  #paperLab .wr-tabs button { padding: 6px 5px; }
   .wr-clock > div { display: flex; align-items: center; gap: 8px; }
-  #wrMeasure, #wrMeasure strong { font-size: .74rem; }
-  #wrMark { margin: 0; font-size: .74rem; min-height: 30px; padding: 4px 6px; }
+  #wrMeasure, #wrMeasure strong { font-size: .75rem; }
+  #wrMark { margin: 0; font-size: .75rem; min-height: 30px; padding: 4px 6px; }
   #wrMark input { width: 16px; height: 16px; }
   .wr-tools { gap: 6px; }
-  #paperLab .wr-switch button { font-size: .74rem; padding: 4px 7px; }
-  #wrHint { font-size: .72rem; }
+  #paperLab .wr-switch button { font-size: .75rem; padding: 4px 7px; }
+  #wrHint { font-size: .75rem; }
   #wrNav { margin: auto; }
   #wrNav:not(:empty) + .wr-engine { display: none; }
   #wrSheet { padding: 14px; }
@@ -211,7 +211,7 @@ body:has(#paperLab[open]) { overflow: hidden; }
   .wr-tools { position: relative; }
   #wrMark { border: 0; padding: 0 2px; background: transparent; }
   #wrMark span { font-size: 0; }
-  #wrMark span::after { content: "완료"; font-size: .74rem; }
+  #wrMark span::after { content: "완료"; font-size: .75rem; }
 }
 @media print {
   body:has(#paperLab[open]) > :not(#paperLab) { display: none !important; }

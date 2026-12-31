@@ -42,6 +42,13 @@ body:has(#sourceSection[inert]) #studyModes, :is(.book-link, #teacherNotice)[hid
   font-weight: 600; border-radius: 9px; border: 1px solid #d2deea; white-space: nowrap;
 }
 :is(.book-link, #teacherNotice):hover, .topic-pager button:hover:not(:disabled) { background: #f1f8ff; color: var(--accent); border-color: #9dcdec; }
+/* The file's size, so that nobody opens it on mobile data without knowing. Where the bar is tight it sits
+   under the name, which keeps the link as narrow as it was and the site's subtitle on one line. */
+.book-link small { margin-left: 6px; font-size: .75rem; font-weight: 500; color: #586b81; }
+@media (max-width: 1050px) {
+  .book-link span { display: grid; line-height: 1.2; }
+  .book-link small { margin-left: 0; }
+}
 .page { margin-block: 24px 40px; }
 #sourceSection {
   display: grid; grid-template-columns: 302px minmax(0, 1fr);
@@ -194,10 +201,10 @@ body:has(#sourceSection[inert]) #studyModes, :is(.book-link, #teacherNotice)[hid
 #topicList button:hover { background: #f1f6fb; box-shadow: none; transform: none; }
 #topicList button[aria-current] { background: #e6f2fd; color: #075a99; font-weight: 650; }
 #topicList button:focus-visible { outline-offset: -2px; }
-.topic-day { flex: none; width: 25px; text-align: center; font-size: .78rem; font-weight: 600; color: #6b7f95; font-variant-numeric: tabular-nums; }
+.topic-day { flex: none; width: 25px; text-align: center; font-size: .78rem; font-weight: 600; color: #586b81; font-variant-numeric: tabular-nums; }
 #topicList [aria-current] .topic-day { color: inherit; }
 .topic-name { flex: 1; min-width: 0; }
-#topicList small { flex: none; padding: 1px 6px; border-radius: 9px; font-size: .7rem; font-weight: 650; color: white; background: #255779; }
+#topicList small { flex: none; padding: 1px 6px; border-radius: 9px; font-size: .75rem; font-weight: 650; color: white; background: #255779; }
 .topic-marks { flex: none; display: flex; gap: 3px; }
 #topicList :is(small,.topic-marks)[hidden] { display: none; }
 .topic-marks i { width: 7px; height: 7px; border-radius: 50%; background: #d5dfe9; }
@@ -363,7 +370,7 @@ body:has(#sourceSection[inert]) #studyModes, :is(.book-link, #teacherNotice)[hid
   .site-bar { display: grid; grid-template-columns: 1fr auto; gap: 0; min-height: 0; }
   .brand { margin-block: 11px 5px; }
   .brand h1 { font-size: 1.22rem; }
-  .brand p { font-size: .74rem; }
+  .brand p { font-size: .75rem; }
   #studyModes { grid-row: 2; grid-column: 1 / -1; gap: 0; }
   #studyModes button { flex: 1; justify-content: center; min-height: 43px; padding-bottom: 5px; font-size: .94rem; }
   :is(.book-link, #teacherNotice) { justify-self: end; padding: 6px 9px; font-size: .78rem; gap: 5px; }
@@ -382,7 +389,7 @@ body:has(#sourceSection[inert]) #studyModes, :is(.book-link, #teacherNotice)[hid
   .rail-card { padding: 12px 14px; gap: 8px; }
   .course { row-gap: 0; }
   #openSchedule { padding: 7px 9px; gap: 4px; font-size: .78rem; min-height: 38px; }
-  #courseTotal { font-size: .72rem; }
+  #courseTotal { font-size: .75rem; }
   .progress-ring { width: 44px; }
   .progress-ring::before { inset: 4px; }
   .progress-ring strong { font-size: .75rem; }
@@ -394,13 +401,13 @@ body:has(#sourceSection[inert]) #studyModes, :is(.book-link, #teacherNotice)[hid
   #studyFormats { grid-template-columns: 1.35fr 1fr 1fr 1fr; margin-bottom: 16px; }
   #studyFormats button { gap: 5px; font-size: .89rem; padding: 14px 0; }
   #studyFormats .line-icon { width: 17px; height: 17px; }
-  #studyFormats [data-done]::after { font-size: .72rem; }
+  #studyFormats [data-done]::after { font-size: .75rem; }
   #studyQuestion { font-size: 1.055rem; }
   .prompt { gap: 6px; margin-bottom: 11px; }
   .prompt > span { font-size: 1.15rem; }
   .study-focus { display: block; font-size: .88rem; line-height: 1.65; padding: 10px 12px; }
   .study-focus strong { margin-bottom: 3px; }
-  .study-meta { font-size: .73rem; margin-bottom: 12px; flex-wrap: nowrap; }
+  .study-meta { font-size: .75rem; margin-bottom: 12px; flex-wrap: nowrap; }
   .source-credit { overflow-wrap: anywhere; }
   .study-meta:has(#restoreStudyAnswer:not([hidden])) { flex-wrap: wrap; }
   .study-meta > div { flex-shrink: 0; }

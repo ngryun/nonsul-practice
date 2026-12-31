@@ -5,8 +5,8 @@ window.teacherCourses = (() => {
   if (typeof ELEMENTARY_INTERVIEWS === "undefined" || typeof SECONDARY_INTERVIEWS === "undefined") return null;
   const key = "nonsul-practice/teacher-interviews-2027";
   const courses = {
-    elementary: { name:"초등", days:ELEMENTARY_INTERVIEWS, prepCount:1, notice:58607, exam:"1월 6일(수)" },
-    secondary: { name:"중등", days:SECONDARY_INTERVIEWS, prepCount:3, notice:59019, exam:"1월 21일(목)" }
+    elementary: { name:"초등", days:ELEMENTARY_INTERVIEWS, prepCount:1, notice:58607, exam:"1월 6일(수)", examDay:"2027-01-06" },
+    secondary: { name:"중등", days:SECONDARY_INTERVIEWS, prepCount:3, notice:59019, exam:"1월 21일(목)", examDay:"2027-01-21" }
   };
   const stages = [
     [1, "교직관과 교사의 역할"], [5, "수업과 평가"], [9, "생활지도와 상담"],
@@ -256,8 +256,11 @@ window.teacherCourses = (() => {
     $("teacherFormat").textContent = "구상형 " + course.prepCount + "문항 · 즉답형 " + (course.days[0].questions.length - course.prepCount) + "문항";
     $("teacherDisclaimer").textContent = "2027학년도 강원 공립 교사 임용시험 대비 창작 문항입니다." +
       (id === "secondary" ? " 중등 문항 수는 공고에 명시되지 않아 연습용으로 정했습니다." : "");
-    $("teacherPlan").textContent = "심층면접은 2027년 " + course.exam +
-      "입니다. 시간이 부족하면 학교폭력·교권·안전(13~15일차)과 실전 모의면접(25~26일차)을 먼저 해 보세요.";
+    // The date counts down to nothing once the interview is over; the days to start from stay useful to the next candidate.
+    const first = "학교폭력·교권·안전(13~15일차)과 실전 모의면접(25~26일차)";
+    $("teacherPlan").textContent = localStudyDate() > course.examDay
+      ? "2027학년도 심층면접은 " + course.exam + "에 끝났습니다. 다음 시험을 준비한다면 " + first + "부터 해 보세요."
+      : "심층면접은 2027년 " + course.exam + "입니다. 시간이 부족하면 " + first + "을 먼저 해 보세요.";
     buildList();
     load();
     choose(shownDay(progress[id].day), false);

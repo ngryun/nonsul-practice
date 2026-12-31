@@ -3,6 +3,8 @@
 .case-materials, .case-analysis { color: #253f58; font-size: .94rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
 .case-materials strong, .case-analysis strong { color: #075e96; font-size: .92em; display: block; margin-bottom: 5px; }
 .case-materials small { color: #576c80; display: block; margin-top: 9px; font-size: .84em; }
+/* On a phone the note would fall under 12px. The printed pages keep the size above. */
+@media screen and (max-width: 630px) { .case-materials small { font-size: .86em; } }
 .case-materials table { background: white; border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0 17px; font-size: .96em; }
 .case-materials :is(td,th) { padding: 8px 10px; border: 1px solid #d7e3ec; line-height: 1.55; text-align: center; vertical-align: middle; }
 .case-materials th:first-child { text-align: left; }

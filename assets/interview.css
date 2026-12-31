@@ -121,9 +121,9 @@ body:has(#oralLab[open]) { overflow: hidden; }
   .oral-layout { display: flex; flex-direction: column; align-items: stretch; margin: 12px auto 25px; width: min(660px,100% - 22px); }
   .oral-head { padding: 8px 10px; gap: 6px; }
   .oral-title { gap: 6px; }
-  .oral-title span { font-size: .71rem; padding: 4px 6px; }
+  .oral-title span { font-size: .75rem; padding: 4px 6px; }
   #oralTitle { font-size: .94rem; }
-  #oralMark { font-size: .74rem; padding: 5px 6px; min-height: 32px; }
+  #oralMark { font-size: .75rem; padding: 5px 6px; min-height: 32px; }
   #oralMark input { width: 15px; height: 15px; }
   .oral-paper { position: static; min-height: 0; max-height: max(225px,46dvh); }
   .oral-tabs { gap: 16px; padding-inline: 15px; }
@@ -131,7 +131,7 @@ body:has(#oralLab[open]) { overflow: hidden; }
   #oralQuestion, .oral-item h3 { font-size: 1.04rem; }
   .oral-reading { font-size: .94rem; padding: 15px 17px; }
   .oral-controls, .oral-history { padding: 15px 16px; }
-  .oral-time-label { margin-top: 6px; font-size: .74rem; }
+  .oral-time-label { margin-top: 6px; font-size: .75rem; }
   #oralTime { font-size: 3rem; margin: 0 0 8px; }
   #oralGuide { min-height: auto; margin-top: 8px; font-size: .82rem; }
   .oral-buttons { margin-top: 11px; gap: 6px; }

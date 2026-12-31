@@ -69,6 +69,79 @@ class StudyTests(BrowserCase):
                     }).map(el => el.id || el.tagName);
                 }"""), [])
 
+    def test_shared_link_shows_the_sites_name_picture_and_icon(self):
+        page = self.page
+        root = Path(__file__).resolve().parents[1]
+        home = "https://ngryun.github.io/nonsul-practice/"
+        meta = page.evaluate("""() => Object.fromEntries([...document.head.querySelectorAll('meta[name], meta[property]')]
+            .map(m => [m.getAttribute('name') || m.getAttribute('property'), m.content]))""")
+        self.assertEqual(meta["og:title"], page.title())
+        self.assertEqual(meta["og:description"], meta["description"])
+        for word in ("교육전문직", "임용 면접"):
+            self.assertIn(word, meta["description"])
+        self.assertEqual(meta["og:url"], home)
+        self.assertEqual(page.locator('link[rel="canonical"]').get_attribute("href"), home)
+        # A messenger fetches the picture by its whole address. The file is drawn by tools/build_share.py.
+        self.assertTrue(meta["og:image"].startswith(home + "assets/"))
+        picture = root / meta["og:image"][len(home):]
+        self.assertEqual(page.evaluate("""src => new Promise((done, fail) => {
+            const image = new Image();
+            image.onload = () => done([image.naturalWidth, image.naturalHeight]);
+            image.onerror = () => fail(Error(src));
+            image.src = src;
+        })""", picture.as_uri()), [1200, 630])
+        self.assertEqual([meta["og:image:width"], meta["og:image:height"]], ["1200", "630"])
+        self.assertLess(picture.stat().st_size, 300_000)
+        icons = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+        self.assertEqual(icons.count(), 3)
+        for icon in icons.all():
+            self.assertTrue((root / icon.get_attribute("href")).is_file())
+
+    def test_book_links_say_how_large_the_file_is(self):
+        page = self.page
+        megabytes = round((Path(__file__).resolve().parents[1] / "study-2027.pdf").stat().st_size / 1e6)
+        expect(page.locator(".book-link small")).to_have_text(f"{megabytes}MB")
+        expect(page.locator(".book-link")).to_have_attribute(
+            "aria-label", f"35일 학습 계획표와 통합 PDF 열기 ({megabytes}MB, 새 탭)")
+        page.click("#openSchedule")
+        expect(page.locator("#scheduleHelp")).to_contain_text(f"통합 PDF({megabytes}MB)")
+
+    def test_phone_text_is_at_least_12px_and_controls_24px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 844})
+        # A checkbox is pressed through its label, and a link inside a sentence is as tall as its line.
+        # Text set to no size at all is a long label that a narrow screen replaces with a shorter one.
+        small = """() => {
+            const shown = el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+            const name = el => el.id || el.className || el.tagName;
+            const text = new Set(), walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            for (let node; (node = walker.nextNode());) {
+                const el = node.parentElement, size = parseFloat(getComputedStyle(el).fontSize);
+                if (node.nodeValue.trim() && shown(el) && !el.closest('svg') && size && size < 12) text.add(name(el));
+            }
+            const controls = [...document.querySelectorAll('button, a[href], select, summary')].filter(el => {
+                const box = el.getBoundingClientRect();
+                return shown(el) && getComputedStyle(el).display !== 'inline' && (box.width < 24 || box.height < 24);
+            }).map(name);
+            return [[...text], controls];
+        }"""
+        self.assertEqual(page.evaluate(small), [[], []])
+        page.click('#studyFormats [data-format="plan"]')
+        self.assertEqual(page.evaluate(small), [[], []])
+        page.click("#openWriter")
+        self.assertEqual(page.evaluate(small), [[], []])
+        page.click("#wrClose")
+        page.click("#openSchedule")
+        self.assertEqual(page.evaluate(small), [[], []])
+        page.click("#closeSchedule")
+        page.click("#elementaryMode")
+        self.assertEqual(page.evaluate(small), [[], []])
+        page.click("#studyMode")
+        page.click("#startButton")
+        self.assertEqual(page.evaluate(small), [[], []])
+        self.assertEqual(page.evaluate("""() => ['sentenceEditButton', 'practiceTopicSelect'].map(id =>
+            Math.round(document.getElementById(id).getBoundingClientRect().height))"""), [32, 32])
+
     def test_petals_stay_in_the_banner_and_stop_with_reduced_motion(self):
         page = self.page
         petals = page.locator("#courseToday .petals")

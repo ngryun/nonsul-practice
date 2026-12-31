@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 
 from playwright.sync_api import expect
 
@@ -6,8 +7,26 @@ from browser_case import BrowserCase
 
 
 class TeacherCourseTests(BrowserCase):
+    def test_interview_date_gives_way_to_the_next_candidate_once_it_has_passed(self):
+        p = self.page
+        first = "학교폭력·교권·안전(13~15일차)과 실전 모의면접(25~26일차)"
+        for grade, exam, day in [("elementary", "1월 6일(수)", 6), ("secondary", "1월 21일(목)", 21)]:
+            with self.subTest(grade=grade):
+                p.clock.set_fixed_time(datetime(2027, 1, day, 23, 30))
+                p.click(f"#{grade}Mode")
+                expect(p.locator("#teacherPlan")).to_have_text(
+                    f"심층면접은 2027년 {exam}입니다. 시간이 부족하면 {first}을 먼저 해 보세요.")
+                p.click("#studyMode")
+                p.clock.set_fixed_time(datetime(2027, 1, day + 1, 0, 30))
+                p.click(f"#{grade}Mode")
+                expect(p.locator("#teacherPlan")).to_have_text(
+                    f"2027학년도 심층면접은 {exam}에 끝났습니다. 다음 시험을 준비한다면 {first}부터 해 보세요.")
+                p.click("#studyMode")
+
     def test_two_complete_courses_and_question_review(self):
         p = self.page
+        # The advice names the interview date until that day has passed.
+        p.clock.set_fixed_time(datetime(2027, 1, 5, 9))
         for grade, planned, immediate, exam in [("elementary", 1, 2, "1월 6일(수)"), ("secondary", 3, 1, "1월 21일(목)")]:
             p.click(f"#{grade}Mode")
             days = p.evaluate(f"{grade.upper()}_INTERVIEWS")

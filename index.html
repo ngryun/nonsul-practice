@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>강원교육을 생각하다 | 2027 강원교육</title>
-  <meta name="description" content="강원교육 정책을 공부하며 교육전문직 논술·기획·면접과 초등·중등 교사 임용 면접을 연습하는 사이트입니다.">
+  <meta name="description" content="강원교육 정책을 공부하며 교육전문직 논술·기획·면접을 연습하는 사이트입니다.">
   <meta name="theme-color" content="#00517e">
   <!-- What a messenger shows for the address. It needs whole addresses, so they change if the site moves.
-       tools/build_share.py draws the picture and the icon's PNG copies from assets/icon.svg. -->
+       tools/build_share.py draws the picture and the icon's PNG copies from assets/icon.svg. The words here
+       and on the picture leave out the teacher-interview courses while the public address does not offer them. -->
   <link rel="canonical" href="https://ngryun.github.io/nonsul-practice/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="강원교육을 생각하다">
   <meta property="og:title" content="강원교육을 생각하다 | 2027 강원교육">
-  <meta property="og:description" content="강원교육 정책을 공부하며 교육전문직 논술·기획·면접과 초등·중등 교사 임용 면접을 연습하는 사이트입니다.">
+  <meta property="og:description" content="강원교육 정책을 공부하며 교육전문직 논술·기획·면접을 연습하는 사이트입니다.">
   <meta property="og:url" content="https://ngryun.github.io/nonsul-practice/">
   <meta property="og:image" content="https://ngryun.github.io/nonsul-practice/assets/share.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -5829,6 +5830,8 @@
         selectedTopicId: selectedTopicId,
         studySchedule: payload.studySchedule === undefined ? null : normalizeSchedule(payload.studySchedule),
         teacherProgress: payload.teacherProgress === undefined ? null : teacherCourses.normalize(payload.teacherProgress),
+        // Where the teacher courses are not offered their progress is not restored, and the learner is told so.
+        teacherSkipped: payload.teacherProgress !== undefined && !teacherCourses.offered,
         heatmap: normalizeImportedHeatmap(payload.heatmap),
         readSpeed: hasSpeed ? speed : null,
         recordings: recordings
@@ -6159,10 +6162,12 @@
         };
         var filename = createBackupFileName();
         if (!recordings) filename = filename.replace(".json", "-without-audio.json");
-        if (!payload.teacherProgress) filename = filename.replace(".json", "-without-teacher-progress.json");
+        // Progress that cannot be read is a fault only where the teacher courses are offered.
+        const lost = !!window.teacherCourses?.offered && !payload.teacherProgress;
+        if (lost) filename = filename.replace(".json", "-without-teacher-progress.json");
         downloadBackupJson(filename, JSON.stringify(payload, null, 2));
-        if (!recordings || !payload.teacherProgress) {
-          const missing = !recordings && !payload.teacherProgress ? "녹음과 임용 면접 진도가" : !recordings ? "녹음이" : "임용 면접 진도가";
+        if (!recordings || lost) {
+          const missing = !recordings && lost ? "녹음과 임용 면접 진도가" : !recordings ? "녹음이" : "임용 면접 진도가";
           setFeedback(missing + " 빠진 백업입니다.", "저장소에서 읽을 수 있는 항목만 내보냈습니다.", "bad", "warning");
           return;
         }
@@ -6219,6 +6224,7 @@
         var warning = imported.recordings
           ? "기존 녹음은 모두 교체됩니다."
           : "녹음 목록이 없어 기존 녹음은 유지됩니다.";
+        if (imported.teacherSkipped) warning += "\n임용 면접 진도는 지금 이 사이트에서 쓰지 않아 불러오지 않습니다.";
         if (!confirm(summary + "를 불러와 기존 주제와 진행 상황을 바꿀까요?\n" + warning)) {
           setFeedback("불러오기를 취소했습니다.", "기존 자료를 유지합니다.", "", "note");
           return;
@@ -9931,8 +9937,15 @@
   </script>
   <script src="assets/writing.js"></script>
   <script src="assets/interview.js"></script>
-  <script src="study-elementary.js"></script>
-  <script src="study-secondary.js"></script>
+  <script>
+    // The two teacher-interview courses are being revised, so the public address does not load their questions,
+    // and assets/teacher.js then leaves both menus hidden. Opened from this folder or from a local server the
+    // page still has them, which is also where their tests run. To publish them again, load the two files
+    // everywhere, as the other scripts are loaded.
+    if (location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+      document.write('<script src="study-elementary.js"><\/script><script src="study-secondary.js"><\/script>');
+    }
+  </script>
   <script src="assets/teacher.js"></script>
 </body>
 </html>

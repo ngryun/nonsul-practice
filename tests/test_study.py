@@ -77,8 +77,9 @@ class StudyTests(BrowserCase):
             .map(m => [m.getAttribute('name') || m.getAttribute('property'), m.content]))""")
         self.assertEqual(meta["og:title"], page.title())
         self.assertEqual(meta["og:description"], meta["description"])
-        for word in ("교육전문직", "임용 면접"):
-            self.assertIn(word, meta["description"])
+        self.assertIn("교육전문직", meta["description"])
+        # The public address does not offer the teacher-interview courses for now, so its words do not promise them.
+        self.assertNotIn("임용", meta["description"])
         self.assertEqual(meta["og:url"], home)
         self.assertEqual(page.locator('link[rel="canonical"]').get_attribute("href"), home)
         # A messenger fetches the picture by its whole address. The file is drawn by tools/build_share.py.

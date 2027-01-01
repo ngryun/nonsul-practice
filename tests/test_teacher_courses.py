@@ -1,5 +1,7 @@
 import json
 from datetime import datetime
+from pathlib import Path
+from urllib.parse import unquote
 
 from playwright.sync_api import expect
 
@@ -7,6 +9,58 @@ from browser_case import BrowserCase
 
 
 class TeacherCourseTests(BrowserCase):
+    def test_public_address_leaves_out_both_courses_and_keeps_saved_progress(self):
+        # Every other test opens the page from the folder, where the courses are offered. This one serves the
+        # same files at the public address, where the questions are not loaded while they are being revised.
+        p = self.page
+        root = Path(__file__).resolve().parents[1]
+        home = "https://ngryun.github.io/nonsul-practice/"
+        asked = []
+
+        def serve(route):
+            name = unquote(route.request.url[len(home):].split("?")[0].split("#")[0]) or "index.html"
+            asked.append(name)
+            route.fulfill(path=str(root / name))
+
+        p.route(home + "**", serve)
+        p.goto(home + "#elementary")
+        expect(p.locator("#studyPanel")).to_be_visible()
+        expect(p.locator("#teacherSection")).to_be_hidden()
+        expect(p.locator("#studyModes button:visible")).to_have_text(["교육전문직", "내 주제"])
+        self.assertFalse(p.evaluate("teacherCourses.offered"))
+        self.assertIn("assets/teacher.js", asked)
+        self.assertEqual([name for name in asked if "elementary" in name or "secondary" in name], [])
+        self.assertNotIn("임용", p.locator(".site-header").inner_text())
+
+        # Progress saved while the courses were public stays in the browser and travels in a backup.
+        saved = {"elementary": {"day": 3, "completed": [1, 2], "checks": ["1-0-1"]},
+                 "secondary": {"day": 1, "completed": [], "checks": []}}
+        p.evaluate("saved => localStorage.setItem(teacherCourses.key, JSON.stringify(saved))", saved)
+        with p.expect_download() as download:
+            p.click("#exportBackupButton")
+        expect(p.locator("#sourceFeedback")).to_contain_text("백업을 내보냈습니다")
+        self.assertNotIn("without-teacher-progress", download.value.suggested_filename)
+        backup = json.loads(download.value.path().read_bytes())
+        self.assertEqual(backup["teacherProgress"], saved)
+
+        # A backup's progress cannot be checked without the questions, so it is left out and the learner is told.
+        backup["teacherProgress"]["elementary"]["day"] = 5
+        messages = []
+        p.once("dialog", lambda dialog: (messages.append(dialog.message), dialog.accept()))
+        p.locator("#backupFileInput").set_input_files({
+            "name": "backup.json", "mimeType": "application/json", "buffer": json.dumps(backup).encode()})
+        expect(p.locator("#sourceFeedback")).to_contain_text("백업을 불러왔습니다")
+        self.assertIn("임용 면접 진도는 지금 이 사이트에서 쓰지 않아 불러오지 않습니다.", messages[0])
+        self.assertNotIn("초등·중등 임용 면접 진도", messages[0])
+        self.assertEqual(p.evaluate("JSON.parse(localStorage.getItem(teacherCourses.key))"), saved)
+
+        # Progress that is not in the saved shape is not carried, and that is no fault of the backup.
+        p.evaluate("localStorage.setItem(teacherCourses.key, 'broken')")
+        with p.expect_download() as download:
+            p.click("#exportBackupButton")
+        expect(p.locator("#sourceFeedback")).to_contain_text("백업을 내보냈습니다")
+        self.assertNotIn("teacherProgress", json.loads(download.value.path().read_bytes()))
+
     def test_interview_date_gives_way_to_the_next_candidate_once_it_has_passed(self):
         p = self.page
         first = "학교폭력·교권·안전(13~15일차)과 실전 모의면접(25~26일차)"

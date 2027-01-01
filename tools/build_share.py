@@ -6,6 +6,7 @@ assets/icon.svg is drawn by hand. This turns it into assets/icon-192.png and ass
 (a full square, because a phone rounds the corners itself) and sets it beside the site's name over the
 banner painting as assets/share.jpg, the 1200 x 630 picture that messengers show for the address.
 Run it after changing the icon, the painting or the words below. It needs Playwright and fetches nothing.
+The card names only what the public address offers, so it leaves out the teacher-interview courses for now.
 """
 import base64
 from pathlib import Path
@@ -26,7 +27,7 @@ p { font-size: 35px; line-height: 1.42; font-weight: 600; color: #2c4760; letter
 </style><div class="card"><div class="veil"></div><div class="text">
 <div class="eyebrow">%s<span>2027 강원교육 · 35일 공부</span></div>
 <h1>강원교육을<br>생각하다</h1>
-<p>교육전문직 논술 · 기획 · 면접<br>초등 · 중등 임용 면접 연습</p></div></div>"""
+<p>교육전문직 논술 · 기획 · 면접<br>문제와 예시답안으로 연습하기</p></div></div>"""
 
 
 def main():

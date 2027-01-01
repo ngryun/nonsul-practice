@@ -2,8 +2,23 @@
 // editable topics are independent of these two courses.
 window.teacherCourses = (() => {
   "use strict";
-  if (typeof ELEMENTARY_INTERVIEWS === "undefined" || typeof SECONDARY_INTERVIEWS === "undefined") return null;
   const key = "nonsul-practice/teacher-interviews-2027";
+  // Where index.html does not load the two question files, the courses are not offered and their menus stay
+  // hidden. Progress saved earlier stays in the browser. A backup carries it as it is, and a backup's progress
+  // is left out on import, because there are no questions here to check it against.
+  if (typeof ELEMENTARY_INTERVIEWS === "undefined" || typeof SECONDARY_INTERVIEWS === "undefined") {
+    const shaped = entry => Number.isInteger(entry?.day) && [entry.completed, entry.checks].every(Array.isArray)
+      && entry.completed.every(Number.isInteger) && entry.checks.every(check => typeof check === "string");
+    const snapshot = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        return shaped(saved?.elementary) && shaped(saved?.secondary) ? saved : undefined;
+      } catch {
+        return undefined;
+      }
+    };
+    return {key, offered:false, normalize:() => null, snapshot, restore() {}, leave() {}};
+  }
   const courses = {
     elementary: { name:"초등", days:ELEMENTARY_INTERVIEWS, prepCount:1, notice:58607, exam:"1월 6일(수)", examDay:"2027-01-06" },
     secondary: { name:"중등", days:SECONDARY_INTERVIEWS, prepCount:3, notice:59019, exam:"1월 21일(목)", examDay:"2027-01-21" }
@@ -326,5 +341,5 @@ window.teacherCourses = (() => {
     $(id + "Mode").onclick = () => open(id);
     if (location.hash === "#" + id) open(id);
   }
-  return {key, normalize, snapshot, restore, leave};
+  return {key, offered:true, normalize, snapshot, restore, leave};
 })();

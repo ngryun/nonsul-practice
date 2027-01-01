@@ -3206,8 +3206,9 @@
     // were written when paragraphs 29, 47 and 76 asked a checking question, and drafts of form 2
     // before the basis had a third line, which is paragraph 7 now. Form 3 checked and adjusted the
     // support under the third project of task 1 (33, 34) and evaluated under the curriculum (38):
-    // those lines now follow the visiting team (64, 65) and the indicators (77).
-    const PAPER_FORM = 4;
+    // those lines now follow the visiting team (64, 65) and the indicators (77). Form 4 gave the
+    // background two lines: its third, paragraph 4, moves every paragraph after it down by one.
+    const PAPER_FORM = 5;
     function normalizePaperDraft(draft) {
       if (!draft?.fields || typeof draft.fields !== "object") return null;
       const dropped = [29, 47, 76];
@@ -3221,12 +3222,16 @@
           fields[key] = value;
           continue;
         }
-        if (draft.form !== 2 && draft.form !== 3) {
-          if (dropped.includes(row)) continue;
-          row -= dropped.filter(n => n < row).length;
+        if (draft.form !== 4) {
+          if (draft.form !== 2 && draft.form !== 3) {
+            if (dropped.includes(row)) continue;
+            row -= dropped.filter(n => n < row).length;
+          }
+          if (draft.form !== 3 && row >= 7) row++;
+          row = moved(row);
         }
-        if (draft.form !== 3 && row >= 7) row++;
-        fields[key.replace(/^\d+/, moved(row))] = value;
+        if (row >= 4) row++;
+        fields[key.replace(/^\d+/, row)] = value;
       }
       return {
         fields,
@@ -3422,8 +3427,10 @@
       return [
         "2027학년도 " + (p.title || "") + " 계획",
         planSections[0],
-        "  가. " + (p.need || ""),
-        "  나. " + (p.implication || ""),
+        // What policy asks for, what the two materials show, and what follows from the two.
+        "  가. (정책 환경) " + (p.need || ""),
+        "  나. (현황 진단) " + (p.finding || ""),
+        "  다. (시사점) " + (p.implication || ""),
         planSections[1],
         // The law, the plan above this one, and the task of the annual plan it carries out.
         ...[0, 1, 2].map(i => "  " + "가나다"[i] + ". " + fill(p.basis?.[i])),
@@ -3552,6 +3559,8 @@
     const renamePlanCommunity = text => text.replace(/^(  나\. )더배움공동체 운영$/gm, "$1전문적 학습공동체 운영");
     // Editions before 2026-12-27 gave two lines of basis. The form shows their third line empty.
     const padPlanBasis = text => text.replace(/(\n2\. 근거\n  가\. .*\n  나\. .*\n)(?=3\. 목적\n)/, "$1  다. \n");
+    // Editions before 2027-01-01 gave two lines of background, and the form shows their third line empty too.
+    const padPlanBackground = text => text.replace(/(\n1\. 배경\n  가\. .*\n  나\. .*\n)(?=2\. 근거\n)/, "$1  다. \n");
     // The first draft gave the pages of the annual plan after its name. Its copies are found without them.
     const dropPlanPages = text => text.replace(/(2027 강원교육 주요업무계획\(안\)) [\d~, ]+쪽(?=\n|$)/, "$1");
     // A plan saved from an earlier layout, with the pieces that have since changed brought up to date.
@@ -4343,7 +4352,7 @@
     async function showPlanDocument() {
       const request = ++planPaper.request;
       // The form has no line for the checking questions of earlier editions, and names the community anew.
-      const text = padPlanBasis(dropPlanChecks(renamePlanCommunity(planPaper.text)));
+      const text = padPlanBackground(padPlanBasis(dropPlanChecks(renamePlanCommunity(planPaper.text))));
       planViewerNote("한글 문서를 준비하고 있습니다.");
       let pictures;
       try {

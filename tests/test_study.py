@@ -768,7 +768,7 @@ class StudyTests(BrowserCase):
                         self.assertIn(text, answer)
                 for example in plan["support"].values():
                     self.assertIn(example, answer)
-                for key in ("implication", "indicator", "share", "metric", "adjust", "effect", "followUp"):
+                for key in ("need", "finding", "implication", "indicator", "share", "metric", "adjust", "effect", "followUp"):
                     self.assertIn(plan[key], answer)
                 self.assertEqual(len(plan["tasks"]), 3)
                 self.assertEqual(len(plan["admin"]), 2)

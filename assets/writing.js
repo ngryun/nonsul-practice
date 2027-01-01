@@ -2,16 +2,16 @@
 (() => {
   "use strict";
   const lab = $("paperLab");
-  const sheetStarts = [0, 18, 44, 66, 88];
+  const sheetStarts = [0, 19, 45, 67, 89];
   const sheetNames = ["기본 방향과 개요", "추진 기반과 교육과정", "중점학교와 교원 연수", "지원 체계와 예산"];
   // The tables of the form that are written in, named by their paragraph.
-  const OUTLINE = 17, BRIEFING = 21, TRAINING = 49, BUDGET = 80;
+  const OUTLINE = 18, BRIEFING = 22, TRAINING = 50, BUDGET = 81;
   // Outline titles and corresponding headings share one draft field.
   const linked = {
-    "17:6:0": "20", "17:6:1": "22", "17:6:2": "30",
-    "17:9:0": "34", "17:9:1": "36", "17:9:2": "44",
-    "17:12:0": "48", "17:12:1": "50", "17:12:2": "59",
-    "17:15:0": "62", "17:15:1": "66", "17:15:2": "74"
+    "18:6:0": "21", "18:6:1": "23", "18:6:2": "31",
+    "18:9:0": "35", "18:9:1": "37", "18:9:2": "45",
+    "18:12:0": "49", "18:12:1": "51", "18:12:2": "60",
+    "18:15:0": "63", "18:15:1": "67", "18:15:2": "75"
   };
   const subheads = new Set(Object.values(linked));
   const marker = text => text.match(/^\s*[가나다]\. /)[0];

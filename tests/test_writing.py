@@ -117,19 +117,19 @@ class WritingTests(BrowserCase):
         self.open_desk("plan")
         expect(page.locator("#wrTime")).to_have_text("80:00")
         page.fill('[data-field="0"]', "학교 지원")
-        page.fill('[data-field="7"]', "강원교육 주요업무계획의 과제")
-        page.fill('[data-field="22"]', "학교 간 공동 수업")
+        page.fill('[data-field="8"]', "강원교육 주요업무계획의 과제")
+        page.fill('[data-field="23"]', "학교 간 공동 수업")
         page.click("#wrNav button:nth-child(2)")
-        expect(page.locator('[data-field="22"]')).to_have_value("학교 간 공동 수업")
-        page.fill('[data-field="20"]', "우리 지역 수업 협의")
+        expect(page.locator('[data-field="23"]')).to_have_value("학교 간 공동 수업")
+        page.fill('[data-field="21"]', "우리 지역 수업 협의")
         page.click("#wrNav button:nth-child(1)")
-        expect(page.locator('[data-field="20"]')).to_have_value("우리 지역 수업 협의")
+        expect(page.locator('[data-field="21"]')).to_have_value("우리 지역 수업 협의")
         page.click("#wrNav button:nth-child(4)")
-        page.fill('[data-field="80:5:0"]', "수업 연수")
-        page.fill('[data-field="80:8:0"]', "25,000")
-        page.fill('[data-field="80:13:0"]', "50원")
+        page.fill('[data-field="81:5:0"]', "수업 연수")
+        page.fill('[data-field="81:8:0"]', "25,000")
+        page.fill('[data-field="81:13:0"]', "50원")
         expect(page.locator("#wrTotal")).to_have_text("확인")
-        page.fill('[data-field="80:13:0"]', "500")
+        page.fill('[data-field="81:13:0"]', "500")
         expect(page.locator("#wrTotal")).to_have_text("25,500")
         page.click("#wrClose")
         page.reload()
@@ -154,7 +154,7 @@ class WritingTests(BrowserCase):
         page.set_viewport_size({"width": 320, "height": 780})
         page.click("#wrCollapse")
         expect(page.locator("#wrReference")).to_be_hidden()
-        self.assertGreater(page.locator(".wr-table-wrap:has(.wr-table-80)").bounding_box()["width"], 230)
+        self.assertGreater(page.locator(".wr-table-wrap:has(.wr-table-81)").bounding_box()["width"], 230)
         self.assertTrue(page.evaluate("['paperLab','wrStage','wrSheet'].every(id => $(id).scrollWidth <= $(id).clientWidth)"))
 
     def test_plan_form_follows_the_example_layout_and_moves_drafts_from_the_first_form(self):
@@ -167,34 +167,34 @@ class WritingTests(BrowserCase):
             }};
         }""")
         page.click("#openWriter")
-        expect(page.locator('[data-field="87"]')).to_have_value("협조")
-        expect(page.locator('[data-field="74"]')).to_have_value("평가")
+        expect(page.locator('[data-field="88"]')).to_have_value("협조")
+        expect(page.locator('[data-field="75"]')).to_have_value("평가")
         expect(page.locator("#wrTotal")).to_have_text("1,000")
         page.click("#wrNav button:nth-child(2)")
-        expect(page.locator('[data-field="29"]')).to_have_value("안내도")
-        expect(page.locator('[data-field="30"]')).to_have_value("셋째 사업")
+        expect(page.locator('[data-field="30"]')).to_have_value("안내도")
+        expect(page.locator('[data-field="31"]')).to_have_value("셋째 사업")
         labels, template = page.evaluate(r"""() => [
             rhwpPlan.rows.slice(1).filter(row => typeof row === "string").map(row => row.replace(/(\S) {5,}\S.*$/, "$1").trimEnd()),
             planText().split("\n").map(row => row.trimEnd())
         ]""")
-        self.assertEqual(len(labels), 79)
+        self.assertEqual(len(labels), 80)
         # Searching an iterator consumes it, so this also checks the order.
         rest = iter(template)
         self.assertEqual([row for row in labels if row not in rest], [])
-        page.fill('[data-field="30"]', "셋째 사업명")
+        page.fill('[data-field="31"]', "셋째 사업명")
         page.click("#wrClose")
         expect(page.locator("#writerAction")).to_have_text("이어 쓰기")
         draft = page.evaluate("getSelectedTopic().paperDraft")
         self.assertEqual(draft["fields"], {
-            "29": "안내도", "30": "셋째 사업명", "44": "중점학교", "49:5:0": "2시간",
-            "74": "평가", "80:8:0": "1,000", "87": "협조"
+            "30": "안내도", "31": "셋째 사업명", "45": "중점학교", "50:5:0": "2시간",
+            "75": "평가", "81:8:0": "1,000", "88": "협조"
         })
         self.assertEqual(page.evaluate("normalizePaperDraft(getSelectedTopic().paperDraft)"), draft)
-        # The second form had two lines of basis. Its fields after them move down one paragraph.
+        # The second form had two lines of basis and two of background. Its fields after them move down.
         self.assertEqual(page.evaluate("""normalizePaperDraft({form: 2, sheet: 1, elapsed: 5, fields: {
             essay: "글", "0": "제목", "6": "상위 계획", "8": "목적", "16:6:0": "사업", "79:8:0": "1,000", "86": "협조"
-        }})"""), {"form": 4, "sheet": 1, "elapsed": 5, "fields": {
-            "essay": "글", "0": "제목", "6": "상위 계획", "9": "목적", "17:6:0": "사업", "80:8:0": "1,000", "87": "협조"
+        }})"""), {"form": 5, "sheet": 1, "elapsed": 5, "fields": {
+            "essay": "글", "0": "제목", "7": "상위 계획", "10": "목적", "18:6:0": "사업", "81:8:0": "1,000", "88": "협조"
         }})
         # The third form checked and adjusted under task 1 and evaluated under the curriculum. Those three
         # lines now follow the visiting team and the indicators, and the lines between them close up.
@@ -202,8 +202,15 @@ class WritingTests(BrowserCase):
             "32": "방법", "33": "확인", "34": "조정", "36": "연계", "37": "활동", "38": "평가", "39": "둘째 사업",
             "47": "중점학교", "52:5:0": "2시간", "66": "지원", "67": "셋째 사업", "77": "지표", "78": "반영"
         }})""")["fields"], {
-            "32": "방법", "64": "확인", "65": "조정", "34": "연계", "35": "활동", "77": "평가", "36": "둘째 사업",
-            "44": "중점학교", "49:5:0": "2시간", "63": "지원", "66": "셋째 사업", "76": "지표", "78": "반영"
+            "33": "방법", "65": "확인", "66": "조정", "35": "연계", "36": "활동", "78": "평가", "37": "둘째 사업",
+            "45": "중점학교", "50:5:0": "2시간", "64": "지원", "67": "셋째 사업", "77": "지표", "79": "반영"
+        })
+        # The fourth form gave the background two lines. The third line is paragraph 4, so the basis and
+        # everything after it move down one paragraph, and the two lines written before stay where they are.
+        self.assertEqual(page.evaluate("""normalizePaperDraft({form: 4, sheet: 0, elapsed: 0, fields: {
+            "0": "제목", "2": "정책", "3": "현황", "5": "법령", "17:6:0": "사업", "80:8:0": "1,000", "87": "협조"
+        }})""")["fields"], {
+            "0": "제목", "2": "정책", "3": "현황", "6": "법령", "18:6:0": "사업", "81:8:0": "1,000", "88": "협조"
         })
 
     def test_every_example_plan_becomes_a_four_page_hangul_document_with_the_same_text(self):
@@ -260,9 +267,9 @@ class WritingTests(BrowserCase):
 
         # An example that no longer follows the form stays on the typeset sheets.
         answer = page.input_value("#sourceText")
-        page.fill("#sourceText", answer.replace("\n2. 근거", "\n  다. 줄을 하나 더한 답안\n2. 근거"))
+        page.fill("#sourceText", answer.replace("\n2. 근거", "\n  라. 줄을 하나 더한 답안\n2. 근거"))
         button.click()
-        expect(page.locator("#planViewerNote.warn")).to_contain_text("5번째 줄")
+        expect(page.locator("#planViewerNote.warn")).to_contain_text("6번째 줄")
         expect(title).to_have_text("예시 기획안 · A4 4쪽")
         expect(page.locator("#planViewSheet")).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#planStage .plan-sheet")).to_be_visible()
@@ -270,7 +277,7 @@ class WritingTests(BrowserCase):
 
         # A copy from the edition with checking questions is shown without them.
         earlier = answer.replace("\n    4) (결과물) ", "\n    5) (점검 질문) 끝까지 참여했는가\n    4) (결과물) ")
-        self.assertEqual(len(earlier.split("\n")), 121)
+        self.assertEqual(len(earlier.split("\n")), 122)
         page.fill("#sourceText", earlier)
         button.click()
         expect(title).to_have_text("예시 기획안 · 한글 4쪽")
@@ -280,8 +287,16 @@ class WritingTests(BrowserCase):
 
         # A copy from the edition with two lines of basis leaves the third line of the form empty.
         lines = answer.split("\n")
-        self.assertEqual((lines[4], lines[7][:5], lines[8]), ("2. 근거", "  다. ", "3. 목적"))
-        page.fill("#sourceText", "\n".join(lines[:7] + lines[8:]))
+        self.assertEqual((lines[5], lines[8][:5], lines[9]), ("2. 근거", "  다. ", "3. 목적"))
+        page.fill("#sourceText", "\n".join(lines[:8] + lines[9:]))
+        button.click()
+        expect(title).to_have_text("예시 기획안 · 한글 4쪽")
+        expect(page.locator("#planViewerNote")).not_to_have_class("warn")
+        page.click("#planClose")
+
+        # So does a copy from the edition with two lines of background, which had no labels.
+        self.assertEqual((lines[1], lines[2][:12], lines[4][:10]), ("1. 배경", "  가. (정책 환경)", "  다. (시사점)"))
+        page.fill("#sourceText", "\n".join(lines[:2] + ["  가. 예전 판의 첫 줄", "  나. 예전 판의 둘째 줄"] + lines[5:]))
         button.click()
         expect(title).to_have_text("예시 기획안 · 한글 4쪽")
         expect(page.locator("#planViewerNote")).not_to_have_class("warn")

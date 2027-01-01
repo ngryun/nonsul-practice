@@ -39,7 +39,7 @@ CSS = """
 .space.sheet-title {justify-content:center; padding-inline:8mm !important;}
 .space.sheet-title span {margin:0 2mm; flex:1; border-bottom:0.7pt solid #9cabb5; margin-bottom:3.5px;}
 .plan-typeset .extra {min-height:1.6em; margin-left:11mm}
-.sheet-map > span,.sheet-vision > span {line-height:1.57; padding-block:1px}
+.sheet-map > span,.sheet-vision > span {line-height:1.53; padding-block:1px}
 .sheet-agenda > span {line-height:1.75}
 .plan-typeset > .sheet-cost {min-height:1.7em;}
 """

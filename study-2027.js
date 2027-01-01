@@ -35,8 +35,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지의 목표값과 기준값을 확인하는 방법을 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「지방교육자치에 관한 법률」 제35조(교육장의 분장 사무)", "이재명정부 123대 국정과제(국무조정실, 2025. 9.)", "2027 강원교육 주요업무계획(안) 5대 정책 세부 추진 계획"],
-      need: "학생의 어려움이 학습과 정서, 이동에 걸쳐 나타나고 「학생맞춤통합지원법」이 시행되면서, 여러 정책을 학생 중심으로 조정하는 교육지원청의 책무가 커짐",
-      implication: "사업마다 참여 실적은 쌓이지만 학생이 원하는 활동은 일정과 귀가편이 맞지 않아 놓치고 있어, 부서별 지원을 학생의 하루를 기준으로 조정하는 체계로 전환할 필요",
+      need: "「학생맞춤통합지원법」 시행으로 학습·정서·복지 지원을 학생 중심으로 조정할 교육지원청의 책무 확대",
+      finding: "방과후 귀가 차량이 없는 학교가 25교 중 14교이고, 주 3일 지원을 받아 서류에는 ‘지원 완료’인 학생이 원하는 동아리에는 한 번도 참여하지 못함",
+      implication: "부서별 지원을 학생의 하루를 기준으로 조정하는 체계로 전환 필요",
       goal: "필요한 지원과 하고 싶은 활동을 함께 누리는 교육 기회 보장",
       rule: "사업의 수보다 학생의 하루를 기준으로 지원의 순서와 시간을 조정",
       wording: {
@@ -103,7 +104,7 @@ const STUDY_LESSONS = [
       admin: ["학교별 정책 수요 진단표를 3월 말까지, 운영 결과를 12월 초까지 제출", "부서별 사업을 묶은 통합 안내서와 연간 일정을 2월 말까지 배부"],
       effect: "부서의 경계를 넘는 지원으로 학교의 부담이 줄고 강원교육에 대한 신뢰 제고"
     },
-    previous: {"interviewOriginal": "e2rwm2", "essayOriginal": "j8pv6q", "planEight": "16uh2b1", "planRoman": "1y2a6tv", "core": ["1ckzb2p", "1bmt78j", "1n86994", "lc32xo"], "essay": ["12c83ig", "b4lgpx", "h1w9ce", "n7csm8", "1sfzo38", "mk22sf", "162dpvp", "1cf928n"], "interview": ["1mmfexj", "16g8psc", "1xpgtzv", "ldl4ey", "1hsla30", "fbvc9e", "acldqb", "kufwf3"], "plan": ["bcl13a", "1uyjvuy", "1gwo2f0", "1r6qr60", "yfhqk1", "19nurx", "16xhh1y", "12afbaf", "1fvv1jp", "94lomm", "11z2h7j"]},
+    previous: {"interviewOriginal": "e2rwm2", "essayOriginal": "j8pv6q", "planEight": "16uh2b1", "planRoman": "1y2a6tv", "core": ["1ckzb2p", "1bmt78j", "1n86994", "lc32xo"], "essay": ["12c83ig", "b4lgpx", "h1w9ce", "n7csm8", "1sfzo38", "mk22sf", "162dpvp", "1cf928n"], "interview": ["1mmfexj", "16g8psc", "1xpgtzv", "ldl4ey", "1hsla30", "fbvc9e", "acldqb", "kufwf3"], "plan": ["bcl13a", "1uyjvuy", "1gwo2f0", "1r6qr60", "yfhqk1", "19nurx", "16xhh1y", "12afbaf", "1fvv1jp", "94lomm", "11z2h7j", "4aen6k"]},
     question: "2027 강원교육의 비전과 지표, 5대 정책의 뜻과 교육지원청의 역할을 설명하시오.",
     focus: "비전은 ‘모두가 빛나는 강원교육’, 지표는 ‘모두의 학교, 특별한 교육’이다. 5대 정책은 강한 학력, 빛나는 진로, 포용교육, 미래교육, 교육공동체를 다룬다.",
     outline: [
@@ -254,8 +255,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제23조(교육과정 등)", "2022 개정 교육과정 총론(교육부 고시 제2022-33호)", "2027 강원교육 주요업무계획(안) 1-1-2 학생역량 진단과 수리력 책임성장"],
-      need: "2022 개정 교육과정이 문해력과 수리력을 모든 학습의 기초소양으로 강조하고 강원학생역량평가가 2027년 전면 시행되어, 진단을 수업으로 잇는 책임교육이 중요해짐",
-      implication: "식으로 낸 문제는 85%가 풀었으나 같은 내용의 문장제는 45%만 풀었고, 초등학교 16교 중 10교가 작은학교여서 원인을 함께 찾고 지도하는 지역 단위의 지원이 필요",
+      need: "2022 개정 교육과정이 문해력·수리력을 기초소양으로 강조하고 강원학생역량평가가 2027년 전면 시행",
+      finding: "식으로 낸 문제는 85%가 풀었으나 같은 내용의 문장제는 45%만 풀었고, 초등학교 16교 중 10교가 작은학교여서 결과를 함께 살필 동료 교사 부족",
+      implication: "진단 결과의 원인을 함께 찾아 수업으로 잇는 지역 단위의 지원 필요",
       goal: "읽고 이해하고 해결하는 힘을 기르는 문해력·수리력 성장 보장",
       rule: "평가는 서열이 아니라 학생의 성장을 돕는 진단 자료로 활용",
       wording: {
@@ -322,7 +324,7 @@ const STUDY_LESSONS = [
       admin: ["3월 역량평가 참여 신청과 7월 결과 활용 계획, 12월 운영 결과 제출", "시행 일정과 결과 활용 자료, 튜터링 신청 방법을 별도 공문으로 안내"],
       effect: "평가를 성장의 자료로 쓰는 문화가 자리 잡고 학교 사이의 학력 격차 완화"
     },
-    previous: {"interviewOriginal": "owthue", "essayOriginal": "ji59n9", "planEight": "a5d3ld", "planRoman": "1wjq6qk", "core": ["bay5ru", "15emd"], "essay": ["7qsyfr", "qjg6oa", "kbnzkj", "n5osx8", "16m41q6", "6j97g3", "97s80z"], "plan": ["14cvia7", "1lmkzzu", "7tgxek", "u4q1e6", "1vy1r09", "4gmt0f", "1q3395h", "5l5ezn", "1hum9bi"], "interview": ["1o4u0ck", "xhgxnp", "o65dij", "156vw4a"]},
+    previous: {"interviewOriginal": "owthue", "essayOriginal": "ji59n9", "planEight": "a5d3ld", "planRoman": "1wjq6qk", "core": ["bay5ru", "15emd"], "essay": ["7qsyfr", "qjg6oa", "kbnzkj", "n5osx8", "16m41q6", "6j97g3", "97s80z"], "plan": ["14cvia7", "1lmkzzu", "7tgxek", "u4q1e6", "1vy1r09", "4gmt0f", "1q3395h", "5l5ezn", "1hum9bi", "13ufy05"], "interview": ["1o4u0ck", "xhgxnp", "o65dij", "156vw4a"]},
     question: "2027년 문해력·수리력 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "강원학생성장진단평가를 끝내고 강원학생역량평가를 전면 시행할 계획이다. 평가는 6월에 하며 초4~중3의 문해·수리·외국어와 중학생의 탐구 영역을 살핀다.",
     outline: [
@@ -478,8 +480,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「학교도서관진흥법」 제15조(독서교육 등)", "제4차 학교도서관진흥기본계획(2024~2028)", "2027 강원교육 주요업무계획(안) 1-1-3 읽고·쓰고·질문하는 문해력 교육"],
-      need: "짧은 영상과 인공지능에 익숙한 환경에서 깊이 읽고 스스로 질문하는 힘이 모든 학습의 바탕이 되면서, 평생 독자를 기르는 공교육의 역할이 커짐",
-      implication: "독서 행사 참여율은 92%이지만 수업에서 책 한 권을 끝까지 읽은 학생은 34%에 그쳐, 행사 중심의 독서교육을 수업에서 읽고 쓰고 질문하는 교육으로 전환할 필요",
+      need: "짧은 영상과 인공지능에 익숙한 환경에서 깊이 읽고 스스로 질문하는 힘을 기르는 공교육의 역할 증대",
+      finding: "독서 행사 참여율은 92%이나 수업에서 책 한 권을 끝까지 읽은 학생은 34%, 읽은 책으로 의견을 나누거나 글을 쓴 학생은 21%에 그침",
+      implication: "행사 중심의 독서교육을 수업에서 읽고 쓰고 질문하는 교육으로 전환 필요",
       goal: "스스로 책을 고르고 질문하며 생각을 넓히는 평생 독자 육성",
       rule: "참여 횟수보다 읽고 쓰고 질문하는 과정과 변화를 중심으로 운영",
       wording: {
@@ -546,7 +549,7 @@ const STUDY_LESSONS = [
       admin: ["학교도서관·독서인문교육 운영 계획을 학교 교육과정에 포함하여 3월에 제출", "한 권 읽기 운영과 학교도서관 지원 일정, 교부 계획을 공문으로 안내"],
       effect: "학교와 지역이 함께 책을 읽는 문화가 자리 잡고 학교 사이의 독서 격차 완화"
     },
-    previous: {"interviewOriginal": "1wbm8ia", "essayOriginal": "adwjc8", "planEight": "1xb70os", "planRoman": "ltxdam", "core": ["il3ers", "ar5fvo"], "essay": ["sjwa7u", "1fevh41", "gqxm3u", "1aslhoc", "n3t8j3", "ua5xf5", "1atjr96", "3vnbsp"], "plan": ["1fri42x", "15lwewj", "182t8bu", "gh6e24", "os7542", "rfj41u", "13lnnkz", "1ks2w9f", "8xzyyp", "11ttoji", "1fghf3q"], "interview": ["1xhu0wl", "i9ymox", "ez066y", "1qo931q"]},
+    previous: {"interviewOriginal": "1wbm8ia", "essayOriginal": "adwjc8", "planEight": "1xb70os", "planRoman": "ltxdam", "core": ["il3ers", "ar5fvo"], "essay": ["sjwa7u", "1fevh41", "gqxm3u", "1aslhoc", "n3t8j3", "ua5xf5", "1atjr96", "3vnbsp"], "plan": ["1fri42x", "15lwewj", "182t8bu", "gh6e24", "os7542", "rfj41u", "13lnnkz", "1ks2w9f", "8xzyyp", "11ttoji", "1fghf3q", "1tikufl"], "interview": ["1xhu0wl", "i9ymox", "ez066y", "1qo931q"]},
     question: "2027년 독서·인문교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "한 학기 한 권 읽기를 초3~고2에 지원하고 1교 1독서 프로그램을 운영할 계획이다. 청소년 전용 공간을 교육문화관 두 곳에 만든다.",
     outline: [
@@ -702,8 +705,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「기초학력 보장법」 제8조 및 같은 법 시행령 제7조", "제1차 기초학력 보장 종합계획(2023~2027)", "2027 강원교육 주요업무계획(안) 1-2-1 체계적인 학력 진단과 맞춤형 학습지원"],
-      need: "「기초학력 보장법」이 모든 학생의 최소 성취를 국가의 책무로 정하고 학습 부진의 원인이 정서와 가정 여건까지 넓어져, 학교를 넘는 다중지원이 요구됨",
-      implication: "12월 검사를 100명 중 64명이 통과했지만 이듬해 3월 60명이 다시 지원 대상이 되고 지도 기록은 17명에게만 전해져, 한 해 단위의 보충에서 학년을 잇는 지원으로 전환할 필요",
+      need: "「기초학력 보장법」이 모든 학생의 최소 성취 보장을 국가의 책무로 정하고, 학습 부진의 원인은 정서와 가정 여건으로 다양화",
+      finding: "지원 대상 100명 중 64명이 12월 검사를 통과했으나 이듬해 3월 60명이 다시 지원 대상이 되었고, 이 가운데 지도 기록이 전해진 학생은 17명(28%)뿐임",
+      implication: "한 해 단위의 보충 지도를 학년을 이어 가는 지원으로 전환 필요",
       goal: "배움에서 소외되지 않고 자신의 속도로 성장하는 학습권 보장",
       rule: "검사 통과가 아니라 다음 학년에서도 이어지는 성장을 목표로 지원",
       wording: {
@@ -770,7 +774,7 @@ const STUDY_LESSONS = [
       admin: ["진단검사 결과와 지원 계획은 4월, 학년 연계 기록은 다음 해 2월까지 정리", "두드림학교 운영과 학습코칭 신청 일정, 인계 서식을 공문으로 안내"],
       effect: "학습 결손을 학교 혼자 감당하지 않는 지역 책임 체계 정착과 교육 격차 완화"
     },
-    previous: {"interviewOriginal": "jbwmy9", "essayOriginal": "gvhq6w", "planEight": "1nqb5v0", "planRoman": "1ndrs06", "core": ["c94dim"], "essay": ["lgqiyi", "bmkc3o", "y9mi2k", "1bhfxam", "1rizlvj"], "plan": ["15oy54h", "z6w9h8", "1nrrt9u", "pclsrl", "1sqmkm9", "14y9uhx", "1rgnelt", "18v5fpb", "jn0ddu", "lxjmnt"], "interview": ["13b4xys", "184fjyq", "j17zag", "13jxgys"]},
+    previous: {"interviewOriginal": "jbwmy9", "essayOriginal": "gvhq6w", "planEight": "1nqb5v0", "planRoman": "1ndrs06", "core": ["c94dim"], "essay": ["lgqiyi", "bmkc3o", "y9mi2k", "1bhfxam", "1rizlvj"], "plan": ["15oy54h", "z6w9h8", "1nrrt9u", "pclsrl", "1sqmkm9", "14y9uhx", "1rgnelt", "18v5fpb", "jn0ddu", "lxjmnt", "cg58d8"], "interview": ["13b4xys", "184fjyq", "j17zag", "13jxgys"]},
     question: "2027년 기초학력 보장 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "초등 기초학력 전담교사를 36명으로 늘리고 ‘강원 채움 ON’ 기초학력지원센터를 새로 운영할 계획이다. 진단검사는 3~4월에, 향상도 검사는 6월·9월·12월에 한다.",
     outline: [
@@ -921,8 +925,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제23조(교육과정 등)", "2022 개정 교육과정 총론(교육부 고시 제2022-33호)", "2027 강원교육 주요업무계획(안) 1-3-3 중학교 교육과정 운영과 성장 지원"],
-      need: "2022 개정 교육과정이 중·고등학교 모든 학년에 적용되고 인공지능 시대에 스스로 질문하고 판단하는 힘이 중요해지면서, 깊이 있는 학습의 정착이 필요",
-      implication: "탐구 수업을 하려고 노력하는 교사는 80%이지만 답안의 근거를 채점하는 교사는 35%에 그쳐, 수업의 변화를 평가까지 이어 주는 지원으로 넓힐 필요",
+      need: "2022 개정 교육과정이 중·고등학교 모든 학년에 적용되어, 스스로 질문하고 판단하는 깊이 있는 학습의 정착 요구",
+      finding: "질문·탐구 수업을 하려고 노력하는 교사는 80%이나 답안의 근거를 채점하는 교사는 35%, 탐구가 평가로 이어진다고 느끼는 학생은 28%에 그침",
+      implication: "수업의 변화를 평가까지 이어 주는 지원으로 확대 필요",
       goal: "질문하고 탐구한 내용을 자기 말로 설명하는 깊이 있는 배움 실현",
       rule: "학교의 자율성을 존중하고 교과별 교사 공동체를 중심으로 추진",
       wording: {
@@ -989,7 +994,7 @@ const STUDY_LESSONS = [
       admin: ["평가계획은 학기 초, 교과별 수업·평가 자료는 12월 초까지 공유", "교육과정-수업-평가 연계 연수 일정과 코칭 신청 방법을 공문으로 안내"],
       effect: "평가에 대한 신뢰를 바탕으로 수업 혁신이 지속되는 학교문화 정착"
     },
-    previous: {"interviewOriginal": "1quk4k4", "essayOriginal": "uf720w", "planEight": "1gfdcz7", "planRoman": "1tvgarn", "core": ["1x5bn4j", "18x5xpv", "d85k94"], "essay": ["1suphx6", "15a8lrt", "1eb0gzu", "10q2416", "1bmm1ot", "gyitoc", "1ui5xcj", "5omxl8", "kgdlpn"], "plan": ["360oyf", "yegt01", "jw1z64", "rj7pi0", "1mrsom8", "mok3oq", "xfhc5r", "16l7w1p", "9knwsz"], "interview": ["1bpa2qo", "1hgpijg", "1vo7296", "11nfwhb", "o0yqo8"]},
+    previous: {"interviewOriginal": "1quk4k4", "essayOriginal": "uf720w", "planEight": "1gfdcz7", "planRoman": "1tvgarn", "core": ["1x5bn4j", "18x5xpv", "d85k94"], "essay": ["1suphx6", "15a8lrt", "1eb0gzu", "10q2416", "1bmm1ot", "gyitoc", "1ui5xcj", "5omxl8", "kgdlpn"], "plan": ["360oyf", "yegt01", "jw1z64", "rj7pi0", "1mrsom8", "mok3oq", "xfhc5r", "16l7w1p", "9knwsz", "y7uib0"], "interview": ["1bpa2qo", "1hgpijg", "1vo7296", "11nfwhb", "o0yqo8"]},
     question: "2027년 교육과정과 수업·평가 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "2022 개정 교육과정이 2027년에 중·고등학교 모든 학년에 적용된다. 배움샘 수업지원단을 운영하고 동학년·동교과 전문적 학습공동체를 지원할 계획이다.",
     outline: [
@@ -1151,8 +1156,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제48조의2(고교학점제 지원 등)", "고교학점제 안착을 위한 지원 대책(교육부, 2026. 1.)", "2027 강원교육 주요업무계획(안) 1-3-4 고등학교 교육과정 운영과 성장 지원"],
-      need: "고교학점제가 모든 학년에 적용되어 학생의 과목 선택이 진로와 직접 이어지지만 읍·면 소규모학교는 교사와 과목이 부족하여, 지역이 함께 선택권을 보장할 필요",
-      implication: "학교에 없는 과목을 희망한 학생의 63%만 신청하고 38%만 이수하여, 과목을 여는 데 그친 지원을 안내와 시간표, 출석 관리까지 이어지는 지원으로 전환할 필요",
+      need: "고교학점제가 모든 학년에 적용되어 과목 선택이 진로와 직접 이어지고, 소규모학교의 과목 선택권 보장이 과제로 대두",
+      finding: "고등학교 5교 중 3교가 한 학년 두 학급 이하이고, 학교에 없는 과목을 희망한 학생의 63%만 신청하고 38%만 이수함",
+      implication: "과목 개설에 그친 지원을 안내와 시간표, 출석 관리까지 넓힐 필요",
       goal: "학교의 규모와 위치에 관계없이 진로에 맞는 과목 선택권 보장",
       rule: "개설 과목의 수보다 학생이 신청하고 끝까지 이수하는 과정을 중시",
       wording: {
@@ -1219,7 +1225,7 @@ const STUDY_LESSONS = [
       admin: ["희망 과목 조사 결과는 5월과 10월, 이수 현황은 학기 말에 제출", "공동교육과정 개설 목록과 교통비, 강사 신청 방법을 공문으로 안내"],
       effect: "학교 사이의 과목 격차가 줄고 지역에서 진로를 준비하는 고교 교육 정착"
     },
-    previous: {"interviewOriginal": "yu56oz", "essayOriginal": "s3a63i", "planEight": "1du9n0s", "planRoman": "1p2itxx", "core": ["2jqxlq", "143bjib", "4yc4og", "xxuim7"], "essay": ["tp5s0u", "a4vpil", "6idr6i", "1t38g13", "1nk8lzd", "7xe18k", "1t6kkil"], "plan": ["lvotdq", "xfl2wd", "1l6n374", "85ynp0", "7fqvof", "11r4dtx", "15qeppd", "1t37xyn", "19we7f1", "1827i9l", "5n3rwt"], "interview": ["15jmym0", "1oghini", "z5i9jv", "2slqzr", "1tgbeco", "1jvuuyw"]},
+    previous: {"interviewOriginal": "yu56oz", "essayOriginal": "s3a63i", "planEight": "1du9n0s", "planRoman": "1p2itxx", "core": ["2jqxlq", "143bjib", "4yc4og", "xxuim7"], "essay": ["tp5s0u", "a4vpil", "6idr6i", "1t38g13", "1nk8lzd", "7xe18k", "1t6kkil"], "plan": ["lvotdq", "xfl2wd", "1l6n374", "85ynp0", "7fqvof", "11r4dtx", "15qeppd", "1t37xyn", "19we7f1", "1827i9l", "5n3rwt", "9udao5"], "interview": ["15jmym0", "1oghini", "z5i9jv", "2slqzr", "1tgbeco", "1jvuuyw"]},
     question: "2027년 고교학점제 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "2022 개정 교육과정이 2027년에 고등학교 모든 학년에 적용된다. 학생 설계 교육과정 ‘내일-온(ON) 빛나는 1학점’은 10교에서 시범 운영할 계획이다.",
     outline: [
@@ -1371,8 +1377,9 @@ const STUDY_LESSONS = [
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제23조(교육과정 등)", "강원특별자치도교육청 국제 바칼로레아 프로그램 활성화에 관한 조례", "2027 강원교육 주요업무계획(안) 1-3-6 깊이 있는 배움을 지원하는 교육과정"],
-      need: "정답을 고르는 학습에서 개념을 이해하고 탐구하는 학습으로 교육의 방향이 바뀌고, 강원교육이 2027년 국제 바칼로레아 시범 도입의 기반을 마련하게 됨",
-      implication: "탐구 수업을 해 보고 싶다는 교사는 두 학교 모두 많지만 동료와 수업을 함께 설계한 교사는 시범 준비 학교 80%, 일반 학교 20%로 차이가 커, 공동 연구를 지역 전체로 넓힐 필요",
+      need: "정답을 고르는 학습에서 개념을 이해하고 탐구하는 학습으로 교육의 방향이 바뀌고, 강원교육이 2027년 국제 바칼로레아 시범 도입 기반 마련",
+      finding: "탐구 수업을 해 보고 싶다는 교사는 두 학교 모두 많으나, 동료와 수업을 함께 설계한 교사는 시범 준비 학교 80%, 일반 학교 20%로 차이가 큼",
+      implication: "시범 준비 학교의 공동 수업 연구를 지역의 모든 학교로 확산 필요",
       goal: "개념을 이해하고 새로운 상황에 적용하는 깊이 있는 배움 실현",
       rule: "시범 도입의 성과를 일반 학교의 수업 개선으로 연결",
       wording: {
@@ -1439,7 +1446,7 @@ const STUDY_LESSONS = [
       admin: ["교원 연구회와 관심학교 희망 여부는 4월, 수업 자료는 12월까지 제출", "도교육청 공모 일정과 연수, 공동 연구일 운영 방법을 공문으로 안내"],
       effect: "시범학교의 경험이 지역의 공동 자산이 되고 학교 사이의 수업 격차 완화"
     },
-    previous: {"interviewOriginal": "rthfih", "essayOriginal": "op9itp", "planEight": "lu5yjo", "planRoman": "mm31sz", "core": ["1mjc1bt", "nx7qbk"], "essay": ["zr1c8o", "1ije8vv", "1c9716o", "14gdn3c", "12nd15z", "1831dkn", "1k3pkxz"], "plan": ["t0uob4", "4gm011", "1exho1e", "1ymtjdd", "1bhb4aq", "19ey1jq", "1qnsoro", "1hae9eu", "ln2cms", "ozqa9"], "interview": ["17ra99n", "1f0ky5t", "1hlw0a2", "1stfnjm", "jyzqbq", "kss5gx"]},
+    previous: {"interviewOriginal": "rthfih", "essayOriginal": "op9itp", "planEight": "lu5yjo", "planRoman": "mm31sz", "core": ["1mjc1bt", "nx7qbk"], "essay": ["zr1c8o", "1ije8vv", "1c9716o", "14gdn3c", "12nd15z", "1831dkn", "1k3pkxz"], "plan": ["t0uob4", "4gm011", "1exho1e", "1ymtjdd", "1bhb4aq", "19ey1jq", "1qnsoro", "1hae9eu", "ln2cms", "ozqa9", "t0qpob"], "interview": ["17ra99n", "1f0ky5t", "1hlw0a2", "1stfnjm", "jyzqbq", "kss5gx"]},
     question: "2027년 국제 바칼로레아(IB) 시범 도입의 핵심 내용과 추진 일정, 교육지원청의 역할을 설명하시오.",
     focus: "2027년에 기반을 만들고 2028년에 도입해 2029~2030년에 운영할 계획이다. 관심학교의 수는 계획안의 본문에 10교, 부록에 5교로 달라 최종 공고를 확인해야 한다.",
     outline: [
@@ -1593,8 +1600,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「학교안전사고 예방 및 보상에 관한 법률」 제10조의4", "제4차 학교안전사고 예방 기본계획(2025~2027)", "2027 강원교육 주요업무계획(안) 1-3-6 깊이 있는 배움을 지원하는 교육과정"],
-      need: "교실을 넘어 삶과 연결된 배움이 강조되는 한편 안전사고의 책임에 대한 부담으로 현장체험학습이 위축되어, 교육청이 안전과 준비를 함께 책임질 필요성이 커짐",
-      implication: "40개 학교 가운데 55%가 체험학습을 줄이거나 없앴고 교사의 49%는 계약과 답사 등 준비 업무를 부담으로 꼽아, 학교에 맡겨진 준비를 교육지원청이 덜어 주는 체계로 전환할 필요",
+      need: "삶과 연결된 배움이 강조되나 안전사고 책임의 부담으로 현장체험학습이 위축되어, 안전과 준비에 대한 교육청의 책임 증대",
+      finding: "40개 학교 중 22교(55%)가 현장체험학습을 줄이거나 없앴고, 교사의 49%는 계약과 답사 등 준비 업무를 부담으로 꼽음",
+      implication: "학교에 맡겨진 준비를 교육지원청이 덜어 주는 체계로 전환 필요",
       goal: "지역과 가정 형편에 관계없이 안전하게 누리는 체험 기회 보장",
       rule: "안전을 이유로 줄이기보다 안전하게 할 수 있는 여건을 먼저 마련",
       wording: {
@@ -1661,7 +1669,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["연간 운영 계획은 3월, 학교별 안전 점검표는 출발 2주 전까지 제출", "체험처 점검 결과와 계약 지원, 보조인력 신청 방법을 공문으로 안내"],
       effect: "학교가 홀로 지던 부담을 지역이 나누어 현장체험학습에 대한 신뢰 회복"
     },
-    previous: {"interviewOriginal": "lveki9", "essayOriginal": "kp4r9x", "planEight": "ctzgs2", "planRoman": "1fepuph", "core": ["31mc8i"], "essay": ["c30eq0", "1y5kmrb", "71474i", "1u4qt2l", "1l2l1dn", "1jr61c8", "14q876q", "1du8qud", "1bbwsgs"], "plan": ["a10itj", "1l4fv2l", "1iopgfz", "a2di0w", "1xh7hw6", "1p55oql", "14flm4f", "1ahtu8d", "r33ied", "eepn39"], "interview": ["1xo9jf0", "1fizimd", "2k2u3", "1pk5fhq"]},
+    previous: {"interviewOriginal": "lveki9", "essayOriginal": "kp4r9x", "planEight": "ctzgs2", "planRoman": "1fepuph", "core": ["31mc8i"], "essay": ["c30eq0", "1y5kmrb", "71474i", "1u4qt2l", "1l2l1dn", "1jr61c8", "14q876q", "1du8qud", "1bbwsgs"], "plan": ["a10itj", "1l4fv2l", "1iopgfz", "a2di0w", "1xh7hw6", "1p55oql", "14flm4f", "1ahtu8d", "r33ied", "eepn39", "1tetky3"], "interview": ["1xo9jf0", "1fizimd", "2k2u3", "1pk5fhq"]},
     question: "2027년 현장체험학습 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "도교육청이 현장체험학습 지원센터를 운영하고 교육지원청은 테마학습여행지원단을 꾸릴 계획이다. 직속기관 11곳과 연계한 1일형·숙박형 프로그램도 지원한다.",
     outline: [
@@ -1811,8 +1819,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「진로교육법」 제11조(진로상담)", "2028 대학입시제도 개편 확정안(교육부, 2023. 12.)", "2027 강원교육 주요업무계획(안) 1-4-1 대입 진학 지원체계 고도화"],
-      need: "2028 대입 개편과 고교학점제로 과목 선택과 대입 준비가 1학년부터 이어지게 되었으나 군 지역은 진학 정보와 전문 인력이 부족하여, 공교육의 진학 지원이 중요해짐",
-      implication: "전문가 상담을 받은 학생 가운데 과목을 고르기 전에 상담한 학생은 31%이고 담임교사는 상담 내용을 알지 못하는 때가 많아, 횟수보다 시기와 연결 방식을 바꿀 필요",
+      need: "2028 대입 개편과 고교학점제로 1학년 과목 선택부터 대입 준비 시작",
+      finding: "대입전문교사가 없는 학교가 3교이고, 전문가 상담을 받은 학생 중 과목 선택 전에 받은 학생은 31%, 담임교사가 내용을 아는 학생은 25%에 그침",
+      implication: "상담 횟수 확대보다 상담 시기와 학교 연계 방식의 개선 필요",
       goal: "지역에 관계없이 자신의 진로에 맞게 진학을 설계할 기회 보장",
       rule: "학교의 진학 지도를 중심에 두고 외부 전문가가 이를 뒷받침",
       wording: {
@@ -1879,7 +1888,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 상담 일정은 3월, 운영 결과와 개선 의견은 12월까지 제출", "권역 상담과 연수 일정, 대입지원단 신청 방법을 별도 공문으로 안내"],
       effect: "사교육에 기대지 않고 학교에서 준비하는 진학 문화와 지역 간 정보 격차 완화"
     },
-    previous: {"interviewOriginal": "wax49r", "essayOriginal": "vhjwd7", "planEight": "137a2fg", "planRoman": "48ryzu", "core": ["evmvvk", "etc78s"], "essay": ["1opxow0", "vakmga", "zws9u4", "a2wpk6", "1ongqfq", "tom8tu", "bf3gq1", "1l9hpdn"], "plan": ["4cpot0", "922fcv", "1ayn5b7", "29qmfp", "1dz22xf", "v7x9v8", "13g5yi3", "1in1e7z", "2ai65p", "1hwft9y", "fpzj3b"], "interview": ["1ihav7n", "fyfwet", "8x9w55", "1sfhghu"]},
+    previous: {"interviewOriginal": "wax49r", "essayOriginal": "vhjwd7", "planEight": "137a2fg", "planRoman": "48ryzu", "core": ["evmvvk", "etc78s"], "essay": ["1opxow0", "vakmga", "zws9u4", "a2wpk6", "1ongqfq", "tom8tu", "bf3gq1", "1l9hpdn"], "plan": ["4cpot0", "922fcv", "1ayn5b7", "29qmfp", "1dz22xf", "v7x9v8", "13g5yi3", "1in1e7z", "2ai65p", "1hwft9y", "fpzj3b", "1ph8r04"], "interview": ["1ihav7n", "fyfwet", "8x9w55", "1sfhghu"]},
     question: "2027년 대입 진학 지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "권역별 진학지원센터와 대입지원관 9명을 운영하고 대입전문교사를 30교에 둘 계획이다. 앞으로 학교마다 한 명씩 두도록 단계적으로 넓힌다.",
     outline: [
@@ -2036,8 +2045,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「진로교육법」 제18조(진로체험 지원)", "교육혁신선도지역 기본계획(교육부, 2026)", "2027 강원교육 주요업무계획(안) 2-1-2 미래성장 진로특구와 지역 학습생태계"],
-      need: "학령인구 감소와 청년 유출로 지역의 지속 가능성이 흔들리면서, 교육청과 지자체, 대학이 함께 지역에서 배우고 성장하는 길을 여는 일이 중요해짐",
-      implication: "지역 연계 프로그램을 신청해 본 학생은 22%이며 활동 장소를 오가는 차가 없거나 배우고 싶은 내용이 없다는 까닭이 많아, 시설을 짓고 모집하는 방식에서 학생의 제안으로 설계하는 방식으로 전환할 필요",
+      need: "학령인구 감소와 청년 유출로 지역의 지속가능성이 흔들려, 교육청과 지자체, 대학이 지역에서 성장하는 길을 함께 열 필요성 증대",
+      finding: "지역 연계 프로그램을 신청해 본 학생은 22%이고, 신청하지 않은 까닭은 오가는 차가 없어서 128명, 배우고 싶은 것이 없어서 104명 순임",
+      implication: "시설과 모집 중심의 운영을 학생의 제안으로 설계하는 방식으로 전환 필요",
       goal: "지역 안에서 관심을 발견하고 진로를 키우는 성장 기회 보장",
       rule: "시설과 참여 인원보다 학생의 제안과 지속적인 참여를 우선",
       wording: {
@@ -2104,7 +2114,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학생 제안과 참여 희망은 4월, 활동 결과는 12월까지 정리하여 제출", "프로그램 목록과 차량, 강사 신청 방법을 하나로 묶어 공문으로 안내"],
       effect: "지역이 학생의 성장을 함께 책임지고 배움이 지역에 머무는 선순환 형성"
     },
-    previous: {"interviewOriginal": "z9mk46", "essayOriginal": "12eq5na", "planEight": "ljdy6", "planRoman": "1fvvi9y", "core": ["oif74z", "t0qz9j"], "essay": ["19q118h", "1hz5od1", "1pajhtg", "1cn7y03", "qrtehb", "zlwuh2", "1xhpp4g", "p9mj8h", "88ehqv"], "plan": ["iescx", "qz8ilp", "1nupzvg", "s0illw", "10mgkby", "w9kwpz", "1esdir1", "1vq8ggr", "1u7ngqe", "1rjhmex", "1m3faj8"], "interview": ["16025f8", "5q5kgf", "1qowzeq", "1a8hc6j", "dygdsh"]},
+    previous: {"interviewOriginal": "z9mk46", "essayOriginal": "12eq5na", "planEight": "ljdy6", "planRoman": "1fvvi9y", "core": ["oif74z", "t0qz9j"], "essay": ["19q118h", "1hz5od1", "1pajhtg", "1cn7y03", "qrtehb", "zlwuh2", "1xhpp4g", "p9mj8h", "88ehqv"], "plan": ["iescx", "qz8ilp", "1nupzvg", "s0illw", "10mgkby", "w9kwpz", "1esdir1", "1vq8ggr", "1u7ngqe", "1rjhmex", "1m3faj8", "bei46x"], "interview": ["16025f8", "5q5kgf", "1qowzeq", "1a8hc6j", "dygdsh"]},
     question: "2027년 지역 연계 인재 성장 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "교육발전특구의 새 이름은 교육혁신선도지역이며 8개 시·군에서 운영한다. 별도 사업인 미래성장 진로특구는 5개 시·군 이내에서 시범 운영하고 2028년에 본격 추진할 예정이다.",
     outline: [
@@ -2263,8 +2273,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「진로교육법」 제12조(진로체험 교육과정 편성·운영 등)", "진로교육 활성화 방안(2023~2027)", "2027 강원교육 주요업무계획(안) 2-2-2 진로 설계와 체험 중심 진로교육"],
-      need: "산업과 직업이 빠르게 변하고 학생이 배울 과목을 직접 고르게 되면서, 직업 정보를 아는 데서 나아가 스스로 진로를 설계하는 힘을 기르는 일이 중요해짐",
-      implication: "체험에서 알아볼 것을 스스로 정한 학생은 24%, 체험을 과목이나 동아리 선택에 활용한 학생은 14%에 머물러, 일회성 체험을 준비와 성찰, 기록으로 이어지는 교육으로 바꿀 필요",
+      need: "산업과 직업이 빠르게 변하고 학생이 배울 과목을 직접 고르게 되어, 스스로 진로를 설계하는 힘의 중요성 증대",
+      finding: "체험에서 알아볼 것을 스스로 정한 학생은 24%, 체험을 과목이나 동아리, 진학 선택에 활용한 학생은 14%에 그침",
+      implication: "일회성 체험을 준비와 성찰, 기록으로 이어지는 진로교육으로 전환 필요",
       goal: "자신을 이해하고 스스로 길을 찾는 진로 설계 역량 함양",
       rule: "체험 횟수보다 체험 전의 질문과 체험 뒤의 성찰을 중시",
       wording: {
@@ -2331,7 +2342,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교 진로교육계획은 3월, 체험 운영과 상담 결과는 12월까지 제출", "체험처 목록과 신청 기간, 이동 지원 방법을 학기마다 공문으로 안내"],
       effect: "학교급과 지역이 함께 학생의 성장을 이어 가는 진로교육 체계 정착"
     },
-    previous: {"interviewOriginal": "1a8x8gz", "essayOriginal": "16qtlzq", "planEight": "1r9xd9i", "planRoman": "1d0xjoe", "core": ["1wesnuw", "ll55pg"], "essay": ["1s5tkz2", "9nszsu", "yq28mh", "xh74sb", "z8gca", "65mj2x", "pfmk2z", "tx9706", "1pacfdx"], "plan": ["18j94wu", "gs0ph0", "nsq9mt", "14q2rgd", "1lrxxco", "m5qnfs", "1fnhgi3", "kzd122", "11lnix4", "1oowopb"], "interview": ["49vbd7", "1tgicjr", "1318zua", "igz0nv"]},
+    previous: {"interviewOriginal": "1a8x8gz", "essayOriginal": "16qtlzq", "planEight": "1r9xd9i", "planRoman": "1d0xjoe", "core": ["1wesnuw", "ll55pg"], "essay": ["1s5tkz2", "9nszsu", "yq28mh", "xh74sb", "z8gca", "65mj2x", "pfmk2z", "tx9706", "1pacfdx"], "plan": ["18j94wu", "gs0ph0", "nsq9mt", "14q2rgd", "1lrxxco", "m5qnfs", "1fnhgi3", "kzd122", "11lnix4", "1oowopb", "133hvhs"], "interview": ["49vbd7", "1tgicjr", "1318zua", "igz0nv"]},
     question: "2027년 진로교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "지역 진로체험지원센터 18곳을 운영하고 진로활동 이력 관리 플랫폼을 구축할 계획이다. 인공지능, 실용예술, 동계해양체육 분야 고등학교의 설립 기반도 마련한다.",
     outline: [
@@ -2483,8 +2494,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「직업교육훈련 촉진법」 제12조(직업교육훈련과정의 편성)", "중등직업교육 발전방안(교육부, 2023. 8.)", "2027 강원교육 주요업무계획(안) 2-3-2 미래산업 맞춤형 직업계고 교육과정 운영"],
-      need: "산업 구조가 빠르게 바뀌고 학령인구가 줄어들면서, 지역산업의 요구에 응답하면서도 학생이 오래 성장할 기초를 다지는 직업교육이 필요해짐",
-      implication: "졸업생의 64%가 도면 읽기와 고장 원인 찾기 같은 기초를 더 배우지 못한 점을 아쉬워하고 취업자의 30%가 1년 안에 그만두어, 장비 중심의 실습을 기초와 적응력을 함께 기르는 교육으로 바꿀 필요",
+      need: "산업 구조가 빠르게 바뀌고 학령인구가 줄어, 지역산업의 요구에 응답하면서 학생의 기초를 다지는 직업교육의 중요성 증대",
+      finding: "졸업생의 64%가 도면 읽기, 고장 원인 찾기 같은 기초를 더 배우지 못한 점을 아쉬워하고, 취업자의 30%가 1년 안에 그만둠",
+      implication: "장비 중심의 실습을 기초와 적응력을 함께 기르는 교육으로 전환 필요",
       goal: "전공 기초와 현장 적응력을 갖춘 직업인으로의 성장 지원",
       rule: "지역산업의 수요와 학생의 장기적인 성장을 함께 고려",
       wording: {
@@ -2551,7 +2563,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학과별 교육과정과 실습 안전 계획은 3월, 취업과 적응 현황은 11월까지 제출", "학과 개편과 공동실습소, 직무연수 신청 일정을 별도 공문으로 안내"],
       effect: "직업교육에 대한 신뢰가 높아지고 지역 인재가 정착하는 기반 형성"
     },
-    previous: {"interviewOriginal": "bd1dsu", "essayOriginal": "1n2muac", "planEight": "13mne09", "planRoman": "1a7zzwr", "core": ["in9prx", "fi17ht", "1cp0vyt"], "essay": ["1pwl2xk", "1chpis1", "aziusx", "1rcl2ak", "rp5916", "o8oq10", "dgor3f", "kbjkmq"], "plan": ["w2bejx", "gcyi0a", "1gtjtgy", "194qafw", "106dpt6", "a8edke", "18i7ian", "yc3iqd", "941phf", "1y049qf", "eo7zg1"], "interview": ["9gljed", "1vyyj6t", "1mn5axt", "13nbdds", "fsgj5q"]},
+    previous: {"interviewOriginal": "bd1dsu", "essayOriginal": "1n2muac", "planEight": "13mne09", "planRoman": "1a7zzwr", "core": ["in9prx", "fi17ht", "1cp0vyt"], "essay": ["1pwl2xk", "1chpis1", "aziusx", "1rcl2ak", "rp5916", "o8oq10", "dgor3f", "kbjkmq"], "plan": ["w2bejx", "gcyi0a", "1gtjtgy", "194qafw", "106dpt6", "a8edke", "18i7ian", "yc3iqd", "941phf", "1y049qf", "eo7zg1", "1qetep3"], "interview": ["9gljed", "1vyyj6t", "1mn5axt", "13nbdds", "fsgj5q"]},
     question: "2027년 직업교육 정책의 핵심 사업과 달라지는 점, 교육청의 역할을 설명하시오.",
     focus: "직업계고 3교에 6개 학과의 신설을 추진하고 지역특화 특성화고 1교를 새로 발굴할 계획이다. 협약형 특성화고 사업은 교육부 공모와 교육청 자체 사업을 연계해 추진한다.",
     outline: [
@@ -2704,8 +2716,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「과학·수학·정보 교육 진흥법」 제5조(국가와 지방자치단체의 임무)", "과학·수학·정보·융합 교육 종합계획(2025~2029)", "2027 강원교육 주요업무계획(안) 2-4-1 탐구와 융합 중심 과학교육 활성화"],
-      need: "인공지능과 첨단기술의 시대에 스스로 문제를 찾아 탐구하는 힘이 모든 학생에게 필요한 기초 역량이 되고, 잠재력을 일찍 발견하는 공교육의 역할이 커짐",
-      implication: "스스로 실험을 계획해 본 학생은 두 지역 모두 30%를 밑돌고 발명교실 참여율은 15%포인트 벌어져, 교실 수업의 탐구를 강화하면서 읍·면 학생의 기회를 넓힐 필요",
+      need: "인공지능과 첨단기술의 시대에 스스로 문제를 찾아 탐구하는 힘이 모든 학생의 기초 역량으로 부상",
+      finding: "스스로 실험을 계획해 본 학생은 시 지역 29%, 읍·면 지역 27%에 그치고, 발명교실과 과학 행사 참여율은 21%와 6%로 15%포인트 차이",
+      implication: "교실 수업의 탐구를 강화하고 읍·면 지역 학생의 참여 기회 확대 필요",
       goal: "모든 학생이 탐구를 즐기고 저마다의 잠재력을 발견할 기회 보장",
       rule: "모든 학생의 탐구 수업을 바탕으로 심화와 영재교육을 연결",
       wording: {
@@ -2772,7 +2785,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["과학실 안전점검 결과는 4월, 탐구 수업과 추천 결과는 12월까지 제출", "찾아가는 발명교실과 영재교육 선발, 교구 대여 일정을 공문으로 안내"],
       effect: "사는 곳에 따라 달라지던 과학·영재교육의 기회 차이 완화"
     },
-    previous: {"interviewOriginal": "1f1ijoq", "essayOriginal": "6t4cec", "planEight": "xqd2j2", "planRoman": "13n6akd", "core": ["pei42c", "1tg5i49"], "essay": ["393nfj", "h7k8wv", "pv9ecx", "32ifad", "g09c9d", "5ao0cy", "9zvvmf", "1hqoegv"], "plan": ["10q3ogd", "nqohkv", "z3je3g", "p6km4l", "axbs0k", "1jx6fcy", "vgdmn6", "170b4pc", "yhu6pb", "1tnd6j9"], "interview": ["1d9kq9x", "vs9e5d", "1ubq4w8", "chtx0c", "11m6w8v"]},
+    previous: {"interviewOriginal": "1f1ijoq", "essayOriginal": "6t4cec", "planEight": "xqd2j2", "planRoman": "13n6akd", "core": ["pei42c", "1tg5i49"], "essay": ["393nfj", "h7k8wv", "pv9ecx", "32ifad", "g09c9d", "5ao0cy", "9zvvmf", "1hqoegv"], "plan": ["10q3ogd", "nqohkv", "z3je3g", "p6km4l", "axbs0k", "1jx6fcy", "vgdmn6", "170b4pc", "yhu6pb", "1tnd6j9", "1o527yg"], "interview": ["1d9kq9x", "vs9e5d", "1ubq4w8", "chtx0c", "11m6w8v"]},
     question: "2027년 과학·융합·영재교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "미래형 융합교육(STEAM) 선도학교를 새로 운영하고 지능형 과학실+를 30교에 구축할 계획이다. 영재교육은 소외계층을 20% 우선 선발하고 학교 밖 청소년에게도 기회를 넓힌다.",
     outline: [
@@ -2926,8 +2939,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「문화예술교육 지원법」 제15조 및 「학교체육 진흥법」 제10조", "제3차 학교체육 진흥 기본계획(2024~2028)", "2027 강원교육 주요업무계획(안) 2-5 예술과 체육으로 재능과 가능성을 키우겠습니다"],
-      need: "학생의 체력과 정서, 관계를 회복하는 데 예술과 체육의 가치가 커지면서, 일부의 재능을 넘어 모든 학생이 일상에서 누리는 교육으로 넓히는 일이 중요해짐",
-      implication: "전체의 12%인 대표 학생이 방과후 강사 시간의 72%를 쓰고 학생의 38%는 하고 싶어도 참여하지 못해, 재능 지원을 지키면서 모두를 위한 시간과 공간을 마련할 필요",
+      need: "체력과 정서, 관계의 회복에 예술·체육의 가치가 커져, 모든 학생이 일상에서 누리는 교육으로 확대 요구",
+      finding: "전체의 12%인 대표 학생이 방과후 강사 시간의 72%를 쓰고, 학생의 38%는 하고 싶은 활동에 참여하지 못함",
+      implication: "재능 지원을 지키면서 모든 학생을 위한 시간과 공간 마련 필요",
       goal: "누구나 한 가지 이상의 예술과 운동을 즐기는 학교생활 보장",
       rule: "처음 참여하는 학생의 기회를 먼저 확보하고 재능 성장을 지원",
       wording: {
@@ -2994,7 +3008,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 예술·체육 운영 계획은 3월, 참여 현황은 학기 말마다 제출", "강사와 악기, 지역 시설 이용 신청 방법을 묶어 별도 공문으로 안내"],
       effect: "소수의 성과를 넘어 모두가 누리는 예술·체육 문화가 학교와 지역에 정착"
     },
-    previous: {"interviewOriginal": "1hun5wm", "essayOriginal": "1kht84s", "planEight": "1ktorzx", "planRoman": "8qctaj", "core": ["ej53ls", "1jj1xar"], "essay": ["1soq6g8", "mnyq4p", "z47hat", "d2ydmn", "17xux9p", "dpxp6s", "m4jdlj", "pluzeb", "1v78tjz"], "interview": ["ts3ozl", "w3rwwu", "ad59or", "xycs1u", "urniit"], "plan": ["l3mepd", "17zza61", "1km5pwx", "1e76mxi", "aw8ix5", "1j3a5ss", "4o9uy0", "1uxieyu", "j6k1h0", "ksbbsg"]},
+    previous: {"interviewOriginal": "1hun5wm", "essayOriginal": "1kht84s", "planEight": "1ktorzx", "planRoman": "8qctaj", "core": ["ej53ls", "1jj1xar"], "essay": ["1soq6g8", "mnyq4p", "z47hat", "d2ydmn", "17xux9p", "dpxp6s", "m4jdlj", "pluzeb", "1v78tjz"], "interview": ["ts3ozl", "w3rwwu", "ad59or", "xycs1u", "urniit"], "plan": ["l3mepd", "17zza61", "1km5pwx", "1e76mxi", "aw8ix5", "1j3a5ss", "4o9uy0", "1uxieyu", "j6k1h0", "ksbbsg", "6xxkim"]},
     question: "2027년 학교 예술·체육교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "1학생 1예술활동을 넓히고 강릉권에 문화예술교육센터를 먼저 세울 계획이다. 저체력 학생의 건강체력교실과 학교스포츠클럽은 모든 학교가 반드시 운영한다.",
     outline: [
@@ -3146,8 +3160,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「교육기본법」 제29조(국제교육)", "강원특별자치도교육청 국제교류협력에 관한 조례", "2027 강원교육 주요업무계획(안) 2-6-1 세계와 소통하는 국제화 교육"],
-      need: "인공지능 번역이 일상화된 시대에 외국어교육의 목적이 지식 습득에서 다른 문화의 사람과 소통하고 협력하는 힘으로 옮겨 가면서, 공교육의 고른 지원이 중요해짐",
-      implication: "원격 영어 수업에서 자기 말을 한 학생은 33%에 그쳤지만 편지 교류에서는 모든 학생이 쓰려고 하여, 듣고 따라 하는 수업을 실제 상대와 소통하는 수업으로 바꿀 필요",
+      need: "인공지능 번역의 일상화로 외국어교육의 목적이 지식 습득에서 다른 문화의 사람과 소통하고 협력하는 힘으로 이동",
+      finding: "원격 영어 수업 40분 중 학생이 하고 싶은 말을 한 시간은 3분(8%)이고 12명 중 4명(33%)만 말했으나, 편지 교류에서는 12명 모두 답장을 쓰겠다고 함",
+      implication: "듣고 따라 하는 수업을 실제 상대와 소통하는 수업으로 전환 필요",
       goal: "외국어로 자신의 생각을 나누고 다른 문화를 존중하는 소통 역량 함양",
       rule: "일부 학생의 방문 교류보다 모든 학급의 수업 속 교류를 우선",
       wording: {
@@ -3214,7 +3229,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["원격수업과 교류 희망 신청은 3월, 운영 결과와 학생 결과물은 12월까지 제출", "국제교육원의 원격수업과 교류 프로그램 일정을 묶어 공문으로 안내"],
       effect: "방문 교류의 기회가 적은 학교에서도 세계와 만나는 교육 여건 조성"
     },
-    previous: {"interviewOriginal": "59yf49", "essayOriginal": "nwyatu", "planEight": "1prj465", "planRoman": "gsoocy", "core": ["15ftcxc", "1l8xolw"], "essay": ["1wwjfj5", "dodaqk", "22skio", "13311b9", "p0clry", "buws49", "d5vg6c"], "plan": ["u61xtk", "100rejw", "y8ntnq", "1vsoffb", "z6s3t7", "myi3kn", "xfroy1", "1pg7teg", "ifv5ba", "rd0hhc"], "interview": ["15y2sq8", "kftgjc", "mzliqa", "1ewqxhp", "zauv1k"]},
+    previous: {"interviewOriginal": "59yf49", "essayOriginal": "nwyatu", "planEight": "1prj465", "planRoman": "gsoocy", "core": ["15ftcxc", "1l8xolw"], "essay": ["1wwjfj5", "dodaqk", "22skio", "13311b9", "p0clry", "buws49", "d5vg6c"], "plan": ["u61xtk", "100rejw", "y8ntnq", "1vsoffb", "z6s3t7", "myi3kn", "xfroy1", "1pg7teg", "ifv5ba", "rd0hhc", "pz0gyn"], "interview": ["15y2sq8", "kftgjc", "mzliqa", "1ewqxhp", "zauv1k"]},
     question: "2027년 외국어교육과 국제교류 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "영어캠프와 영어놀이터를 초등학교 100교에, 원격화상영어수업을 40교에 지원할 계획이다. 외국어교육특구에서는 ‘외국어 3천 시간 프로젝트’를 운영한다. 인도네시아 디지털교육 지원 사업은 끝난다.",
     outline: [
@@ -3368,8 +3383,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「유아교육법」 제27조 및 「아동복지법」 제44조의2", "2026년 온동네 초등돌봄·교육 추진 방안(교육부, 2026. 2.)", "2027 강원교육 주요업무계획(안) 3-1-3 지역 연계 돌봄과 공공 방과후학교"],
-      need: "맞벌이 가정의 증가와 저출생으로 돌봄이 가정의 책임에서 사회의 책무로 바뀌고 유보통합이 추진되면서, 학교와 지역이 아이의 하루를 함께 책임질 필요성이 커짐",
-      implication: "돌봄 정원의 80%만 이용하는데도 신청한 학생의 18%가 저녁돌봄 미개설과 이동, 신청 시기 때문에 포기하여, 지역이 함께 여는 돌봄으로 넓힐 필요",
+      need: "맞벌이 가정의 증가와 저출생으로 돌봄이 사회의 책무가 되고 유보통합이 추진되어, 학교와 지역의 공동 책임 확대",
+      finding: "돌봄 정원의 80%만 이용하는데도, 신청한 학생의 18%(35명)가 저녁돌봄 미개설과 이동 수단, 신청 시기 때문에 포기함",
+      implication: "학교별 운영을 넘어 지역이 함께 여는 돌봄으로 확대 필요",
       goal: "모든 아이가 안전하고 끊김 없는 돌봄 속에서 성장하도록 보장",
       rule: "남은 자리 수가 아니라 아이의 하루와 보호자의 근무 시간을 기준으로 운영",
       wording: {
@@ -3436,7 +3452,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["돌봄 수요 조사 결과는 2월과 9월, 이용 현황은 매월 정리하여 제출", "기관별 운영 시간과 신청 방법, 차량 노선을 하나로 묶어 공문으로 안내"],
       effect: "가정의 돌봄 부담이 줄고 지역이 함께 아이를 키우는 문화 확산"
     },
-    previous: {"interviewOriginal": "mnwk2c", "essayOriginal": "a9u13i", "planEight": "fqghs8", "planRoman": "1o469s4", "core": ["11zty1z", "10ug7bg", "17yleog"], "essay": ["szw6ad", "ny6voi", "1dihhst", "1qyonyk", "gcfwbe", "ujmhi1"], "plan": ["1ygqcns", "a33cgu", "x1tq4i", "nngtt2", "47msz5", "1xadzh7", "1opt2su", "tkhugs", "18cv9kh", "1jj69ro", "1d93mqi"], "interview": ["1ezil86", "1iz0w9k", "l05im9", "j7m0rx"]},
+    previous: {"interviewOriginal": "mnwk2c", "essayOriginal": "a9u13i", "planEight": "fqghs8", "planRoman": "1o469s4", "core": ["11zty1z", "10ug7bg", "17yleog"], "essay": ["szw6ad", "ny6voi", "1dihhst", "1qyonyk", "gcfwbe", "ujmhi1"], "plan": ["1ygqcns", "a33cgu", "x1tq4i", "nngtt2", "47msz5", "1xadzh7", "1opt2su", "tkhugs", "18cv9kh", "1jj69ro", "1d93mqi", "1tgfzjy"], "interview": ["1ezil86", "1iz0w9k", "l05im9", "j7m0rx"]},
     question: "2027년 유보통합과 돌봄·방과후 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "‘늘봄·방과후학교’의 이름이 ‘돌봄·방과후’로 바뀐다. 통합 돌봄시스템을 초등학교 90교에서 운영하고, 영유아를 위한 거점 특화형·연계형 돌봄을 새로 시작할 계획이다.",
     outline: [
@@ -3597,8 +3613,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「장애인 등에 대한 특수교육법」 제21조(통합교육)", "제6차 특수교육 발전 5개년 계획(2023~2027)", "2027 강원교육 주요업무계획(안) 1-3-5 특수교육 교육과정 및 맞춤형 지원"],
-      need: "2022 개정 특수교육 교육과정이 전면 적용되고 학생의 다양성이 커지면서, 장애학생을 같은 교실에 배치하는 데서 나아가 함께 배우는 수업을 보장할 책무가 커짐",
-      implication: "통합학급 60곳 가운데 48곳에서 특수교육대상학생이 하루의 절반 이상을 보내지만 두 교사가 수업을 함께 계획하는 곳은 22%여서, 개인의 노력에 맡긴 협력을 제도로 뒷받침할 필요",
+      need: "2022 개정 특수교육 교육과정의 전면 적용으로, 같은 교실에 배치하는 데서 나아가 함께 배우는 수업을 보장할 책무 증대",
+      finding: "통합학급 60곳 중 48곳에서 특수교육대상학생이 하루의 절반 이상을 보내나, 두 교사가 수업을 함께 계획하는 곳은 13곳(22%)에 그침",
+      implication: "교사 개인의 노력에 맡긴 협력을 제도로 뒷받침할 필요",
       goal: "장애와 관계없이 모든 학생이 수업의 주인으로 참여하는 교육 보장",
       rule: "학생을 수업에 맞추기보다 수업의 방법과 환경을 학생에게 맞게 조정",
       wording: {
@@ -3665,7 +3682,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["통합교육계획은 3월, 협력 수업 운영 결과는 12월까지 제출", "지원단 방문과 행동중재, 보조공학기기 신청 방법을 공문으로 안내"],
       effect: "배려의 대상으로 구분하지 않고 서로 존중하는 통합교육 문화 정착"
     },
-    previous: {"interviewOriginal": "j4yvda", "essayOriginal": "i8nqid", "planEight": "1ijetpz", "planRoman": "43mejz", "core": ["y2gp1s"], "essay": ["w9k5ym", "4duk6a", "pg9iw9", "oyxidb", "5l4joa", "xqvyjs", "11tjbbx"], "plan": ["7i0ww0", "emvd7n", "16z8eo2", "jyfs9p", "3vsx37", "klexu5", "1ntxc3q", "1gtxv84", "sa1j58", "1auayk8"], "interview": ["1nn7zt6", "1edwdrf", "fc1k8x", "wlkgxm"]},
+    previous: {"interviewOriginal": "j4yvda", "essayOriginal": "i8nqid", "planEight": "1ijetpz", "planRoman": "43mejz", "core": ["y2gp1s"], "essay": ["w9k5ym", "4duk6a", "pg9iw9", "oyxidb", "5l4joa", "xqvyjs", "11tjbbx"], "plan": ["7i0ww0", "emvd7n", "16z8eo2", "jyfs9p", "3vsx37", "klexu5", "1ntxc3q", "1gtxv84", "sa1j58", "1auayk8", "1odnrrp"], "interview": ["1nn7zt6", "1edwdrf", "fc1k8x", "wlkgxm"]},
     question: "2027년 특수교육과 통합교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "2022 개정 특수교육 교육과정을 중3과 고3까지 전면 적용한다. 행동중재 지원체계를 새로 구축하고 일반학교의 특수학급 16개를 새로 만들거나 늘릴 계획이다.",
     outline: [
@@ -3819,8 +3836,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제28조(학업에 어려움을 겪는 학생에 대한 교육)", "학업중단 위기학생 및 학교 밖 청소년 지원방안(교육부, 2023. 11.)", "2027 강원교육 주요업무계획(안) 3-3-1 학업중단 예방과 학교 밖 청소년 지원"],
-      need: "학업중단의 까닭이 학습과 정서, 관계, 진로로 다양해지고 학교 밖의 배움도 늘어나면서, 어디에 있든 배움과 성장을 보장할 공교육의 책무가 커짐",
-      implication: "학업을 중단한 학생의 64%가 그만두겠다고 말한 뒤에야 첫 상담을 받았고 지원기관의 프로그램에 참여한 학생은 29%에 그쳐, 신호를 먼저 알아차리고 학교를 떠난 뒤까지 돕는 체계가 필요",
+      need: "학업중단의 까닭이 학습과 정서, 관계, 진로로 다양해지고 학교 밖 배움이 늘어, 어디서든 성장을 보장할 공교육의 책무 증대",
+      finding: "학교를 그만둔 80명 중 62명이 석 달 전부터 신호를 보였으나 64%는 그만두겠다고 말한 뒤에야 첫 상담을 받았고, 지원기관 프로그램 참여는 29%뿐임",
+      implication: "신호를 먼저 알아차리고 학교를 떠난 뒤까지 돕는 지원 체계 필요",
       goal: "학생이 어디에 있든 배움과 성장을 이어 갈 권리 보장",
       rule: "그만두겠다는 말 이전의 신호를 살펴 먼저 다가가는 지원 실시",
       wording: {
@@ -3887,7 +3905,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학업중단숙려제 운영 현황은 분기마다, 예방 계획은 3월에 제출", "위탁교육기관 목록과 신청 서식, 정보연계 절차를 별도 공문으로 안내"],
       effect: "학교와 지역이 청소년의 배움을 끝까지 함께 책임지는 문화 정착"
     },
-    previous: {"interviewOriginal": "wrxjay", "essayOriginal": "1hdcfcv", "planEight": "z4zgww", "planRoman": "lhuwxp", "core": ["1c2vib2", "136ajv"], "essay": ["9ks5ik", "f3h1kz", "uy0my8", "1jbnghr", "vv5dhf", "1rru3tv", "1bq9bu", "27bt8h"], "plan": ["1ys52oy", "vwi04i", "1hoykc4", "111yql2", "vfnwi3", "1xmmbnr", "xi9ocb", "scnko7", "1ct94id", "1okg94k", "pco1mf", "1m4n0vd"], "interview": ["7p4b08", "132nm6w", "9ibzne", "mon5rs", "1d2e4c5"]},
+    previous: {"interviewOriginal": "wrxjay", "essayOriginal": "1hdcfcv", "planEight": "z4zgww", "planRoman": "lhuwxp", "core": ["1c2vib2", "136ajv"], "essay": ["9ks5ik", "f3h1kz", "uy0my8", "1jbnghr", "vv5dhf", "1rru3tv", "1bq9bu", "27bt8h"], "plan": ["1ys52oy", "vwi04i", "1hoykc4", "111yql2", "vfnwi3", "1xmmbnr", "xi9ocb", "scnko7", "1ct94id", "1okg94k", "pco1mf", "1m4n0vd", "ki2i71"], "interview": ["7p4b08", "132nm6w", "9ibzne", "mon5rs", "1d2e4c5"]},
     question: "2027년 학업중단 예방과 학교 밖 청소년 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "학업중단숙려제를 2~7주 동안 운영하고, 등록 대안교육기관 11곳의 프로그램을 지원할 계획이다. 청소년 전용공간 ‘친구랑’은 춘천·원주·강릉·속초에 있다.",
     outline: [
@@ -4041,8 +4059,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제28조의2(이주배경학생등에 대한 교육 지원)", "이주배경학생 맞춤형 교육지원 방안(교육부, 2025. 2.)", "2027 강원교육 주요업무계획(안) 3-3-2 이주배경학생 맞춤형 교육지원"],
-      need: "학령인구가 줄어드는 가운데 이주배경학생이 꾸준히 늘어 교실의 언어와 문화가 다양해지면서, 이들의 학습권을 보장하고 강점을 키우는 일이 학교의 기본 책무가 됨",
-      implication: "친구와 한국어로 이야기하는 학생은 86%이지만 교과서의 중심 내용을 말하는 학생은 31%뿐인데도 한국어 지원은 이미 끝난 때가 많아, 교과 학습까지 이을 지원이 필요",
+      need: "학령인구가 줄어드는 가운데 이주배경학생이 꾸준히 늘어, 이들의 학습권을 보장하고 강점을 키우는 일이 학교의 기본 책무로 부상",
+      finding: "친구와 한국어로 이야기하는 학생은 86%이나 교과서의 중심 내용을 말하는 학생은 31%뿐이고, 64%는 한국어 지원을 이미 마침",
+      implication: "생활 한국어에서 끝나는 지원을 교과 학습까지 잇는 지원으로 확대 필요",
       goal: "언어의 장벽 없이 배우고 두 언어의 강점을 키우는 성장 보장",
       rule: "일상 대화가 가능해진 뒤에도 교과 언어를 익힐 때까지 지원",
       wording: {
@@ -4109,7 +4128,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학생 언어 진단 결과는 4월, 단계별 지원 결과는 12월까지 정리하여 제출", "통번역과 한국어 강사, 멘토링 신청 방법을 여러 언어로 묶어 안내"],
       effect: "다름을 존중하는 학교문화가 자리 잡고 다문화교육에 대한 지역의 신뢰 제고"
     },
-    previous: {"interviewOriginal": "1pti0s6", "essayOriginal": "fczgbh", "planEight": "rr3hr1", "planRoman": "1y3edru", "core": ["1uni1m9", "zfn4bu"], "essay": ["p91gv2", "ghjf2v", "1pjjds6", "prrqkx", "yeoml6", "9s6vij", "15ypidd", "1w4ju2v"], "plan": ["ubq0x", "1p1xn0o", "en3ki1", "13dps1n", "1uobiyy", "18q0pk0", "fdl2xo", "1o1ss16", "f75bj4", "homa80"], "interview": ["eji3ll", "u0eex9", "3btvzs", "4019la"]},
+    previous: {"interviewOriginal": "1pti0s6", "essayOriginal": "fczgbh", "planEight": "rr3hr1", "planRoman": "1y3edru", "core": ["1uni1m9", "zfn4bu"], "essay": ["p91gv2", "ghjf2v", "1pjjds6", "prrqkx", "yeoml6", "9s6vij", "15ypidd", "1w4ju2v"], "plan": ["ubq0x", "1p1xn0o", "en3ki1", "13dps1n", "1uobiyy", "18q0pk0", "fdl2xo", "1o1ss16", "f75bj4", "homa80", "1h12jv9"], "interview": ["eji3ll", "u0eex9", "3btvzs", "4019la"]},
     question: "2027년 이주배경학생 교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "다문화교육 선도학교와 한국어학급을 40교 안팎에서 운영하고 가정통신문을 125개 이상의 언어로 번역할 계획이다. AI 동시통역 교실은 1교에서 운영한다.",
     outline: [
@@ -4262,8 +4281,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제18조의5(학생의 정서·행동 지원 등)", "학생 마음건강 지원 개선 방안(교육부, 2025. 12.)", "2027 강원교육 주요업무계획(안) 3-4-2 위기학생 상담·치유·회복 지원"],
-      need: "학생의 불안과 우울, 관계의 어려움이 커지면서 마음건강이 학습과 안전의 바탕이 되고, 예방에서 치료, 복귀까지 책임지는 학교의 역할이 요구됨",
-      implication: "치료 뒤 돌아온 학생 30명 가운데 첫 주에 맞아 준 교사가 있었던 학생은 90%였으나 한 달 뒤에도 정기적으로 만나는 어른이 있는 학생은 30%뿐이고, 다시 결석한 16명(53%) 가운데 11명이 둘째~넷째 주에 결석을 시작하여, 초기 환영을 꾸준한 동행으로 넓힐 필요",
+      need: "학생의 불안과 우울이 늘어 마음건강이 학습과 안전의 바탕이 되고, 예방부터 복귀까지 학교의 책임 확대",
+      finding: "복귀 첫 주에 맞아 준 교사가 있던 학생은 90%이나 한 달 뒤에도 만나는 어른이 있는 학생은 30%뿐이고, 다시 결석한 16명(53%) 중 11명이 둘째~넷째 주에 결석하기 시작",
+      implication: "복귀 첫 주의 환영을 한 달 넘게 이어지는 동행으로 넓힐 필요",
       goal: "마음을 돌보는 힘을 기르고 안심하고 배우는 학교생활 보장",
       rule: "모든 학생의 예방 교육을 바탕으로 위기학생을 단계별로 지원",
       wording: {
@@ -4330,7 +4350,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["사회정서교육 계획은 3월에 제출하고 위기 사안은 발생 즉시 위센터와 협의", "상담과 치료비, 복귀 지원 신청 절차를 비밀 보호 원칙과 함께 안내"],
       effect: "마음의 어려움을 숨기지 않아도 되는 학교문화와 지역 안전망 형성"
     },
-    previous: {"interviewOriginal": "y3psep", "essayOriginal": "tdan6p", "planEight": "1nd43zm", "planRoman": "ezzcs", "core": ["7qhjja", "335blq"], "essay": ["xvky5h", "1ihh304", "12rzh50", "8v2d8z", "10s8o8j", "q6cohh"], "plan": ["lbbp2y", "irl4nd", "199maw7", "1p45mq7", "1yqm0qk", "41b5ei", "1a39l70", "qkdgek", "1psnj16", "it4e73", "19rvqx5"], "interview": ["1ssgqlz", "1j557d6", "176rrcm", "5jfp0n", "1a9zv79"]},
+    previous: {"interviewOriginal": "y3psep", "essayOriginal": "tdan6p", "planEight": "1nd43zm", "planRoman": "ezzcs", "core": ["7qhjja", "335blq"], "essay": ["xvky5h", "1ihh304", "12rzh50", "8v2d8z", "10s8o8j", "q6cohh"], "plan": ["lbbp2y", "irl4nd", "199maw7", "1p45mq7", "1yqm0qk", "41b5ei", "1a39l70", "qkdgek", "1psnj16", "it4e73", "19rvqx5", "zx4nrz"], "interview": ["1ssgqlz", "1j557d6", "176rrcm", "5jfp0n", "1a9zv79"]},
     question: "2027년 사회정서교육과 위기학생 지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "긴급상담·안전지킴 전화를 9곳에서 시범 운영하고 가정형Wee센터의 신설 기반을 만들 계획이다. Wee 클래스는 455교, Wee 센터는 18곳에서 운영한다.",
     outline: [
@@ -4482,8 +4502,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「학생맞춤통합지원법」 제11조(학생맞춤통합지원 등)", "2026년 학생맞춤통합지원 체계 구축계획(교육부, 2026. 2.)", "2027 강원교육 주요업무계획(안) 3-4-3 학생맞춤통합지원과 교육복지"],
-      need: "「학생맞춤통합지원법」 시행으로 학습·복지·건강·진로·상담을 묶어 지원하는 일이 법적 책무가 되고, 여러 어려움을 함께 겪는 학생을 일찍 찾을 필요성이 커짐",
-      implication: "두 가지 이상 지원받는 학생의 73%가 같은 사정을 여러 번 설명했으나 담당자들이 모여 의논한 학생은 28%여서, 사업별 처리를 한 학생을 함께 살피는 협의로 바꿀 필요",
+      need: "「학생맞춤통합지원법」 시행으로 학습·복지·건강·진로·상담을 묶어 지원하는 일이 학교와 교육청의 법적 책무로 규정",
+      finding: "두 가지 이상 지원받는 학생 120명 중 73%가 같은 사정을 여러 번 설명했으나, 담당자들이 모여 의논한 학생은 28%에 그침",
+      implication: "사업별로 나뉜 처리를 한 학생을 함께 살피는 협의로 전환 필요",
       goal: "여러 어려움을 겪는 학생이 필요한 도움을 제때 받는 권리 보장",
       rule: "사업이 아니라 학생을 기준으로 지원의 내용과 순서를 결정",
       wording: {
@@ -4550,7 +4571,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 위원회 구성과 운영 계획은 3월, 운영 결과는 12월까지 제출", "공통 신청 서식과 동의 절차, 센터 의뢰 방법을 별도 공문으로 안내"],
       effect: "지원의 칸막이가 낮아져 교직원의 부담이 줄고 지역의 책임 체계 정착"
     },
-    previous: {"interviewOriginal": "w2h3mg", "essayOriginal": "1nrv55f", "planEight": "ttq8np", "planRoman": "1shk6t1", "core": ["220id3", "k1ffj9", "dbmo9x"], "essay": ["19tuq7k", "ld4sn7", "1rlx03m", "1da1rfc", "1fsrvt", "zww5nf", "hc15ow"], "plan": ["k2pf51", "1424rdm", "kxd3j", "9nyufn", "3ua9kf", "1ao7z0e", "1atvmr4", "g3ft9b", "al5udp", "kzqrw", "1u03kq9"], "interview": ["1pvg90n", "1mjr6w0", "4hi04g", "1mzvvyi", "6kyh7i"]},
+    previous: {"interviewOriginal": "w2h3mg", "essayOriginal": "1nrv55f", "planEight": "ttq8np", "planRoman": "1shk6t1", "core": ["220id3", "k1ffj9", "dbmo9x"], "essay": ["19tuq7k", "ld4sn7", "1rlx03m", "1da1rfc", "1fsrvt", "zww5nf", "hc15ow"], "plan": ["k2pf51", "1424rdm", "kxd3j", "9nyufn", "3ua9kf", "1ao7z0e", "1atvmr4", "g3ft9b", "al5udp", "kzqrw", "1u03kq9", "1tfono0"], "interview": ["1pvg90n", "1mjr6w0", "4hi04g", "1mzvvyi", "6kyh7i"]},
     question: "2027년 학생맞춤통합지원과 교육복지 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "교육감 직속 위기학생지원단을 새로 꾸리고 위기학생 지원 표준 매뉴얼을 만들 계획이다. 학생맞춤통합지원의 운영비는 모든 학교로 넓힌다.",
     outline: [
@@ -4706,8 +4727,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「학교안전사고 예방 및 보상에 관한 법률」 제8조(학교안전교육의 실시)", "제4차 학교안전사고 예방 기본계획(2025~2027)", "2027 강원교육 주요업무계획(안) 3-5-3 재난·산업안전 대응체계"],
-      need: "기후위기로 재난이 잦아지고 학교 안팎의 위험이 다양해지면서, 시간을 채우는 안전교육에서 나아가 실제 상황에서 자신과 이웃을 지키는 힘을 기르는 일이 중요해짐",
-      implication: "모든 학교가 안전교육 시간을 채웠지만 교실 밖에서 가까운 출구를 아는 학생은 37%, 훈련의 문제를 고쳐 다시 확인한 학교는 23%에 그쳐, 이수 중심에서 개선 중심으로 전환할 필요",
+      need: "기후위기로 재난이 잦아지고 학교 안팎의 위험이 다양해져, 실제 상황에서 자신과 이웃을 지키는 힘의 중요성 증대",
+      finding: "40개 학교 모두 안전교육 시간을 채웠으나 교실 밖에서 가까운 출구를 아는 학생은 37%, 훈련의 문제를 고쳐 다시 확인한 학교는 23%에 그침",
+      implication: "이수 시간 중심의 안전교육을 훈련과 개선 중심으로 전환 필요",
       goal: "어디에서나 위험을 알아차리고 안전하게 행동하는 힘 함양",
       rule: "교육 시간의 이수보다 학생의 실제 대처 능력과 문제 개선을 중시",
       wording: {
@@ -4774,7 +4796,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교안전사고예방계획은 2월, 훈련 개선 결과는 훈련 뒤 한 달 안에 제출", "체험차량과 합동 훈련, 시설 보수 신청 방법을 별도 공문으로 안내"],
       effect: "사고가 난 뒤의 대응보다 미리 살피고 고치는 안전문화가 지역에 정착"
     },
-    previous: {"interviewOriginal": "1goamfb", "essayOriginal": "1794eoe", "planEight": "1i7qkg1", "planRoman": "q1jh6b", "core": ["1eei5zn", "16yly2s", "1ku27cw"], "essay": ["1n0vkjx", "1717yro", "lv3pux", "155j4jv", "1xtqjki", "1lymt2o", "1k6vosi", "ltgm73", "1ugoaek"], "plan": ["1sf5b94", "1ccum8h", "l421v2", "1xwr2f", "1a5p2pv", "s7j6qb", "1clkbyr", "12lhvhd", "n5ssgl"], "interview": ["3gm9da", "28noa6", "ydesow", "cqo5zk"]},
+    previous: {"interviewOriginal": "1goamfb", "essayOriginal": "1794eoe", "planEight": "1i7qkg1", "planRoman": "q1jh6b", "core": ["1eei5zn", "16yly2s", "1ku27cw"], "essay": ["1n0vkjx", "1717yro", "lv3pux", "155j4jv", "1xtqjki", "1lymt2o", "1k6vosi", "ltgm73", "1ugoaek"], "plan": ["1sf5b94", "1ccum8h", "l421v2", "1xwr2f", "1a5p2pv", "s7j6qb", "1clkbyr", "12lhvhd", "n5ssgl", "p4stj2"], "interview": ["3gm9da", "28noa6", "ydesow", "cqo5zk"]},
     question: "2027년 학교 안전 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "안전교육 51차시 이상, 교육지원청마다 1교 이상의 학생 주도 재난안전훈련, 정기안전점검 연 3회를 추진한다. 학교보안관은 확대하고 배움터지킴이는 조정할 예정이다.",
     outline: [
@@ -4928,8 +4950,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「학교폭력예방 및 대책에 관한 법률」 제16조(피해학생의 보호)", "제5차 학교폭력 예방 및 대책 기본계획(2025~2029)", "2027 강원교육 주요업무계획(안) 3-5-4 학교폭력 예방과 생활교육"],
-      need: "학교폭력이 온라인과 관계의 문제로 넓어지고 사안 처리가 법적 다툼으로 이어지면서, 공정한 절차와 함께 피해학생의 일상과 관계를 회복하는 교육의 역할이 중요해짐",
-      implication: "사안 처리가 끝난 뒤에도 피해학생의 64%가 불안을 느꼈으나 다시 안부를 물은 교사가 있었던 학생은 28%여서, 처리로 끝나는 대응을 예방과 회복까지 이어지는 지원으로 바꿀 필요",
+      need: "학교폭력이 온라인과 관계의 문제로 넓어지고 사안 처리가 법적 다툼으로 이어져, 일상과 관계를 회복하는 교육의 역할 증대",
+      finding: "사안 처리 뒤에도 피해학생의 64%가 불안을 느꼈으나, 교사가 다시 안부를 물은 피해학생은 28%에 그침",
+      implication: "처리로 끝나는 대응을 예방과 회복까지 이어지는 지원으로 전환 필요",
       goal: "폭력의 두려움 없이 안심하고 생활하는 학교 보장",
       rule: "피해학생의 보호와 의사를 가장 먼저 확인하고 존중",
       wording: {
@@ -4996,7 +5019,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["예방교육 계획은 3월에 제출하고 사안은 절차와 기한에 맞추어 즉시 보고", "전담조사관과 갈등전환지원단, 치료 지원 신청 방법을 공문으로 안내"],
       effect: "사안 처리에 대한 신뢰가 높아지고 존중과 책임의 학교문화 정착"
     },
-    previous: {"interviewOriginal": "boydo3", "essayOriginal": "1lvvv9a", "planEight": "195b8jw", "planRoman": "wnk18c", "core": ["1bska2g"], "essay": ["1yerhqv", "qmu2eq", "1dkf1x5", "13ms8ow", "vtfipx", "sug0t0", "1etph1", "yg1jy6", "omfn4b"], "plan": ["cyatj9", "1afoaaf", "1vjtdfb", "1dif8im", "qlhe53", "1d9564n", "9qteez", "8d462b", "1mmo20x", "hx9oti"], "interview": ["w9vhge", "17s2il3", "ttcyns", "xa94j2"]},
+    previous: {"interviewOriginal": "boydo3", "essayOriginal": "1lvvv9a", "planEight": "195b8jw", "planRoman": "wnk18c", "core": ["1bska2g"], "essay": ["1yerhqv", "qmu2eq", "1dkf1x5", "13ms8ow", "vtfipx", "sug0t0", "1etph1", "yg1jy6", "omfn4b"], "plan": ["cyatj9", "1afoaaf", "1vjtdfb", "1dif8im", "qlhe53", "1d9564n", "9qteez", "8d462b", "1mmo20x", "hx9oti", "tsn695"], "interview": ["w9vhge", "17s2il3", "ttcyns", "xa94j2"]},
     question: "2027년 학교폭력 예방과 생활교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "초1~4학년의 관계회복 숙려제를 운영하고 학교폭력 실태조사를 한 해에 두 번 할 계획이다. 학교폭력 사안처리 온라인 시스템도 구축한다.",
     outline: [
@@ -5147,8 +5170,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「교육기본법」 제22조의2(기후변화환경교육)", "제4차 국가환경교육계획(2026~2030)", "2027 강원교육 주요업무계획(안) 4-1-1 탄소중립과 생태전환교육"],
-      need: "기후위기가 학생의 삶과 안전을 위협하고 교육기본법이 기후변화환경교육을 국가와 지방의 책무로 정하면서, 학교 전체가 지속가능한 삶을 배우는 곳이 되어야 함",
-      implication: "기후위기의 까닭을 아는 학생은 77%이지만 학교를 직접 바꾸어 본 학생은 9%이고 학교숲과 태양광을 수업에 쓰는 학교도 22%여서, 시설과 교육을 잇는 지원이 필요",
+      need: "기후위기가 학생의 삶과 안전을 위협하고, 「교육기본법」이 기후변화환경교육을 국가와 지방자치단체의 책무로 규정",
+      finding: "기후위기의 까닭을 설명할 수 있는 학생은 77%이나 학교를 직접 바꾸어 본 학생은 9%이고, 학교숲과 태양광을 수업에 쓰는 학교는 22%에 그침",
+      implication: "학교숲과 태양광 같은 시설을 수업과 학생의 실천으로 잇는 지원 필요",
       goal: "자연과 더불어 사는 삶을 배우고 실천하는 생태시민 육성",
       rule: "시설을 만들기 전에 교육과정과 학생의 활용 계획을 먼저 수립",
       wording: {
@@ -5215,7 +5239,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교 환경교육 계획은 3월, 공간 활용과 실천 결과는 12월까지 제출", "녹색학교와 햇빛이음학교, 체험 프로그램 신청 일정을 공문으로 안내"],
       effect: "학교가 배움으로 탄소중립을 이끌고 지역의 지속가능성에 기여"
     },
-    previous: {"interviewOriginal": "8fd0x2", "essayOriginal": "1s3xps8", "planEight": "10woze", "planRoman": "myjr2w", "core": ["a48xif", "1oiexof"], "essay": ["12n8b0r", "k1eki3", "aj4hmi", "1ypz43i", "yih6lf", "1eb2l55", "l2r7cw", "4iwrh3"], "plan": ["1pdc1bt", "1b2tqvf", "9zhhrh", "xd9wfd", "fxc10e", "v7bdp4", "15mmizd", "bnasn", "1wsrv7k"], "interview": ["soc4yx", "7oz56l", "87ab5f", "1x7g1pt"]},
+    previous: {"interviewOriginal": "8fd0x2", "essayOriginal": "1s3xps8", "planEight": "10woze", "planRoman": "myjr2w", "core": ["a48xif", "1oiexof"], "essay": ["12n8b0r", "k1eki3", "aj4hmi", "1ypz43i", "yih6lf", "1eb2l55", "l2r7cw", "4iwrh3"], "plan": ["1pdc1bt", "1b2tqvf", "9zhhrh", "xd9wfd", "fxc10e", "v7bdp4", "15mmizd", "bnasn", "1wsrv7k", "qvg0ty"], "interview": ["soc4yx", "7oz56l", "87ab5f", "1x7g1pt"]},
     question: "2027년 생태전환교육과 탄소중립 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "생태환경교육 실천학교와 DMZ 생태학교를 40교에서 운영하고 햇빛이음학교를 15교에서 추진할 계획이다. ‘학교온도 3도 낮추기’는 사업의 이름이며 측정한 결과가 아니다.",
     outline: [
@@ -5369,8 +5393,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제17조(학생자치활동)", "2026년 민주시민교육 추진계획(교육부, 2026. 1.)", "2027 강원교육 주요업무계획(안) 4-2-1 민주시민교육과 학생자치활동"],
-      need: "허위 정보와 혐오 표현이 늘고 사회 갈등이 깊어지면서, 학교에서 사실을 따져 토론하고 공동의 문제를 함께 결정해 보는 민주시민교육의 역할이 더욱 중요해짐",
-      implication: "한 해 동안 학생회가 낸 건의 40건 가운데 48%가 답변을 받지 못했고 학교생활규정과 버스 노선은 한 건도 반영되지 않아, 의견을 듣는 절차를 결정과 답변의 절차로 바꿀 필요",
+      need: "허위 정보와 혐오 표현이 늘고 사회 갈등이 깊어져, 사실을 따져 토론하고 함께 결정해 보는 민주시민교육의 역할 증대",
+      finding: "학생회 건의 40건 중 19건(48%)이 답변을 받지 못했고, 학교생활규정 8건과 버스 노선 6건은 한 건도 반영되지 않음",
+      implication: "의견을 듣는 절차를 결정하고 답변하는 절차로 전환 필요",
       goal: "스스로 판단하고 토론하며 공동의 문제를 해결하는 시민 역량 함양",
       rule: "의견을 듣는 데서 그치지 않고 정해진 기한 안에 까닭을 들어 답변",
       wording: {
@@ -5437,7 +5462,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학생자치 운영 계획은 3월, 건의 처리 결과는 학기 말마다 공개하고 제출", "정책토론회와 자치배움터, 미디어 문해교육 신청 방법을 공문으로 안내"],
       effect: "학생을 교육의 주체로 존중하는 민주적인 학교문화와 지역의 참여 문화 정착"
     },
-    previous: {"interviewOriginal": "1omc0e0", "essayOriginal": "sul0i5", "planEight": "fwk19q", "planRoman": "10nz49c", "core": ["146cqbv", "18japec", "b4trtl"], "essay": ["1f56c2i", "18oo861", "1i8pnet", "1l3f9n9", "kt2pu4", "1psdf3l"], "interview": ["edgp2", "1sloqhb", "wuflqi", "1u27jk", "kza719"], "plan": ["1pf1wyd", "1az8xfe", "93kaey", "154ux1e", "nrls4k", "18dwmfm", "gtjol3", "7l2ix1", "12w1qdg"]},
+    previous: {"interviewOriginal": "1omc0e0", "essayOriginal": "sul0i5", "planEight": "fwk19q", "planRoman": "10nz49c", "core": ["146cqbv", "18japec", "b4trtl"], "essay": ["1f56c2i", "18oo861", "1i8pnet", "1l3f9n9", "kt2pu4", "1psdf3l"], "interview": ["edgp2", "1sloqhb", "wuflqi", "1u27jk", "kza719"], "plan": ["1pf1wyd", "1az8xfe", "93kaey", "154ux1e", "nrls4k", "18dwmfm", "gtjol3", "7l2ix1", "12w1qdg", "marif1"]},
     question: "2027년 민주시민교육과 학생자치 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "민주시민교육 선도학교를 30교로 넓히고 민주시민 캡스톤 프로젝트를 중·고 5교에서 시범 운영할 계획이다. 지역문제 해결형 민주시민교육센터의 기반도 만든다.",
     outline: [
@@ -5593,8 +5618,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제20조의5(교내 스마트기기의 사용 제한 등)", "제3차 인성교육 종합계획(2026~2030)", "2027 강원교육 주요업무계획(안) 4-2-2 인성교육과 관계 중심 학교문화"],
-      need: "관계의 단절과 디지털 과의존이 학생의 일상을 바꾸고 수업 중 스마트기기 사용이 법으로 제한되면서, 스스로 절제하고 서로 존중하는 태도를 기르는 교육이 중요해짐",
-      implication: "학교가 원칙을 정한 곳에서는 쉬는 시간의 어울림이 많았지만 까닭을 설명하는 학생은 33%에 머물러, 질서의 장점은 살리되 함께 정하고 책임지는 문화로 나아갈 필요",
+      need: "디지털 과의존이 학생의 일상을 바꾸고 수업 중 스마트기기 사용이 법으로 제한되어, 스스로 절제하고 서로 존중하는 태도를 기르는 교육의 중요성 증대",
+      finding: "학교가 원칙을 정한 곳은 지도 건수가 적고 쉬는 시간의 어울림이 많았으나, 원칙의 까닭을 설명하는 학생은 33%로 학생과 함께 정한 곳(71%)보다 낮음",
+      implication: "질서의 장점은 살리면서 학생과 함께 정하고 책임지는 문화로 전환 필요",
       goal: "스스로 절제하고 서로를 존중하는 바른 인성과 공동체 역량 함양",
       rule: "지시와 처벌에 앞서 까닭을 이해하고 함께 정한 약속을 실천",
       wording: {
@@ -5661,7 +5687,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 인성교육 계획과 스마트폰 원칙은 4월, 실천 결과는 12월까지 제출", "실천학교와 시범학교, 찾아가는 교육의 신청 일정을 공문으로 안내"],
       effect: "학교와 가정이 같은 방향으로 학생을 돕고 서로 신뢰하는 교육공동체 형성"
     },
-    previous: {"interviewOriginal": "2fiux2", "essayOriginal": "gtpkg4", "planEight": "lr3cg5", "planRoman": "1qenvb3", "core": ["vr098v", "8hynvx", "g2fqdn"], "essay": ["1vwz74u", "jk1i59", "k6drnb", "eu14fa", "1ctck7d", "xgdmyv", "1xrho3q", "jhmpr5", "ta70mt"], "plan": ["usd6b3", "dax7eu", "1otut8t", "b71c1d", "ls72pl", "17yywyg", "nd4b7q", "gbm6sl", "imt377", "1fa6d6q", "1euqb5a"], "interview": ["1g5jgwg", "ntx5oj", "1qdkoiz", "1bo5apl", "1kgmg9p"]},
+    previous: {"interviewOriginal": "2fiux2", "essayOriginal": "gtpkg4", "planEight": "lr3cg5", "planRoman": "1qenvb3", "core": ["vr098v", "8hynvx", "g2fqdn"], "essay": ["1vwz74u", "jk1i59", "k6drnb", "eu14fa", "1ctck7d", "xgdmyv", "1xrho3q", "jhmpr5", "ta70mt"], "plan": ["usd6b3", "dax7eu", "1otut8t", "b71c1d", "ls72pl", "17yywyg", "nd4b7q", "gbm6sl", "imt377", "1fa6d6q", "1euqb5a", "g9mujs"], "interview": ["1g5jgwg", "ntx5oj", "1qdkoiz", "1bo5apl", "1kgmg9p"]},
     question: "2027년 인성교육과 학교문화 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "스마트폰 청정 시범학교를 초·중·고 34교, 협약 유치원을 10개원 운영할 계획이다. 학교별 사용 원칙은 학생과 학부모, 교직원이 함께 정한다.",
     outline: [
@@ -5816,8 +5842,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「교육기본법」 제22조의6(인공지능교육)", "모두를 위한 인공지능 인재양성 방안(교육부, 2025. 11.)", "2027 강원교육 주요업무계획(안) 4-3-3 인공지능·디지털 기반 수업혁신"],
-      need: "생성형 인공지능이 학습과 일의 방식을 바꾸고 교육기본법에 인공지능교육이 명시되면서, 기술을 쓰는 법을 넘어 주체적으로 판단하는 힘을 모든 학생에게 길러 줄 책무가 커짐",
-      implication: "과제에 인공지능을 쓰는 학생은 77%이지만 그 가운데 답을 다른 자료로 확인하는 학생은 28%, 활용 방법을 수업과 평가 계획에 담은 교사는 24%여서, 개인의 활용을 교육과정 안의 지도로 바꿀 필요",
+      need: "생성형 인공지능이 학습 방식을 바꾸고 「교육기본법」에 인공지능교육이 명시되어, 주체적으로 판단하는 힘을 기를 책무 증대",
+      finding: "과제에 인공지능을 쓰는 학생은 77%이나 그중 답을 다른 자료로 확인하는 학생은 28%, 활용 방법을 수업과 평가 계획에 담은 교사는 24%에 그침",
+      implication: "학생 개인에게 맡긴 인공지능 활용을 교육과정 안의 지도로 전환 필요",
       goal: "인공지능을 바르게 활용하고 스스로 생각하는 주도적 학습 역량 함양",
       rule: "인공지능은 생각을 대신하는 도구가 아니라 생각을 넓히는 도구로 활용",
       wording: {
@@ -5884,7 +5911,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 사용 원칙은 4월, 수업과 평가 사례는 12월까지 정리하여 제출", "플랫폼과 기기 대여, 찾아가는 교실의 신청 방법을 별도 공문으로 안내"],
       effect: "기술의 변화에 흔들리지 않는 수업문화와 학교 사이의 디지털 격차 완화"
     },
-    previous: {"interviewOriginal": "1eeze5g", "essayOriginal": "1m9t646", "planEight": "18pgjpx", "planRoman": "125g1qb", "core": ["b90ay6", "13sovxf"], "essay": ["1o3v1i4", "1gpn0yj", "lm65c1", "avfj5a", "uxckkb", "18pmnb0", "mf2uz", "f9fojq", "1knu7us", "1bzjouo"], "plan": ["goh29f", "v75wg9", "1too1sx", "1u20az9", "ushf5t", "1dlf55h", "1fu180a", "srpju2", "1cyw26w", "vz1kh2", "9bvgxu"], "interview": ["app04s", "cxyn1p", "13kp6kf", "slk2i5"]},
+    previous: {"interviewOriginal": "1eeze5g", "essayOriginal": "1m9t646", "planEight": "18pgjpx", "planRoman": "125g1qb", "core": ["b90ay6", "13sovxf"], "essay": ["1o3v1i4", "1gpn0yj", "lm65c1", "avfj5a", "uxckkb", "18pmnb0", "mf2uz", "f9fojq", "1knu7us", "1bzjouo"], "plan": ["goh29f", "v75wg9", "1too1sx", "1u20az9", "ushf5t", "1dlf55h", "1fu180a", "srpju2", "1cyw26w", "vz1kh2", "9bvgxu", "1hwdtru"], "interview": ["app04s", "cxyn1p", "13kp6kf", "slk2i5"]},
     question: "2027년 인공지능·디지털 교육 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "강원아이로(AI-ro) 2.0을 바탕으로 통합 교육서비스를 넓힐 계획이다. AI 문제해결 챌린지의 인원은 계획안 안에서도 100명, 120명, 150명으로 달라 최종 공고를 확인해야 한다.",
     outline: [
@@ -6036,8 +6063,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「학교급식법」 제13조(식생활 지도 등)", "제4차 식생활교육 기본계획(2025~2029)", "2027 강원교육 주요업무계획(안) 4-4-2 영양·식생활교육과 안전한 급식"],
-      need: "결식과 비만, 저체력 등 학생 건강 문제가 커지고 기후위기로 먹거리의 가치가 새로워지면서, 급식을 한 끼 제공을 넘어 평생 건강을 배우는 교육으로 넓힐 필요성이 커짐",
-      implication: "아침을 자주 거르는 학생이 37%이고 자기에게 필요한 양을 알고 먹는 학생은 24%에 그치지만 교육은 게시물에 머물러, 급식과 수업, 건강 상담을 연결하는 지원이 필요",
+      need: "결식과 비만, 저체력 등 학생 건강 문제가 커지고 기후위기로 먹거리의 가치가 새로워져, 급식의 교육적 역할 확대",
+      finding: "아침을 자주 거르는 학생이 37%, 자기에게 필요한 양을 알고 먹는 학생이 24%인데도 20교 중 14교는 식생활교육을 게시물과 가정통신문으로 함",
+      implication: "급식과 수업, 건강 상담을 연결하는 식생활교육 지원 필요",
       goal: "자신의 몸을 이해하고 건강한 식생활을 실천하는 힘 함양",
       rule: "게시물과 안내보다 학생이 직접 고르고 먹고 기록하는 교육을 중심으로 운영",
       wording: {
@@ -6104,7 +6132,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["식생활교육 계획은 3월, 운영 결과와 급식 안전 점검 결과는 학기 말마다 제출", "공동 식단과 영양상담, 학생건강증진 거점센터 이용 방법을 별도 공문으로 안내"],
       effect: "급식에 대한 신뢰가 높아지고 지역 먹거리와 환경을 함께 살리는 문화 확산"
     },
-    previous: {"interviewOriginal": "1s9a4dt", "essayOriginal": "kupcri", "planEight": "1xraqji", "planRoman": "691vqm", "core": ["hhqyqh"], "essay": ["1wi4wxl", "1bryjpi", "1r5cy8e", "8weafc", "1l7i43m", "1bs758p", "11gjm7m", "ci12fl"], "plan": ["vxfd6h", "ltl6ov", "1oo1g57", "wqf7j5", "1hr28tr", "1gcrx8q", "1muuymt", "94zzs3", "vuxuu3", "rpav01"], "interview": ["m56xpn", "14i0qx7", "nt5zpf", "4g3h2s", "m52cbs"]},
+    previous: {"interviewOriginal": "1s9a4dt", "essayOriginal": "kupcri", "planEight": "1xraqji", "planRoman": "691vqm", "core": ["hhqyqh"], "essay": ["1wi4wxl", "1bryjpi", "1r5cy8e", "8weafc", "1l7i43m", "1bs758p", "11gjm7m", "ci12fl"], "plan": ["vxfd6h", "ltl6ov", "1oo1g57", "wqf7j5", "1hr28tr", "1gcrx8q", "1muuymt", "94zzs3", "vuxuu3", "rpav01", "1prdvm2"], "interview": ["m56xpn", "14i0qx7", "nt5zpf", "4g3h2s", "m52cbs"]},
     question: "2027년 학생 건강과 학교급식 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "비만예방 건강증진학교를 80교에서 운영하고 급식실 환기시설을 84교에서 개선할 계획이다. 소규모학교 공동급식센터의 설립 기반도 만든다.",
     outline: [
@@ -6260,8 +6288,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제60조의5(교육비 지원), 제60조의12(통학 지원)", "강원특별자치도교육청 학생 통학 지원 조례", "2027 강원교육 주요업무계획(안) 5-1 교육비 부담 경감과 교육여건 개선"],
-      need: "학령인구 감소로 학교가 줄어 통학 거리가 길어지고 가정의 교육비 부담이 이어지면서, 고른 교육 기회를 보장할 공교육의 책무가 커짐",
-      implication: "통학 시간에 따라 방과후 활동 참여율이 33%포인트 벌어지고 교육비 지원을 아는 학생은 41%에 그쳐, 사업별 지원을 지역 단위의 통합 지원으로 전환할 필요",
+      need: "학령인구 감소로 학교가 줄어 통학 거리가 길어지고 가정의 교육비 부담이 이어져, 고른 교육 기회를 보장할 책무 증대",
+      finding: "통학 시간에 따라 방과후 활동 참여율이 63%와 30%로 33%포인트 벌어지고, 받을 수 있는 교육비 지원을 아는 학생은 41%에 그침",
+      implication: "사업별로 나뉜 지원을 지역 단위의 통합 지원으로 전환 필요",
       goal: "사는 곳과 가정 형편에 관계없이 배움에 참여하는 교육 여건 보장",
       rule: "모든 학생을 지원하되 통학 취약 지역과 교육 취약 학생에 우선순위 부여",
       wording: {
@@ -6328,7 +6357,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["통학 수요조사와 교육비 신청·정산을 일정에 맞추어 추진하고 결과 제출", "사업별 지원 일정과 신청 서식, 교부 계획을 별도 공문으로 안내"],
       effect: "지역이 함께 책임지는 지원 체계 구축으로 공교육에 대한 신뢰 제고"
     },
-    previous: {"interviewOriginal": "kw601a", "essayOriginal": "11xc0my", "planEight": "fc3erk", "planRoman": "1xpnzaa", "core": ["1swd775", "1pih8j1"], "essay": ["jcqd83", "10hva93", "rq035e", "1er5cyr", "uxenw6", "e1nuui", "14yys3e"], "plan": ["hje0x7", "142e0me", "llv0dw", "jxfz0v", "jadn4", "2rt1ib", "gg82tg", "1esz05u", "lt9lnh", "1nbxpin"], "interview": ["zxwftl", "1rwb92q", "ssvnro", "15w3ksh", "fth1ow"]},
+    previous: {"interviewOriginal": "kw601a", "essayOriginal": "11xc0my", "planEight": "fc3erk", "planRoman": "1xpnzaa", "core": ["1swd775", "1pih8j1"], "essay": ["jcqd83", "10hva93", "rq035e", "1er5cyr", "uxenw6", "e1nuui", "14yys3e"], "plan": ["hje0x7", "142e0me", "llv0dw", "jxfz0v", "jadn4", "2rt1ib", "gg82tg", "1esz05u", "lt9lnh", "1nbxpin", "jvolf9"], "interview": ["zxwftl", "1rwb92q", "ssvnro", "15w3ksh", "fth1ow"]},
     question: "2027년 통학과 교육비 지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "원주 고등학생을 대상으로 무상통학 ‘바로30버스’를 시범 운영하고 강원에듀버스 297대의 노선을 다시 짤 계획이다. 생활교복으로의 전환도 추진한다.",
     outline: [
@@ -6492,8 +6521,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제37조(학교민원의 접수와 처리)", "학교민원 대응 및 교육활동 보호 강화 방안(교육부, 2026. 1.)", "2027 강원교육 주요업무계획(안) 5-2-1 교육활동 보호체계 강화"],
-      need: "교육활동 침해가 교사의 소진과 수업의 위축으로 이어지고 학교민원을 기관이 처리하도록 제도가 바뀌면서, 교사의 가르칠 권리와 학생의 배울 권리를 지킬 책무가 커짐",
-      implication: "민원대응팀을 아는 교사는 86%이지만 59%는 어려운 민원을 혼자 처리했고 어디로 물어야 하는지 아는 학부모는 32%여서, 제도를 알리는 데서 실제로 작동하는 대응으로 나아갈 필요",
+      need: "교육활동 침해가 교사의 소진과 수업의 위축으로 이어져, 학교민원을 교사 개인이 아닌 기관이 처리하도록 제도 전환",
+      finding: "민원대응팀을 아는 교사는 86%이나 59%는 어려운 민원을 혼자 처리했고, 어디로 물어야 하는지 아는 학부모는 32%에 그침",
+      implication: "제도를 알리는 데서 나아가 학교에서 실제로 작동하는 대응 체계 필요",
       goal: "안정된 교육활동 속에서 모든 학생의 배울 권리 보장",
       rule: "교사 개인이 아니라 기관이 민원을 접수하고 답변하는 원칙 준수",
       wording: {
@@ -6560,7 +6590,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교 민원 처리 계획은 3월, 운영 결과는 학기 말마다 개인정보를 지우고 제출", "지원팀 연락처와 법률·심리 지원 신청 방법을 교직원과 학부모에게 함께 안내"],
       effect: "민원을 개인의 문제로 돌리지 않는 학교문화와 보호자와의 신뢰 형성"
     },
-    previous: {"interviewOriginal": "39yy0l", "essayOriginal": "19lofwr", "planEight": "tq54pq", "planRoman": "7rak7v", "core": ["dt06sw", "1ggp67t"], "essay": ["nb7gg3", "8k4u8w", "eljmt4", "1o1ee45", "159s148", "m287bw", "rmbja4", "10bhalq", "187kl4k", "1qbd6je"], "plan": ["1ldj508", "1ws9x49", "xs5r2z", "1wj8ehh", "w97nhv", "98zl0l", "xkcabh", "1kzrlle", "ricmio", "1pn93cq"], "interview": ["4k24sy", "1b9dkuq", "j0au8u", "16orj7a", "14drzmc"]},
+    previous: {"interviewOriginal": "39yy0l", "essayOriginal": "19lofwr", "planEight": "tq54pq", "planRoman": "7rak7v", "core": ["dt06sw", "1ggp67t"], "essay": ["nb7gg3", "8k4u8w", "eljmt4", "1o1ee45", "159s148", "m287bw", "rmbja4", "10bhalq", "187kl4k", "1qbd6je"], "plan": ["1ldj508", "1ws9x49", "xs5r2z", "1wj8ehh", "w97nhv", "98zl0l", "xkcabh", "1kzrlle", "ricmio", "1pn93cq", "1mp01nd"], "interview": ["4k24sy", "1b9dkuq", "j0au8u", "16orj7a", "14drzmc"]},
     question: "2027년 교육활동 보호 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "교육감 직속 교권보호지원단을 확대하고 교육활동보호책임관의 초기 대응을 강화할 계획이다. 교육(지원)청의 통합민원팀은 학교민원대응지원팀으로 이름이 바뀐다.",
     outline: [
@@ -6708,8 +6738,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지의 목표값과 기준값을 확인하는 방법을 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제7조(장학지도)", "「교육공무원법」 제38조(연수와 교재비)", "2027 강원교육 주요업무계획(안) 5-3-1 교원 성장지원 연수·인사 제도"],
-      need: "신규·저경력 교사가 늘고 교직을 일찍 떠나는 교사도 생기면서, 첫 몇 해의 경험이 교직 생애와 학생의 배움을 좌우하므로 기관이 책임지고 성장을 도울 필요성이 커짐",
-      implication: "학부모 상담은 3월에 가장 힘들었으나 짝 선배교사와는 5월에야 만났고 장학에서는 어려움을 드러내기 힘들어, 행사 일정에 맞춘 지원을 교사의 한 해에 맞춘 지원으로 바꿀 필요",
+      need: "신규·저경력 교사가 늘고 교직을 일찍 떠나는 교사도 생겨, 첫 몇 해의 성장을 기관이 책임지고 도울 필요성 증대",
+      finding: "신규교사 30명 중 14명은 같은 학년이나 교과의 동료가 없고, 학부모 상담은 3월에 가장 힘들었으나 짝 선배교사와는 5월에야 협의함",
+      implication: "행사 일정에 맞춘 지원을 신규교사의 한 해에 맞춘 지원으로 전환 필요",
       goal: "교사의 성장으로 학생이 안정된 수업과 학급에서 배우는 교육 실현",
       rule: "평가하는 장학이 아니라 어려움을 함께 풀어 가는 장학으로 운영",
       wording: {
@@ -6776,7 +6807,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 신규교사 지원 계획은 3월, 운영 결과는 12월까지 정리하여 제출", "연수와 장학, 상담 신청 방법을 한 장의 월별 안내문으로 만들어 배부"],
       effect: "도움을 청하는 일이 자연스러운 학교문화와 안정적인 교직 정착 기반 형성"
     },
-    previous: {"interviewOriginal": "1hwt8ox", "essayOriginal": "itz7he", "planEight": "1c021ig", "planRoman": "p7e8tj", "core": ["ystbub", "1cpumaz", "11g5kw2"], "essay": ["7b1nbg", "1uft30u", "1ufxpyp", "lkr5bi", "13ffomf", "1drbsjm"], "plan": ["1imuav0", "1o7o4pk", "6wtc2t", "688m5t", "pku8v3", "yup7jv", "3wtuk", "1q06i6i", "88f752", "11rbq36", "1d4q1f9"], "interview": ["u7p2xp", "c3bdml", "6oxcun", "51sdn0", "1wok6tm"]},
+    previous: {"interviewOriginal": "1hwt8ox", "essayOriginal": "itz7he", "planEight": "1c021ig", "planRoman": "p7e8tj", "core": ["ystbub", "1cpumaz", "11g5kw2"], "essay": ["7b1nbg", "1uft30u", "1ufxpyp", "lkr5bi", "13ffomf", "1drbsjm"], "plan": ["1imuav0", "1o7o4pk", "6wtc2t", "688m5t", "pku8v3", "yup7jv", "3wtuk", "1q06i6i", "88f752", "11rbq36", "1d4q1f9", "1mne3k4"], "interview": ["u7p2xp", "c3bdml", "6oxcun", "51sdn0", "1wok6tm"]},
     question: "2027년 교원 성장지원과 장학 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "신규교사 책임지원제로 단계별 연수와 경력교사의 1:1 상담을 지원할 계획이다. 학습연구년 특별연수는 25명, 대학원 특별연수는 26명을 지원한다.",
     outline: [
@@ -6923,8 +6954,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「지방교육자치에 관한 법률」 제34조 및 제35조", "강원특별자치도교육청 행정기구 설치조례 시행규칙", "2027 강원교육 주요업무계획(안) 5-4-3 현장 밀착형 학교 지원체계"],
-      need: "학교에 새로운 요구와 행정업무가 쌓이면서 수업과 상담에 쓸 시간이 줄어들고 작은학교일수록 한 사람의 부담이 커져, 업무를 없애고 함께 처리하는 지원이 절실해짐",
-      implication: "센터의 지원은 620건에서 980건으로 늘었으나 교사의 행정업무는 한 주 5시간 10분으로 30분 줄고 행정실 초과근무는 17시간으로 늘어, 업무의 이동이 아닌 총량 감축이 필요",
+      need: "학교에 새로운 요구와 행정업무가 쌓여 수업과 상담에 쓸 시간이 줄고, 작은학교일수록 한 사람의 부담 가중",
+      finding: "센터의 지원은 620건에서 980건으로 늘었으나 교사의 행정업무는 한 주 5시간 10분으로 30분 줄고, 행정실 초과근무는 한 달 17시간으로 5시간 늘어남",
+      implication: "업무를 옮기는 지원에서 업무의 총량을 줄이는 지원으로 전환 필요",
       goal: "교직원이 수업과 상담에 전념하여 학생의 배움이 깊어지는 학교 실현",
       rule: "처리 건수가 아니라 없앤 업무와 되찾은 시간으로 성과를 판단",
       wording: {
@@ -6991,7 +7023,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["업무 진단 결과는 4월, 학교별 개선 결과는 12월까지 간단한 서식으로 제출", "센터가 맡는 업무와 이용 방법, 처리 기한을 매뉴얼로 묶어 안내"],
       effect: "직종 사이의 신뢰와 협력이 깊어지고 교육활동을 먼저 생각하는 행정문화 정착"
     },
-    previous: {"interviewOriginal": "hdm1f1", "essayOriginal": "x8ttcl", "planEight": "pj0l2", "planRoman": "et9mq3", "core": ["e1cu4a", "5b3862"], "essay": ["3pdh2f", "1e2yimg", "18mvo9o", "101723o", "1axo6wx", "sq0iob", "1msi49h", "clm1xy", "1b4gj6z"], "plan": ["xmd99w", "btpvrf", "14zesbr", "x623np", "113dm0r", "1rjc16i", "1gwb8ak", "1ptpimi", "1tgqxu5", "3ko0a5"], "interview": ["ctxgju", "1nhjp16", "ho6csq", "1xvgr4w"]},
+    previous: {"interviewOriginal": "hdm1f1", "essayOriginal": "x8ttcl", "planEight": "pj0l2", "planRoman": "et9mq3", "core": ["e1cu4a", "5b3862"], "essay": ["3pdh2f", "1e2yimg", "18mvo9o", "101723o", "1axo6wx", "sq0iob", "1msi49h", "clm1xy", "1b4gj6z"], "plan": ["xmd99w", "btpvrf", "14zesbr", "x623np", "113dm0r", "1rjc16i", "1gwb8ak", "1ptpimi", "1tgqxu5", "3ko0a5", "10sxoca"], "interview": ["ctxgju", "1nhjp16", "ho6csq", "1xvgr4w"]},
     question: "2027년 학교업무 경감과 학교지원 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "전체 교직원에게 AI 행정도우미를 제공하고 18개 지역의 학교지원센터(팀)를 활성화할 계획이다. 학교의 성고충심의위원회는 2027년 1월 1일부터 교육지원청이 맡는다.",
     outline: [
@@ -7142,8 +7174,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제9조(학생·기관·학교 평가)", "「초·중등교육법 시행령」 제12조(평가의 기준)", "2027 강원교육 주요업무계획(안) 5-5-1 책임·청렴·투명성 중심 교육행정 강화"],
-      need: "학교의 자율성이 넓어질수록 스스로 돌아보고 책임 있게 설명하는 일이 중요해지고, 평가가 실적의 증명이 아니라 교육과정을 고치는 힘이 되어야 한다는 요구가 커짐",
-      implication: "학교평가 보고서 50편 가운데 배움의 변화를 적은 것은 22%이고 개선 과제를 이듬해 교육과정에 반영한 학교도 28%에 그쳐, 실적 정리를 성찰과 환류로 바꿀 필요",
+      need: "학교의 자율성이 넓어질수록 스스로 돌아보고 책임 있게 설명하는 일이 중요해져, 교육과정을 고치는 평가에 대한 요구 증대",
+      finding: "학교평가 보고서 50편 중 배움의 변화를 적은 것은 11편(22%)이고, 개선 과제를 이듬해 교육과정에 반영한 학교는 14교(28%)에 그침",
+      implication: "실적을 정리하는 평가를 성찰하고 환류하는 평가로 전환 필요",
       goal: "평가로 수업과 학교생활이 나아져 학생의 배움이 깊어지는 교육 실현",
       rule: "실적의 많고 적음보다 학생의 배움이 어떻게 달라졌는지를 중심으로 평가",
       wording: {
@@ -7210,7 +7243,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["중간 점검 결과는 7월, 자체평가 보고서는 다음 해 1월까지 제출하고 공시", "평가 문항 예시와 컨설팅, 부서별 지원 신청 방법을 묶어 안내"],
       effect: "솔직한 성찰을 존중하는 학교문화가 자리 잡고 교육행정에 대한 신뢰 제고"
     },
-    previous: {"interviewOriginal": "1i3g108", "essayOriginal": "fb4uwb", "planEight": "1uht1ah", "planRoman": "1vyem9w", "core": ["moktvi", "159pynb"], "essay": ["s371ra", "qayrog", "vp4sge", "1dpu5i6", "biqzzm", "8vbeyi", "5mmvyo"], "interview": ["s7xbw7", "gw8k6f", "1m6ub4n", "ej7ye5", "wkmkpi"], "plan": ["18jbkwb", "8vz0lf", "bc1jhz", "bepdwx", "ez04k2", "j0aogr", "10bgqcd", "6q9e4v", "148dqvx", "1mxwca8"]},
+    previous: {"interviewOriginal": "1i3g108", "essayOriginal": "fb4uwb", "planEight": "1uht1ah", "planRoman": "1vyem9w", "core": ["moktvi", "159pynb"], "essay": ["s371ra", "qayrog", "vp4sge", "1dpu5i6", "biqzzm", "8vbeyi", "5mmvyo"], "interview": ["s7xbw7", "gw8k6f", "1m6ub4n", "ej7ye5", "wkmkpi"], "plan": ["18jbkwb", "8vz0lf", "bc1jhz", "bepdwx", "ez04k2", "j0aogr", "10bgqcd", "6q9e4v", "148dqvx", "1mxwca8", "e1uyar"]},
     question: "2027년 학교평가와 책임 있는 교육행정 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "학교평가는 12월에, 도교육청의 정책사업 평가는 한 해에 두 번, 직속기관과 교육지원청의 자체평가는 한 해에 한 번 할 계획이다. 정책사업은 6월에 정비한다.",
     outline: [
@@ -7359,8 +7392,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지의 목표값과 기준값을 확인하는 방법을 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「초·중등교육법」 제23조(교육과정 등)", "강원특별자치도 마을교육공동체 활성화 지원에 관한 조례", "2027 강원교육 주요업무계획(안) 5-6-1 지역협력·교육상생 거버넌스"],
-      need: "학령인구 감소로 지역의 지속가능성이 흔들리는 가운데, 아이들이 자기 고장을 깊이 배우고 지역이 함께 키우는 교육이 학교와 마을을 살리는 길로 주목받음",
-      implication: "두부 만들기 체험은 4월에 끝나고 고장을 배우는 단원은 10월에 있어 학생의 질문이 이어지지 못했으므로, 체험 횟수를 늘리기보다 교육과정과 함께 짜는 협력이 필요",
+      need: "학령인구 감소로 지역의 지속가능성이 흔들리는 가운데, 고장을 깊이 배우고 지역이 함께 키우는 교육에 대한 기대 증대",
+      finding: "두부 만들기 체험은 4월에 끝나고 고장을 배우는 단원은 10월에 있어 학생의 질문이 이어지지 못했고, 교육협력지구 사업은 9월 말에 종료됨",
+      implication: "체험 횟수를 늘리기보다 교육과정과 함께 짜는 협력 필요",
       goal: "지역의 삶에서 질문을 찾고 배우며 고장을 사랑하는 학생 육성",
       rule: "지역의 행사 일정이 아니라 학교 교육과정과 학생의 질문을 기준으로 운영",
       wording: {
@@ -7427,7 +7461,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 지역교육과정 계획은 3월, 운영 결과는 다음 해 1월까지 제출", "온마을학교와 마을강사, 차량 신청 일정을 지자체와 함께 안내"],
       effect: "학교와 마을의 신뢰가 깊어지고 지역에 남고 돌아오고 싶은 교육 기반 형성"
     },
-    previous: {"interviewOriginal": "xu91l3", "essayOriginal": "10heqra", "planEight": "1q54u8j", "planRoman": "138pwr0", "core": ["1kflju3", "bchkb8"], "essay": ["j422ja", "18dlc6p", "1gmycsq", "18jf7cy", "1irsecf", "wxvwrp", "1iwmmr6", "1exqfai"], "plan": ["1g9epkk", "158sg31", "adtoid", "nk9l9x", "188wxzt", "1828dto", "g977k7", "1c7dulc", "1e1ywfi", "k58bpq", "pdfnoz"], "interview": ["dc8giy", "cxfyzd", "lqscpe", "33xde1", "rp19mu"]},
+    previous: {"interviewOriginal": "xu91l3", "essayOriginal": "10heqra", "planEight": "1q54u8j", "planRoman": "138pwr0", "core": ["1kflju3", "bchkb8"], "essay": ["j422ja", "18dlc6p", "1gmycsq", "18jf7cy", "1irsecf", "wxvwrp", "1iwmmr6", "1exqfai"], "plan": ["1g9epkk", "158sg31", "adtoid", "nk9l9x", "188wxzt", "1828dto", "g977k7", "1c7dulc", "1e1ywfi", "k58bpq", "pdfnoz", "1o6jbe1"], "interview": ["dc8giy", "cxfyzd", "lqscpe", "33xde1", "rp19mu"]},
     question: "2027년 지역협력과 학부모 참여 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "‘더나은교육지구’는 ‘교육협력지구’로 이름을 바꾸어 18개 시·군에서 운영한다. 시·군 상생협의회는 춘천·원주·강릉·속초양양에서 시범 운영할 계획이다.",
     outline: [
@@ -7585,8 +7619,9 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
         "성과 지표 두 가지를 기준값과 목표값으로 제시하고, 결과를 다음 해 계획에 반영하는 방안을 포함하시오."
       ],
       basis: ["「강원특별법」 제48조의2(소규모학교 협동교육과정 운영의 특례)", "소규모학교 혁신을 통한 지역 교육력 제고 방안(교육부, 2026. 6.)", "2027 강원교육 주요업무계획(안) 5-7-1 강원형 농어촌학교 모델 구축"],
-      need: "학생 수 감소로 작은학교가 늘고 학교가 사라지면 마을의 미래도 어려워지는 가운데, 한 사람을 깊이 살피는 작은학교의 장점을 살려 지역 교육을 지킬 책무가 커짐",
-      implication: "전학 온 학생 64명 가운데 42%가 기간을 채우지 못하고 돌아갔고 다른 학교와 함께 수업한 날은 한 학기 평균 4일뿐이어서, 학생 수보다 배움과 관계의 질을 높일 필요",
+      need: "학생 수 감소로 작은학교가 늘고 학교가 사라지면 마을의 미래도 어려워져, 작은학교의 장점을 살려 지역 교육을 지킬 책무 증대",
+      finding: "전학 온 학생 64명 중 27명(42%)이 기간을 채우지 못하고 돌아갔고, 다른 학교와 함께 수업한 날은 한 학기 평균 4일에 그침",
+      implication: "학생 수를 늘리는 데서 나아가 배움과 관계의 질을 높일 필요",
       goal: "학교의 크기와 관계없이 깊이 배우고 넓게 어울리는 교육 기회 보장",
       rule: "학생 유입의 숫자보다 재학생과 유학생이 누리는 교육의 질을 우선",
       wording: {
@@ -7653,7 +7688,7 @@ IB 시범 도입의 핵심은 인증학교의 수를 늘리는 데 있지 않다
       admin: ["학교별 ‘함께오래’ 계획은 3월, 권역별 운영 결과는 다음 해 1월까지 제출", "협동교육과정과 유학 운영학교, 통학차량 신청 일정을 함께 안내"],
       effect: "작은학교에 대한 믿음이 높아지고 학교를 중심으로 지역의 활력 회복"
     },
-    previous: {"interviewOriginal": "1vxc6jo", "essayOriginal": "fjn601", "planEight": "16xhtpp", "planRoman": "jr4uep", "core": ["181ulof", "19dnp2v", "qqi978", "azn3zu"], "essay": ["1mbef85", "8pfatk", "yuruiq", "125astf", "1xyoh1w", "10s9gp6", "w7emk", "10sc5eb", "11vy49u", "e2kng5"], "plan": ["1hm1z86", "ggt7wd", "6vgvgy", "126y8ir", "1dsy9tp", "1y9xnj8", "5gcqw7", "1ufgq5x", "u8x61x", "142n1nc"], "interview": ["1ku4rok", "18udy4", "13actj7", "ty9anv", "atonlr"]},
+    previous: {"interviewOriginal": "1vxc6jo", "essayOriginal": "fjn601", "planEight": "16xhtpp", "planRoman": "jr4uep", "core": ["181ulof", "19dnp2v", "qqi978", "azn3zu"], "essay": ["1mbef85", "8pfatk", "yuruiq", "125astf", "1xyoh1w", "10s9gp6", "w7emk", "10sc5eb", "11vy49u", "e2kng5"], "plan": ["1hm1z86", "ggt7wd", "6vgvgy", "126y8ir", "1dsy9tp", "1y9xnj8", "5gcqw7", "1ufgq5x", "u8x61x", "142n1nc", "1fdbf1w"], "interview": ["1ku4rok", "18udy4", "13actj7", "ty9anv", "atonlr"]},
     question: "2027년 작은학교와 강원온마을유학 정책의 핵심 사업과 달라지는 점, 교육지원청의 역할을 설명하시오.",
     focus: "작은학교 ‘함께오래’를 초등학교 200교와 중학교 30교에서 지원할 계획이다. ‘강원농어촌유학’은 ‘강원온마을유학’으로 이름이 바뀌고 운영학교는 한 해에 한 번, 1학기에 공모한다.",
     outline: [

@@ -68,6 +68,11 @@ h1 .num { margin-right: 14px; }
 .sheet .case-conditions li:before { counter-increment: n; content: "조건 " counter(n); margin-right: 12px; font-weight: 700; color: var(--accent); }
 .sheet .memo { flex: 1; min-height: 0; margin-top: 15px; display: flex; flex-direction: column; border-top: 1px solid #a5b4c0; }
 .sheet .memo div { flex: 1; display: flex; border-bottom: 1px solid #d3dce3; padding-top: 6px; font-size: 9.4pt; line-height: 16px; color: #536673; }
+/* Where the materials come from: a line of its own above the footer's rule, clear of the page number under it.
+   The mark sets it apart from the rows to write in, and a second line hangs under the first word. */
+.sheet .origin { bottom: calc(296.8mm - 1044px); box-sizing: border-box; padding-left: 15px; text-indent: -15px;
+  font-size: 8.75pt; line-height: 14px; color: #4d5b65; }
+.sheet .origin:before { content: "※"; display: inline-block; width: 15px; text-indent: 0; }
 
 /* Interview: the answer above, the outline and the individual question anchored to the foot of the page. */
 .interview .label { top: 229px; display: flex; align-items: baseline; font-size: 11pt; line-height: 18px; font-weight: 700; color: var(--accent); }
@@ -218,17 +223,20 @@ BUILD = r"""data => {
   function sheet(item, name, materials, tag, question, rows) {
     const flow = el('div', 'flow');
     flow.innerHTML = materials;
-    // The note under the materials moves to the footer.
-    const note = flow.querySelector('small');
+    // The note under the materials stands above the footer. The footer has no room for it beside the page number.
+    const note = flow.querySelector('small'), origin = el('p', 'origin', note.textContent);
     note.remove();
-    const page = frame('sheet', name, item, [note.textContent]);
+    const page = frame('sheet', name, item, []);
     // The site lists the conditions under the materials. Here they follow the question.
     const conditions = flow.querySelector('.case-conditions'), memo = el('div', 'memo');
     conditions.previousElementSibling.remove();
     memo.append(...rows.map(text => el('div', '', text)));
     flow.append(ask(tag, question), conditions, memo);
-    page.append(flow);
+    page.append(flow, origin);
     document.body.append(page);
+    // A note of two lines takes its second line from the rows above it.
+    const room = origin.getBoundingClientRect().top - flow.getBoundingClientRect().top - 7;
+    if (room < flow.getBoundingClientRect().height) flow.style.height = room + 'px';
     // The key of a chart stands beside the caption when the line has room for both.
     for (const chart of flow.querySelectorAll('.case-chart')) {
       const caption = document.createRange(), key = chart.querySelector('.chart-key').children;

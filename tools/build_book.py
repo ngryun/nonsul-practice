@@ -41,11 +41,13 @@ TOPICS = r"""() => lessons.map((lesson, i) => {
   // Everything a question sheet must show besides the question, piece by piece.
   const pieces = format => [...essayMaterials(get(format)).querySelectorAll('strong, th, td, p, li, [role=rowheader], [role=cell], [role=columnheader]')]
     .map(part => part.textContent).filter(text => text && text !== '작성 조건'); // the sheet numbers the conditions instead
+  // The line under the materials that says where they come from.
+  const note = format => essayMaterials(get(format)).querySelector('small').textContent;
   return {
     no: i + 1, id: lesson.id, title: lesson.title,
     essayQuestion: get('essay').question, essay: get('essay').answer,
-    essaySheet: pieces('essay'),
-    planQuestion: get('plan').question, planSheet: pieces('plan'), plan: get('plan').answer,
+    essaySheet: pieces('essay'), essayNote: note('essay'),
+    planQuestion: get('plan').question, planSheet: pieces('plan'), planNote: note('plan'), plan: get('plan').answer,
     interviewPrompt: lesson.interviewMaterials?.flatMap(source => source.text) || [],
     interviewQuestion: get('interview').question, interview: get('interview').answer,
     outline: get('interview').outline, individual: lesson.individualQuestion
